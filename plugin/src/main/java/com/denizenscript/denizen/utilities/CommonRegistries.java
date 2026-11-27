@@ -242,7 +242,7 @@ public class CommonRegistries {
     //   sign_back_contents, sign_contents, simple, skin, skull_skin, spawner_count, spawner_max_nearby_entities, spawner_maximum_spawn_delay,
     //   spawner_minimum_spawn_delay, spawner_player_range, spawner_range, spawner_spawn_delay, spawner_type, trim, unbreakable, with_flag
     // @asyncsave LocationTag: above, add, areas, backward, backward_flat, below, block_facing, center, chunk, collision_boxes, cuboids, distance, distance_squared,
-    //   div, down, ellipsoids, face, format, formatted, forward, forward_flat, get_chunk, left, material, mul, normalize, notable_name, note_name,
+    //   div, down, ellipsoids, face, find_blocks, format, formatted, forward, forward_flat, get_chunk, left, material, mul, normalize, notable_name, note_name,
     //   other_block, pitch, points_around_x, points_around_y, points_around_z, points_between, polygons, quaternion_between_vectors, random_offset,
     //   raw, relative, right, rotate_around_x, rotate_around_y, rotate_around_z, rotate_pitch, rotate_yaw, round, round_down, round_to,
     //   round_to_precision, round_up, simple, simplex_3d, sub, to_axis_angle_quaternion, to_cuboid, to_ellipsoid, tree_distance, up, vector_length,
