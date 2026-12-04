@@ -52,6 +52,10 @@ public class ItemDurability implements Property {
         // @group properties
         // @description
         // Returns the current durability (number of uses) on the item.
+        //
+        // @example
+        // # Narrate the current durability damage on the player's held item.
+        // - narrate "Damage taken: <player.item_in_hand.durability>"
         // -->
         if (attribute.startsWith("durability")) {
             return new ElementTag(((Damageable) item.getItemMeta()).getDamage())
@@ -96,6 +100,10 @@ public class ItemDurability implements Property {
         // <ItemTag.durability>
         // <ItemTag.max_durability>
         // <ItemTag.repairable>
+        //
+        // @example
+        // # Repair the player's held item by resetting its durability damage to 0.
+        // - inventory adjust slot:hand durability:0
         // -->
         if (mechanism.matches("durability") && mechanism.requireInteger()) {
             item.setDurability((short) mechanism.getValue().asInt());

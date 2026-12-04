@@ -18,6 +18,15 @@ public class InventoryTitle extends ObjectProperty<InventoryTag, ElementTag> {
     // @description
     // Controls the title of the inventory.
     // Note that the mechanism can only be set for "generic" inventories.
+    //
+    // @tag-example
+    // # Narrates the title of the player's currently open inventory.
+    // - narrate <player.open_inventory.title>
+    //
+    // @mechanism-example
+    // # Sets the title of the generic inventory to "Supply Crate".
+    // - define inv <inventory[generic]>
+    // - adjust <[inv]> "title:Supply Crate"
     // -->
 
     public static boolean describes(InventoryTag inventory) {

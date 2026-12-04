@@ -29,6 +29,15 @@ public class VaultDisplaysItemScriptEvent extends BukkitScriptEvent implements L
     // @Determine
     // "ITEM:<ItemTag>" to set the item being displayed.
     //
+    // @example
+    // # Replace emeralds displayed inside vaults with diamonds.
+    // on vault displays emerald:
+    // - determine item:<item[diamond]>
+    //
+    // @example
+    // # Prevent vaults from displaying heavy cores.
+    // on vault displays heavy_core:
+    // - determine cancelled
     // -->
 
     public VaultDisplaysItemScriptEvent() {

@@ -46,6 +46,10 @@ public class MaterialBrewingStand implements Property {
         // @description
         // Returns a list of booleans that represent whether a slot in a brewing stand has a bottle.
         // Under current implementation this always returns exactly 3 values, like "true|false|true".
+        //
+        // @example
+        // # Narrate which bottle slots are filled on the brewing stand the player is looking at.
+        // - narrate "Brewing stand bottles: <player.cursor_on.material.bottles>"
         // -->
         PropertyParser.registerStaticTag(MaterialBrewingStand.class, ListTag.class, "bottles", (attribute, material) -> {
             return material.getBottleBooleans();
@@ -89,6 +93,10 @@ public class MaterialBrewingStand implements Property {
         // Sets the bottles in a brewing stand. Input is a list of booleans representing whether that slot has a bottle.
         // @tags
         // <MaterialTag.bottles>
+        //
+        // @example
+        // # Place a brewing stand showing bottles in the first and third slots.
+        // - modifyblock <player.location> <material[brewing_stand].with[bottles=<list[true|false|true]>]>
         // -->
         if (mechanism.matches("bottles")) {
             ListTag bottles = mechanism.valueAsType(ListTag.class);

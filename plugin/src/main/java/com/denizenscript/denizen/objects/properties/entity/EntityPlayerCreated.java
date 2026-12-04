@@ -66,6 +66,11 @@ public class EntityPlayerCreated implements Property {
         // @group properties
         // @description
         // Returns whether this Iron_Golem was created by a player.
+        //
+        // @example
+        // # Checks whether an iron golem was created by a player.
+        // - if <player.target.player_created>:
+        //     - narrate "This iron golem was built by a player."
         // -->
         if (attribute.startsWith("player_created")) {
             return new ElementTag(getGolem().isPlayerCreated())
@@ -86,6 +91,10 @@ public class EntityPlayerCreated implements Property {
         // Sets whether this Iron_Golem was created by a player.
         // @tags
         // <EntityTag.player_created>
+        //
+        // @example
+        // # Marks an iron golem as player-created so it will not attack players.
+        // - adjust <player.target> player_created:true
         // -->
         if (mechanism.matches("player_created") && mechanism.requireBoolean()) {
             getGolem().setPlayerCreated(mechanism.getValue().asBoolean());

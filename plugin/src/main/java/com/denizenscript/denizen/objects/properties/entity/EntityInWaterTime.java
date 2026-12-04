@@ -55,6 +55,10 @@ public class EntityInWaterTime implements Property {
         // If the entity is a zombie mob, returns the duration of time the zombie has been in water for.
         // If this value exceeds 600 ticks, the zombie will begin converted to a Drowned mob.
         // See also <@link tag EntityTag.conversion_duration>
+        //
+        // @example
+        // # Narrate how long the targeted zombie has been submerged in water.
+        // - narrate "Time in water: <player.target.in_water_duration>"
         // -->
         PropertyParser.registerTag(EntityInWaterTime.class, DurationTag.class, "in_water_duration", (attribute, object) -> {
             return new DurationTag((long) NMSHandler.entityHelper.getInWaterTime((Zombie) object.entity.getBukkitEntity()));
@@ -74,6 +78,10 @@ public class EntityInWaterTime implements Property {
         // See also <@link mechanism EntityTag.conversion_duration>
         // @tags
         // <EntityTag.in_water_duration>
+        //
+        // @example
+        // # Sets how long a zombie entity has been submerged in water to 20 seconds.
+        // - adjust <player.target> in_water_duration:20s
         // -->
         if (mechanism.matches("in_water_duration") && mechanism.requireObject(DurationTag.class)) {
             NMSHandler.entityHelper.setInWaterTime((Zombie) entity.getBukkitEntity(), mechanism.valueAsType(DurationTag.class).getTicksAsInt());

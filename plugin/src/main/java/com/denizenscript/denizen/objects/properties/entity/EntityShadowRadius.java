@@ -14,6 +14,14 @@ public class EntityShadowRadius extends EntityProperty<ElementTag> {
     // @description
     // The radius of a display entity's shadow.
     // Can be interpolated, see <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's shadow radius.
+    // - narrate <player.target.shadow_radius>
+    //
+    // @mechanism-example
+    // # Sets a display entity's shadow radius to 1.5 blocks.
+    // - adjust <player.target> shadow_radius:1.5
     // -->
 
     public static boolean describes(EntityTag entity) {

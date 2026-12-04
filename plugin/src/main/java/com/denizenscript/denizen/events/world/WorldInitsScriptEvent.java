@@ -20,6 +20,10 @@ public class WorldInitsScriptEvent extends BukkitScriptEvent implements Listener
     // @Context
     // <context.world> returns the WorldTag that was initialized.
     //
+    // @example
+    // # Logs a message to the console when a world is initialized.
+    // on world initializes:
+    // - debug log "World '<context.world.name>' has initialized."
     // -->
 
     public WorldInitsScriptEvent() {

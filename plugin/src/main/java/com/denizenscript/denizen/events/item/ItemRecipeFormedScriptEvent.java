@@ -41,6 +41,17 @@ public class ItemRecipeFormedScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Block non-operators from forming a TNT crafting recipe.
+    // on tnt recipe formed:
+    // - if !<player.is_op>:
+    //     - determine cancelled
+    //
+    // @example
+    // # Give newly crafted diamond swords a custom name while ignoring tool repairs.
+    // on diamond_sword recipe formed:
+    // - if !<context.is_repair>:
+    //     - determine <context.item.with[display=<&b>Forged Blade]>
     // -->
 
     public ItemRecipeFormedScriptEvent() {

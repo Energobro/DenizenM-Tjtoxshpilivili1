@@ -77,6 +77,10 @@ public class EntityEquipment implements Property {
         // Returns a MapTag containing the entity's equipment.
         // Output keys are boots, leggings, chestplate, helmet, and body.
         // Air items will be left out of the map.
+        //
+        // @example
+        // # Narrates the non-empty armor slots currently worn by the player.
+        // - narrate "Equipped slots: <player.equipment_map.keys>"
         // -->
         PropertyParser.registerTag(EntityEquipment.class, MapTag.class, "equipment_map", (attribute, object) -> {
             MapTag output = new MapTag();
@@ -105,6 +109,10 @@ public class EntityEquipment implements Property {
         // @tags
         // <EntityTag.equipment>
         // <EntityTag.equipment_map>
+        //
+        // @example
+        // # Equips an entity with an iron helmet and iron chestplate.
+        // - adjust <player.target> equipment:<map[helmet=<item[iron_helmet]>;chestplate=<item[iron_chestplate]>]>
         // -->
         if (mechanism.matches("equipment") && mechanism.hasValue()) {
             org.bukkit.inventory.EntityEquipment equip = entity.getLivingEntity().getEquipment();

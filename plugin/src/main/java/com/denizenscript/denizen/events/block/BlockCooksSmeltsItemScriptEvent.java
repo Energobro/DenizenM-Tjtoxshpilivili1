@@ -30,6 +30,10 @@ public class BlockCooksSmeltsItemScriptEvent extends BukkitScriptEvent implement
     // @Determine
     // ItemTag to set the item that is the result of the smelting/cooking.
     //
+    // @example
+    // # Double the iron ingot output when smelting raw iron in a blast furnace.
+    // on blast_furnace smelts raw_iron into iron_ingot:
+    // - determine <item[iron_ingot].with[quantity=2]>
     // -->
 
     public BlockCooksSmeltsItemScriptEvent() {

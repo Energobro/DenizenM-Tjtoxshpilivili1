@@ -46,6 +46,10 @@ public class CustomColorTagBase {
         // Returns a custom color value based on the common base color names defined in the Denizen config file.
         // If the color name is unrecognized, returns the value of color named 'default'.
         // Default color names are 'base', 'emphasis', 'warning', 'error'.
+        //
+        // @example
+        // # Narrates a warning message using the configured 'warning' custom color.
+        // - narrate "<&[warning]>You cannot enter this area."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, ElementTag.class, "&", (attribute, name) -> {
             String color = getColor(name.asLowerString(), attribute.context);

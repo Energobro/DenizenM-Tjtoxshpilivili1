@@ -52,6 +52,12 @@ public class CommandScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @Player when source_type is player.
     //
+    // @example
+    // # Overrides the default /plugins command for non-operator players.
+    // on plugins|pl command:
+    // - if <context.source_type> == PLAYER && !<player.is_op>:
+    //     - narrate "You do not have permission to view server plugins."
+    //     - determine fulfilled
     // -->
 
     public CommandScriptEvent() {

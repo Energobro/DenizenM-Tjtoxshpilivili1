@@ -26,6 +26,14 @@ public class ItemArmorPose extends ItemProperty<MapTag> {
     // @description
     // Controls the pose of this armor stand item.
     // Allowed keys: head, body, left_arm, right_arm, left_leg, right_leg
+    //
+    // @tag-example
+    // # Narrates the pose map stored on the armor stand item in the player's hand.
+    // - narrate <player.item_in_hand.armor_pose>
+    //
+    // @mechanism-example
+    // # Sets a custom head and right arm pose on the armor stand item in the player's hand.
+    // - inventory adjust slot:hand armor_pose:<map[head=15,0,0;right_arm=-45,0,0]>
     // -->
 
     public static boolean describes(ItemTag item) {

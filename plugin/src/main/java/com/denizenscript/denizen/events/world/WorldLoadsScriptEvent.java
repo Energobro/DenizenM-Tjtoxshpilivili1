@@ -20,6 +20,10 @@ public class WorldLoadsScriptEvent extends BukkitScriptEvent implements Listener
     // @Context
     // <context.world> returns the WorldTag that was loaded.
     //
+    // @example
+    // # Logs a message to the console when a world finishes loading.
+    // on world loads:
+    // - debug log "World '<context.world.name>' has loaded."
     // -->
 
     public WorldLoadsScriptEvent() {

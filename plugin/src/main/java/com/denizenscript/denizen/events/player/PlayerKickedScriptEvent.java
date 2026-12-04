@@ -38,6 +38,17 @@ public class PlayerKickedScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player Always.
     //
+    // @example
+    // # Customizes the kick reason and broadcast message when a player is kicked.
+    // on player kicked:
+    // - determine passively "message:<player.name> was removed from the server."
+    // - determine "reason:Kicked: <context.reason>"
+    //
+    // @example
+    // # Delays automatic fly-kicks for players who have the allow_flight flag.
+    // on player kicked for flying:
+    // - if <player.has_flag[allow_flight]>:
+    //     - determine fly_cooldown:5m
     // -->
 
     public PlayerKickedScriptEvent() {

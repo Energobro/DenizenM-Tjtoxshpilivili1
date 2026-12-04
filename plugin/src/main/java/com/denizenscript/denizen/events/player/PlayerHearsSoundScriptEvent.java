@@ -47,6 +47,15 @@ public class PlayerHearsSoundScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Alerts the player with an actionbar warning when they hear a creeper priming.
+    // on player hears sound key:entity.creeper.primed:
+    // - actionbar "<&c>Creeper priming at <context.location.simple>!"
+    //
+    // @example
+    // # Silences chest opening sounds directly on the network thread without waiting for the main tick.
+    // on player hears sound key:block.chest.open thread:network:
+    // - determine cancelled
     // -->
 
     public PlayerHearsSoundScriptEvent() {

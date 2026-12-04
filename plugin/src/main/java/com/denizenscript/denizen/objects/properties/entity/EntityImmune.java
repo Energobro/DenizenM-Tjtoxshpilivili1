@@ -83,6 +83,11 @@ public class EntityImmune implements Property {
         // @group properties
         // @description
         // Returns whether this piglin or hoglin entity is immune to zombification.
+        //
+        // @example
+        // # Check whether the targeted piglin or hoglin is immune to zombification.
+        // - if <player.target.immune>:
+        //     - narrate "This mob will not zombify in the Overworld."
         // -->
         if (attribute.startsWith("immune")) {
             return new ElementTag(getIsImmune())
@@ -103,6 +108,10 @@ public class EntityImmune implements Property {
         // Sets whether this piglin or hoglin entity is immune to zombification.
         // @tags
         // <EntityTag.immune>
+        //
+        // @example
+        // # Makes a piglin or hoglin entity immune to zombification.
+        // - adjust <player.target> immune:true
         // -->
         if (mechanism.matches("immune") && mechanism.requireBoolean()) {
             if (isHoglin()) {

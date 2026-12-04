@@ -28,6 +28,10 @@ public class ItemDespawnsScriptEvent extends BukkitScriptEvent implements Listen
     // <context.entity> returns the EntityTag.
     // <context.location> returns the location of the entity to be despawned.
     //
+    // @example
+    // # Prevents dropped diamond swords from despawning naturally.
+    // on diamond_sword despawns:
+    // - determine cancelled
     // -->
 
     public ItemDespawnsScriptEvent() {

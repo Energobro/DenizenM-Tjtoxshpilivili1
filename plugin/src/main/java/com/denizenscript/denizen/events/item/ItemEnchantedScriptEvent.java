@@ -49,6 +49,11 @@ public class ItemEnchantedScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Player when the enchanter is a player.
     //
+    // @example
+    // # Reduce the experience level cost by 5 when enchanting a diamond sword with sharpness.
+    // on diamond_sword enchanted enchant:sharpness:
+    // - narrate "Discounted your <context.item.material.name> enchantment!"
+    // - determine <context.cost.sub[5].max[1]>
     // -->
 
     public ItemEnchantedScriptEvent() {

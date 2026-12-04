@@ -30,6 +30,15 @@ public class PlayerStopsSpectatingScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player when they stop spectating an entity.
+    // on player stops spectating:
+    // - narrate "You stopped spectating <context.entity.name>."
+    //
+    // @example
+    // # Prevent players from exiting spectator view of another player.
+    // on player stops spectating player:
+    // - determine cancelled
     // -->
 
     public PlayerStopsSpectatingScriptEvent() {

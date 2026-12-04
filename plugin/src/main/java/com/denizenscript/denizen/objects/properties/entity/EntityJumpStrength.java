@@ -64,6 +64,10 @@ public class EntityJumpStrength implements Property {
         // @description
         // Returns the power of a horse's jump.
         // Also applies to horse-like mobs, such as donkeys and mules.
+        //
+        // @example
+        // # Narrate the jump strength of the targeted horse.
+        // - narrate "Jump strength: <player.target.jump_strength.round_to[2]>"
         // -->
         if (attribute.startsWith("jump_strength")) {
             return new ElementTag(((AbstractHorse) entity.getBukkitEntity()).getJumpStrength())
@@ -86,6 +90,10 @@ public class EntityJumpStrength implements Property {
         // Also applies to horse-like mobs, such as donkeys and mules.
         // @tags
         // <EntityTag.jump_strength>
+        //
+        // @example
+        // # Sets a horse entity's jump strength to 1.0.
+        // - adjust <player.target> jump_strength:1.0
         // -->
         if (mechanism.matches("jump_strength") && mechanism.requireDouble()) {
             ((AbstractHorse) entity.getBukkitEntity()).setJumpStrength(mechanism.getValue().asDouble());

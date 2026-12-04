@@ -18,6 +18,14 @@ public class EntitySneaking extends EntityProperty<ElementTag> {
     // Whether an entity is sneaking.
     // For most entities this just makes the name tag less visible, and doesn't actually update the pose.
     // Note that <@link command sneak> is also available.
+    //
+    // @tag-example
+    // # Checks whether the player is currently sneaking.
+    // - narrate <player.is_sneaking>
+    //
+    // @mechanism-example
+    // # Makes the targeted entity appear to be sneaking.
+    // - adjust <player.target> is_sneaking:true
     // -->
 
     public static boolean describes(EntityTag entity) {

@@ -15,6 +15,14 @@ public class EntityShadowStrength extends EntityProperty<ElementTag> {
     // The strength of a display entity's shadow.
     // Note that the final opacity will change based on the entity's distance to the block the shadow is on.
     // Can be interpolated, see <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's shadow strength.
+    // - narrate <player.target.shadow_strength>
+    //
+    // @mechanism-example
+    // # Sets a display entity's shadow strength to 0.5.
+    // - adjust <player.target> shadow_strength:0.5
     // -->
 
     public static boolean describes(EntityTag entity) {

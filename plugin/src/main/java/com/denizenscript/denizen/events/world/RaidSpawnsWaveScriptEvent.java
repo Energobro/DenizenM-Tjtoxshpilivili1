@@ -25,6 +25,12 @@ public class RaidSpawnsWaveScriptEvent extends RaidScriptEvent<RaidSpawnWaveEven
     // <context.leader> returns the EntityTag of the patrol leader of the wave.
     // <context.new_raiders> returns the ListTag of all new raiders.
     //
+    // @example
+    // # Announces each incoming raid wave and makes the patrol leader glow.
+    // on raid spawns wave:
+    // - announce "Raid wave <context.raid.get[spawned_groups]>/<context.raid.get[total_groups]> spawned with <context.new_raiders.size> raiders!"
+    // - if <context.leader.exists>:
+    //     - adjust <context.leader> glowing:true
     // -->
 
     public RaidSpawnsWaveScriptEvent() {

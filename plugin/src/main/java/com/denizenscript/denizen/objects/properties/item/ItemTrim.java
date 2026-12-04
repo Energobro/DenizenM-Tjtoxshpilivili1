@@ -27,6 +27,15 @@ public class ItemTrim extends ItemProperty<MapTag> {
     // For example, if you only want to change the pattern and not the material, you can omit the material, and it will use the already existing material.
     // @mechanism
     // To remove the trim provide no input.
+    //
+    // @tag-example
+    // # Narrate the trim pattern and material on the armor item the player is holding.
+    // - if <player.item_in_hand.trim.exists>:
+    //     - narrate "Trim: <player.item_in_hand.trim.get[pattern]> (<player.item_in_hand.trim.get[material]>)"
+    //
+    // @mechanism-example
+    // # Give the player a diamond chestplate with a gold sentry armor trim.
+    // - give <item[diamond_chestplate].with[trim=<map[material=gold;pattern=sentry]>]>
     // -->
 
     public static boolean describes(ItemTag item) {

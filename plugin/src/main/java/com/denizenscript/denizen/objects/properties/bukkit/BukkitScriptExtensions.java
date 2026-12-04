@@ -21,6 +21,11 @@ public class BukkitScriptExtensions {
         // Returns whether the script is currently cooled down for the player. Any global
         // cooldown present on the script will also be taken into account. Not specifying a player will result in
         // using the attached player available in the script entry. Not having a valid player will result in 'null'.
+        //
+        // @example
+        // # Checks whether the current script is cooled down for the linked player.
+        // - if !<script.cooled_down>:
+        //     - narrate "This script is still on cooldown!"
         // -->
         ScriptTag.tagProcessor.registerTag(ElementTag.class, "cooled_down", (attribute, script) -> {
             PlayerTag player = (attribute.hasParam() ? attribute.paramAsType(PlayerTag.class)
@@ -38,6 +43,10 @@ public class BukkitScriptExtensions {
         // @returns DurationTag
         // @description
         // Returns the time left for the player to cooldown for the script.
+        //
+        // @example
+        // # Narrates the remaining cooldown duration on the current script for the linked player.
+        // - narrate "Cooldown remaining: <script.cooldown>"
         // -->
         ScriptTag.tagProcessor.registerTag(DurationTag.class, "cooldown", (attribute, script) -> {
             PlayerTag player = (attribute.hasParam() ? attribute.paramAsType(PlayerTag.class)
@@ -51,6 +60,10 @@ public class BukkitScriptExtensions {
         // @description
         // Returns the name of a script step that the player is currently on.
         // Must be an INTERACT script.
+        //
+        // @example
+        // # Displays the linked player's current step in the current interact script.
+        // - narrate "Current step: <script.step>"
         // -->
         ScriptTag.tagProcessor.registerTag(ElementTag.class, "step", (attribute, script) -> {
             PlayerTag player = attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : ((BukkitScriptEntryData) attribute.getScriptEntry().entryData).getPlayer();
@@ -67,6 +80,10 @@ public class BukkitScriptExtensions {
         // @returns TimeTag
         // @description
         // Returns the time that an interact script step expires at, if applied by <@link command zap> with a duration limit.
+        //
+        // @example
+        // # Narrates how much time remains before the player's current interact script step expires.
+        // - narrate "Step expires in: <script.step_expiration.from_now>"
         // -->
         ScriptTag.tagProcessor.registerTag(TimeTag.class, "step_expiration", (attribute, script) -> {
             PlayerTag player = attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : ((BukkitScriptEntryData) attribute.getScriptEntry().entryData).getPlayer();
@@ -83,6 +100,10 @@ public class BukkitScriptExtensions {
         // @returns ElementTag
         // @description
         // Returns the name of the default step of an interact script.
+        //
+        // @example
+        // # Displays the default starting step name of the current interact script.
+        // - narrate "Default step: <script.default_step>"
         // -->
         ScriptTag.tagProcessor.registerStaticTag(ElementTag.class, "default_step", (attribute, script) -> {
             String step = ((InteractScriptContainer) script.getContainer()).getDefaultStepName();

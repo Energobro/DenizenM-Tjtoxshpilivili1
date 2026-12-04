@@ -32,6 +32,10 @@ public class PlayerChangesWorldScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player Always.
     //
+    // @example
+    // # Welcomes players entering the Nether and mentions the world they came from.
+    // after player changes world to:world_nether:
+    // - narrate "Entered <context.destination_world.name> from <context.origin_world.name>!"
     // -->
 
     public PlayerChangesWorldScriptEvent() {

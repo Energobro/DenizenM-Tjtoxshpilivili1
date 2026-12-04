@@ -43,6 +43,11 @@ public class PlayerChangesSignScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Color the first line of a sign green when a player writes '[Shop]'.
+    // on player changes sign:
+    // - if <context.new.first> == [Shop]:
+    //     - determine <context.new.set[<&a>[Shop]].at[1]>
     // -->
 
     public PlayerChangesSignScriptEvent() {

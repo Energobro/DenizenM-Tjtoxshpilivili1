@@ -13,6 +13,14 @@ public class EntityBasePlate extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether an armor stand has a base plate.
+    //
+    // @tag-example
+    // # Checks whether an armor stand has a base plate.
+    // - narrate "Has base plate: <player.target.base_plate>"
+    //
+    // @mechanism-example
+    // # Removes an armor stand's base plate.
+    // - adjust <player.target> base_plate:false
     // -->
 
     public static boolean describes(EntityTag entity) {

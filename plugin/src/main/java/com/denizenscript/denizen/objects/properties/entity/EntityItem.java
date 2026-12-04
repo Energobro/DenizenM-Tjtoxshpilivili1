@@ -21,6 +21,14 @@ public class EntityItem extends EntityProperty<ItemTag> {
     // - a fireball's display item.
     // - an item display's display item.
     // - an ominous item spawner's display item.
+    //
+    // @tag-example
+    // # Narrates the material name of an entity's associated item.
+    // - narrate "Entity item: <player.target.item.material.name>"
+    //
+    // @mechanism-example
+    // # Sets an entity's associated item to a diamond sword.
+    // - adjust <player.target> item:<item[diamond_sword]>
     // -->
 
     public static boolean describes(EntityTag object) {

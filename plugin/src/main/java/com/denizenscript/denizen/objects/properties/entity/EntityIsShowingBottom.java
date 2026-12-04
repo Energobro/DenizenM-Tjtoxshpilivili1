@@ -66,6 +66,11 @@ public class EntityIsShowingBottom implements Property {
         // @group properties
         // @description
         // If the entity is an ender crystal, returns whether the ender crystal has its bottom showing.
+        //
+        // @example
+        // # Check whether the targeted end crystal is showing its bedrock base.
+        // - if <player.target.is_showing_bottom>:
+        //     - narrate "This end crystal has a visible base."
         // -->
         if (attribute.startsWith("is_showing_bottom")) {
             return new ElementTag(((EnderCrystal) dentity.getBukkitEntity()).isShowingBottom())
@@ -86,6 +91,10 @@ public class EntityIsShowingBottom implements Property {
         // Changes the bottom state of an ender crystal.
         // @tags
         // <EntityTag.is_showing_bottom>
+        //
+        // @example
+        // # Hides the bedrock base on an end crystal entity.
+        // - adjust <player.target> is_showing_bottom:false
         // -->
         if (mechanism.matches("is_showing_bottom") && mechanism.requireBoolean()) {
             ((EnderCrystal) dentity.getBukkitEntity()).setShowingBottom(mechanism.getValue().asBoolean());

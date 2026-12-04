@@ -18,6 +18,14 @@ public class MaterialAttachmentFace extends MaterialProperty<ElementTag> {
     // Controls the current attach direction for attachable materials such as switches, grindstones, and bells.
     // For bell values, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/data/type/Bell.Attachment.html>
     // For all other supported type values, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/data/FaceAttachable.AttachedFace.html>
+    //
+    // @tag-example
+    // # Narrate which face the lever or attachable block the player is looking at is attached to.
+    // - narrate "Attachment face: <player.cursor_on.material.attachment_face>"
+    //
+    // @mechanism-example
+    // # Place a lever attached to the ceiling above the player.
+    // - modifyblock <player.location.above[2]> <material[lever].with[attachment_face=ceiling]>
     // -->
 
     public static boolean describes(MaterialTag material) {

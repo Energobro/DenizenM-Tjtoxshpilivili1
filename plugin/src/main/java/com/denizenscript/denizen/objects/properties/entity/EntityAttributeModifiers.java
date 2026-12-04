@@ -275,6 +275,10 @@ public class EntityAttributeModifiers implements Property {
         // where each modifier is a MapTag containing keys 'name', 'amount', 'slot', 'operation', and 'id'.
         // This is formatted in a way that can be sent back into the 'attribute_modifiers' mechanism.
         // See also <@link language attribute modifiers>.
+        //
+        // @example
+        // # Narrates all attribute modifiers currently applied to the player.
+        // - narrate "Attribute modifiers: <player.attribute_modifiers>"
         // -->
         PropertyParser.registerTag(EntityAttributeModifiers.class, MapTag.class, "attribute_modifiers", (attribute, object) -> {
             return object.getAttributeModifiers();
@@ -311,6 +315,16 @@ public class EntityAttributeModifiers implements Property {
         // <EntityTag.attribute_default_value>
         // <EntityTag.attribute_base_value>
         // <EntityTag.attribute_value>
+        //
+        // @example
+        // # Sets a +20 max health attribute modifier on an entity, replacing any existing ones.
+        // - definemap attributes:
+        //     max_health:
+        //         1:
+        //             key: my_project:add_health
+        //             operation: ADD_NUMBER
+        //             amount: 20
+        // - adjust <player.target> attribute_modifiers:<[attributes]>
         // -->
         if (mechanism.matches("attribute_modifiers") && mechanism.requireObject(MapTag.class)) {
             try {
@@ -349,6 +363,16 @@ public class EntityAttributeModifiers implements Property {
         // <EntityTag.attribute_default_value>
         // <EntityTag.attribute_base_value>
         // <EntityTag.attribute_value>
+        //
+        // @example
+        // # Adds a +4 attack damage attribute modifier to an entity without altering existing modifiers.
+        // - definemap attributes:
+        //     attack_damage:
+        //         1:
+        //             key: my_project:add_damage
+        //             operation: ADD_NUMBER
+        //             amount: 4
+        // - adjust <player.target> add_attribute_modifiers:<[attributes]>
         // -->
         if (mechanism.matches("add_attribute_modifiers") && mechanism.requireObject(MapTag.class)) {
             try {
@@ -398,6 +422,10 @@ public class EntityAttributeModifiers implements Property {
         // <EntityTag.attribute_default_value>
         // <EntityTag.attribute_base_value>
         // <EntityTag.attribute_value>
+        //
+        // @example
+        // # Removes a specific attribute modifier from an entity by modifier key.
+        // - adjust <player.target> remove_attribute_modifiers:my_project:add_health
         // -->
         if (mechanism.matches("remove_attribute_modifiers") && mechanism.requireObject(ListTag.class)) {
             ArrayList<String> inputList = new ArrayList<>(mechanism.valueAsType(ListTag.class));

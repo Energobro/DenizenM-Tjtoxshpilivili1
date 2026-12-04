@@ -20,6 +20,14 @@ public class FoodAdapter extends DataComponentAdapter.Valued<MapTag, FoodPropert
     // - "can_always_eat", ElementTag(Boolean) controlling whether the item can always be eaten, even if the player isn't hungry.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the food component data of an apple item.
+    // - narrate <item[apple].food>
+    //
+    // @mechanism-example
+    // # Makes the player's held item edible with custom nutrition and saturation.
+    // - inventory adjust slot:hand food:<map[nutrition=6;saturation=4.5;can_always_eat=true]>
     // -->
 
     public FoodAdapter() {

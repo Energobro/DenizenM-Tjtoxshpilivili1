@@ -13,6 +13,15 @@ public class EntityRolling extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a panda is rolling on the ground.
+    //
+    // @tag-example
+    // # Checks whether a panda is currently rolling on the ground.
+    // - if <player.target.rolling>:
+    //     - narrate "The panda is rolling!"
+    //
+    // @mechanism-example
+    // # Makes a panda roll on the ground.
+    // - adjust <player.target> rolling:true
     // -->
 
     public static boolean describes(EntityTag entity) {

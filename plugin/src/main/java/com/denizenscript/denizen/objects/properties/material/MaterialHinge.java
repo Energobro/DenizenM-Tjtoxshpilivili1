@@ -45,6 +45,10 @@ public class MaterialHinge implements Property {
         // @description
         // Returns a door's hinge side.
         // Output is LEFT or RIGHT.
+        //
+        // @example
+        // # Narrate the hinge side of the door the player is looking at.
+        // - narrate "Door hinge: <player.cursor_on.material.hinge>"
         // -->
         PropertyParser.registerStaticTag(MaterialHinge.class, ElementTag.class, "hinge", (attribute, material) -> {
             return new ElementTag(material.getDoor().getHinge());
@@ -76,6 +80,10 @@ public class MaterialHinge implements Property {
         // Sets a door's hinge side to LEFT or RIGHT.
         // @tags
         // <MaterialTag.hinge>
+        //
+        // @example
+        // # Place an oak door block with its hinge on the right side below the player.
+        // - modifyblock <player.location.below> <material[oak_door].with[hinge=RIGHT]>
         // -->
         if (mechanism.matches("hinge") && mechanism.requireEnum(Door.Hinge.class)) {
             getDoor().setHinge(Door.Hinge.valueOf(mechanism.getValue().asString().toUpperCase()));

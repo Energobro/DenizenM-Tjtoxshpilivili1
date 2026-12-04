@@ -38,6 +38,11 @@ public class EntityPathfindScriptEvent extends BukkitScriptEvent implements List
     //
     // @NPC when the target entity is an NPC.
     //
+    // @example
+    // # Prevent zombies from pathfinding towards players.
+    // on zombie pathfinds at:player:
+    // - narrate "A zombie tried to pathfind to you at <context.location.simple>!"
+    // - determine cancelled
     // -->
 
     public EntityPathfindScriptEvent() {

@@ -18,6 +18,14 @@ public class ItemBaseColor extends ItemProperty<ElementTag> {
     // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
     // Give no input with a shield to remove the base color (and any patterns).
     // Tag returns null if there is no base color or patterns.
+    //
+    // @tag-example
+    // # Narrates the base dye color of the shield in the player's hand.
+    // - narrate <player.item_in_hand.base_color>
+    //
+    // @mechanism-example
+    // # Gives the player a blue shield.
+    // - give <item[shield].with[base_color=blue]>
     // -->
 
     public static boolean describes(ItemTag item) {

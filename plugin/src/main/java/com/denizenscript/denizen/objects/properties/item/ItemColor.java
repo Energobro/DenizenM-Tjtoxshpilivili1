@@ -21,6 +21,14 @@ public class ItemColor extends ItemProperty<ColorTag> {
     // @tag
     // For potions, will return a white <@link objecttype ColorTag> if the given item doesn't have a color.
     // For maps, will return null if the given item doesn't have a color.
+    //
+    // @tag-example
+    // # Narrates the color of the leather armor, potion, or map item in the player's hand.
+    // - narrate <player.item_in_hand.color>
+    //
+    // @mechanism-example
+    // # Gives the player a red-dyed leather chestplate.
+    // - give <item[leather_chestplate].with[color=red]>
     // -->
 
     public static boolean describes(ItemTag item) {

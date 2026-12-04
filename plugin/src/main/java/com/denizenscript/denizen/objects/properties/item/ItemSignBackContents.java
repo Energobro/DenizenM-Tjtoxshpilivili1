@@ -17,6 +17,14 @@ public class ItemSignBackContents extends ItemProperty<ListTag> {
     // @description
     // Controls the contents on the back of a sign item.
     // For the front of the sign, see <@link property ItemTag.sign_contents>.
+    //
+    // @tag-example
+    // # Narrates the lines written on the back of the sign item in the player's hand.
+    // - narrate <player.item_in_hand.sign_back_contents>
+    //
+    // @mechanism-example
+    // # Gives the player an oak sign item with custom text on the back side.
+    // - give "<item[oak_sign].with[sign_back_contents=<list[Staff Only|Authorized Access]>]>"
     // -->
 
     public static boolean describes(ItemTag item) {

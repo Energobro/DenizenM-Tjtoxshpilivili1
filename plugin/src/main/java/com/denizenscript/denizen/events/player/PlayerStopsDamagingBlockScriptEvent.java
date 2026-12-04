@@ -33,10 +33,12 @@ public class PlayerStopsDamagingBlockScriptEvent extends BukkitScriptEvent imple
     // @Player Always.
     //
     // @Example
+    // # Encourages the player when they stop mining any block.
     // on player stops damaging block:
     // - narrate "You were so close to breaking that block! You got this!"
     //
     // @Example
+    // # Spawns silverfish when a player stops damaging an infested block.
     // on player stops damaging infested*:
     // - narrate "It's Silverfish time!"
     // - spawn silverfish|silverfish|silverfish|silverfish|silverfish <context.location> persistent

@@ -21,6 +21,10 @@ public class TimeChangeScriptEvent extends BukkitScriptEvent implements Listener
     // <context.time> returns the current time (the hour, as a number from 0 to 23).
     // <context.world> returns the world.
     //
+    // @example
+    // # Announces sunrise at 6:00 in the main world.
+    // on time 6 in world:
+    // - announce "Good morning! It is now <context.time>:00 in <context.world.name>."
     // -->
 
     public TimeChangeScriptEvent() {

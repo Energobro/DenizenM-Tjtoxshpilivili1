@@ -55,6 +55,10 @@ public class EntityFriction implements Property {
         // @Plugin Paper
         // @description
         // Returns an entity's friction state if one has been set.
+        //
+        // @example
+        // # Checks whether the targeted entity has an explicit friction state set.
+        // - narrate <player.target.has_friction.if_null[default]>
         // -->
         PropertyParser.registerTag(EntityFriction.class, ElementTag.class, "has_friction", (attribute, object) -> {
             Boolean frictionState = object.getFrictional().getFrictionState().toBoolean();
@@ -76,6 +80,10 @@ public class EntityFriction implements Property {
         // Does not work with players. Provide empty input to reset an entity back to its vanilla friction behavior.
         // @tags
         // <EntityTag.has_friction>
+        //
+        // @example
+        // # Disables friction on the targeted entity so it keeps sliding when pushed.
+        // - adjust <player.target> has_friction:false
         // -->
         PropertyParser.registerMechanism(EntityFriction.class, ElementTag.class, "has_friction", (object, mechanism, input) -> {
             if (!mechanism.hasValue()) {

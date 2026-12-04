@@ -40,6 +40,10 @@ public class PlayerTradesWithMerchantScriptEvent extends BukkitScriptEvent imple
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player when they purchase a diamond sword from a merchant.
+    // on player trades with merchant result:diamond_sword:
+    // - narrate "You traded for a <context.trade.result.material.name>!"
     // -->
 
     public PlayerTradesWithMerchantScriptEvent() {

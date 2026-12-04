@@ -44,6 +44,10 @@ public class EntityCarryingEgg implements Property {
         // @Plugin Paper
         // @description
         // If the entity is a turtle, returns whether it is carrying an egg. A turtle that is carrying an egg isn't visually different, but can't breed and will eventually lay the egg.
+        //
+        // @example
+        // # Checks whether the targeted turtle is carrying an egg.
+        // - narrate <player.target.carrying_egg>
         // -->
         PropertyParser.registerTag(EntityCarryingEgg.class, ElementTag.class, "carrying_egg", (attribute, entity) -> {
             return new ElementTag(((Turtle) entity.entity.getBukkitEntity()).hasEgg());
@@ -73,6 +77,10 @@ public class EntityCarryingEgg implements Property {
         // If the entity is a turtle, sets whether it is carrying an egg.
         // @tags
         // <EntityTag.carrying_egg>
+        //
+        // @example
+        // # Marks the targeted turtle as carrying an egg.
+        // - adjust <player.target> carrying_egg:true
         // -->
         if (mechanism.matches("carrying_egg") && mechanism.requireBoolean()) {
             ((Turtle) entity.getBukkitEntity()).setHasEgg(mechanism.getValue().asBoolean());

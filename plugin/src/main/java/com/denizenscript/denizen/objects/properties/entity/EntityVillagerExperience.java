@@ -62,6 +62,10 @@ public class EntityVillagerExperience implements Property {
         // @group properties
         // @description
         // Returns the experience amount of a villager.
+        //
+        // @example
+        // # Narrates the current trading experience of the targeted villager.
+        // - narrate "Villager XP: <player.target.villager_experience>"
         // -->
         if (attribute.startsWith("villager_experience")) {
             return new ElementTag(((Villager) entity.getBukkitEntity()).getVillagerExperience())
@@ -82,6 +86,10 @@ public class EntityVillagerExperience implements Property {
         // Sets the experience amount of a villager.
         // @tags
         // <EntityTag.villager_experience>
+        //
+        // @example
+        // # Sets a villager's trading experience to 100.
+        // - adjust <player.target> villager_experience:100
         // -->
         if (mechanism.matches("villager_experience") && mechanism.requireInteger()) {
             ((Villager) entity.getBukkitEntity()).setVillagerExperience(mechanism.getValue().asInt());

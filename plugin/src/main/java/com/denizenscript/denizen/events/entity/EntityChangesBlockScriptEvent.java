@@ -34,6 +34,15 @@ public class EntityChangesBlockScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player when the entity that changed the block is a player.
     //
+    // @example
+    // # Prevent endermen from picking up grass blocks.
+    // on enderman changes grass_block into air:
+    // - determine cancelled
+    //
+    // @example
+    // # Prevent sheep from turning grass blocks into dirt.
+    // on sheep changes grass_block into dirt:
+    // - determine cancelled
     // -->
 
     public EntityChangesBlockScriptEvent() {

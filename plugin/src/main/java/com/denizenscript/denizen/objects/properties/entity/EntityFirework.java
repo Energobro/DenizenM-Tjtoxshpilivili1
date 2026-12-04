@@ -66,6 +66,10 @@ public class EntityFirework implements Property {
         // @group properties
         // @description
         // If the entity is a firework, returns the firework item used to launch it.
+        //
+        // @example
+        // # Narrates the material name of a firework entity's item.
+        // - narrate <player.target.firework_item.material.name>
         // -->
         if (attribute.startsWith("firework_item")) {
             ItemStack item = new ItemStack(Material.FIREWORK_ROCKET);
@@ -87,6 +91,10 @@ public class EntityFirework implements Property {
         // Changes the firework effect on this entity, using a firework item.
         // @tags
         // <EntityTag.firework_item>
+        //
+        // @example
+        // # Sets a firework entity's effects using a custom firework item.
+        // - adjust <player.target> firework_item:<item[firework_rocket].with[firework=<list[<map[type=star;color=red;trail=true]>]>]>
         // -->
         if (mechanism.matches("firework_item") && mechanism.requireObject(ItemTag.class)) {
             ItemTag item = mechanism.valueAsType(ItemTag.class);

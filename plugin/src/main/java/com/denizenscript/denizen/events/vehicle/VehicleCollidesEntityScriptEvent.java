@@ -43,15 +43,19 @@ public class VehicleCollidesEntityScriptEvent extends BukkitScriptEvent implemen
     // @NPC when a vehicle collides with an NPC.
     //
     // @Example
+    // # Announces when any vehicle collides with an entity.
     // on vehicle collides with entity:
+    // - announce "A <context.vehicle.type> collided with <context.entity.type>!"
     //
     // @Example
+    // # Prevents minecarts from picking up colliding sheep.
     // on minecart collides with sheep:
+    // - determine pickup:false
     //
     // @Example
     // # This example disambiguates this event from the "projectile collides with entity" event for specific entity types.
     // on vehicle collides with entity type:creeper:
-    // - announce "A <context.vehicle.entity_type> collided with a creeper!"
+    // - announce "A <context.vehicle.type> collided with a creeper!"
     //
     // -->
 

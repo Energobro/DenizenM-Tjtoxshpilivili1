@@ -36,6 +36,10 @@ public class BlockBuiltScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Player when the event is triggered in relation to a player that is causing the block build.
     //
+    // @example
+    // # Prevent TNT from being built in the world.
+    // on tnt being built:
+    // - determine cancelled
     // -->
 
     public BlockBuiltScriptEvent() {

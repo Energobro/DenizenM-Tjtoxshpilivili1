@@ -27,6 +27,15 @@ public class DragonEggMovesScriptEvent extends BukkitScriptEvent implements List
     // <context.location> returns the LocationTag the egg started at.
     // <context.destination> returns the LocationTag the egg teleported to.
     //
+    // @example
+    // # Prevent dragon eggs from teleporting away.
+    // on dragon egg moves:
+    // - determine cancelled
+    //
+    // @example
+    // # Announce where a dragon egg teleports when it moves.
+    // after dragon egg moves:
+    // - announce "The dragon egg teleported from <context.location.simple> to <context.destination.simple>!"
     // -->
 
     public DragonEggMovesScriptEvent() {

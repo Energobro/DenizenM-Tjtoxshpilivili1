@@ -32,6 +32,12 @@ public class PortalCreateScriptEvent extends BukkitScriptEvent implements Listen
     // <context.reason> returns an ElementTag of the reason the portal was created. (FIRE, NETHER_PAIR, END_PLATFORM)
     // <context.blocks> returns a ListTag of all the blocks that will become portal blocks.
     //
+    // @example
+    // # Prevents players from lighting new portals in the main world.
+    // on portal created because fire in:world:
+    // - if <context.entity.exists> && <context.entity.is_player>:
+    //     - narrate "Creating portals in <context.world.name> is disabled!" targets:<context.entity>
+    // - determine cancelled
     // -->
 
     public PortalCreateScriptEvent() {

@@ -54,6 +54,10 @@ public class ItemSpawnerRange implements Property {
         // @group properties
         // @description
         // Returns the spawn range for a spawner block item (the radius mobs will spawn in).
+        //
+        // @example
+        // # Narrate the mob spawn radius in blocks of the held spawner item.
+        // - narrate "Spawn radius: <player.item_in_hand.spawner_range>"
         // -->
         if (attribute.startsWith("spawner_range")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -88,6 +92,10 @@ public class ItemSpawnerRange implements Property {
         // Sets the spawn range of a spawner block item (the radius mobs will spawn in).
         // @tags
         // <ItemTag.spawner_range>
+        //
+        // @example
+        // # Give the player a spawner item with a 6-block mob spawn radius.
+        // - give <item[spawner].with[spawner_range=6]>
         // -->
         if (mechanism.matches("spawner_range") && mechanism.requireInteger()) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();

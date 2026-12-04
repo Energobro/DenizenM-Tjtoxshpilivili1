@@ -400,6 +400,10 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
         // @description
         // Returns a map of all raw NBT on this item, including default values.
         // Refer to format details at <@link language Raw NBT Encoding>.
+        //
+        // @example
+        // # Narrate the complete raw NBT map of the item the player is holding.
+        // - narrate "All raw NBT: <player.item_in_hand.all_raw_nbt>"
         // -->
         PropertyParser.registerTag(ItemRawNBT.class, MapTag.class, "all_raw_nbt", (attribute, prop) -> {
             return prop.getFullNBTMap();

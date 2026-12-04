@@ -37,6 +37,16 @@ public class LootDispensesFromBlockScriptEvent extends BukkitScriptEvent impleme
     // @Determine
     // "LOOT:<ListTag(ItemTag)>" to set the loot items being dispensed.
     //
+    // @example
+    // # Add a bonus diamond whenever a vault dispenses loot.
+    // on loot dispenses from vault:
+    // - determine loot:<context.loot.include[<item[diamond]>]>
+    //
+    // @example
+    // # Notify the player how many items a vault dispensed.
+    // after loot dispenses from vault:
+    // - if <player.exists>:
+    //     - narrate "The vault dispensed <context.loot.size> item(s)!"
     // -->
 
     public LootDispensesFromBlockScriptEvent() {

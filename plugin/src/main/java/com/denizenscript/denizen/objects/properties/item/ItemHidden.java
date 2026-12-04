@@ -85,6 +85,10 @@ public class ItemHidden implements Property {
         // Returns a list of item data types to be hidden from view on this item.
         // Valid hide types include: ATTRIBUTES, DESTROYS, ENCHANTS, PLACED_ON, ITEM_DATA, UNBREAKABLE, and DYE
         // ITEM_DATA hides potion effects, banner patterns, etc.
+        //
+        // @example
+        // # Narrates the tooltip sections hidden on the player's held item.
+        // - narrate <player.item_in_hand.hides>
         // -->
         if (attribute.startsWith("hides")) {
             return hides().getObjectAttribute(attribute.fulfill(1));
@@ -130,6 +134,10 @@ public class ItemHidden implements Property {
         // Use "ALL" to automatically hide all hideable item data.
         // @tags
         // <ItemTag.hides>
+        //
+        // @example
+        // # Hide enchantment and attribute lines from the tooltip of the player's held item.
+        // - inventory adjust slot:hand hides:<list[ENCHANTS|ATTRIBUTES]>
         // -->
         if (mechanism.matches("flags") || mechanism.matches("hides")) {
             if (mechanism.matches("flags")) {

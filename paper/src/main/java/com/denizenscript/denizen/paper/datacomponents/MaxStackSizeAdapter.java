@@ -14,6 +14,14 @@ public class MaxStackSizeAdapter extends DataComponentAdapter.Valued<ElementTag,
     // Controls an item's max stack size <@link language Item Components>.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the maximum stack size of the player's held item.
+    // - narrate <player.item_in_hand.max_stack_size>
+    //
+    // @mechanism-example
+    // # Sets the maximum stack size of the player's held item to 64.
+    // - inventory adjust slot:hand max_stack_size:64
     // -->
 
     public MaxStackSizeAdapter() {

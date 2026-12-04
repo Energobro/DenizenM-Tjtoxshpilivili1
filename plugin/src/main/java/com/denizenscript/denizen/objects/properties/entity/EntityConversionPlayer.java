@@ -62,6 +62,10 @@ public class EntityConversionPlayer implements Property {
         // @group properties
         // @description
         // Returns the player that caused a zombie villager to start converting back to a villager, if any.
+        //
+        // @example
+        // # Narrates the name of the player curing a zombie villager, if any.
+        // - narrate "Conversion player: <player.target.conversion_player.name.if_null[none]>"
         // -->
         PropertyParser.registerTag(EntityConversionPlayer.class, PlayerTag.class, "conversion_player", (attribute, object) -> {
             OfflinePlayer player = object.getZombieVillager().getConversionPlayer();
@@ -88,6 +92,10 @@ public class EntityConversionPlayer implements Property {
         // Give no input to remove the player ID from the zombie-villager.
         // @tags
         // <EntityTag.conversion_player>
+        //
+        // @example
+        // # Credits the player with curing a zombie villager.
+        // - adjust <player.target> conversion_player:<player>
         // -->
         if (mechanism.matches("conversion_player")) {
             if (mechanism.hasValue()) {

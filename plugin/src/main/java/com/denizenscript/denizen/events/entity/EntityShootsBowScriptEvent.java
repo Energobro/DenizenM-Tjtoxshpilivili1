@@ -53,6 +53,15 @@ public class EntityShootsBowScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @NPC when the entity that shot the bow is an NPC.
     //
+    // @example
+    // # Prevent arrows from being consumed when flagged players shoot a bow.
+    // on player shoots bow flagged:infinite_arrows:
+    // - determine keep_item
+    //
+    // @example
+    // # Shoot a snowball instead of an arrow when firing a crossbow.
+    // on player shoots crossbow:
+    // - determine <list[<entity[snowball]>]>
     // -->
 
     public EntityShootsBowScriptEvent() {

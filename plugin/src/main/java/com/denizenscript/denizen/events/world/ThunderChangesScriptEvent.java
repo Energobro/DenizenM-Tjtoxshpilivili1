@@ -26,6 +26,12 @@ public class ThunderChangesScriptEvent extends BukkitScriptEvent implements List
     // <context.world> returns the WorldTag the thunder changed in.
     // <context.thunder> returns true if thunder is starting, or false if thunder is stopping.
     //
+    // @example
+    // # Prevents thunderstorms from starting in the main world.
+    // on thunder begins:
+    // - if <context.world.name> == world:
+    //     - announce "A thunderstorm was prevented in <context.world.name>."
+    //     - determine cancelled
     // -->
 
     public ThunderChangesScriptEvent() {

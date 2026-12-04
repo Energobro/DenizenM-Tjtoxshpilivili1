@@ -28,6 +28,11 @@ public class CreeperIgnitesScriptEvent extends BukkitScriptEvent implements List
     // <context.entity> returns the EntityTag of the creeper.
     // <context.ignited> returns true if the creeper is ignited, or false if not. NOTE: In most cases, this will return true.
     //
+    // @example
+    // # Prevent creepers from being ignited and announce their location.
+    // on creeper ignites:
+    // - announce "Prevented a creeper from igniting at <context.entity.location.simple>!"
+    // - determine cancelled
     // -->
 
     public CreeperIgnitesScriptEvent() {

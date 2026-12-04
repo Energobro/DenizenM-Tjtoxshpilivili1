@@ -31,6 +31,11 @@ public class PlayerChunkUnloadScriptEvent extends BukkitScriptEvent implements L
     // <context.chunk> returns a ChunkTag of the chunk being unloaded.
     //
     // @Player Always.
+    //
+    // @example
+    // # Log when a player receives a chunk unload packet.
+    // on player receives chunk unload:
+    // - debug log "<player.name> unloaded chunk <context.chunk.x>,<context.chunk.z>."
     // -->
 
     public PlayerChunkUnloadScriptEvent() {

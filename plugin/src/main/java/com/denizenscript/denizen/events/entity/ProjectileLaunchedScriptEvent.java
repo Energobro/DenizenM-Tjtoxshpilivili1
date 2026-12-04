@@ -31,6 +31,11 @@ public class ProjectileLaunchedScriptEvent extends BukkitScriptEvent implements 
     // <context.projectile> returns an EntityTag of the projectile.
     // <context.shooter> returns an EntityTag of the entity that shot the projectile, if any.
     //
+    // @example
+    // # Prevents players from throwing ender pearls and notifies them.
+    // on ender_pearl launched by:player:
+    // - narrate "Ender pearls are disabled here!" targets:<context.shooter>
+    // - determine cancelled
     // -->
 
     public ProjectileLaunchedScriptEvent() {

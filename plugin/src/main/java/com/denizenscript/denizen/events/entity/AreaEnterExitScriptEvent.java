@@ -49,6 +49,15 @@ public class AreaEnterExitScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Player When the entity is a player.
     //
+    // @example
+    // # Welcome a player when they enter any noted cuboid area.
+    // after player enters cuboid:
+    // - narrate "<&a>Welcome to <context.area.note_name>!"
+    //
+    // @example
+    // # Notify a player when they leave a noted area flagged as 'safezone'.
+    // after player exits area_flagged:safezone:
+    // - narrate "<&c>You have left the safe zone!"
     // -->
 
     public AreaEnterExitScriptEvent() {

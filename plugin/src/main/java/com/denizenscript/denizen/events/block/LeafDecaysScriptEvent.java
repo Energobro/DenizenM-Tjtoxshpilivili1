@@ -27,6 +27,16 @@ public class LeafDecaysScriptEvent extends BukkitScriptEvent implements Listener
     // <context.location> returns the LocationTag of the leaves.
     // <context.material> returns the MaterialTag of the leaves.
     //
+    // @example
+    // # Prevent oak leaves from naturally decaying.
+    // on oak_leaves decay:
+    // - determine cancelled
+    //
+    // @example
+    // # Drop a bonus apple with a 10% chance whenever any leaves decay.
+    // after leaves decay:
+    // - if <util.random_chance[10]>:
+    //     - drop apple <context.location.center>
     // -->
 
     public LeafDecaysScriptEvent() {

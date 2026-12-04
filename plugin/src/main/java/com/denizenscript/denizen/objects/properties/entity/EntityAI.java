@@ -15,6 +15,15 @@ public class EntityAI extends EntityProperty<ElementTag> {
     // This tends to have implications for other vanilla functionality, including gravity.
     // This generally shouldn't be used with NPCs. NPCs do not have vanilla AI, regardless of what this tag returns.
     // Other programmatic methods of blocking AI might also not be accounted for by this tag.
+    //
+    // @tag-example
+    // # Checks whether the entity has vanilla AI enabled.
+    // - if <player.target.has_ai>:
+    //     - narrate "This entity has AI enabled."
+    //
+    // @mechanism-example
+    // # Disables vanilla AI for the entity so it stands still.
+    // - adjust <player.target> has_ai:false
     // -->
 
     public static boolean describes(EntityTag entity) {

@@ -34,6 +34,11 @@ public class PlayerWalkScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Player Always.
     //
+    // @example
+    // # Freezes players in place while they have the frozen flag, while still allowing them to look around.
+    // on player walks flagged:frozen:
+    // - if <context.old_location.distance_squared[<context.new_location>]> > 0:
+    //     - determine cancelled
     // -->
 
     public PlayerWalkScriptEvent() {

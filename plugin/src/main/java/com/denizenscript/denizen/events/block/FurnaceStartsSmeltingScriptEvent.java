@@ -31,6 +31,15 @@ public class FurnaceStartsSmeltingScriptEvent extends BukkitScriptEvent implemen
     // @Determine
     // DurationTag to set the total cook time for the item being smelted.
     //
+    // @example
+    // # Speed up smelting of raw iron to 5 seconds.
+    // on furnace starts smelting raw_iron:
+    // - determine 5s
+    //
+    // @example
+    // # Log when a furnace starts smelting raw gold along with its recipe ID.
+    // on furnace starts smelting raw_gold:
+    // - debug log "Furnace at <context.location.simple> started recipe <context.recipe_id> (cook time: <context.total_cook_time>)."
     // -->
 
     public FurnaceStartsSmeltingScriptEvent() {

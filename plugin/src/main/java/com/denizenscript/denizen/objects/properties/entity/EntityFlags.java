@@ -77,6 +77,10 @@ public class EntityFlags implements Property {
         // @description
         // Internal setter for the EntityTag flag map.
         // Do not use this in scripts.
+        //
+        // @example
+        // # Internal mechanism to set an entity's raw flag map (scripts should use the flag command instead).
+        // - adjust <player.target> flag_map:<player.flag_map[example_flag]>
         // -->
         if (mechanism.matches("flag_map") && mechanism.requireObject(MapTag.class)) {
             MapTagFlagTracker flags = new MapTagFlagTracker(mechanism.valueAsType(MapTag.class));

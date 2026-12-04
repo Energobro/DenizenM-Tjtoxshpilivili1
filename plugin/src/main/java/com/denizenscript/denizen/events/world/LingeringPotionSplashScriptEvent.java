@@ -34,6 +34,10 @@ public class LingeringPotionSplashScriptEvent extends BukkitScriptEvent implemen
     // <context.radius> returns the radius of the effect cloud.
     // <context.duration> returns the lingering duration of the effect cloud.
     //
+    // @example
+    // # Announces the location, radius, and duration when a lingering potion splashes.
+    // on lingering potion splashes:
+    // - announce "A lingering potion splashed at <context.location.simple> (radius <context.radius>, duration <context.duration.in_seconds>s)."
     // -->
 
     public LingeringPotionSplashScriptEvent() {

@@ -76,6 +76,10 @@ public class EntityRotation implements Property {
         // @description
         // If the entity can have a rotation, returns the entity's rotation as a direction vector.
         // Currently, only Hanging-type entities can have rotations.
+        //
+        // @example
+        // # Narrates the facing direction vector of a hanging entity.
+        // - narrate <player.target.rotation_vector.xyz>
         // -->
         if (attribute.startsWith("rotation_vector")) {
             return new LocationTag(getRotation().getDirection())
@@ -91,6 +95,10 @@ public class EntityRotation implements Property {
         // If the entity can have a rotation, returns the entity's rotation.
         // Currently, only Hanging-type entities can have rotations.
         // Value is from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html>.
+        //
+        // @example
+        // # Narrates the block face direction of a hanging entity.
+        // - narrate <player.target.rotation>
         // -->
         if (attribute.startsWith("rotation")) {
             return new ElementTag(getRotation())
@@ -114,6 +122,10 @@ public class EntityRotation implements Property {
         // @tags
         // <EntityTag.rotation>
         // <EntityTag.rotation_vector>
+        //
+        // @example
+        // # Rotates a hanging entity to face north.
+        // - adjust <player.target> rotation:north
         // -->
         if (mechanism.matches("rotation") && mechanism.requireEnum(BlockFace.class)) {
             BlockFace face = BlockFace.valueOf(mechanism.getValue().asString().toUpperCase());

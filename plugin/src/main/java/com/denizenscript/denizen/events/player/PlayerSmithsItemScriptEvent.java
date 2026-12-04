@@ -38,6 +38,10 @@ public class PlayerSmithsItemScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Adds custom lore to netherite pickaxes upgraded on a smithing table.
+    // on player smiths netherite_pickaxe:
+    // - determine "<context.item.with[lore=Upgraded by <player.name>]>"
     // -->
 
     public PlayerSmithsItemScriptEvent() {

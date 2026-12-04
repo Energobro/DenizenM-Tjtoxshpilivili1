@@ -47,6 +47,11 @@ public class PlayerFishesScriptEvent extends BukkitScriptEvent implements Listen
     // @Player If the fisher or the caught entity is a player (in most cases, the fisher can be assumed to be a real player).
     // @NPC If the fisher or the caught entity is an NPC.
     //
+    // @example
+    // # Replaces caught cod with a golden apple and adds 10 bonus experience.
+    // on player fishes cod while caught_fish:
+    // - determine passively caught:<item[golden_apple]>
+    // - determine xp:<context.xp.add[10]>
     // -->
 
     public PlayerFishesScriptEvent() {

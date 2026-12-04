@@ -33,6 +33,11 @@ public class DragonEggFormScriptEvent extends BukkitScriptEvent implements Liste
     // <context.healing_crystals> returns a ListTag(EntityTag) of the healing end crystals.
     // <context.respawn_crystals> returns a ListTag(EntityTag) of the respawn end crystals.
     //
+    // @example
+    // # Announce when the dragon egg forms after the ender dragon is defeated for the first time.
+    // on dragon egg forms:
+    // - if !<context.previously_killed>:
+    //     - announce "The first dragon egg has formed at <context.location.simple>!"
     // -->
 
     public DragonEggFormScriptEvent() {

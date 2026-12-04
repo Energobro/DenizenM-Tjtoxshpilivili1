@@ -34,6 +34,10 @@ public class HotbarScrollScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player Always.
     //
+    // @example
+    // # Shows an actionbar notice when a player scrolls onto a diamond sword in their hotbar.
+    // after player holds item item:diamond_sword:
+    // - actionbar "Equipped sword in slot <context.new_slot> (from slot <context.previous_slot>)."
     // -->
 
     public HotbarScrollScriptEvent() {

@@ -16,6 +16,14 @@ public class MaxDurabilityAdapter extends DataComponentAdapter.Valued<ElementTag
     // See also <@link language Item Components>.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the maximum durability of a diamond pickaxe.
+    // - narrate <item[diamond_pickaxe].max_durability>
+    //
+    // @mechanism-example
+    // # Sets the maximum durability of the player's held item to 500.
+    // - inventory adjust slot:hand max_durability:500
     // -->
 
     public MaxDurabilityAdapter() {

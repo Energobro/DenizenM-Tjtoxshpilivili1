@@ -24,6 +24,11 @@ public class RaidFinishesScriptEvent extends RaidScriptEvent<RaidFinishEvent> im
     // <context.raid> returns the raid data. See <@link language Raid Event Data>.
     // <context.winners> returns the ListTag of players who completed the raid. This is separate from the raid's heroes in that the winners are guaranteed to be online.
     //
+    // @example
+    // # Rewards all winning players with emeralds when a village raid finishes.
+    // on raid finishes:
+    // - foreach <context.winners> as:winner:
+    //     - give emerald quantity:5 to:<[winner].inventory>
     // -->
 
     public RaidFinishesScriptEvent() {

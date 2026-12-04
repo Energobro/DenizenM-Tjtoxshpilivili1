@@ -26,6 +26,15 @@ public class EntitySpellCastScriptEvent extends BukkitScriptEvent implements Lis
     // <context.entity> returns the EntityTag of the Spellcaster entity.
     // <context.spell> returns an ElementTag of the spell used. Valid spells can be found at <@link url https://jd.papermc.io/paper/1.20/org/bukkit/entity/Spellcaster.Spell.html>
     //
+    // @example
+    // # Prevent evokers from summoning vexes.
+    // on evoker casts summon_vex:
+    // - determine cancelled
+    //
+    // @example
+    // # Announce whenever an evoker casts any spell.
+    // after evoker casts spell:
+    // - announce "An evoker cast <context.spell> at <context.entity.location.simple>!"
     // -->
 
     public EntitySpellCastScriptEvent() {

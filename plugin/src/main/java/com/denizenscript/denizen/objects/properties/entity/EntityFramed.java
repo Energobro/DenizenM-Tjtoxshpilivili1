@@ -91,6 +91,10 @@ public class EntityFramed implements Property {
         // @group properties
         // @description
         // If the entity is an item frame, returns the rotation of the item currently framed.
+        //
+        // @example
+        // # Narrate the rotation of the item inside the targeted item frame.
+        // - narrate "Frame rotation: <player.target.framed_item_rotation>"
         // -->
         if (attribute.startsWith("framed_item_rotation")) {
             return new ElementTag(CoreUtilities.toLowerCase(getItemFrameEntity().getRotation().name()))
@@ -104,6 +108,10 @@ public class EntityFramed implements Property {
         // @group properties
         // @description
         // If the entity is an item frame, returns the item currently framed.
+        //
+        // @example
+        // # Give the player a copy of the item inside the targeted item frame.
+        // - give <player.target.framed_item>
         // -->
         if (attribute.startsWith("framed_item")) {
             return getItem()
@@ -117,6 +125,11 @@ public class EntityFramed implements Property {
         // @group properties
         // @description
         // If the entity is an item frame, returns whether the frame has an item in it.
+        //
+        // @example
+        // # Check whether the targeted item frame currently holds an item.
+        // - if <player.target.has_framed_item>:
+        //     - narrate "The item frame holds <player.target.framed_item.material.name>."
         // -->
         if (attribute.startsWith("has_framed_item")) {
             return new ElementTag(hasItem())
@@ -140,6 +153,10 @@ public class EntityFramed implements Property {
         // <EntityTag.has_framed_item>
         // <EntityTag.framed_item>
         // <EntityTag.framed_item_rotation>
+        //
+        // @example
+        // # Places a diamond sword rotated clockwise inside an item frame.
+        // - adjust <player.target> framed:<item[diamond_sword]>|clockwise
         // -->
         if (mechanism.matches("framed")) {
             ListTag list = mechanism.valueAsType(ListTag.class);

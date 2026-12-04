@@ -37,6 +37,10 @@ public class PlayerPreparesSmithingTableScriptEvent extends BukkitScriptEvent im
     //
     // @Player Always.
     //
+    // @example
+    // # Adds custom lore to netherite swords when prepared on a smithing table.
+    // on player prepares smithing netherite_sword:
+    // - determine "<context.item.with[lore=Forged by <player.name>]>"
     // -->
 
     public PlayerPreparesSmithingTableScriptEvent() {

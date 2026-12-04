@@ -31,6 +31,14 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
     // For brushable blocks (also referred to as "suspicious blocks"), this is the level of dusting. 1.20+ only.
     // For dried ghasts, this is the level of hydration. 1.21+ only.
     // See also <@link tag MaterialTag.maximum_level> and <@link tag MaterialTag.minimum_level>.
+    //
+    // @tag-example
+    // # Narrate the current level of the levelled block (such as a composter or beehive) the player is looking at.
+    // - narrate "Block level: <player.cursor_on.material.level>"
+    //
+    // @mechanism-example
+    // # Place a full beehive (honey level 5) below the player.
+    // - modifyblock <player.location.below> <material[beehive].with[level=5]>
     // -->
 
     public static boolean describes(MaterialTag material) {
@@ -116,6 +124,10 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         // @group properties
         // @description
         // Returns the maximum level for a Levelled material (like water, lava, and cauldrons), cake, beehives, snow, or farmland.
+        //
+        // @example
+        // # Narrate the maximum fill level of a composter.
+        // - narrate "Max composter level: <material[composter].maximum_level>"
         // -->
         PropertyParser.registerStaticTag(MaterialLevel.class, ElementTag.class, "maximum_level", (attribute, material) -> {
             return new ElementTag(material.getMax());
@@ -128,6 +140,10 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         // @description
         // Returns the minimum level for a Levelled material (like water, lava, and cauldrons), cake, beehives, snow, or farmland.
         // This will return 0 for all valid materials aside from snow.
+        //
+        // @example
+        // # Narrate the minimum layer level of a snow block.
+        // - narrate "Min snow level: <material[snow].minimum_level>"
         // -->
         PropertyParser.registerStaticTag(MaterialLevel.class, ElementTag.class, "minimum_level", (attribute, material) -> {
             return new ElementTag(material.getMin());

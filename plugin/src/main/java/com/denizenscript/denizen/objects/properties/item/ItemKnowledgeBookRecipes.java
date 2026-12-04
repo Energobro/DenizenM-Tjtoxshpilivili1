@@ -68,6 +68,10 @@ public class ItemKnowledgeBookRecipes implements Property {
         // @description
         // Returns a recipes unlocked by this knowledge book. Recipes are in the Namespace:Key format, for example "minecraft:gold_nugget".
         // These keys are not necessarily 1:1 with material names, as seen in the example "minecraft:gold_ingot_from_nuggets".
+        //
+        // @example
+        // # Narrates the recipes unlocked by the knowledge book in the player's hand.
+        // - narrate <player.item_in_hand.knowledge_book_recipes>
         // -->
         if (attribute.startsWith("knowledge_book_recipes")) {
             return recipeList().getObjectAttribute(attribute.fulfill(1));
@@ -103,6 +107,10 @@ public class ItemKnowledgeBookRecipes implements Property {
         // Sets the item's knowledge book recipe list, in the Namespace:Key format.
         // @tags
         // <ItemTag.knowledge_book_recipes>
+        //
+        // @example
+        // # Gives the player a knowledge book that unlocks the cake and cookie crafting recipes.
+        // - give <item[knowledge_book].with[knowledge_book_recipes=<list[minecraft:cake|minecraft:cookie]>]>
         // -->
         if (mechanism.matches("knowledge_book_recipes")) {
             KnowledgeBookMeta meta = (KnowledgeBookMeta) item.getItemMeta();

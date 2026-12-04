@@ -41,6 +41,10 @@ public class PlayerElytraBoostScriptEvent extends BukkitScriptEvent implements L
     // @Determine
     // "KEEP:<ElementTag(Boolean)>" to set whether the firework item should be kept.
     //
+    // @example
+    // # Allow players to keep their firework rocket when boosting their elytra.
+    // on player boosts elytra with:firework_rocket:
+    // - determine keep:true
     // -->
 
     public PlayerElytraBoostScriptEvent() {

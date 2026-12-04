@@ -24,6 +24,14 @@ public class EntityInterpolationStart extends EntityProperty<DurationTag> {
     // The delay between a display entity receiving an update to an interpolated value(s) to it starting its interpolation.
     // Interpolation is started whenever this value is set. If no changes were made to the entity in the same tick, it will (visually) redo its last interpolation.
     // See also <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's interpolation start delay.
+    // - narrate "Interpolation start: <player.target.interpolation_start>"
+    //
+    // @mechanism-example
+    // # Starts a display entity's interpolation with a 0-tick delay.
+    // - adjust <player.target> interpolation_start:0t
     // -->
 
     public static boolean describes(EntityTag entity) {

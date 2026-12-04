@@ -49,6 +49,10 @@ public class NPCTagBase implements Listener {
         // Returns an npc object constructed from the input value.
         // Refer to <@link objecttype NPCTag>.
         // If no input value is specified, returns the linked NPC.
+        //
+        // @example
+        // # Narrates the linked NPC's name and a specific NPC's name by ID.
+        // - narrate "Talking to <npc.name> (NPC 1 is <npc[1].name>)."
         // -->
         if (Depends.citizens != null) {
             Bukkit.getServer().getPluginManager().registerEvents(this, Denizen.getInstance());

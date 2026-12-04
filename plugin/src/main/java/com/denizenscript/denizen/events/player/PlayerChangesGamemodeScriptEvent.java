@@ -27,6 +27,12 @@ public class PlayerChangesGamemodeScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent non-operators from switching into creative mode.
+    // on player changes gamemode to creative:
+    // - if !<player.is_op>:
+    //     - narrate "You do not have permission to enter <context.gamemode.to_lowercase> mode!"
+    //     - determine cancelled
     // -->
 
     public PlayerChangesGamemodeScriptEvent() {

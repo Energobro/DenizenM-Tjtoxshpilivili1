@@ -43,6 +43,11 @@ public class PlayerItemTakesDamageScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Limits durability damage taken by a diamond pickaxe to at most 1 per use.
+    // on player diamond_pickaxe takes damage:
+    // - if <context.damage> > 1:
+    //     - determine 1
     // -->
 
     public PlayerItemTakesDamageScriptEvent() {

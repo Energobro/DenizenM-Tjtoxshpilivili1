@@ -689,6 +689,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ListTag
         // @description
         // Returns a list of all loaded schematics.
+        //
+        // @example
+        // # Narrate a list of all currently loaded schematics.
+        // - narrate "Loaded schematics: <schematic.list>"
         // -->
         if (attribute.startsWith("list")) {
             event.setReplacedObject(new ListTag(schematics.keySet()).getObjectAttribute(attribute.fulfill(1)));
@@ -713,6 +717,11 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the schematic exists.
+        //
+        // @example
+        // # Loads the 'my_house' schematic if it is not currently loaded.
+        // - if !<schematic[my_house].exists>:
+        //     - ~schematic load name:my_house
         // -->
         if (attribute.startsWith("exists")) {
             event.setReplacedObject(new ElementTag(true)
@@ -725,6 +734,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ElementTag(Number)
         // @description
         // Returns the height (Y) of the schematic.
+        //
+        // @example
+        // # Narrates the vertical height (Y) of the loaded 'my_house' schematic.
+        // - narrate "Schematic height: <schematic[my_house].height> blocks"
         // -->
         if (attribute.startsWith("height")) {
             event.setReplacedObject(new ElementTag(set.y_length)
@@ -737,6 +750,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ElementTag(Number)
         // @description
         // Returns the length (Z) of the schematic.
+        //
+        // @example
+        // # Narrates the Z-axis length of the loaded 'my_house' schematic.
+        // - narrate "Schematic length: <schematic[my_house].length> blocks"
         // -->
         if (attribute.startsWith("length")) {
             event.setReplacedObject(new ElementTag(set.z_height)
@@ -749,6 +766,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ElementTag(Number)
         // @description
         // Returns the width (X) of the schematic.
+        //
+        // @example
+        // # Narrates the X-axis width of the loaded 'my_house' schematic.
+        // - narrate "Schematic width: <schematic[my_house].width> blocks"
         // -->
         if (attribute.startsWith("width")) {
             event.setReplacedObject(new ElementTag(set.x_width)
@@ -762,6 +783,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @description
         // Returns the material for the block at the location in the schematic.
         // An input location of 0,0,0 corresponds to the minimum corner of the schematic.
+        //
+        // @example
+        // # Narrates the material name at the minimum corner (0,0,0) of the 'my_house' schematic.
+        // - narrate "Corner block: <schematic[my_house].block[0,0,0].name>"
         // -->
         if (attribute.startsWith("block")) {
             LocationTag location = attribute.hasParam() ? attribute.paramAsTypeIfMatches(LocationTag.class, LocationTag::matches) : null;
@@ -778,6 +803,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns LocationTag
         // @description
         // Returns the origin location of the schematic.
+        //
+        // @example
+        // # Narrates the origin offset location of the loaded 'my_house' schematic.
+        // - narrate "Schematic origin: <schematic[my_house].origin>"
         // -->
         if (attribute.startsWith("origin")) {
             event.setReplacedObject(new LocationTag(null, set.center_x, set.center_y, set.center_z)
@@ -790,6 +819,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns ElementTag(Number)
         // @description
         // Returns the number of blocks in the schematic.
+        //
+        // @example
+        // # Narrates the total number of blocks in the loaded 'my_house' schematic.
+        // - narrate "Total blocks: <schematic[my_house].blocks>"
         // -->
         if (attribute.startsWith("blocks")) {
             event.setReplacedObject(new ElementTag(set.blocks.length)
@@ -802,6 +835,10 @@ public class SchematicCommand extends AbstractCommand implements Holdable, Liste
         // @returns CuboidTag
         // @description
         // Returns a cuboid of where the schematic would be if it was pasted at an origin.
+        //
+        // @example
+        // # Narrates the volume of the cuboid where the 'my_house' schematic would paste at the player's location.
+        // - narrate "Paste volume: <schematic[my_house].cuboid[<player.location>].volume> blocks"
         // -->
         if (attribute.startsWith("cuboid") && attribute.hasParam()) {
             LocationTag origin = attribute.paramAsType(LocationTag.class);

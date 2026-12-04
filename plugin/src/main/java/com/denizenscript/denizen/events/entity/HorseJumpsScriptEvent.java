@@ -34,6 +34,10 @@ public class HorseJumpsScriptEvent extends BukkitScriptEvent implements Listener
     // @Determine
     // ElementTag(Decimal) to set the power of the jump.
     //
+    // @example
+    // # Increase horse jump power by 25% up to the maximum power of 1.0.
+    // on horse jumps:
+    // - determine <context.power.mul[1.25].min[1.0]>
     // -->
 
     public HorseJumpsScriptEvent() {

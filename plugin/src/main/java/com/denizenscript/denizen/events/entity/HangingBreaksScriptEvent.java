@@ -29,6 +29,12 @@ public class HangingBreaksScriptEvent extends BukkitScriptEvent implements Liste
     // <context.cause> returns the cause of the entity breaking. Causes: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/hanging/HangingBreakEvent.RemoveCause.html>.
     // <context.entity> returns the EntityTag that broke the hanging entity, if any.
     // <context.hanging> returns the EntityTag of the hanging.
+    //
+    // @example
+    // # Prevents explosions from breaking paintings and logs the protected location.
+    // on painting breaks because explosion:
+    // - debug log "Protected painting at <context.hanging.location.simple> from <context.cause.to_lowercase>."
+    // - determine cancelled
     // -->
 
     public HangingBreaksScriptEvent() {

@@ -44,6 +44,11 @@ public class EntityPlayingDead implements Property {
         // @group properties
         // @description
         // If the entity is an axolotl, returns whether the entity is playing dead.
+        //
+        // @example
+        // # Checks whether an axolotl is currently playing dead.
+        // - if <player.target.playing_dead>:
+        //     - narrate "The axolotl is playing dead."
         // -->
         PropertyParser.registerTag(EntityPlayingDead.class, ElementTag.class, "playing_dead", (attribute, entity) -> {
             return new ElementTag(((Axolotl) entity.entity.getBukkitEntity()).isPlayingDead());
@@ -72,6 +77,10 @@ public class EntityPlayingDead implements Property {
         // This won't be successful unless the entity is unaware of its surroundings. See <@link mechanism EntityTag.is_aware>.
         // @tags
         // <EntityTag.playing_dead>
+        //
+        // @example
+        // # Sets an unaware axolotl to play dead.
+        // - adjust <player.target> playing_dead:true
         // -->
         if (mechanism.matches("playing_dead") && mechanism.requireBoolean()) {
             ((Axolotl) entity.getBukkitEntity()).setPlayingDead(mechanism.getValue().asBoolean());

@@ -13,6 +13,14 @@ public class EntityAwake extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a bat is flying (awake/true) or hanging (asleep/false).
+    //
+    // @tag-example
+    // # Checks whether a bat is awake and flying.
+    // - narrate "Bat is awake: <player.target.awake>"
+    //
+    // @mechanism-example
+    // # Forces a bat to be awake and flying.
+    // - adjust <player.target> awake:true
     // -->
 
     public static boolean describes(EntityTag entity) {

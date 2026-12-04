@@ -43,6 +43,16 @@ public class ProjectileHitScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @NPC when the entity that was hit is a npc, or when the shooter is a npc if no entity was hit.
     //
+    // @example
+    // # Shatters glass blocks when hit by a player's snowball.
+    // after snowball hits block:glass shooter:player:
+    // - modifyblock <context.hit_block> air
+    // - narrate "You shattered glass at <context.hit_block.simple>!"
+    //
+    // @example
+    // # Notifies the shooter when their arrow strikes a zombie.
+    // on arrow hits entity:zombie shooter:player:
+    // - narrate "You hit a <context.hit_entity.type> with your arrow!" targets:<context.shooter>
     // -->
 
     // <--[event]

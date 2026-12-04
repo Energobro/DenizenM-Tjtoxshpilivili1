@@ -63,6 +63,10 @@ public class ItemSkullskin implements Property {
         // Note: Item must be a 'player_head' with a skin.
         // In format: UUID|Texture|Name.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Narrate the full skull skin data of the player head the player is holding.
+        // - narrate "Skull skin: <player.item_in_hand.skull_skin>"
         // -->
         if (attribute.startsWith("skull_skin")) {
             String skin = getPropertyString();
@@ -82,6 +86,10 @@ public class ItemSkullskin implements Property {
         // Note: Item must be a 'player_head' with a skin.
         // In format: UUID|Texture|Name.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Narrate the skin owner UUID of the player head the player is holding.
+        // - narrate "Skull owner: <player.item_in_hand.skin>"
         // -->
         if (attribute.startsWith("skin")) {
             String skin = getPropertyString();
@@ -102,6 +110,11 @@ public class ItemSkullskin implements Property {
         // @description
         // Returns whether the item has a custom skin set.
         // (Only for 'player_head's)
+        //
+        // @example
+        // # Check whether the player head in the player's hand has a custom skin.
+        // - if <player.item_in_hand.has_skin>:
+        //     - narrate "This head has a custom skin."
         // -->
         if (attribute.startsWith("has_skin")) {
             return new ElementTag(getPropertyString() != null)
@@ -148,6 +161,10 @@ public class ItemSkullskin implements Property {
         // <ItemTag.skull_skin>
         // <ItemTag.skin>
         // <ItemTag.has_skin>
+        //
+        // @example
+        // # Gives the player a player head wearing their own skin.
+        // - give <item[player_head].with[skull_skin=<player.name>]>
         // -->
         if (mechanism.matches("skull_skin")) {
             ListTag list = mechanism.valueAsType(ListTag.class);

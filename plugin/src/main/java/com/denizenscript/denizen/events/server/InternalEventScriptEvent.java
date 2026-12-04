@@ -34,6 +34,10 @@ public class InternalEventScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Triggers when the specified internal Bukkit event fires. Useful for testing/debugging, or for interoperation with external plugins that have their own Bukkit events. Get the raw event via 'context.reflect_event'.
     //
+    // @example
+    // # Logs the reflected event class name whenever Bukkit's WorldSaveEvent fires.
+    // on internal bukkit event event:org.bukkit.event.world.WorldSaveEvent:
+    // - debug log "Fired internal event: <context.reflect_event.simple_class_name>"
     // -->
 
     public InternalEventScriptEvent() {

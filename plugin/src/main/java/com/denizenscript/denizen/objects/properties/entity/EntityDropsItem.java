@@ -14,6 +14,14 @@ public class EntityDropsItem extends EntityProperty<ElementTag> {
     // @description
     // Whether an eye of ender drops an item when breaking or shatters.
     // See <@link property EntityTag.item> for controlling an eye's item.
+    //
+    // @tag-example
+    // # Checks whether an eye of ender drops as an item instead of shattering.
+    // - narrate "Drops item: <player.target.drops_item>"
+    //
+    // @mechanism-example
+    // # Makes an eye of ender drop as an item instead of shattering.
+    // - adjust <player.target> drops_item:true
     // -->
 
     public static boolean describes(EntityTag entity) {

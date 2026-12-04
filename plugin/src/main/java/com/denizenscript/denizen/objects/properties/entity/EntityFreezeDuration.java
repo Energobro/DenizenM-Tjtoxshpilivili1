@@ -49,6 +49,10 @@ public class EntityFreezeDuration implements Property {
         // @group attributes
         // @description
         // Returns the maximum duration an entity can be freezing for (from powdered snow). (When reached, an entity is fully frozen over).
+        //
+        // @example
+        // # Narrates the maximum duration an entity can freeze in powdered snow.
+        // - narrate "Max freeze duration: <player.target.max_freeze_duration>"
         // -->
         PropertyParser.registerTag(EntityFreezeDuration.class, DurationTag.class, "max_freeze_duration", (attribute, entity) -> {
             return new DurationTag((long) entity.entity.getBukkitEntity().getMaxFreezeTicks());
@@ -61,6 +65,10 @@ public class EntityFreezeDuration implements Property {
         // @group attributes
         // @description
         // Returns the duration an entity has been freezing for (from powdered snow).
+        //
+        // @example
+        // # Narrates how long an entity has been freezing in powdered snow.
+        // - narrate "Freeze duration: <player.target.freeze_duration>"
         // -->
         PropertyParser.registerTag(EntityFreezeDuration.class, DurationTag.class, "freeze_duration", (attribute, entity) -> {
             return new DurationTag((long) entity.entity.getBukkitEntity().getFreezeTicks());
@@ -78,6 +86,10 @@ public class EntityFreezeDuration implements Property {
         // Sets the duration an entity has been freezing for (from powdered snow).
         // @tags
         // <EntityTag.freeze_duration>
+        //
+        // @example
+        // # Set the targeted entity's freeze duration to 7 seconds.
+        // - adjust <player.target> freeze_duration:7s
         // -->
         if (mechanism.matches("freeze_duration") && mechanism.requireObject(DurationTag.class)) {
             entity.getBukkitEntity().setFreezeTicks(mechanism.valueAsType(DurationTag.class).getTicksAsInt());

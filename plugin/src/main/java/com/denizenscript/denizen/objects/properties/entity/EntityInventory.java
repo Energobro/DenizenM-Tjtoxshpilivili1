@@ -64,6 +64,10 @@ public class EntityInventory implements Property {
         // @group inventory
         // @description
         // Returns the entity's inventory, if it has one.
+        //
+        // @example
+        // # Open the inventory of the targeted entity, such as a chest minecart.
+        // - inventory open destination:<player.target.inventory>
         // -->
         if (attribute.startsWith("inventory")) {
             InventoryTag inventory = entity.getInventory();
@@ -90,6 +94,10 @@ public class EntityInventory implements Property {
         // @tags
         // <EntityTag.inventory>
         // <InventoryTag.list_contents>
+        //
+        // @example
+        // # Replaces an entity's inventory contents with a diamond and bread.
+        // - adjust <player.target> inventory_contents:<list[<item[diamond]>|<item[bread]>]>
         // -->
         if (mechanism.matches("inventory_contents")) {
             ListTag list = ListTag.valueOf(mechanism.getValue().asString(), mechanism.context);

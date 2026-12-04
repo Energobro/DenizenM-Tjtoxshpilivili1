@@ -63,6 +63,11 @@ public class ItemEnchantments implements Property {
         // @group properties
         // @description
         // Returns whether the item has any enchantments.
+        //
+        // @example
+        // # Check whether the player's held item has any enchantments.
+        // - if <player.item_in_hand.is_enchanted>:
+        //     - narrate "Your held item is enchanted!"
         // -->
         if (attribute.startsWith("is_enchanted")) {
             return new ElementTag(getEnchantments().size() > 0)
@@ -110,6 +115,10 @@ public class ItemEnchantments implements Property {
         // @group properties
         // @description
         // Returns a list of the types of enchantments on the item.
+        //
+        // @example
+        // # Narrates the names of all enchantment types on the player's held item.
+        // - narrate <player.item_in_hand.enchantment_types.parse[name]>
         // -->
         if (attribute.startsWith("enchantment_types")) {
             Set<Map.Entry<Enchantment, Integer>> enchantments = getEnchantments();
@@ -147,6 +156,10 @@ public class ItemEnchantments implements Property {
         // @description
         // Returns a map of enchantments on the item.
         // Map keys are enchantment names (like "sharpness"), and values are the level (as a number).
+        //
+        // @example
+        // # Narrate the Sharpness level on the player's held item, defaulting to 0.
+        // - narrate "Sharpness level: <player.item_in_hand.enchantment_map.get[sharpness].if_null[0]>"
         // -->
         if (attribute.startsWith("enchantment_map")) {
             return getEnchantmentMap().getObjectAttribute(attribute.fulfill(1));
@@ -200,6 +213,10 @@ public class ItemEnchantments implements Property {
         // @tags
         // <ItemTag.enchantment_types>
         // <ItemTag.enchantment_map>
+        //
+        // @example
+        // # Remove Sharpness and Knockback from the player's held item.
+        // - inventory adjust slot:hand remove_enchantments:<list[sharpness|knockback]>
         // -->
         if (mechanism.matches("remove_enchantments")) {
             if (mechanism.hasValue()) {
@@ -246,6 +263,10 @@ public class ItemEnchantments implements Property {
         // Does not remove existing enchantments, for that use <@link mechanism ItemTag.remove_enchantments>
         // @tags
         // <ItemTag.enchantment_map>
+        //
+        // @example
+        // # Apply Sharpness V and Unbreaking III to the player's held item.
+        // - inventory adjust slot:hand enchantments:<map[sharpness=5;unbreaking=3]>
         // -->
         if (mechanism.matches("enchantments")) {
             String val = mechanism.getValue().asString();

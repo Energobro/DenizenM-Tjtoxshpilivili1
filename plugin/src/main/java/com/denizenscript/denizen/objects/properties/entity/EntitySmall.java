@@ -65,6 +65,11 @@ public class EntitySmall implements Property {
         // @group properties
         // @description
         // Returns whether the armor stand is small.
+        //
+        // @example
+        // # Checks whether an armor stand is small.
+        // - if <player.target.is_small>:
+        //     - narrate "The armor stand is small."
         // -->
         if (attribute.startsWith("is_small")) {
             return new ElementTag(((ArmorStand) entity.getBukkitEntity()).isSmall())
@@ -85,6 +90,10 @@ public class EntitySmall implements Property {
         // Sets whether the armor stand is small.
         // @tags
         // <EntityTag.is_small>
+        //
+        // @example
+        // # Sets an armor stand to be small.
+        // - adjust <player.target> is_small:true
         // -->
         if (mechanism.matches("is_small") && mechanism.requireBoolean()) {
             ((ArmorStand) entity.getBukkitEntity()).setSmall(mechanism.getValue().asBoolean());

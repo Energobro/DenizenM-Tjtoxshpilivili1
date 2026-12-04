@@ -16,6 +16,14 @@ public class EntityState extends EntityProperty<ElementTag> {
     // Controls the current state of an armadillo.
     // Valid states are IDLE, ROLLING, SCARED, and UNROLLING.
     // The entity may roll or unroll due to normal vanilla conditions. If this is not desired, disable <@link property EntityTag.has_ai>.
+    //
+    // @tag-example
+    // # Narrates an armadillo's current state.
+    // - narrate <player.target.state>
+    //
+    // @mechanism-example
+    // # Sets an armadillo's state to scared.
+    // - adjust <player.target> state:scared
     // -->
 
     public static boolean describes(EntityTag entity) {

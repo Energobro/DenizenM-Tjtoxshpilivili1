@@ -15,6 +15,14 @@ public class EntityBodyStingers extends EntityProperty<ElementTag> {
     // @description
     // Controls the number of bee stingers stuck in an entity's body.
     // Note: Bee stingers will only be visible for players or player-type npcs.
+    //
+    // @tag-example
+    // # Tells the player how many bee stingers are currently stuck in their body.
+    // - narrate "You have <player.body_stingers> bee stingers stuck in you."
+    //
+    // @mechanism-example
+    // # Sets the number of visible bee stingers stuck in the player's body to 5.
+    // - adjust <player> body_stingers:5
     // -->
 
     public static boolean describes(EntityTag entity) {

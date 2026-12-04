@@ -62,7 +62,7 @@ public class EngageCommand extends AbstractCommand {
     // - wait 10s
     // - walk <npc.anchor[service_station]>
     // - chat 'Here you go!'
-    // - give potion <player>
+    // - give potion
     // - disengage
     //
     // @Usage

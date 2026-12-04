@@ -31,6 +31,10 @@ public class PlayerLeavesBedScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Greets the player and shows their bed coordinates when they leave a bed.
+    // after player leaves bed:
+    // - narrate "Good morning, <player.name>! Bed location: <context.location.simple>."
     // -->
 
     public PlayerLeavesBedScriptEvent() {

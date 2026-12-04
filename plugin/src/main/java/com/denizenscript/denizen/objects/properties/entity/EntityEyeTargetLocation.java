@@ -43,6 +43,10 @@ public class EntityEyeTargetLocation implements Property {
         // @group properties
         // @description
         // Returns a thrown eye of ender's target location - the location it's moving towards, which in vanilla is a stronghold location.
+        //
+        // @example
+        // # Narrates the target location of a thrown eye of ender.
+        // - narrate "Eye target: <player.target.ender_eye_target_location.simple>"
         // -->
         PropertyParser.registerTag(EntityEyeTargetLocation.class, LocationTag.class, "ender_eye_target_location", (attribute, entity) -> {
             return new LocationTag(((EnderSignal) entity.entity.getBukkitEntity()).getTargetLocation());
@@ -70,6 +74,10 @@ public class EntityEyeTargetLocation implements Property {
         // Sets a thrown eye of ender's target location - the location it's moving towards.
         // @tags
         // <EntityTag.ender_eye_target_location>
+        //
+        // @example
+        // # Directs a thrown eye of ender to fly toward world spawn.
+        // - adjust <player.target> ender_eye_target_location:<player.world.spawn_location>
         // -->
         if (mechanism.matches("ender_eye_target_location") && mechanism.requireObject(LocationTag.class)) {
             ((EnderSignal) entity.getBukkitEntity()).setTargetLocation(mechanism.valueAsType(LocationTag.class));

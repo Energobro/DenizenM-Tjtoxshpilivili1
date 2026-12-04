@@ -41,6 +41,16 @@ public class EntityFoodLevelChangeScriptEvent extends BukkitScriptEvent implemen
     //
     // @NPC when the entity that's food level has changed is an NPC.
     //
+    // @example
+    // # Prevent players from losing hunger in the 'world' world.
+    // on player changes food level in:world:
+    // - if <context.food> < <player.food_level>:
+    //     - determine cancelled
+    //
+    // @example
+    // # Instantly restore full hunger when a player eats a golden apple.
+    // on player changes food level item:golden_apple:
+    // - determine 20
     // -->
 
     public EntityFoodLevelChangeScriptEvent() {

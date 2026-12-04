@@ -12,6 +12,16 @@ public class TradeHasXp extends TradeProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether this trade will reward XP upon successful trading.
+    //
+    // @tag-example
+    // # Check whether a trade rewards experience points.
+    // - if <player.target.trades.first.has_xp>:
+    //     - narrate "This trade awards XP."
+    //
+    // @mechanism-example
+    // # Disable experience point rewards for a trade.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> has_xp:false
     // -->
 
     public static boolean describes(TradeTag recipe) {

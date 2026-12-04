@@ -931,6 +931,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         // @mechanism CuboidTag.set_member
         // @description
         // Returns a modified copy of this cuboid, with the specific sub-cuboid index changed to hold the input cuboid.
+        //
+        // @example
+        // # Replaces the first sub-cuboid of the cuboid with a new region.
+        // - narrate <cuboid[my_cuboid].set[<cuboid[world,20,64,20,30,74,30]>].at[1]>
         // -->
         tagProcessor.registerTag(CuboidTag.class, "set", (attribute, cuboid) -> {
             if (!attribute.hasParam()) {
@@ -1625,6 +1629,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         // @returns ListTag(CuboidTag)
         // @description
         // Returns a list of all noted cuboid areas that this cuboid fully contains.
+        //
+        // @example
+        // # Narrates all noted cuboids fully contained within the cuboid.
+        // - narrate <cuboid[my_cuboid].contained_cuboids>
         // -->
         tagProcessor.registerTag(ListTag.class, "contained_cuboids", (attribute, cuboid) -> {
             ListTag list = new ListTag();
@@ -1644,6 +1652,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         // @returns ListTag(CuboidTag)
         // @description
         // Returns a list of all noted cuboid areas that this cuboid intersects with.
+        //
+        // @example
+        // # Narrates all noted cuboids intersecting the cuboid.
+        // - narrate <cuboid[my_cuboid].intersecting_cuboids>
         // -->
         tagProcessor.registerTag(ListTag.class, "intersecting_cuboids", (attribute, cuboid) -> {
             ListTag list = new ListTag();
@@ -1773,6 +1785,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         // @tags
         // <CuboidTag.get>
         // <CuboidTag.set[<cuboid>].at[<#>]>
+        //
+        // @example
+        // # Replaces the first sub-cuboid of the cuboid with a new region.
+        // - adjust <cuboid[my_cuboid]> set_member:1,<cuboid[world,20,64,20,30,74,30]>
         // -->
         if (mechanism.matches("set_member")) {
             if (noteName != null) {

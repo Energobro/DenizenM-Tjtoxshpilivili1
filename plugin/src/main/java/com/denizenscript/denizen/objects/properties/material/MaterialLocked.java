@@ -44,6 +44,11 @@ public class MaterialLocked implements Property {
         // @group properties
         // @description
         // Returns whether this redstone repeater material is locked.
+        //
+        // @example
+        // # Check whether the redstone repeater the player is looking at is locked.
+        // - if <player.cursor_on.material.is_locked>:
+        //     - narrate "That repeater is locked!"
         // -->
         PropertyParser.registerStaticTag(MaterialLocked.class, ElementTag.class, "is_locked", (attribute, material) -> {
             return new ElementTag(material.isLocked());
@@ -79,6 +84,10 @@ public class MaterialLocked implements Property {
         // Sets this redstone repeater material to be locked.
         // @tags
         // <MaterialTag.is_locked>
+        //
+        // @example
+        // # Place a locked redstone repeater below the player.
+        // - modifyblock <player.location.below> <material[repeater].with[is_locked=true]>
         // -->
         if (mechanism.matches("is_locked") && mechanism.requireBoolean()) {
             getRepeater().setLocked(mechanism.getValue().asBoolean());

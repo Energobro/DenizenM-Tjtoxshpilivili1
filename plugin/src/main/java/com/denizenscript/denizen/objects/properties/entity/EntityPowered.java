@@ -79,6 +79,11 @@ public class EntityPowered implements Property {
         // @group properties
         // @description
         // If the entity is a creeper, returns whether the creeper is powered.
+        //
+        // @example
+        // # Checks whether a creeper is powered.
+        // - if <player.target.powered>:
+        //     - narrate "This creeper is charged!"
         // -->
         if (attribute.startsWith("powered")) {
             return new ElementTag(getPowered())
@@ -99,6 +104,10 @@ public class EntityPowered implements Property {
         // Changes the powered state of a Creeper.
         // @tags
         // <EntityTag.powered>
+        //
+        // @example
+        // # Charges a creeper.
+        // - adjust <player.target> powered:true
         // -->
         if (mechanism.matches("powered") && mechanism.requireBoolean()) {
             setPowered(mechanism.getValue().asBoolean());

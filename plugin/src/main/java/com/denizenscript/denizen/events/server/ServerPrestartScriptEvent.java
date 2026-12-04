@@ -17,6 +17,7 @@ public class ServerPrestartScriptEvent extends BukkitScriptEvent {
     // @Warning This event uses special pre-loading tricks to fire before everything else. Use extreme caution.
     //
     // @Example
+    // # Loads or creates an extra world before server startup finishes.
     // on server prestart:
     // - createworld my_extra_world
     //

@@ -35,6 +35,11 @@ public class PrePlayerAttackEntityScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent players from attacking villagers before damage logic or attack sounds play.
+    // on player tries to attack villager:
+    // - if <context.will_attack>:
+    //     - determine cancelled
     // -->
 
     public PrePlayerAttackEntityScriptEvent() {

@@ -33,6 +33,10 @@ public class PlayerAnimatesScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Plays a sweep attack particle when a player swings their main arm with a stick.
+    // after player animates arm_swing with:stick:
+    // - playeffect effect:sweep_attack at:<player.eye_location.forward[2]> quantity:1
     // -->
 
     public PlayerAnimatesScriptEvent() {

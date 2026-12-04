@@ -14,6 +14,14 @@ public class EntityAnger extends EntityProperty<DurationTag> {
     // @input DurationTag
     // @description
     // Controls the remaining anger time of a PigZombie or Bee.
+    //
+    // @tag-example
+    // # Narrates the remaining anger time of the bee or zombified piglin.
+    // - narrate "Remaining anger time: <player.target.anger>"
+    //
+    // @mechanism-example
+    // # Sets the entity's remaining anger time to 30 seconds.
+    // - adjust <player.target> anger:30s
     // -->
 
     public static boolean describes(EntityTag entity) {

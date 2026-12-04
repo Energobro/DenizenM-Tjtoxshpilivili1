@@ -76,6 +76,11 @@ public class EntityTame implements Property {
         // @group properties
         // @description
         // Returns whether the entity has been tamed.
+        //
+        // @example
+        // # Checks whether the targeted tameable entity has been tamed.
+        // - if <player.target.is_tamed>:
+        //     - narrate "This entity is tamed."
         // -->
         if (attribute.startsWith("is_tamed")) {
             return new ElementTag(((Tameable) entity.getBukkitEntity()).isTamed())
@@ -89,6 +94,10 @@ public class EntityTame implements Property {
         // @group properties
         // @description
         // Returns the owner of a tamed entity.
+        //
+        // @example
+        // # Narrates the name of the targeted tamed entity's owner.
+        // - narrate "Owner: <player.target.owner.name>"
         // -->
         if (attribute.startsWith("owner") || attribute.startsWith("get_owner")) {
             if (((Tameable) entity.getBukkitEntity()).isTamed()) {
@@ -120,6 +129,10 @@ public class EntityTame implements Property {
         // @tags
         // <EntityTag.is_tamed>
         // <EntityTag.tameable>
+        //
+        // @example
+        // # Marks an entity as tamed.
+        // - adjust <player.target> tame:true
         // -->
         if (mechanism.matches("tame")) {
             ListTag list = mechanism.valueAsType(ListTag.class);
@@ -149,6 +162,10 @@ public class EntityTame implements Property {
         // <EntityTag.is_tamed>
         // <EntityTag.tameable>
         // <EntityTag.owner>
+        //
+        // @example
+        // # Sets the player as an entity's owner.
+        // - adjust <player.target> owner:<player>
         // -->
         if (mechanism.matches("owner")) {
             if (mechanism.hasValue() && mechanism.requireObject(PlayerTag.class)) {

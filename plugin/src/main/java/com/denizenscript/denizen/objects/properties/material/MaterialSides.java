@@ -27,6 +27,14 @@ public class MaterialSides extends MaterialProperty<ListTag> {
     // For wall blocks: For n/e/s/w, can be "tall", "low", or "none". For vertical, can be "tall" or "none".
     // For redstone wires: For n/e/s/w, can be "none", "side", or "up". No vertical.
     // For mossy carpets: For n/e/s/w, can be "tall", "low", or "none". Vertical controls the bottom, and can either be "bottom" or "none".
+    //
+    // @tag-example
+    // # Narrate the side heights of the wall block the player is looking at.
+    // - narrate "Wall sides: <player.cursor_on.material.sides>"
+    //
+    // @mechanism-example
+    // # Place a cobblestone wall with tall north and south sides and a center post below the player.
+    // - modifyblock <player.location.below> <material[cobblestone_wall].with[sides=<list[tall|none|tall|none|tall]>]>
     // -->
 
     public static boolean describes(MaterialTag material) {

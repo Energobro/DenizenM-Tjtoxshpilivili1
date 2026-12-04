@@ -123,6 +123,10 @@ public class EntityPotionEffects implements Property {
         // @description
         // Returns the active potion effects on the entity, or the potion effects an arrow/area effect cloud will apply.
         // The effects returned are a list of maps in <@link language Potion Effect Format>.
+        //
+        // @example
+        // # Narrates the player's active potion effects as structured maps.
+        // - narrate "Active effects: <player.effects_data>"
         // -->
         PropertyParser.registerTag(EntityPotionEffects.class, ListTag.class, "effects_data", (attribute, object) -> {
             return object.getEffectsMapTag(true);
@@ -137,6 +141,11 @@ public class EntityPotionEffects implements Property {
         // Returns whether the entity has a specified effect, or whether an arrow/area effect cloud will apply a certain effect.
         // If no effect is specified, returns whether the entity has any effect.
         // The effect type must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html>.
+        //
+        // @example
+        // # Checks whether the player currently has the speed potion effect.
+        // - if <player.has_effect[speed]>:
+        //     - narrate "You currently have a speed effect!"
         // -->
         PropertyParser.registerTag(EntityPotionEffects.class, ElementTag.class, "has_effect", (attribute, object) -> {
             boolean returnElement = false;
@@ -175,6 +184,10 @@ public class EntityPotionEffects implements Property {
         // @tags
         // <EntityTag.effects_data>
         // <EntityTag.has_effect[<effect>]>
+        //
+        // @example
+        // # Applies Speed II for 10 seconds to the player.
+        // - adjust <player> potion_effects:<list_single[<map[effect=speed;amplifier=1;duration=10s]>]>
         // -->
         if (mechanism.matches("potion_effects")) {
             for (ObjectTag effectObj : CoreUtilities.objectToList(mechanism.value, mechanism.context)) {

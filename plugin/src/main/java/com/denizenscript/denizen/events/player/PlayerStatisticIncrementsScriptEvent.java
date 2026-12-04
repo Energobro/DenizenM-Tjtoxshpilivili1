@@ -34,6 +34,11 @@ public class PlayerStatisticIncrementsScriptEvent extends BukkitScriptEvent impl
     //
     // @Player Always.
     //
+    // @example
+    // # Announces a milestone when a player reaches 1,000 jumps.
+    // after player statistic jump increments:
+    // - if <context.new_value> == 1000:
+    //     - announce "<player.name> has jumped 1,000 times!"
     // -->
 
     public PlayerStatisticIncrementsScriptEvent() {

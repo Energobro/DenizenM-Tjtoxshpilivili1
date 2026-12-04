@@ -44,6 +44,11 @@ public class MaterialPersistent implements Property {
         // @group properties
         // @description
         // Returns whether this block will decay from being too far away from a tree.
+        //
+        // @example
+        // # Check whether the leaves block the player is looking at is persistent and will not decay.
+        // - if <player.cursor_on.material.persistent>:
+        //     - narrate "These leaves will not decay."
         // -->
         PropertyParser.registerStaticTag(MaterialPersistent.class, ElementTag.class, "persistent", (attribute, material) -> {
             return new ElementTag(material.getLeaves().isPersistent());
@@ -75,6 +80,10 @@ public class MaterialPersistent implements Property {
         // Sets leaves blocks to ignore decay, or to obey it.
         // @tags
         // <MaterialTag.persistent>
+        //
+        // @example
+        // # Place persistent oak leaves that will not decay below the player.
+        // - modifyblock <player.location.below> <material[oak_leaves].with[persistent=true]>
         // -->
         if (mechanism.matches("persistent") && mechanism.requireBoolean()) {
             getLeaves().setPersistent(mechanism.getValue().asBoolean());

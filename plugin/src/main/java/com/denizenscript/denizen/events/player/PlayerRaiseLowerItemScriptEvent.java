@@ -52,6 +52,15 @@ public class PlayerRaiseLowerItemScriptEvent extends BukkitScriptEvent implement
     //
     // @Player Always.
     //
+    // @example
+    // # Displays an actionbar alert when a player raises a shield.
+    // after player raises shield:
+    // - actionbar "Shield raised!"
+    //
+    // @example
+    // # Reports how long a player held up an item when they lower it normally.
+    // after player lowers item reason:lower:
+    // - narrate "You held <context.item.material.name> for <context.held_for.in_seconds.round_to[1]> seconds."
     // -->
 
     public static final EnumSet<Material> raisableItems = EnumSet.of(Material.SHIELD, Material.CROSSBOW, Material.BOW, Material.TRIDENT, Material.SPYGLASS);

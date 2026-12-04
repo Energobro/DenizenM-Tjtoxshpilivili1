@@ -41,6 +41,11 @@ public class PlayerReceivesMessageScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @example
+    // # Replaces the unknown command system message on the network thread.
+    // on player receives message thread:network:
+    // - if <context.system_message> && <context.message.contains_text[Unknown command]>:
+    //     - determine "message:That command does not exist."
     // -->
 
     public PlayerReceivesMessageScriptEvent() {

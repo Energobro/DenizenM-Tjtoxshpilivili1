@@ -48,6 +48,10 @@ public class EntityCustomName implements Property {
         // @group attributes
         // @description
         // Returns the entity's custom name (as set by plugin or name tag item), if any.
+        //
+        // @example
+        // # Announces the custom name of the entity the player is looking at, or "none" if unnamed.
+        // - narrate "Custom name: <player.target.custom_name.if_null[none]>"
         // -->
         PropertyParser.registerTag(EntityCustomName.class, ElementTag.class, "custom_name", (attribute, object) -> {
             String name = PaperAPITools.instance.getCustomName(object.entity.getBukkitEntity());
@@ -66,6 +70,10 @@ public class EntityCustomName implements Property {
         // Provide no input to remove the custom name.
         // @tags
         // <EntityTag.custom_name>
+        //
+        // @example
+        // # Sets a custom name on the entity the player is looking at.
+        // - adjust <player.target> "custom_name:<&e>Boss Mob"
         // -->
         PropertyParser.registerMechanism(EntityCustomName.class, "custom_name", (object, mechanism) -> {
             PaperAPITools.instance.setCustomName(object.entity.getBukkitEntity(), mechanism.value != null ? CoreUtilities.clearNBSPs(mechanism.getValue().asString()) : null);

@@ -39,6 +39,10 @@ public class PlayerBreaksItemScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Warns the player when their held diamond pickaxe breaks.
+    // after player breaks held diamond_pickaxe:
+    // - narrate "<&c>Your <context.item.material.name> in slot <context.slot> broke!"
     // -->
 
     public PlayerBreaksItemScriptEvent() {

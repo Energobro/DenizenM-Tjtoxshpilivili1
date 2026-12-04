@@ -54,6 +54,10 @@ public class ItemRepairCost implements Property {
         // @description
         // Returns the current repair cost (on an anvil) for this item.
         // Note that zero indicates no repair cost.
+        //
+        // @example
+        // # Narrate the anvil repair cost of the item the player is holding.
+        // - narrate "Repair cost: <player.item_in_hand.repair_cost>"
         // -->
         if (attribute.startsWith("repair_cost")) {
             return new ElementTag(((Repairable) item.getItemMeta()).getRepairCost())
@@ -90,6 +94,10 @@ public class ItemRepairCost implements Property {
         // Changes the repair cost (on an anvil) of the item.
         // @tags
         // <ItemTag.repair_cost>
+        //
+        // @example
+        // # Reset the anvil repair cost of the item in the player's hand to 0.
+        // - inventory adjust slot:hand repair_cost:0
         // -->
         if (mechanism.matches("repair_cost") && mechanism.requireInteger()) {
             Repairable meta = ((Repairable) item.getItemMeta());

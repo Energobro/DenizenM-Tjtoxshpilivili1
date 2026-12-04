@@ -33,6 +33,17 @@ public class EntityTamesScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player when a player is what tamed the entity.
     //
+    // @example
+    // # Congratulate a player and name their newly tamed wolf.
+    // after player tames wolf:
+    // - narrate "<&a>You tamed a loyal wolf!"
+    // - adjust <context.entity> "custom_name:<player.name>'s Wolf"
+    //
+    // @example
+    // # Prevent players from taming parrots.
+    // on player tames parrot:
+    // - determine passively cancelled
+    // - narrate "<&c>Parrots cannot be tamed on this server."
     // -->
 
     public EntityTamesScriptEvent() {

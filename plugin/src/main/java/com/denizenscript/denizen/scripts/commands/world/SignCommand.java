@@ -56,7 +56,7 @@ public class SignCommand extends AbstractCommand {
     //
     // @Usage
     // Use to show the time on a sign and ensure that it points north.
-    // - sign "I point|North.|System Time<&co>|<util.time_now.formatted>" <[location]> direction:north
+    // - sign "I point|North.|System Time<&co>|<util.time_now.format>" <[location]> direction:north
     //
     // @Usage
     // Use to place a new wall_sign regardless of whether there is already a sign there.

@@ -18,6 +18,14 @@ public class ItemSignContents extends ItemProperty<ListTag> {
     // Controls the contents of a sign item.
     // For MC 1.20+, this is the contents on the front of the sign.
     // For the back of the sign, see <@link property ItemTag.sign_back_contents>.
+    //
+    // @tag-example
+    // # Narrates the lines written on the front of the sign item in the player's hand.
+    // - narrate <player.item_in_hand.sign_contents>
+    //
+    // @mechanism-example
+    // # Gives the player an oak sign item with custom text on the front side.
+    // - give "<item[oak_sign].with[sign_contents=<list[Welcome|To Spawn]>]>"
     // -->
 
     public static boolean describes(ItemTag item) {

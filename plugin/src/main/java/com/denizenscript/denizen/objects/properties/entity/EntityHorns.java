@@ -61,6 +61,10 @@ public class EntityHorns implements Property {
         // @group properties
         // @description
         // Returns a ListTag of a goat's horns. can include "left" and "right", for the left and right horns.
+        //
+        // @example
+        // # Narrates which horns a goat entity currently has.
+        // - narrate "Goat horns: <player.target.horns>"
         // -->
         PropertyParser.registerTag(EntityHorns.class, ListTag.class, "horns", (attribute, object) -> {
             return object.getHornsList();
@@ -74,6 +78,10 @@ public class EntityHorns implements Property {
         // Sets a goat's horns. can include "left" and "right", for the left and right horns.
         // @tags
         // <EntityTag.horns>
+        //
+        // @example
+        // # Sets a goat entity to only have its left horn.
+        // - adjust <player.target> horns:<list[left]>
         // -->
         PropertyParser.registerMechanism(EntityHorns.class, ListTag.class, "horns", (object, mechanism, input) -> {
             boolean left = false, right = false;

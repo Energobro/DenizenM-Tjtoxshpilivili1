@@ -34,6 +34,10 @@ public class PlayerJoinsScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player Always.
     //
+    // @example
+    // # Replaces the default server join message with a custom formatted greeting.
+    // on player joins:
+    // - determine "<&a>+ <&f><player.name> joined the server!"
     // -->
 
     public PlayerJoinsScriptEvent() {

@@ -32,6 +32,16 @@ public class EntityGlideScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @NPC when the entity is an NPC.
     //
+    // @example
+    // # Disable elytra gliding in the End.
+    // on player starts gliding in:world_the_end:
+    // - determine passively cancelled
+    // - actionbar "<&c>Elytra gliding is disabled here!"
+    //
+    // @example
+    // # Notify a player when they stop gliding.
+    // after player stops gliding:
+    // - actionbar "You landed safely."
     // -->
 
     public EntityGlideScriptEvent() {

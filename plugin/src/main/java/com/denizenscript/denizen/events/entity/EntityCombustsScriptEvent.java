@@ -42,6 +42,16 @@ public class EntityCombustsScriptEvent extends BukkitScriptEvent implements List
     //
     // @NPC when the entity that catches fire is an NPC.
     //
+    // @example
+    // # Prevent zombies from catching fire in sunlight (no source entity or block).
+    // on zombie combusts:
+    // - if <context.source_type> == NONE:
+    //     - determine cancelled
+    //
+    // @example
+    // # Shorten burn duration for players to 2 seconds.
+    // on player combusts:
+    // - determine 2s
     // -->
 
     public EntityCombustsScriptEvent() {

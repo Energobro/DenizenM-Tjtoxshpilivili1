@@ -30,6 +30,10 @@ public class BlockFallsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.old_material> returns the material that was at the location (eg 'sand' when falling, or 'air' when landing).
     // <context.new_material> returns the material that will be at the location (eg 'air' when falling, or 'sand' when landing).
     //
+    // @example
+    // # Prevent sand blocks from falling.
+    // on sand falls:
+    // - determine cancelled
     // -->
 
     public BlockFallsScriptEvent() {

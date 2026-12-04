@@ -27,6 +27,10 @@ public class SheepRegrowsScriptEvent extends BukkitScriptEvent implements Listen
     // @Context
     // <context.entity> returns the EntityTag of the sheep.
     //
+    // @example
+    // # Spawns happy villager particles above a sheep whenever it regrows its wool.
+    // after sheep regrows wool:
+    // - playeffect effect:happy_villager at:<context.entity.location.above> quantity:8 offset:0.3
     // -->
 
     public SheepRegrowsScriptEvent() {

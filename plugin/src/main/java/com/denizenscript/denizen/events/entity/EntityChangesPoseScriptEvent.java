@@ -33,6 +33,15 @@ public class EntityChangesPoseScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player when the entity that changed its pose is a player.
     //
+    // @example
+    // # Notify a player when they enter the swimming pose.
+    // on player changes pose new:swimming:
+    // - actionbar "<&b>You started swimming!"
+    //
+    // @example
+    // # Notify a player when they transition from sneaking to standing.
+    // on player changes pose old:sneaking new:standing:
+    // - actionbar "You stood back up."
     // -->
 
     public EntityChangesPoseScriptEvent() {

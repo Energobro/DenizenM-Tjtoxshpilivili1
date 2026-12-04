@@ -29,6 +29,10 @@ public class ItemSpawnsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.entity> returns the EntityTag.
     // <context.location> returns the location of the entity to be spawned.
     //
+    // @example
+    // # Prevents bedrock items from spawning as dropped entities.
+    // on bedrock spawns:
+    // - determine cancelled
     // -->
 
     public ItemSpawnsScriptEvent() {

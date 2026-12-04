@@ -88,6 +88,10 @@ public class EntityHealth implements Property {
         // @description
         // Returns a formatted value of the player's current health level.
         // May be 'dying', 'seriously wounded', 'injured', 'scraped', or 'healthy'.
+        //
+        // @example
+        // # Narrates a descriptive health status for the targeted entity.
+        // - narrate "Target condition: <player.target.formatted_health>"
         // -->
         if (attribute.startsWith("formatted_health")) {
             return getHealthFormatted(entity, attribute.hasParam() ? attribute.getDoubleParam() : null);
@@ -100,6 +104,10 @@ public class EntityHealth implements Property {
         // @group attributes
         // @description
         // Returns the maximum health of the entity.
+        //
+        // @example
+        // # Narrate the maximum health of the targeted entity.
+        // - narrate "Max health: <player.target.health_max>"
         // -->
         if (attribute.startsWith("health_max")) {
             return new ElementTag(entity.getLivingEntity().getMaxHealth())
@@ -113,6 +121,10 @@ public class EntityHealth implements Property {
         // @group attributes
         // @description
         // Returns the entity's current health as a percentage.
+        //
+        // @example
+        // # Narrate the targeted entity's current health percentage rounded to a whole number.
+        // - narrate "Target health: <player.target.health_percentage.round>%"
         // -->
         if (attribute.startsWith("health_percentage")) {
             double maxHealth = entity.getLivingEntity().getMaxHealth();
@@ -130,6 +142,10 @@ public class EntityHealth implements Property {
         // @group attributes
         // @description
         // Returns the current health data of the entity, in the format of current/max.
+        //
+        // @example
+        // # Narrate the targeted entity's health in current/max format.
+        // - narrate "Health data: <player.target.health_data>"
         // -->
         if (attribute.startsWith("health_data")) {
             return new ElementTag(getPropertyString())
@@ -143,6 +159,10 @@ public class EntityHealth implements Property {
         // @group attributes
         // @description
         // Returns the current health of the entity.
+        //
+        // @example
+        // # Narrate the current health of the targeted entity.
+        // - narrate "Current health: <player.target.health>"
         // -->
         if (attribute.startsWith("health")) {
             return new ElementTag(entity.getLivingEntity().getHealth())
@@ -167,6 +187,10 @@ public class EntityHealth implements Property {
         // @tags
         // <EntityTag.health>
         // <EntityTag.health_max>
+        //
+        // @example
+        // # Sets an entity's maximum health to 40.
+        // - adjust <player.target> max_health:40
         // -->
         if (mechanism.matches("max_health") && mechanism.requireDouble()) {
             if (entity.isCitizensNPC()) {
@@ -195,6 +219,10 @@ public class EntityHealth implements Property {
         // @tags
         // <EntityTag.health>
         // <EntityTag.health_max>
+        //
+        // @example
+        // # Sets an entity's current health and maximum health to 50.
+        // - adjust <player.target> health_data:50/50
         // -->
         if (mechanism.matches("health_data")) {
             if (entity.isLivingEntity()) {
@@ -217,6 +245,10 @@ public class EntityHealth implements Property {
         // @tags
         // <EntityTag.health>
         // <EntityTag.health_max>
+        //
+        // @example
+        // # Set the targeted entity's current health to 10.
+        // - adjust <player.target> health:10
         // -->
         if (mechanism.matches("health") && mechanism.requireDouble()) {
             if (entity.isLivingEntity()) {

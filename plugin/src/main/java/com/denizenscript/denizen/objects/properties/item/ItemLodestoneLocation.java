@@ -55,6 +55,10 @@ public class ItemLodestoneLocation implements Property {
         // @description
         // Returns the lodestone location this compass is pointing at (if any).
         // See also <@link tag ItemTag.lodestone_tracked>
+        //
+        // @example
+        // # Narrate the lodestone coordinates that the player's held compass points toward.
+        // - narrate "Points to: <player.item_in_hand.lodestone_location.simple.if_null[none]>"
         // -->
         if (attribute.startsWith("lodestone_location")) {
             LocationTag target = getTarget();
@@ -103,6 +107,10 @@ public class ItemLodestoneLocation implements Property {
         // Give no input to unset.
         // @tags
         // <ItemTag.lodestone_location>
+        //
+        // @example
+        // # Gives the player a compass pointing to the world spawn location.
+        // - give <item[compass].with[lodestone_location=<player.world.spawn_location>]>
         // -->
         if (mechanism.matches("lodestone_location")) {
             CompassMeta meta = (CompassMeta) item.getItemMeta();

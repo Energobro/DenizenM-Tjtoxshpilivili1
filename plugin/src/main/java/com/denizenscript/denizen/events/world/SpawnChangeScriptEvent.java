@@ -25,6 +25,10 @@ public class SpawnChangeScriptEvent extends BukkitScriptEvent implements Listene
     // <context.old_location> returns the LocationTag of the old spawn point.
     // <context.new_location> returns the LocationTag of the new spawn point.
     //
+    // @example
+    // # Announces when the main world's spawn point is moved.
+    // on spawn changes world:world:
+    // - announce "Spawn in <context.world.name> moved from <context.old_location.simple> to <context.new_location.simple>."
     // -->
 
     public SpawnChangeScriptEvent() {

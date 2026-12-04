@@ -47,6 +47,10 @@ public class MaterialInstrument implements Property {
         // Returns the name of the instrument played from this note block,
         // see list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
         // For the instrument that a material *would* produce if below a noteblock <@link tag MaterialTag.produced_instrument>.
+        //
+        // @example
+        // # Narrate the instrument of the note block the player is looking at.
+        // - narrate "Note block instrument: <player.cursor_on.material.instrument>"
         // -->
         PropertyParser.registerStaticTag(MaterialInstrument.class, ElementTag.class, "instrument", (attribute, material) -> {
             return new ElementTag(material.getNoteBlock().getInstrument());
@@ -83,6 +87,10 @@ public class MaterialInstrument implements Property {
         // for valid instruments see list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
         // @tags
         // <MaterialTag.instrument>
+        //
+        // @example
+        // # Place a note block configured to play the bell instrument below the player.
+        // - modifyblock <player.location.below> <material[note_block].with[instrument=BELL]>
         // -->
         if (mechanism.matches("instrument") && mechanism.requireEnum(Instrument.class)) {
             setInstrument(mechanism.getValue().asString().toUpperCase());

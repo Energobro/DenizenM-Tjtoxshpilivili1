@@ -60,6 +60,10 @@ public class ChatScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @Player Always.
     //
+    // @example
+    // # Limit chat messages so only players within 50 blocks receive them.
+    // on player chats:
+    // - determine recipients:<player.location.find_players_within[50]>
     // -->
 
     public ChatScriptEvent() {

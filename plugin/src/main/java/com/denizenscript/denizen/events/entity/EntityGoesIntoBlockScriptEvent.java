@@ -24,13 +24,22 @@ public class EntityGoesIntoBlockScriptEvent extends BukkitScriptEvent implements
     // @Cancellable true
     //
     // @Triggers when an entity enters, and is stored in a block (eg a bee enters a bee nest).
-    // Does not fire when a silverfish "enters" a stone block. Prefer <@link event entity changes block> for that.
+    // Does not fire when a silverfish "enters" a stone block. Prefer <@link event entity changes block into block> for that.
     //
     // @Context
     // <context.entity> returns the EntityTag.
     // <context.location> returns the LocationTag of the block entered by the entity.
     // <context.material> returns the MaterialTag of the block entered by the entity.
     //
+    // @example
+    // # Prevent bees from entering bee nests.
+    // on bee goes into bee_nest:
+    // - determine cancelled
+    //
+    // @example
+    // # Play happy particles when a bee enters a beehive.
+    // after bee goes into beehive:
+    // - playeffect effect:happy_villager at:<context.location.center> quantity:5
     // -->
 
     public EntityGoesIntoBlockScriptEvent() {

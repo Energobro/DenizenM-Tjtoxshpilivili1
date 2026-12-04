@@ -54,6 +54,11 @@ public class ItemLodestoneTracked implements Property {
         // @description
         // Returns whether the compass will track a lodestone. If "true", the compass will only work if there's a lodestone at the target location.
         // See also <@link tag ItemTag.lodestone_location>
+        //
+        // @example
+        // # Check whether the player's held compass requires an actual lodestone block at its target.
+        // - if <player.item_in_hand.lodestone_tracked>:
+        //     - narrate "This compass is bound to a real lodestone block."
         // -->
         if (attribute.startsWith("lodestone_tracked")) {
             CompassMeta meta = (CompassMeta) item.getItemMeta();
@@ -86,6 +91,10 @@ public class ItemLodestoneTracked implements Property {
         // See also <@link mechanism ItemTag.lodestone_location>
         // @tags
         // <ItemTag.lodestone_tracked>
+        //
+        // @example
+        // # Sets the compass in the player's hand to not require a lodestone block at its target location.
+        // - inventory adjust slot:hand lodestone_tracked:false
         // -->
         if (mechanism.matches("lodestone_tracked") && mechanism.requireBoolean()) {
             CompassMeta meta = (CompassMeta) item.getItemMeta();

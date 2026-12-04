@@ -126,6 +126,7 @@ public interface AreaContainmentObject extends ObjectTag {
         // @description
         // Returns the area's world.
         // @example
+        // # Narrates the name of the world that the cuboid 'my_cuboid' is in.
         // - narrate "The cuboid, 'my_cuboid', is in world: <cuboid[my_cuboid].world.name>!"
         // -->
         processor.registerTag(WorldTag.class, "world", (attribute, area) -> {
@@ -369,6 +370,10 @@ public interface AreaContainmentObject extends ObjectTag {
         // Returns a list of all noted areas that approximately overlap this area.
         // May be inaccurate for objects with complex shapes.
         // Errs on the side of over-inclusion (ie areas that don't overlap may be in the list, but areas that do overlap will never be excluded).
+        //
+        // @example
+        // # Narrates the number of noted areas that approximately overlap the specified cuboid.
+        // - narrate "Approximately overlapping areas: <cuboid[world,0,64,0,10,74,10].approximate_overlap_areas.size>"
         // -->
         processor.registerTag(ListTag.class, "approximate_overlap_areas", (attribute, area) -> {
             ListTag list = new ListTag();

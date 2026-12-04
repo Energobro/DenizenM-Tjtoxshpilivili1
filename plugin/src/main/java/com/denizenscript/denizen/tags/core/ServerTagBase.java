@@ -117,6 +117,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @plugin Vault
             // @description
             // Returns the amount of money, formatted according to the server's economy.
+            //
+            // @example
+            // # Format a monetary amount according to the server's economy.
+            // - narrate "Price: <server.economy.format[1250.5]>"
             // -->
             if (attribute.startsWith("format", 2) && attribute.hasContext(2)) {
                 attribute.fulfill(1);
@@ -129,6 +133,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @plugin Vault
             // @description
             // Returns the server's economy currency name (automatically singular or plural based on input value).
+            //
+            // @example
+            // # Show the singular or plural currency name based on an amount.
+            // - narrate "You need 5 <server.economy.currency_name[5]>."
             // -->
             if (attribute.startsWith("currency_name", 2) && attribute.hasContext(2)) {
                 attribute.fulfill(1);
@@ -141,6 +149,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @plugin Vault
             // @description
             // Returns the server's economy currency name (in the plural form, like "Dollars").
+            //
+            // @example
+            // # Narrate the plural currency name used by the server's economy.
+            // - narrate "Economy currency (plural): <server.economy.currency_plural>"
             // -->
             if (attribute.startsWith("currency_plural", 2)) {
                 attribute.fulfill(1);
@@ -153,6 +165,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @plugin Vault
             // @description
             // Returns the server's economy currency name (in the singular form, like "Dollar").
+            //
+            // @example
+            // # Narrate the singular currency name used by the server's economy.
+            // - narrate "Economy currency (singular): <server.economy.currency_singular>"
             // -->
             if (attribute.startsWith("currency_singular", 2)) {
                 attribute.fulfill(1);
@@ -167,6 +183,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Number)
         // @description
         // Returns the slot ID number for an input slot (see <@link language Slot Inputs>).
+        //
+        // @example
+        // # Get the numeric inventory slot index for a named slot.
+        // - narrate "Offhand slot ID: <server.slot_id[offhand]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "slot_id", (attribute, object, input) -> {
             int slotId = SlotHelper.nameToIndex(input.asString(), null);
@@ -178,6 +198,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ItemTag
         // @description
         // Returns the ItemTag resultant from parsing Bukkit item serialization data (under subkey "item").
+        //
+        // @example
+        // # Parse a serialized Bukkit ItemStack YAML string into an ItemTag and give it to the player.
+        // - give "<server.parse_bukkit_item[item:<n>  ==: org.bukkit.inventory.ItemStack<n>  type: DIAMOND_SWORD]>"
         // -->
         tagProcessor.registerTag(ItemTag.class, ElementTag.class, "parse_bukkit_item", (attribute, object, input) -> {
             YamlConfiguration config = new YamlConfiguration();
@@ -204,6 +228,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // to limit to just recipes of that type.
         // Brewing recipes are only supported on Paper, and only custom ones are available.
         // Note: this will produce an error if all recipes of any one type have been removed from the server, due to an error in Spigot.
+        //
+        // @example
+        // # List all shaped crafting recipe IDs registered on the server.
+        // - narrate "Shaped recipes: <server.recipe_ids[shaped]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "recipe_ids", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -236,6 +264,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // For furnace-style and stonecutting recipes, this will return a list with only 1 item.
         // For shaped recipes, this will include 'air' for slots that are part of the shape but don't require an item.
         // For smithing recipes, this will return a list with the 'base' item and the 'addition'.
+        //
+        // @example
+        // # Narrate the input items required to craft a stick.
+        // - narrate "Stick recipe inputs: <server.recipe_items[minecraft:stick]>"
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "recipe_items", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
@@ -303,6 +335,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the shape of a shaped recipe, like '2x2' or '3x3'.
+        //
+        // @example
+        // # Check the crafting grid dimensions of a shaped recipe.
+        // - narrate "Crafting table shape: <server.recipe_shape[minecraft:crafting_table]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "recipe_shape", (attribute, object, input) -> {
             if (Bukkit.getRecipe(Utilities.parseNamespacedKey(input.asString())) instanceof ShapedRecipe shapedRecipe) {
@@ -319,6 +355,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns the type of recipe that the given recipe ID is.
         // Will be one of FURNACE, BLASTING, SHAPED, SHAPELESS, SMOKING, CAMPFIRE, STONECUTTING, SMITHING, BREWING.
         // Brewing recipes are only supported on Paper, and only custom ones are available.
+        //
+        // @example
+        // # Check the recipe type for a given recipe ID.
+        // - narrate "Recipe type: <server.recipe_type[minecraft:diamond_sword]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "recipe_type", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
@@ -338,6 +378,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns the item that a recipe will create when crafted.
         // Brewing recipes are only supported on Paper, and only custom ones are available.
+        //
+        // @example
+        // # Give the player the result item of a recipe.
+        // - give <server.recipe_result[minecraft:golden_apple]>
         // -->
         tagProcessor.registerTag(ItemTag.class, ElementTag.class, "recipe_result", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
@@ -359,6 +403,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of scoreboard IDs currently registered on the server.
+        //
+        // @example
+        // # List all scoreboard IDs currently registered on the server.
+        // - narrate "Scoreboards: <server.scoreboards>"
         // -->
         tagProcessor.registerTag(ListTag.class, "scoreboards", (attribute, object) -> {
             ListTag scoreboards = new ListTag(ScoreboardHelper.scoreboardMap.size());
@@ -384,6 +432,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ElementTag(Boolean)
             // @description
             // Returns whether a given scoreboard exists on the server.
+            //
+            // @example
+            // # Check whether a specific custom scoreboard exists on the server.
+            // - if <server.scoreboard[my_board].exists>:
+            //     - narrate "Scoreboard 'my_board' exists."
             // -->
             if (attribute.startsWith("exists", 2)) {
                 attribute.fulfill(1);
@@ -400,6 +453,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @description
             // Returns a list of all objective names in the scoreboard.
             // Optionally, specify which scoreboard to use.
+            //
+            // @example
+            // # List all objective names on the main scoreboard.
+            // - narrate "Objectives: <server.scoreboard.objectives>"
             // -->
             if (attribute.startsWith("objectives", 2)) {
                 attribute.fulfill(1);
@@ -424,6 +481,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // @description
                 // Returns the criteria specified for the given objective.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Check the tracking criteria of a scoreboard objective.
+                // - narrate "Criteria: <server.scoreboard.objective[kills].criteria>"
                 // -->
                 if (attribute.startsWith("criteria", 2)) {
                     attribute.fulfill(1);
@@ -436,6 +497,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // @description
                 // Returns the display name specified for the given objective.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Check the display name of a scoreboard objective.
+                // - narrate "Display name: <server.scoreboard.objective[kills].display_name>"
                 // -->
                 if (attribute.startsWith("display_name", 2)) {
                     attribute.fulfill(1);
@@ -449,6 +514,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // Returns the display slot specified for the given objective. Can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/scoreboard/DisplaySlot.html>.
                 // Note that not all objectives have a display slot.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Check the display slot assigned to a scoreboard objective.
+                // - narrate "Display slot: <server.scoreboard.objective[kills].display_slot.if_null[none]>"
                 // -->
                 if (attribute.startsWith("display_slot", 2)) {
                     attribute.fulfill(1);
@@ -463,6 +532,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // Returns the current score in the objective for the given input.
                 // Input can be a PlayerTag (translates to name internally), EntityTag (translates to UUID internally) or any plaintext score holder label.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Get the linked player's current score in a scoreboard objective.
+                // - narrate "Your kills: <server.scoreboard.objective[kills].score[<player>].if_null[0]>"
                 // -->
                 if (attribute.startsWith("score", 2) && attribute.hasContext(2)) {
                     attribute.fulfill(1);
@@ -488,6 +561,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @description
             // Returns a list of the names of all teams within the scoreboard.
             // Optionally, specify which scoreboard to use.
+            //
+            // @example
+            // # List all team names on the main scoreboard.
+            // - narrate "Teams: <server.scoreboard.team_names>"
             // -->
             if (attribute.startsWith("team_names", 2)) {
                 attribute.fulfill(1);
@@ -513,6 +590,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // Returns a list of all members of a scoreboard team. Generally returns as a list of names or text entries.
                 // Members are not necessarily written in any given format and are not guaranteed to validly fit any requirements.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Narrate all members belonging to a scoreboard team.
+                // - narrate "Red team members: <server.scoreboard.team[red].members>"
                 // -->
                 if (attribute.startsWith("members", 2)) {
                     attribute.fulfill(1);
@@ -525,6 +606,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // @description
                 // Returns the team's prefix.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Get the prefix configured for a scoreboard team.
+                // - narrate "Red team prefix: <server.scoreboard.team[red].prefix>"
                 // -->
                 if (attribute.startsWith("prefix", 2)) {
                     attribute.fulfill(1);
@@ -537,6 +622,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // @description
                 // Returns the team's suffix.
                 // Optionally, specify which scoreboard to use.
+                //
+                // @example
+                // # Get the suffix configured for a scoreboard team.
+                // - narrate "Red team suffix: <server.scoreboard.team[red].suffix>"
                 // -->
                 if (attribute.startsWith("suffix", 2)) {
                     attribute.fulfill(1);
@@ -565,6 +654,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @mechanism server.has_whitelist
         // @description
         // Returns whether the server's whitelist is active.
+        //
+        // @example
+        // # Check whether the server's whitelist is currently enabled.
+        // - if <server.has_whitelist>:
+        //     - narrate "The whitelist is active."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_whitelist", (attribute, object) -> {
             return new ElementTag(Bukkit.hasWhitelist());
@@ -575,6 +669,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all players whitelisted on this server.
+        //
+        // @example
+        // # Narrate the names of all whitelisted players on the server.
+        // - narrate "Whitelisted players: <server.whitelisted_players.parse[name]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "whitelisted_players", (attribute, object) -> {
             ListTag whitelisted = new ListTag();
@@ -589,6 +687,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Boolean)
         // @description
         // See <@link tag FlaggableObject.has_flag>
+        //
+        // @example
+        // # Check whether the server currently has a specific flag set.
+        // - if <server.has_flag[maintenance_mode]>:
+        //     - narrate "Server is in maintenance mode."
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "has_flag", (attribute, object, input) -> {
             return DenizenCore.serverFlagMap.doHasFlagTag(attribute);
@@ -599,6 +702,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns TimeTag
         // @description
         // See <@link tag FlaggableObject.flag_expiration>
+        //
+        // @example
+        // # Narrate when a temporary server flag expires.
+        // - narrate "Event ends at: <server.flag_expiration[event_active].if_null[never]>"
         // -->
         tagProcessor.registerTag(TimeTag.class, ElementTag.class, "flag_expiration", (attribute, object, input) -> {
             return DenizenCore.serverFlagMap.doFlagExpirationTag(attribute);
@@ -608,6 +715,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ObjectTag
         // @description
         // See <@link tag FlaggableObject.flag>
+        //
+        // @example
+        // # Narrate the value of a server flag.
+        // - narrate "Total logins: <server.flag[login_count].if_null[0]>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, ElementTag.class, "flag", (attribute, object, input) -> {
             return DenizenCore.serverFlagMap.doFlagTag(attribute);
@@ -618,6 +729,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // See <@link tag FlaggableObject.list_flags>
+        //
+        // @example
+        // # Narrate all flag names currently stored on the server.
+        // - narrate "Server flags: <server.list_flags>"
         // -->
         tagProcessor.registerTag(ListTag.class, "list_flags", (attribute, object) -> {
             return DenizenCore.serverFlagMap.doListFlagsTag(attribute);
@@ -628,6 +743,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns MapTag
         // @description
         // See <@link tag FlaggableObject.flag_map>
+        //
+        // @example
+        // # Narrate a map of specific server flags.
+        // - narrate "Event flag data: <server.flag_map[event_name|event_host]>"
         // -->
         tagProcessor.registerTag(MapTag.class, "flag_map", (attribute, object) -> {
             return DenizenCore.serverFlagMap.doFlagMapTag(attribute);
@@ -638,6 +757,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all available gamerules on the server.
+        //
+        // @example
+        // # Narrate all available gamerule names on the server.
+        // - narrate "Gamerules: <server.gamerules>"
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "gamerules", (attribute, object) -> {
             return new ListTag(Arrays.asList(GameRuleReflect.values()), gameRule -> new ElementTag(GameRuleReflect.getName(gameRule), true));
@@ -648,6 +771,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all registered command names in Bukkit.
+        //
+        // @example
+        // # Narrate how many Bukkit commands are registered on the server.
+        // - narrate "Registered commands: <server.commands.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "commands", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -676,6 +803,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all known art types.
         // Generally used with <@link tag EntityTag.painting> and <@link mechanism EntityTag.painting>.
         // For the default ("vanilla") art types, see the "Resource location" column in <@link url https://minecraft.wiki/w/Painting#Canvases>.
+        //
+        // @example
+        // # Narrate all known painting art types on the server.
+        // - narrate "Art types: <server.art_types>"
         // -->
         registerEnumListTag("art_types", Art.class);
 
@@ -686,6 +817,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all registered advancement names.
         // Generally used with <@link tag PlayerTag.has_advancement>.
         // See also <@link url https://minecraft.wiki/w/Advancement>.
+        //
+        // @example
+        // # Narrate the total number of registered advancements on the server.
+        // - narrate "Total advancements: <server.advancement_types.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "advancement_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -701,6 +836,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all registered attribute names.
         // Generally used with <@link tag EntityTag.has_attribute>.
         // For the default ("vanilla") attribute types, see <@link url https://minecraft.wiki/w/Attribute#Attributes>.
+        //
+        // @example
+        // # Narrate all registered entity attribute types.
+        // - narrate "Attributes: <server.nbt_attribute_types>"
         // -->
         registerEnumListTag("nbt_attribute_types", org.bukkit.attribute.Attribute.class, "list_nbt_attribute_types");
 
@@ -709,8 +848,12 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all registered damage causes.
-        // Generally used with <@link event entity damaged>.
+        // Generally used with <@link event entity damaged by entity>.
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>.
+        //
+        // @example
+        // # Narrate all registered damage causes.
+        // - narrate "Damage causes: <server.damage_causes>"
         // -->
         registerEnumListTag("damage_causes", EntityDamageEvent.DamageCause.class, "list_damage_causes");
 
@@ -721,6 +864,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all registered player teleport causes.
         // Generally used with <@link event entity teleports>.
         // See <@link language teleport cause> for the current list of causes.
+        //
+        // @example
+        // # Narrate all registered player teleport causes.
+        // - narrate "Teleport causes: <server.teleport_causes>"
         // -->
         registerEnumListTag("teleport_causes", PlayerTeleportEvent.TeleportCause.class);
 
@@ -731,6 +878,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all biomes known to the server, including custom added ones.
         // Generally used with <@link objecttype BiomeTag>.
         // See <@link url https://minecraft.wiki/w/Biome#List_of_biomes> for a list of all default (vanilla) biomes.
+        //
+        // @example
+        // # Narrate the names of all biomes known to the server.
+        // - narrate "Biomes: <server.biome_types.parse[name]>"
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "biome_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -749,6 +900,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(EnchantmentTag)
         // @description
         // Returns a list of all enchantments known to the server.
+        //
+        // @example
+        // # Narrate the names of all enchantments known to the server.
+        // - narrate "Enchantments: <server.enchantments.parse[name]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "enchantments", (attribute, object) -> {
             ListTag enchantments = new ListTag();
@@ -785,6 +940,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all entity types known to the server.
         // Generally used with <@link objecttype EntityTag>.
         // For the default ("vanilla") entity types, see <@link url https://minecraft.wiki/w/Java_Edition_data_values#Entities>.
+        //
+        // @example
+        // # Narrate the count of all entity types known to the server.
+        // - narrate "Entity types: <server.entity_types.size>"
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "entity_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -808,6 +967,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Generally used with <@link objecttype MaterialTag>.
         // This is only types listed in the Bukkit Material enum, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html>.
         // Note: Some materials might be disabled in specific worlds, check using <@link tag MaterialTag.is_enabled>.
+        //
+        // @example
+        // # Narrate the count of all material types known to the server.
+        // - narrate "Material types: <server.material_types.size>"
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "material_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -840,6 +1003,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ListTag
             // @description
             // Returns a list of the keys/names of all sounds known to the server.
+            //
+            // @example
+            // # Narrate the count of all sound keys known to the server.
+            // - narrate "Sound keys: <server.sound_keys.size>"
             // -->
             tagProcessor.registerStaticTag(ListTag.class, "sound_keys", (attribute, object) -> {
                 return Utilities.registryKeys(Registry.SOUNDS);
@@ -854,6 +1021,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Generally used with <@link command playeffect>.
         // For the default ("vanilla") particle types, see <@link url https://minecraft.wiki/w/Particles_(Java_Edition)#Types_of_particles>.
         // Refer also to <@link tag server.effect_types>.
+        //
+        // @example
+        // # Narrate all particle effect types known to the server.
+        // - narrate "Particle types: <server.particle_types>"
         // -->
         registerEnumListTag("particle_types", Particle.class, "list_particles");
 
@@ -865,6 +1036,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Generally used with <@link command playeffect>.
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Effect.html>.
         // Refer also to <@link tag server.particle_types>.
+        //
+        // @example
+        // # Narrate all effect types known to the server.
+        // - narrate "Effect types: <server.effect_types>"
         // -->
         registerEnumListTag("effect_types", Effect.class, "list_effects");
 
@@ -875,6 +1050,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all banner patterns known to the server.
         // Generally used with <@link tag ItemTag.patterns>.
         // For the default ("vanilla") pattern types, see the "Resource name" column in <@link url https://minecraft.wiki/w/Banner/Patterns>.
+        //
+        // @example
+        // # Narrate all banner pattern types known to the server.
+        // - narrate "Banner patterns: <server.pattern_types>"
         // -->
         registerEnumListTag("pattern_types", PatternType.class, "list_patterns");
 
@@ -886,6 +1065,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Can be used with <@link command cast>.
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html>.
         // Refer also to <@link tag server.potion_types>.
+        //
+        // @example
+        // # Narrate all potion effect types known to the server.
+        // - narrate "Potion effects: <server.potion_effect_types>"
         // -->
         tagProcessor.registerTag(ListTag.class, "potion_effect_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -909,6 +1092,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all potion types known to the server, including their "strong" and extended variants.
         // For the default ("vanilla") potion types, see the table in <@link url https://minecraft.wiki/w/Potion#Item_data>.
         // Refer also to <@link tag server.potion_effect_types>.
+        //
+        // @example
+        // # Narrate all potion types known to the server.
+        // - narrate "Potion types: <server.potion_types>"
         // -->
         registerEnumListTag("potion_types", PotionType.class, "list_potion_types");
 
@@ -919,6 +1106,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all tree types known to the server.
         // Generally used with <@link mechanism LocationTag.generate_tree>.
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeType.html>.
+        //
+        // @example
+        // # Narrate all tree types known to the server.
+        // - narrate "Tree types: <server.tree_types>"
         // -->
         registerEnumListTag("tree_types", TreeType.class, "list_tree_types");
 
@@ -929,6 +1120,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all map cursor types known to the server.
         // Generally used with <@link command map> and <@link language Map Script Containers>.
         // For the default ("vanilla") map cursor types, see the "Text ID" column in <@link url https://minecraft.wiki/w/Map#Map_icons>.
+        //
+        // @example
+        // # Narrate all map cursor types known to the server.
+        // - narrate "Map cursor types: <server.map_cursor_types>"
         // -->
         // TODO once 1.20 is the minimum supported version, replace with direct registry-based handling
         if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
@@ -948,6 +1143,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all world types known to the server.
         // Generally used with <@link command createworld>.
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/WorldType.html>.
+        //
+        // @example
+        // # Narrate all world types known to the server.
+        // - narrate <server.world_types>
         // -->
         registerEnumListTag("world_types", WorldType.class, "list_world_types");
 
@@ -960,6 +1159,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>.
         // Optionally, specify a type to limit to statistics of a given type. Can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.Type.html>.
         // Refer also to <@link tag server.statistic_type>.
+        //
+        // @example
+        // # Narrate all entity-based statistic types.
+        // - narrate <server.statistic_types[entity]>
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "statistic_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -997,6 +1200,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // Returns a list of all structures known to the server, including custom ones added by datapacks.
             // For more information and a list of default structures, see <@link url https://minecraft.wiki/w/Structure>.
             // For locating specific structures, see <@link language Structure lookups>.
+            //
+            // @example
+            // # Narrate all structure keys registered on the server.
+            // - narrate <server.structures>
             // -->
             tagProcessor.registerTag(ListTag.class, "structures", (attribute, object) -> {
                 return Utilities.registryKeys(Registry.STRUCTURE);
@@ -1010,6 +1217,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns the qualifier type of the given statistic, will be one of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.Type.html>.
         // Generally relevant to usage with <@link tag PlayerTag.statistic.qualifier>.
         // Refer also to <@link tag server.statistic_types>.
+        //
+        // @example
+        // # Narrates the qualifier type required for the mine_block statistic.
+        // - narrate <server.statistic_type[mine_block]>
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "statistic_type", (attribute, object, input) -> {
             Statistic statistic = input.asEnum(Statistic.class);
@@ -1094,6 +1305,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns whether the server has a known permission plugin loaded.
         // Note: should not be considered incredibly reliable.
+        //
+        // @example
+        // # Checks whether a permission plugin is loaded on the server.
+        // - if <server.has_permissions>:
+        //     - narrate "A permission plugin is active."
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, "has_permissions", (attribute, object) -> {
             return new ElementTag(Depends.permissions != null && Depends.permissions.isEnabled());
@@ -1105,6 +1321,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @plugin Vault
         // @description
         // Returns whether the server has a known economy plugin loaded.
+        //
+        // @example
+        // # Checks whether a Vault-compatible economy plugin is loaded.
+        // - if <server.has_economy>:
+        //     - narrate "An economy plugin is enabled."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_economy", (attribute, object) -> {
             return new ElementTag(Depends.economy != null && Depends.economy.isEnabled());
@@ -1115,6 +1336,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the version of Denizen currently being used.
+        //
+        // @example
+        // # Narrates the current Denizen plugin version.
+        // - narrate "Running Denizen <server.denizen_version>"
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, "denizen_version", (attribute, object) -> {
             return new ElementTag(Denizen.versionTag);
@@ -1125,6 +1350,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the version of Bukkit currently being used.
+        //
+        // @example
+        // # Narrates the Bukkit API version currently running.
+        // - narrate "Bukkit version: <server.bukkit_version>"
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, "bukkit_version", (attribute, object) -> {
             return new ElementTag(Bukkit.getBukkitVersion());
@@ -1135,6 +1364,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the version of the server.
+        //
+        // @example
+        // # Narrates the full server version string.
+        // - narrate "Server version: <server.version>"
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, "version", (attribute, object) -> {
             return new ElementTag(Bukkit.getVersion());
@@ -1145,6 +1378,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Number)
         // @description
         // Returns the maximum number of players allowed on the server.
+        //
+        // @example
+        // # Narrates the current online player count out of the server maximum.
+        // - narrate "Players online: <server.online_players.size>/<server.max_players>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "max_players", (attribute, object) -> {
             return new ElementTag(Bukkit.getMaxPlayers());
@@ -1155,6 +1392,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns an ElementTag of a group's chat prefix.
+        //
+        // @example
+        // # Narrates the chat prefix for the admin permission group in the default world.
+        // - narrate "Admin prefix: <server.group_prefix[admin]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "group_prefix", (attribute, object, input) -> {
             if (Depends.permissions == null) {
@@ -1173,6 +1414,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ElementTag
             // @description
             // Returns an ElementTag of a group's chat prefix for the specified WorldTag.
+            //
+            // @example
+            // # Narrates the chat prefix for the admin permission group in the specified world.
+            // - narrate "Admin prefix: <server.group_prefix[admin].world[<world[world]>]>"
             // -->
             if (attribute.startsWith("world", 2)) {
                 attribute.fulfill(1);
@@ -1189,6 +1434,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns an ElementTag of a group's chat suffix.
+        //
+        // @example
+        // # Narrates the chat suffix for the admin permission group in the default world.
+        // - narrate "Admin suffix: <server.group_suffix[admin]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "group_suffix", (attribute, object, input) -> {
             if (Depends.permissions == null) {
@@ -1207,6 +1456,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ElementTag
             // @description
             // Returns an ElementTag of a group's chat suffix for the specified WorldTag.
+            //
+            // @example
+            // # Narrates the chat suffix for the admin permission group in the specified world.
+            // - narrate "Admin suffix: <server.group_suffix[admin].world[<world[world]>]>"
             // -->
             if (attribute.startsWith("world", 2)) {
                 attribute.fulfill(1);
@@ -1223,6 +1476,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all permission groups on the server.
+        //
+        // @example
+        // # Narrate all configured permission groups on the server.
+        // - narrate "Groups: <server.permission_groups>"
         // -->
         tagProcessor.registerTag(ListTag.class, "permission_groups", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1240,6 +1497,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns the online player that best matches the input name.
         // EG, in a group of 'bo', 'bob', and 'bobby'... input 'bob' returns player object for 'bob',
         // input 'bobb' returns player object for 'bobby', and input 'b' returns player object for 'bo'.
+        //
+        // @example
+        // # Matches an online player by partial name and narrates their full name.
+        // - narrate <server.match_player[Notch].name.if_null[No matching online player]>
         // -->
         tagProcessor.registerTag(PlayerTag.class, ElementTag.class, "match_player", (attribute, object, input) -> {
             Player matchPlayer = null;
@@ -1270,6 +1531,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // EG, in a group of 'bo', 'bob', and 'bobby'... input 'bob' returns player object for 'bob',
         // input 'bobb' returns player object for 'bobby', and input 'b' returns player object for 'bo'.
         // When both an online player and an offline player match the name search, the online player will be returned.
+        //
+        // @example
+        // # Matches any online or offline player by partial name and narrates their full name.
+        // - narrate <server.match_offline_player[Notch].name.if_null[No matching player found]>
         // -->
         tagProcessor.registerTag(PlayerTag.class, ElementTag.class, "match_offline_player", (attribute, object, input) -> {
             PlayerTag matchPlayer = null;
@@ -1304,6 +1569,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all online players with a specified flag set.
         // Can use "!<flag_name>" style to only return players *without* the flag.
+        //
+        // @example
+        // # Narrate the names of all online players who have the vip flag.
+        // - narrate <server.online_players_flagged[vip].parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "online_players_flagged", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -1330,6 +1599,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all players (online or offline) with a specified flag set.
         // Warning: this will cause the player flag cache to temporarily fill with ALL historical playerdata.
         // Can use "!<flag_name>" style to only return players *without* the flag.
+        //
+        // @example
+        // # Narrate the names of all online or offline players who have the quest_completed flag.
+        // - narrate <server.players_flagged[quest_completed].parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "players_flagged", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -1354,6 +1627,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(WorldTag)
         // @description
         // Returns a list of all worlds.
+        //
+        // @example
+        // # Narrate the names of all loaded worlds on the server.
+        // - narrate <server.worlds.parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, "worlds", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1369,6 +1646,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PluginTag)
         // @description
         // Gets a list of currently enabled PluginTags from the server.
+        //
+        // @example
+        // # Narrate the names of all plugins on the server.
+        // - narrate <server.plugins.parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, "plugins", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1384,6 +1665,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all players that have ever played on the server, online or not.
+        //
+        // @example
+        // # Narrates how many unique players have ever joined the server.
+        // - narrate "Total known players: <server.players.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "players", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1400,6 +1685,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all online players.
+        //
+        // @example
+        // # Sends an announcement to every currently online player.
+        // - narrate "Server restart in 5 minutes!" targets:<server.online_players>
         // -->
         tagProcessor.registerTag(ListTag.class, "online_players", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1416,6 +1705,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all offline players.
         // This specifically excludes currently online players.
+        //
+        // @example
+        // # Narrates the number of known players who are currently offline.
+        // - narrate "Offline players: <server.offline_players.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "offline_players", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1434,6 +1727,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all banned players.
+        //
+        // @example
+        // # Narrate the names of all currently banned players.
+        // - narrate "Banned players: <server.banned_players.parse[name]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "banned_players", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1449,6 +1746,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all banned ip addresses.
+        //
+        // @example
+        // # Narrate all currently banned IP addresses.
+        // - narrate "Banned IPs: <server.banned_addresses>"
         // -->
         tagProcessor.registerTag(ListTag.class, "banned_addresses", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1462,6 +1763,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the given ip address is banned.
+        //
+        // @example
+        // # Checks whether an IP address is currently banned.
+        // - if <server.is_banned[192.0.2.1]>:
+        //     - narrate "That IP address is currently banned."
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "is_banned", (attribute, object, input) -> {
             // BanList contains an isBanned method that doesn't check expiration time
@@ -1485,6 +1791,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @description
             // Returns the expiration of the ip address's ban, if it is banned.
             // Potentially can be null.
+            //
+            // @example
+            // # Narrates when an IP address ban expires, if it has an expiration time.
+            // - narrate <server.ban_info[192.0.2.1].expiration_time.format.if_null[Permanent or not banned]>
             // -->
             if (attribute.startsWith("expiration_time", 2)) {
                 attribute.fulfill(1);
@@ -1501,6 +1811,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ElementTag
             // @description
             // Returns the reason for the ip address's ban, if it is banned.
+            //
+            // @example
+            // # Narrates the ban reason for a specific IP address.
+            // - narrate <server.ban_info[192.0.2.1].reason.if_null[Not banned]>
             // -->
             if (attribute.startsWith("reason", 2)) {
                 attribute.fulfill(1);
@@ -1512,6 +1826,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns TimeTag
             // @description
             // Returns when the ip address's ban was created, if it is banned.
+            //
+            // @example
+            // # Narrates when the ban on a specific IP address was created.
+            // - narrate <server.ban_info[192.0.2.1].created_time.format.if_null[Not banned]>
             // -->
             if (attribute.startsWith("created_time", 2)) {
                 attribute.fulfill(1);
@@ -1528,6 +1846,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @returns ElementTag
             // @description
             // Returns the source of the ip address's ban, if it is banned.
+            //
+            // @example
+            // # Narrates who issued the ban on a specific IP address.
+            // - narrate <server.ban_info[192.0.2.1].source.if_null[Not banned]>
             // -->
             if (attribute.startsWith("source", 2)) {
                 attribute.fulfill(1);
@@ -1542,6 +1864,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all ops, online or not.
+        //
+        // @example
+        // # Narrate the names of all server operators, online or offline.
+        // - narrate "All ops: <server.ops.parse[name]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "ops", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1557,6 +1883,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all online ops.
+        //
+        // @example
+        // # Sends a notification message to all currently online server operators.
+        // - narrate "Staff notice: check complete." targets:<server.online_ops>
         // -->
         tagProcessor.registerTag(ListTag.class, "online_ops", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1575,6 +1905,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of all offline ops.
+        //
+        // @example
+        // # Narrate the names of all currently offline server operators.
+        // - narrate "Offline ops: <server.offline_ops.parse[name]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "offline_ops", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1593,6 +1927,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the server's current MOTD.
+        //
+        // @example
+        // # Narrates the server's current message of the day.
+        // - narrate "Server MOTD: <server.motd>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "motd", (attribute, object) -> {
             return new ElementTag(Bukkit.getMotd());
@@ -1603,6 +1941,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Number)
         // @description
         // Returns the server's current view distance.
+        //
+        // @example
+        // # Narrates the server's configured view distance in chunks.
+        // - narrate "View distance: <server.view_distance> chunks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "view_distance", (attribute, object) -> {
             return new ElementTag(Bukkit.getViewDistance());
@@ -1613,6 +1955,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all currently active boss bar IDs from <@link command bossbar>.
+        //
+        // @example
+        // # Narrate all active boss bar IDs created with the bossbar command.
+        // - narrate "Active bossbars: <server.current_bossbars>"
         // -->
         tagProcessor.registerTag(ListTag.class, "current_bossbars", (attribute, context) -> {
             return new ListTag(BossBarCommand.bossBarMap.keySet());
@@ -1623,6 +1969,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of players that should be able to see the given bossbar ID from <@link command bossbar>.
+        //
+        // @example
+        // # Narrate the names of players viewing the specified bossbar ID.
+        // - narrate <server.bossbar_viewers[event_bar].parse[name].if_null[Bossbar not active]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "bossbar_viewers", (attribute, object, input) -> {
             BossBar bar = BossBarCommand.bossBarMap.get(input.asLowerString());
@@ -1641,6 +1991,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns the 3 most recent ticks per second measurements.
+        //
+        // @example
+        // # Narrate the server's 1m, 5m, and 15m recent TPS measurements.
+        // - narrate "Recent TPS: <server.recent_tps>"
         // -->
         tagProcessor.registerTag(ListTag.class, "recent_tps", (attribute, object) -> {
             ListTag recentTPS = new ListTag(3);
@@ -1655,6 +2009,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag
         // @description
         // Returns the name of the Bukkit platform, such as "Paper".
+        //
+        // @example
+        // # Narrates the name of the Bukkit server software platform.
+        // - narrate "Platform: <server.bukkit_name>"
         // -->
         tagProcessor.registerStaticTag(ElementTag.class, "bukkit_name", (attribute, object) -> {
             return new ElementTag(Bukkit.getName());
@@ -1665,6 +2023,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ElementTag(Number)
         // @description
         // Returns the port that the server is running on.
+        //
+        // @example
+        // # Narrates the port number the server is running on.
+        // - narrate "Server port: <server.port>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "port", (attribute, object) -> {
             return new ElementTag(Bukkit.getPort());
@@ -1677,6 +2039,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns the server's current idle timeout limit (how long a player can sit still before getting kicked).
         // Internally used with <@link tag PlayerTag.last_action_time>.
+        //
+        // @example
+        // # Narrate how long a player can stay idle before being kicked.
+        // - narrate "Idle timeout: <server.idle_timeout>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "idle_timeout", (attribute, object) -> {
             return new DurationTag(Bukkit.getIdleTimeout() * 60);
@@ -1687,6 +2053,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of vanilla tags applicable to entity types. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrate all vanilla entity type tags known to the server.
+        // - narrate <server.vanilla_entity_tags>
         // -->
         tagProcessor.registerTag(ListTag.class, "vanilla_entity_tags", (attribute, object) -> {
             return new ListTag(VanillaTagHelper.entityTagsByKey.keySet());
@@ -1697,6 +2067,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(EntityTag)
         // @description
         // Returns a list of entity types referred to by the specified vanilla tag. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrate all entity types included in the vanilla skeletons tag.
+        // - narrate <server.vanilla_tagged_entities[skeletons].parse[type]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "vanilla_tagged_entities", (attribute, object, tag) -> {
             Set<EntityType> entityTypes = VanillaTagHelper.entityTagsByKey.get(tag.asLowerString());
@@ -1715,6 +2089,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of vanilla tags applicable to blocks, fluids, or items. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrate all vanilla block, fluid, and item tags known to the server.
+        // - narrate <server.vanilla_material_tags>
         // -->
         tagProcessor.registerTag(ListTag.class, "vanilla_material_tags", (attribute, object) -> {
             return new ListTag(VanillaTagHelper.materialTagsByKey.keySet());
@@ -1725,6 +2103,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(MaterialTag)
         // @description
         // Returns a list of materials referred to by the specified vanilla tag. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrate all materials included in the vanilla logs tag.
+        // - narrate <server.vanilla_tagged_materials[logs].parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "vanilla_tagged_materials", (attribute, object, tag) -> {
             Set<Material> materials = VanillaTagHelper.materialTagsByKey.get(tag.asLowerString());
@@ -1745,6 +2127,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of all plugins that handle a given Bukkit event.
         // Can specify by ScriptEvent name ("PlayerBreaksBlock"), or by full Bukkit class name ("org.bukkit.event.block.BlockBreakEvent").
         // This is a primarily a dev tool and is not necessarily useful to most players or scripts.
+        //
+        // @example
+        // # Narrate the plugins that have registered listeners for the PlayerBreaksBlock event.
+        // - narrate <server.plugins_handling_event[PlayerBreaksBlock].parse[name]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "plugins_handling_event", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -1796,6 +2182,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // CAUTION: Invalid loot table IDs will generate an empty list rather than an error.
         //
         // @example
+        // # Gives the player items generated from the spawn bonus chest loot table.
         // - give <server.generate_loot_table[id=chests/spawn_bonus_chest;killer=<player>;location=<player.location>]>
         // -->
         tagProcessor.registerTag(ListTag.class, MapTag.class, "generate_loot_table", (attribute, object, map) -> {
@@ -1855,6 +2242,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Generates a report about noted area tracking.
         // This tag is strictly for internal debugging reasons.
+        //
+        // @example
+        // # Narrates the internal noted area tracking debug map.
+        // - narrate <server.area_notes_debug>
         // -->
         tagProcessor.registerTag(MapTag.class, "area_notes_debug", (attribute, object) -> {
             MapTag worlds = new MapTag();
@@ -1879,6 +2270,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Generally doesn't need to be called, using the 'skip flag cleanings' setting was enabled.
         // This is an internal/special case mechanism, and should be avoided where possible.
         // Does not function on all flaggable objects, particularly those that just store their flags into other objects.
+        //
+        // @example
+        // # Manually cleans expired flags from the server flag map.
+        // - adjust server clean_flags
         // -->
         tagProcessor.registerMechanism("clean_flags", false, (object, mechanism) -> {
             DenizenCore.serverFlagMap.doTotalClean();
@@ -1892,6 +2287,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Resets the server's recipe list to the default vanilla recipe list + item script recipes.
         // @tags
         // <server.recipe_ids[(<type>)]>
+        //
+        // @example
+        // # Resets the server's crafting recipes to the vanilla defaults plus item script recipes.
+        // - adjust server reset_recipes
         // -->
         tagProcessor.registerMechanism("reset_recipes", false, (object, mechanism) -> {
             Bukkit.resetRecipes();
@@ -1905,6 +2304,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Removes a recipe or list of recipes from the server, in Namespace:Key format.
         // @example
+        // # Removes all crafting recipes associated with torches from the server.
         // - adjust server remove_recipes:<item[torch].recipe_ids>
         // @tags
         // <server.recipe_ids[(<type>)]>
@@ -1925,6 +2325,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Set to 0 to disable automatic timeout kick.
         // @tags
         // <server.idle_timeout>
+        //
+        // @example
+        // # Sets the server idle kick timeout to 15 minutes.
+        // - adjust server idle_timeout:15m
         // -->
         tagProcessor.registerMechanism("idle_timeout", false, DurationTag.class, (object, mechanism, timeout) -> {
             Bukkit.setIdleTimeout((int) Math.round(timeout.getSeconds() / 60));
@@ -1938,6 +2342,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Immediately stops the server entirely (Plugins will still finalize, and the shutdown event will fire), then starts it again.
         // Requires config file setting "Commands.Restart.Allow server restart"!
         // Note that if your server is not configured to restart, this mechanism will simply stop the server without starting it again!
+        //
+        // @example
+        // # Immediately restarts the server when allowed in the Denizen config.
+        // - adjust server restart
         // -->
         tagProcessor.registerMechanism("restart", false, (object, mechanism) -> {
             if (!Settings.allowServerRestart()) {
@@ -1954,6 +2362,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @input None
         // @description
         // Immediately saves the Denizen saves files.
+        //
+        // @example
+        // # Immediately saves all Denizen save data files to disk.
+        // - adjust server save
         // -->
         tagProcessor.registerMechanism("save", false, (object, mechanism) -> {
             DenizenCore.saveAll(false);
@@ -1968,6 +2380,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Immediately stops the server entirely (Plugins will still finalize, and the shutdown event will fire).
         // The server will remain shutdown until externally started again.
         // Requires config file setting "Commands.Restart.Allow server stop"!
+        //
+        // @example
+        // # Immediately shuts down the server when allowed in the Denizen config.
+        // - adjust server shutdown
         // -->
         tagProcessor.registerMechanism("shutdown", false, (object, mechanism) -> {
             if (!Settings.allowServerStop()) {
@@ -1986,6 +2402,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Toggles whether the server's whitelist is enabled.
         // @tags
         // <server.has_whitelist>
+        //
+        // @example
+        // # Enables the server whitelist.
+        // - adjust server has_whitelist:true
         // -->
         tagProcessor.registerMechanism("has_whitelist", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -2005,6 +2425,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // This mechanism should probably be executed during <@link event server prestart>.
         // @tags
         // <server.has_whitelist>
+        //
+        // @example
+        // # Register a custom permission node with a description and OP default.
+        // - adjust server "register_permission:<map[name=myplugin.admin;description=Grants admin access;default=OP]>"
         // -->
         tagProcessor.registerMechanism("register_permission", false, MapTag.class, (object, mechanism, input) -> {
             ElementTag name = input.getElement("name"), parentInput = input.getElement("parent"),
@@ -2028,6 +2452,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @description
             // Sets the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
             // Generally prefer <@link mechanism server.add_links>.
+            //
+            // @example
+            // # Replace the default server links shown in the pause menu.
+            // - adjust server links:<list[<map[type=WEBSITE;link=https://example.com]>]>
             // -->
             tagProcessor.registerMechanism("links", false, ListTag.class, (object, mechanism, input) -> {
                 Utilities.replaceServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
@@ -2039,6 +2467,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             // @input ListTag(MapTag)
             // @description
             // Adds links to the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
+            //
+            // @example
+            // # Add a custom link to the default server pause menu links.
+            // - adjust server add_links:<list[<map[display=Support;link=https://example.com/support]>]>
             // -->
             tagProcessor.registerMechanism("add_links", false, ListTag.class, (object, mechanism, input) -> {
                 Utilities.fillServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
@@ -2310,6 +2742,11 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns NPCTag
         // @description
         // Returns the server's currently selected NPC.
+        //
+        // @example
+        // # Checks if the console currently has a selected NPC and logs its name.
+        // - if <server.selected_npc.exists>:
+        //     - debug log <server.selected_npc.name>
         // -->
         tagProcessor.registerTag(NPCTag.class, "selected_npc", (attribute, object) -> {
             NPC npc = Depends.citizens.getNPCSelector().getSelected(Bukkit.getConsoleSender());
@@ -2321,6 +2758,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(NPCTag)
         // @description
         // Returns a list of NPCs with a certain name.
+        //
+        // @example
+        // # Logs all NPCs named Bob on the server.
+        // - debug log <server.npcs_named[Bob]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "npcs_named", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -2339,6 +2780,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(NPCTag)
         // @description
         // Returns a list of all NPCs assigned to a specified script.
+        //
+        // @example
+        // # Logs all NPCs assigned to the my_assignment script.
+        // - debug log <server.npcs_assigned[my_assignment]>
         // -->
         tagProcessor.registerTag(ListTag.class, ScriptTag.class, "npcs_assigned", (attribute, object, script) -> {
             listDeprecateWarn(attribute);
@@ -2361,6 +2806,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all spawned NPCs with a specified flag set.
         // Can use "!<flag_name>" style to only return NPCs *without* the flag.
+        //
+        // @example
+        // # Logs all currently spawned NPCs with the quest_giver flag set.
+        // - debug log <server.spawned_npcs_flagged[quest_giver]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "spawned_npcs_flagged", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -2386,6 +2835,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all NPCs with a specified flag set.
         // Can use "!<flag_name>" style to only return NPCs *without* the flag.
+        //
+        // @example
+        // # Logs all NPCs on the server with the merchant flag set.
+        // - debug log <server.npcs_flagged[merchant]>
         // -->
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "npcs_flagged", (attribute, object, input) -> {
             listDeprecateWarn(attribute);
@@ -2410,6 +2863,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all NPC registries.
+        //
+        // @example
+        // # Logs the names of all Citizens NPC registries.
+        // - debug log <server.npc_registries>
         // -->
         tagProcessor.registerTag(ListTag.class, "npc_registries", (attribute, object) -> {
             ListTag registries = new ListTag();
@@ -2424,6 +2881,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag(NPCTag)
         // @description
         // Returns a list of all NPCs.
+        //
+        // @example
+        // # Logs all NPCs in the default Citizens NPC registry.
+        // - debug log <server.npcs>
         // -->
         tagProcessor.registerTag(ListTag.class, "npcs", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -2448,6 +2909,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ListTag
         // @description
         // Returns a list of all available NPC traits on the server.
+        //
+        // @example
+        // # Logs all registered Citizens NPC trait names available on the server.
+        // - debug log <server.traits>
         // -->
         tagProcessor.registerTag(ListTag.class, "traits", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -2464,6 +2929,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @input None
         // @description
         // Immediately saves the Citizens saves files.
+        //
+        // @example
+        // # Immediately saves all Citizens NPC data to disk.
+        // - adjust server save_citizens
         // -->
         tagProcessor.registerMechanism("save_citizens", false, (object, mechanism) -> {
             Depends.citizens.storeNPCs();

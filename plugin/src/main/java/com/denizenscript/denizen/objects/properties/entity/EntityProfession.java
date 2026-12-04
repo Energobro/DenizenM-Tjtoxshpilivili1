@@ -16,6 +16,14 @@ public class EntityProfession extends EntityProperty<ElementTag> {
     // @description
     // Controls the profession of a villager or zombie villager.
     // For the list of possible professions, refer to <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Villager.Profession.html>
+    //
+    // @tag-example
+    // # Narrates a villager's profession.
+    // - narrate <player.target.profession>
+    //
+    // @mechanism-example
+    // # Sets a villager's profession to librarian.
+    // - adjust <player.target> profession:librarian
     // -->
 
     public static boolean describes(EntityTag entity) {

@@ -102,6 +102,11 @@ public class PlayerClicksInInventoryScriptEvent extends BukkitScriptEvent implem
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from clicking diamonds inside any chest inventory.
+    // on player clicks diamond in chest:
+    // - narrate "You cannot move <context.item.material.name> from slot <context.slot>!"
+    // - determine cancelled
     // -->
 
     public PlayerClicksInInventoryScriptEvent() {

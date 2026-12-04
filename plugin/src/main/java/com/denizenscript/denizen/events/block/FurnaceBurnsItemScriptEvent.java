@@ -31,6 +31,15 @@ public class FurnaceBurnsItemScriptEvent extends BukkitScriptEvent implements Li
     // @Determine
     // DurationTag to set the burn time for this fuel.
     //
+    // @example
+    // # Double the burn time when a furnace burns coal as fuel.
+    // on furnace burns coal:
+    // - determine 160s
+    //
+    // @example
+    // # Prevent bamboo from being burned as furnace fuel.
+    // on furnace burns bamboo:
+    // - determine cancelled
     // -->
 
     public FurnaceBurnsItemScriptEvent() {

@@ -29,6 +29,11 @@ public class BlockPreDispenseScriptEvent extends BukkitScriptEvent implements Li
     // <context.item> returns the ItemTag of the item about to be dispensed.
     // <context.slot> returns a ElementTag(Number) of the slot that will be dispensed from.
     //
+    // @example
+    // # Prevent dispensers from dispensing TNT and log the dispenser location and slot.
+    // on dispenser tries to dispense tnt:
+    // - debug log "Blocked TNT dispense from slot <context.slot> at <context.location.simple>."
+    // - determine cancelled
     // -->
 
     public BlockPreDispenseScriptEvent() {

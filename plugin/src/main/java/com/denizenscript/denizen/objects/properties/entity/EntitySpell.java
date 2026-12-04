@@ -15,6 +15,14 @@ public class EntitySpell extends EntityProperty<ElementTag> {
     // @description
     // Controls the spell that an Illager entity (such as an Evoker or Illusioner) should cast.
     // Valid spells are: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Spellcaster.Spell.html>
+    //
+    // @tag-example
+    // # Narrates the spell an illager is currently casting.
+    // - narrate <player.target.spell>
+    //
+    // @mechanism-example
+    // # Makes an evoker cast the fangs spell.
+    // - adjust <player.target> spell:fangs
     // -->
 
     public static boolean describes(EntityTag entity) {

@@ -69,6 +69,10 @@ public class MaterialDirectional implements Property {
         // @description
         // Returns a list of directions that are valid for a directional material.
         // See also <@link tag MaterialTag.direction>
+        //
+        // @example
+        // # Narrate all valid facing directions for oak stairs.
+        // - narrate "Valid directions: <material[oak_stairs].valid_directions>"
         // -->
         PropertyParser.registerStaticTag(MaterialDirectional.class, ListTag.class, "valid_directions", (attribute, material) -> {
             ListTag toReturn = new ListTag();
@@ -117,6 +121,10 @@ public class MaterialDirectional implements Property {
         // Returns the current facing direction for a directional material (like a door or a bed).
         // This includes materials that Spigot classifies as "directional", "orientable", or "rotatable", as well as rails, dripstone, and jigsaw blocks.
         // Output is a direction name like "NORTH", or an axis like "X", or a rail direction like "ASCENDING_NORTH".
+        //
+        // @example
+        // # Narrate the facing direction of the block the player is looking at.
+        // - narrate "Block direction: <player.cursor_on.material.direction>"
         // -->
         PropertyParser.registerStaticTag(MaterialDirectional.class, ElementTag.class, "direction", (attribute, material) -> {
             return new ElementTag(material.getDirectionName());
@@ -333,6 +341,10 @@ public class MaterialDirectional implements Property {
         // @tags
         // <MaterialTag.direction>
         // <MaterialTag.valid_directions>
+        //
+        // @example
+        // # Place oak stairs facing east below the player.
+        // - modifyblock <player.location.below> <material[oak_stairs].with[direction=EAST]>
         // -->
         if (mechanism.matches("direction")) {
             if (isOrientable() && mechanism.requireEnum(Axis.class)) {

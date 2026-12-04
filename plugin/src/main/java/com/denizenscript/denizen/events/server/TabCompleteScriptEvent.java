@@ -39,6 +39,11 @@ public class TabCompleteScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player when the tab completion is done by a player.
     //
+    // @example
+    // # Supplies filtered custom tab completions for the /warp command.
+    // on tab complete command:warp:
+    // - define warps <list[spawn|shop|arena]>
+    // - determine <[warps].filter_tag[<[filter_value].starts_with[<context.current_arg>]>]>
     // -->
 
     public TabCompleteScriptEvent() {

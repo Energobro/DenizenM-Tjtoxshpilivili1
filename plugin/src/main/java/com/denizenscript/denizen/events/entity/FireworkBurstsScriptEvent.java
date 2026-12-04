@@ -32,6 +32,12 @@ public class FireworkBurstsScriptEvent extends BukkitScriptEvent implements List
     // <context.item>  returns the firework item.
     // <context.location> returns the LocationTag the firework exploded at.
     //
+    // @example
+    // # Announce and cancel any firework that bursts above Y=100.
+    // on firework bursts:
+    // - if <context.location.y> > 100:
+    //     - announce "High-altitude firework intercepted at <context.location.simple>!"
+    //     - determine cancelled
     // -->
 
     public FireworkBurstsScriptEvent() {

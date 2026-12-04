@@ -44,6 +44,11 @@ public class PlayerUsesPortalScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents the server from creating a new portal when a player enters a Nether portal.
+    // on player uses portal from:nether_portal:
+    // - if <context.can_create>:
+    //     - determine can_create:false
     // -->
 
     public PlayerUsesPortalScriptEvent() {

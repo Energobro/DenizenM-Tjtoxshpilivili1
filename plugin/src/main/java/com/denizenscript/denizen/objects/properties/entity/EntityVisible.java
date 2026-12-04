@@ -65,6 +65,11 @@ public class EntityVisible implements Property {
         // @description
         // Returns whether the entity is visible.
         // Supports armor stands, item frames, and living entities.
+        //
+        // @example
+        // # Checks whether the targeted entity is currently visible.
+        // - if !<player.target.visible>:
+        //     - narrate "The targeted entity is invisible."
         // -->
         PropertyParser.registerTag(EntityVisible.class, ElementTag.class, "visible", (attribute, object) -> {
             return new ElementTag(object.isVisible());
@@ -79,6 +84,10 @@ public class EntityVisible implements Property {
         // Supports armor stands, item frames, and living entities.
         // @tags
         // <EntityTag.visible>
+        //
+        // @example
+        // # Makes the entity invisible.
+        // - adjust <player.target> visible:false
         // -->
         PropertyParser.registerMechanism(EntityVisible.class, ElementTag.class, "visible", (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {

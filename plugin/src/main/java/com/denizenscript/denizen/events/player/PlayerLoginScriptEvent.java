@@ -37,6 +37,11 @@ public class PlayerLoginScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player Always.
     //
+    // @example
+    // # Blocks non-whitelisted players during login while maintenance mode is active.
+    // on player logs in server_flagged:maintenance:
+    // - if !<player.has_flag[whitelisted]>:
+    //     - determine "kicked:The server is currently under maintenance."
     // -->
 
     public PlayerLoginScriptEvent() {

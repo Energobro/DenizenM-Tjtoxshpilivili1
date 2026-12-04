@@ -26,6 +26,10 @@ public class BlockBurnsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.location> returns the LocationTag the block was burned at.
     // <context.material> returns the MaterialTag of the block that was burned.
     //
+    // @example
+    // # Prevent oak planks from being destroyed by fire.
+    // on oak_planks burns:
+    // - determine cancelled
     // -->
 
     public BlockBurnsScriptEvent() {

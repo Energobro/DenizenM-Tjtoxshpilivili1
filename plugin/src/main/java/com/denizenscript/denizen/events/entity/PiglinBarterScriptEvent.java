@@ -34,6 +34,10 @@ public class PiglinBarterScriptEvent extends BukkitScriptEvent implements Listen
     // @Determine
     // "RESULT:<ListTag(ItemTag)>" to determine the items that are outputted.
     //
+    // @example
+    // # Replace a piglin's gold ingot barter reward with two emeralds.
+    // on piglin barter input:gold_ingot:
+    // - determine result:<list[<item[emerald].with[quantity=2]>]>
     // -->
 
     public PiglinBarterScriptEvent() {

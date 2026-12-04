@@ -52,6 +52,10 @@ public class ItemQuantity implements Property {
         // @group properties
         // @description
         // Returns the number of items in the ItemTag's itemstack.
+        //
+        // @example
+        // # Narrate how many items are in the stack the player is holding.
+        // - narrate "Stack size: <player.item_in_hand.quantity>"
         // -->
         if (attribute.startsWith("quantity")) {
             return new ElementTag(item.getItemStack().getAmount())
@@ -65,6 +69,10 @@ public class ItemQuantity implements Property {
         // @description
         // Returns the max number of this item possible in a single stack of this type.
         // For use with <@link tag ItemTag.quantity> and <@link mechanism ItemTag.quantity>.
+        //
+        // @example
+        // # Narrate the maximum stack size of the item the player is holding.
+        // - narrate "Max stack: <player.item_in_hand.max_stack>"
         // -->
         if (attribute.startsWith("max_stack")) {
             return new ElementTag(item.getItemStack().getMaxStackSize())
@@ -101,6 +109,10 @@ public class ItemQuantity implements Property {
         // @tags
         // <ItemTag.quantity>
         // <ItemTag.max_stack>
+        //
+        // @example
+        // # Gives the player a stack of 16 apples.
+        // - give <item[apple].with[quantity=16]>
         // -->
         if (mechanism.matches("quantity") && mechanism.requireInteger()) {
             item.setAmount(mechanism.getValue().asInt());

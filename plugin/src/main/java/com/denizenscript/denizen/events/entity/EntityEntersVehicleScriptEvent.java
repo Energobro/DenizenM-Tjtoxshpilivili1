@@ -35,6 +35,15 @@ public class EntityEntersVehicleScriptEvent extends BukkitScriptEvent implements
     //
     // @NPC when the entity that mounted the vehicle is an NPC.
     //
+    // @example
+    // # Prevent hostile mobs from getting into vehicles.
+    // on monster enters vehicle:
+    // - determine cancelled
+    //
+    // @example
+    // # Display an actionbar message when a player mounts a horse.
+    // after player enters horse:
+    // - actionbar "<&a>Mounted <context.vehicle.type>!"
     // -->
 
     public EntityEntersVehicleScriptEvent() {

@@ -13,6 +13,14 @@ public class EntityCannotEnterHive extends EntityProperty<DurationTag> {
     // @input DurationTag
     // @description
     // Controls the minimum duration until a Bee is able to enter a hive.
+    //
+    // @tag-example
+    // # Narrates how long a bee must wait before entering a hive.
+    // - narrate "Cannot enter hive for: <player.target.cannot_enter_hive>"
+    //
+    // @mechanism-example
+    // # Prevents a bee from entering a hive for 30 seconds.
+    // - adjust <player.target> cannot_enter_hive:30s
     // -->
 
     public static boolean describes(EntityTag entity) {

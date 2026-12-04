@@ -52,6 +52,11 @@ public class EntityPatrolLeader implements Property {
         // @group properties
         // @description
         // If the entity is raider mob (like a pillager), returns whether the entity is a patrol leader.
+        //
+        // @example
+        // # Checks whether a raider entity is a patrol leader.
+        // - if <player.target.is_patrol_leader>:
+        //     - narrate "This raider is a patrol leader."
         // -->
         PropertyParser.registerTag(EntityPatrolLeader.class, ElementTag.class, "is_patrol_leader", (attribute, object) -> {
             return new ElementTag(((Raider) object.entity.getBukkitEntity()).isPatrolLeader());
@@ -69,6 +74,10 @@ public class EntityPatrolLeader implements Property {
         // If the entity is raider mob (like a pillager), changes whether the entity is a patrol leader.
         // @tags
         // <EntityTag.is_patrol_leader>
+        //
+        // @example
+        // # Marks a raider entity as a patrol leader.
+        // - adjust <player.target> is_patrol_leader:true
         // -->
         if (mechanism.matches("is_patrol_leader") && mechanism.requireBoolean()) {
             ((Raider) entity.getBukkitEntity()).setPatrolLeader(mechanism.getValue().asBoolean());

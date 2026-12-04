@@ -30,6 +30,11 @@ public class VillagerAcquiresTradeScriptEvent extends BukkitScriptEvent implemen
     //
     // @Determine
     // TradeTag to change the new trade.
+    //
+    // @example
+    // # Increase the maximum uses of every newly acquired villager trade to 16.
+    // on villager acquires trade:
+    // - determine <context.trade.with[max_uses=16]>
     // -->
 
     public VillagerAcquiresTradeScriptEvent() {

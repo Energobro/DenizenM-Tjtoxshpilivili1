@@ -24,6 +24,11 @@ public class WeatherChangesScriptEvent extends BukkitScriptEvent implements List
     // <context.world> returns the WorldTag the weather changed in.
     // <context.weather> returns an ElementTag with the name of the new weather (rains or clears).
     //
+    // @example
+    // # Prevents rain from starting in the main world.
+    // on weather rains in world:
+    // - announce "Rain was prevented in <context.world.name>."
+    // - determine cancelled
     // -->
 
     public WeatherChangesScriptEvent() {

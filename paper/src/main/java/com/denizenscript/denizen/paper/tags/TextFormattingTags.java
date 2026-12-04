@@ -36,6 +36,10 @@ public class TextFormattingTags {
         // This tag must be followed by an <&end_hover> tag.
         // For example: - narrate "There is a <&hover[you found it!]>secret<&end_hover> in this message!"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates a message with hover text over a specific phrase.
+        // - narrate "Hover over <&hover[You found the secret!]>this text<&end_hover> to read more."
         // -->
         TagManager.registerTagHandler(ElementTag.class, ObjectTag.class, "&hover", (attribute, hover) -> { // Cannot be static due to hacked sub-tag
 
@@ -50,6 +54,10 @@ public class TextFormattingTags {
             // For example: - narrate "There is a <&hover[you found it!].type[SHOW_TEXT]>secret<&end_hover> in this message!"
             // Note: for "SHOW_ITEM", replace the text with a valid ItemTag. For "SHOW_ENTITY", replace the text with a valid spawned EntityTag (requires F3+H to see entities).
             // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+            //
+            // @example
+            // # Narrates a message that shows a diamond sword tooltip when hovered.
+            // - narrate "Inspect the <&hover[<item[diamond_sword]>].type[SHOW_ITEM]>reward item<&end_hover>."
             // -->
             HoverEvent.Action<?> type = HoverEvent.Action.SHOW_TEXT;
             if (attribute.startsWith("type", 2)) {
@@ -82,6 +90,10 @@ public class TextFormattingTags {
         // For example: - narrate "You can <&click[wow]>click here<&end_click> to say wow!"
         // For example: - narrate "You can <&click[/help]>click here<&end_click> for help!"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates a clickable message that runs a command when clicked.
+        // - narrate "Click <&click[/help]>here<&end_click> to open help."
         // -->
         TagManager.registerTagHandler(ElementTag.class, "&click", (attribute) -> { // Cannot be static due to hacked sub-tag
             if (!attribute.hasParam()) {
@@ -99,6 +111,10 @@ public class TextFormattingTags {
             // Available command types: OPEN_URL, OPEN_FILE, RUN_COMMAND, SUGGEST_COMMAND, COPY_TO_CLIPBOARD, or CHANGE_PAGE.
             // For example: - narrate "You can <&click[https://denizenscript.com].type[OPEN_URL]>click here<&end_click> to learn about Denizen!"
             // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+            //
+            // @example
+            // # Narrates a clickable link that opens a URL when clicked.
+            // - narrate "Visit <&click[https://denizenscript.com].type[OPEN_URL]>our website<&end_click> for documentation."
             // -->
             String type = "RUN_COMMAND";
             if (attribute.startsWith("type", 2)) {
@@ -117,6 +133,10 @@ public class TextFormattingTags {
         // This tag must be followed by an <&end_insertion> tag.
         // For example: - narrate "You can <&insertion[wow]>click here<&end_insertion> to add 'wow' to your chat!"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates text that inserts a command into chat when shift-clicked.
+        // - narrate "Shift-click <&insertion[/spawn]>here<&end_insertion> to paste the command into chat."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&insertion", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -133,6 +153,10 @@ public class TextFormattingTags {
         // @description
         // Returns a special chat code that ends a '&click' tag.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Ends a clickable text section so subsequent text is not clickable.
+        // - narrate "Click <&click[/spawn]>here<&end_click> to return to spawn."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&end_click", (attribute) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[/click]", true);
@@ -145,6 +169,10 @@ public class TextFormattingTags {
         // @description
         // Returns a special chat code that ends a '&hover' tag.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Ends a hover text section so subsequent text has no hover tooltip.
+        // - narrate "Hover <&hover[Hidden hint!]>here<&end_hover> for a hint."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&end_hover", (attribute) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[/hover]", true);
@@ -157,6 +185,10 @@ public class TextFormattingTags {
         // @description
         // Returns a special chat code that ends an '&insertion' tag.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Ends an insertion section so subsequent text does not insert on shift-click.
+        // - narrate "Shift-click <&insertion[Hello!]>here<&end_insertion> to insert a greeting."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&end_insertion", (attribute) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[/insertion]", true);
@@ -170,6 +202,10 @@ public class TextFormattingTags {
         // Returns a special chat code that displays a keybind.
         // For example: - narrate "Press your <&keybind[key.jump]> key!"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates the player's currently bound jump key.
+        // - narrate "Press your <&keybind[key.jump]> key to jump!"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&keybind", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -186,6 +222,10 @@ public class TextFormattingTags {
         // @description
         // Returns a special chat code that displays a vanilla selector.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates the result of a vanilla entity selector.
+        // - narrate "Nearest player: <&selector[@p]>"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&selector", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -249,6 +289,9 @@ public class TextFormattingTags {
         // Name of the relevant entity, name of the objective, then optionally a value (if unspecified, will use current scoreboard value).
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         //
+        // @example
+        // # Narrates a player's scoreboard objective value using a score formatting tag.
+        // - narrate "Your kills score: <&score[<player.name>|kills]>"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&score", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -272,6 +315,10 @@ public class TextFormattingTags {
         // Returns a chat code that makes the following text be the specified color.
         // Color can be a color name, color code, hex, or ColorTag... that is: "&color[gold]", "&color[6]", and "&color[#AABB00]" are all valid.
         // The ColorTag input option can be used for dynamic color effects, such as automatic rainbows.
+        //
+        // @example
+        // # Narrates a message using a custom hex color code.
+        // - narrate "<&color[#FF5500]>Custom orange text!"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&color", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -313,13 +360,15 @@ public class TextFormattingTags {
         // @Plugin Paper
         // @description
         // Returns a chat code that applies a shadow color to the following text.
-        // Color can be a color name, hex code (with optional alpha), or ColorTag... that is: "&shadow_color[red]", "&shadow_color[#AABB00]", "&shadow_color[#AABB00FF]", and "&shadow_color[co@255,128,0,100]" are all valid.
+        // Color can be a color name, hex code (with optional alpha), or ColorTag... that is: "&shadow_color[red]", "&shadow_color[#AABB00]", "&shadow_color[#AABB00FF]", and "&shadow_color[<color[255,128,0,100]>]" are all valid.
         // When the input doesn't give an alpha, it defaults to 0x64 (~39% opacity).
         // Like a color code, this applies to everything that follows it. Use <@link tag ElementTag.shadow_color> to shadow just one piece of text.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a solid red shadow to the following text.
         // - narrate "<&shadow_color[#FF0000]>This text has a red shadow"
         // @example
+        // # Apply a semi-transparent green shadow to the following text.
         // - narrate "<&shadow_color[#00FF0080]>This text has a semi-transparent green shadow"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, ColorTag.class, "&shadow_color", (attribute, color) -> {
@@ -341,14 +390,21 @@ public class TextFormattingTags {
         // Prefix the input with "!" to drop the outer (hat) layer.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Display the current player's head inline in chat.
         // - narrate "<&head[<player>]>that's you"
         // @example
+        // # Display a named player's head inline in chat.
         // - narrate "<&head[Notch]>Notch's head"
         // @example
+        // # Display a head from a resource pack texture path.
         // - narrate "<&head[entity/player/wide/steve]>Steve's head"
         // @example
+        // # Display a head without the outer hat layer.
         // - narrate "<&head[!entity/player/wide/alex]>Alex's head without the outer layer"
         // @example
+        // # Display a head from a stored skin value and signature.
+        // - define skin_value <player.skin_blob.before[;]>
+        // - define skin_signature <player.skin_blob.after[;]>
         // - narrate "<&head[<[skin_value]>;<[skin_signature]>]>a head from a stored skin"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&head", (attribute) -> {
@@ -421,10 +477,13 @@ public class TextFormattingTags {
         // so "minecraft:items:mypack:item/ruby" is the sprite "mypack:item/ruby" in the "minecraft:items" atlas.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Display a block sprite from the default blocks atlas.
         // - narrate "<&sprite[block/stone]>that's stone"
         // @example
+        // # Display an item sprite by specifying the items atlas.
         // - narrate "<&sprite[minecraft:items:item/apple]>that's an apple"
         // @example
+        // # Display a custom resource pack sprite from the items atlas.
         // - narrate "<&sprite[minecraft:items:mypack:item/ruby]>that's a ruby from a resource pack"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, ElementTag.class, "&sprite", (attribute, spriteElement) -> {
@@ -451,6 +510,7 @@ public class TextFormattingTags {
         // The gradient runs from whatever text is after this gradient, until the next color tag (0-9, a-f, 'r' reset, or an RGB code. Does not get stop at formatting codes, they will be included in the gradient).
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a black-to-white color gradient until the next color code.
         // - narrate "<&gradient[from=black;to=white]>these are the shades of gray <white>that solidifies to pure white"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, MapTag.class, "&gradient", (attribute, inputMap) -> {
@@ -480,9 +540,11 @@ public class TextFormattingTags {
         // A color that doesn't give an alpha gets 0x64 (~39% opacity), matching <@link tag &shadow_color>.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a black-to-white shadow gradient to the following text.
         // - narrate "<&shadow_gradient[from=black;to=white]>gradient shadow from black to white"
         // @example
-        // - narrate "<&shadow_gradient[from=co@255,0,0,100;to=co@0,0,255,200;style=HSB]>red to blue shadow with varying transparency"
+        // # Apply a red-to-blue HSB shadow gradient with varying transparency.
+        // - narrate "<&shadow_gradient[from=<color[255,0,0,100]>;to=<color[0,0,255,200]>;style=HSB]>red to blue shadow with varying transparency"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, MapTag.class, "&shadow_gradient", (attribute, inputMap) -> {
             ColorTag fromColor = inputMap.getRequiredObjectAs("from", ColorTag.class, attribute);
@@ -514,9 +576,11 @@ public class TextFormattingTags {
         // A shadow color that doesn't give an alpha gets 0x64 (~39% opacity), matching <@link tag &shadow_color>.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a red-to-blue text gradient and black-to-white shadow gradient simultaneously.
         // - narrate "<&dual_gradient[from=red;to=blue;s_from=black;s_to=white]>dual gradient text with shadow"
         // @example
-        // - narrate "<&dual_gradient[from=co@255,0,0;to=co@0,0,255;s_from=co@0,0,0,100;s_to=co@255,255,255,200;style=HSB]>complex dual gradient with transparency"
+        // # Apply an HSB dual gradient with semi-transparent shadow colors.
+        // - narrate "<&dual_gradient[from=<color[255,0,0]>;to=<color[0,0,255]>;s_from=<color[0,0,0,100]>;s_to=<color[255,255,255,200]>;style=HSB]>complex dual gradient with transparency"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, MapTag.class, "&dual_gradient", (attribute, inputMap) -> {
             ColorTag fromColor = inputMap.getRequiredObjectAs("from", ColorTag.class, attribute);
@@ -545,6 +609,10 @@ public class TextFormattingTags {
         // Returns a chat code that makes the following text display with the specified font.
         // The default font is "minecraft:default".
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates text using the Minecraft enchanting table font.
+        // - narrate "<&font[minecraft:alt]>Enchanted runes"
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&font", (attribute) -> {
             if (!attribute.hasParam()) {
@@ -563,6 +631,10 @@ public class TextFormattingTags {
         // It is not needed in most normal messages.
         // It will produce incompatibility issues if used in items or other locations where raw JSON matching is required.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates a message using the optimize formatting tag for minimalist JSON.
+        // - narrate "<&optimize>This message uses minimalist JSON formatting."
         // -->
         TagManager.registerStaticTagBaseHandler(ElementTag.class, "&optimize", (attribute) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[optimize=true]", true);

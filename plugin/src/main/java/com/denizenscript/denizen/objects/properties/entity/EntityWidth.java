@@ -16,6 +16,14 @@ public class EntityWidth extends EntityProperty<ElementTag> {
     // For a display entity, this is the width of it's culling box. The box will span half the width in every direction from the entity's position.
     // The default value for these is 0, which disables culling entirely.
     // For an interaction entity, this is the width of it's bounding box (the area that can be interacted with).
+    //
+    // @tag-example
+    // # Narrates the culling or interaction width of the entity.
+    // - narrate <player.target.width>
+    //
+    // @mechanism-example
+    // # Sets the culling or interaction width of the entity to 2.5 blocks.
+    // - adjust <player.target> width:2.5
     // -->
 
     public static boolean describes(EntityTag entity) {

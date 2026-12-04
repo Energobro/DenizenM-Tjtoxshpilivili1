@@ -57,6 +57,10 @@ public class EntityFireworkLifetime implements Property {
         // @group properties
         // @description
         // Returns the duration that a firework will live for (before detonating).
+        //
+        // @example
+        // # Narrates how long a firework entity will fly before detonating.
+        // - narrate "Firework lifetime: <player.target.firework_lifetime>"
         // -->
         PropertyParser.registerTag(EntityFireworkLifetime.class, DurationTag.class, "firework_lifetime", (attribute, object) -> {
             return object.getDuration();
@@ -74,6 +78,10 @@ public class EntityFireworkLifetime implements Property {
         // Sets the duration that a firework will live for (before detonating).
         // @tags
         // <EntityTag.firework_lifetime>
+        //
+        // @example
+        // # Sets a firework entity to detonate after 2 seconds.
+        // - adjust <player.target> firework_lifetime:2s
         // -->
         if (mechanism.matches("firework_lifetime") && mechanism.requireObject(DurationTag.class)) {
             NMSHandler.entityHelper.setFireworkLifetime((Firework) entity.getBukkitEntity(), mechanism.valueAsType(DurationTag.class).getTicksAsInt());

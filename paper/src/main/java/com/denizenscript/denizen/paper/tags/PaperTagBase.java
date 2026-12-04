@@ -24,6 +24,10 @@ public class PaperTagBase extends PseudoObjectTagBase<PaperTagBase> {
         // @description
         // Returns a sample of the server's last 5s of tick times as a list of durations.
         // On average, a tick should take 50ms or less for a stable 20tps.
+        //
+        // @example
+        // # Narrates the server's most recent tick duration in milliseconds.
+        // - narrate "Last tick: <paper.tick_times.first.in_milliseconds.round_to[2]>ms"
         // -->
         tagProcessor.registerTag(ListTag.class, "tick_times", (attribute, object) -> {
             ListTag list = new ListTag();

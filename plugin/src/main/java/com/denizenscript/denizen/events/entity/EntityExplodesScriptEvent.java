@@ -39,6 +39,15 @@ public class EntityExplodesScriptEvent extends BukkitScriptEvent implements List
     // ListTag(LocationTag) to set a new lists of blocks that are to be affected by the explosion.
     // ElementTag(Decimal) to change the strength of the explosion.
     //
+    // @example
+    // # Protect chests from being destroyed by creeper explosions.
+    // on creeper explodes:
+    // - determine <context.blocks.filter[material.name.equals[chest].not]>
+    //
+    // @example
+    // # Cancel creeper explosions completely.
+    // on creeper explodes:
+    // - determine cancelled
     // -->
 
     public EntityExplodesScriptEvent() {

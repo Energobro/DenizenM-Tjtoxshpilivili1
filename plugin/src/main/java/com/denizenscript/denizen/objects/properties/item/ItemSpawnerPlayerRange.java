@@ -54,6 +54,10 @@ public class ItemSpawnerPlayerRange implements Property {
         // @group properties
         // @description
         // Returns the maximum player range for a spawner block item (ie how close a player must be for this spawner to be active).
+        //
+        // @example
+        // # Narrate the player activation radius in blocks of the held spawner item.
+        // - narrate "Player activation range: <player.item_in_hand.spawner_player_range>"
         // -->
         if (attribute.startsWith("spawner_player_range")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -88,6 +92,10 @@ public class ItemSpawnerPlayerRange implements Property {
         // Sets the maximum player range of a spawner block item.
         // @tags
         // <ItemTag.spawner_player_range>
+        //
+        // @example
+        // # Give the player a spawner item that activates when a player is within 24 blocks.
+        // - give <item[spawner].with[spawner_player_range=24]>
         // -->
         if (mechanism.matches("spawner_player_range") && mechanism.requireInteger()) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();

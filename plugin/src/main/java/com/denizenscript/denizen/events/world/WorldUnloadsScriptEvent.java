@@ -22,6 +22,11 @@ public class WorldUnloadsScriptEvent extends BukkitScriptEvent implements Listen
     // @Context
     // <context.world> returns the WorldTag that was unloaded.
     //
+    // @example
+    // # Prevents the main world from being unloaded and logs a message.
+    // on world unloads:
+    // - debug log "Blocked attempt to unload '<context.world.name>'."
+    // - determine cancelled
     // -->
 
     public WorldUnloadsScriptEvent() {

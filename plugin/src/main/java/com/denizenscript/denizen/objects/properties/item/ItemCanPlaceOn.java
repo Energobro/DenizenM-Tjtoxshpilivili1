@@ -71,6 +71,10 @@ public class ItemCanPlaceOn implements Property {
         // @mechanism ItemTag.can_place_on
         // @description
         // Returns a list of materials this item can be placed on while in adventure mode, if any.
+        //
+        // @example
+        // # Narrate the materials the player's held item can be placed on in adventure mode.
+        // - narrate "Can place on: <player.item_in_hand.can_place_on.if_null[none]>"
         // -->
         if (attribute.startsWith("can_place_on")) {
             ListTag materials = getMaterials();
@@ -105,6 +109,10 @@ public class ItemCanPlaceOn implements Property {
         // Leave empty to remove this property.
         // @tags
         // <ItemTag.can_place_on>
+        //
+        // @example
+        // # Gives the player a lever that can be placed on stone bricks in adventure mode.
+        // - give <item[lever].with[can_place_on=<list[stone_bricks|cracked_stone_bricks]>]>
         // -->
         if (mechanism.matches("can_place_on")) {
             if (item.getMaterial().getMaterial() == Material.AIR) {

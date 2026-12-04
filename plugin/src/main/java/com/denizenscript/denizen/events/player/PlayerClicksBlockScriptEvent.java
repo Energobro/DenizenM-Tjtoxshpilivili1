@@ -47,6 +47,11 @@ public class PlayerClicksBlockScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Inspects a chest when right-clicked with a stick, rate-limited against double-firing.
+    // on player right clicks chest with:stick:
+    // - ratelimit <player> 1t
+    // - narrate "Inspected chest at <context.location.simple> with <context.item.material.name>."
     // -->
 
     public PlayerClicksBlockScriptEvent() {

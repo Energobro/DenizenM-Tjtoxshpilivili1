@@ -18,6 +18,14 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the amount of pickles in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, flowers in a flower bed, or leaves in a leaf litter.
+    //
+    // @tag-example
+    // # Narrate the count of candles, pickles, eggs, or charges on the block the player is looking at.
+    // - narrate "Count: <player.cursor_on.material.count>"
+    //
+    // @mechanism-example
+    // # Place a cluster of 4 white candles at the player's location.
+    // - modifyblock <player.location> <material[white_candle].with[count=4]>
     // -->
 
     public static boolean describes(MaterialTag material) {
@@ -103,6 +111,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         // @group properties
         // @description
         // Returns the maximum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, or petals in a Pink Petals material.
+        //
+        // @example
+        // # Narrate the maximum number of candles that can occupy a single candle block.
+        // - narrate "Max candles: <material[white_candle].count_max>"
         // -->
         PropertyParser.registerStaticTag(MaterialCount.class, ElementTag.class, "count_max", (attribute, material) -> {
             return new ElementTag(material.getMax());
@@ -115,6 +127,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         // @group properties
         // @description
         // Returns the minimum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, or petals in a Pink Petals material.
+        //
+        // @example
+        // # Narrate the minimum number of pickles allowed in a sea pickle block.
+        // - narrate "Min sea pickles: <material[sea_pickle].count_min>"
         // -->
         PropertyParser.registerStaticTag(MaterialCount.class, ElementTag.class, "count_min", (attribute, material) -> {
             return new ElementTag(material.getMin());

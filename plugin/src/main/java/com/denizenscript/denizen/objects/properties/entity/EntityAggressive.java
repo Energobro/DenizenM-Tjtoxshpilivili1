@@ -14,6 +14,15 @@ public class EntityAggressive extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether the entity is currently aggressive.
+    //
+    // @tag-example
+    // # Checks whether the mob is currently aggressive.
+    // - if <player.target.aggressive>:
+    //     - narrate "Watch out, that mob is aggressive!"
+    //
+    // @mechanism-example
+    // # Sets the mob to an aggressive state.
+    // - adjust <player.target> aggressive:true
     // -->
 
     public static boolean describes(EntityTag entity) {

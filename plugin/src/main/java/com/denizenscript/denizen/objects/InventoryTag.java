@@ -1199,6 +1199,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag(Number)
         // @description
         // Returns the number of empty slots in an inventory.
+        //
+        // @example
+        // # Narrate how many empty slots remain in the player's inventory.
+        // - narrate "You have <player.inventory.empty_slots> empty slots left."
         // -->
         tagProcessor.registerTag(ElementTag.class, "empty_slots", (attribute, object) -> {
             InventoryTag dummyInv;
@@ -1224,6 +1228,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Returns whether the inventory can fit an item, or list of items.
         // When giving multiple item inputs, the tag will only return true if every item can be added to the inventory at once.
         // If only some fit, the tag will return false.
+        //
+        // @example
+        // # Check if the player's inventory can fit both a diamond and an emerald.
+        // - if <player.inventory.can_fit[<item[diamond]>|<item[emerald]>]>:
+        //     - narrate "You have enough space for both items."
         // -->
         tagProcessor.registerTag(ElementTag.class, "can_fit", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1250,6 +1259,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // @returns ElementTag(Number)
             // @description
             // Returns the total count of how many times an item can fit into an inventory.
+            //
+            // @example
+            // # Narrate the maximum number of apples that can fit into the player's inventory.
+            // - narrate "You can fit <player.inventory.can_fit[<item[apple]>].count> more apples."
             // -->
             if (attribute.startsWith("count", 2)) {
                 ItemStack toAdd = items.get(0).getItemStack().clone();
@@ -1269,6 +1282,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // @returns ElementTag(Boolean)
             // @description
             // Returns whether the inventory can fit a certain quantity of an item.
+            //
+            // @example
+            // # Check if the player's inventory has space for 64 torches before giving them.
+            // - if <player.inventory.can_fit[<item[torch]>].quantity[64]>:
+            //     - give torch quantity:64
             // -->
             if (attribute.startsWith("quantity", 2) && attribute.hasContext(2)) {
                 int qty = attribute.getIntContext(2);
@@ -1293,6 +1311,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns InventoryTag
         // @description
         // Returns a copy of the InventoryTag with items added.
+        //
+        // @example
+        // # Open a virtual 27-slot chest inventory populated with a diamond sword and a golden apple.
+        // - inventory open destination:<inventory[generic[size=27]].include[<item[diamond_sword]>|<item[golden_apple]>]>
         // -->
         tagProcessor.registerTag(InventoryTag.class, "include", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1315,6 +1337,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // @returns InventoryTag
             // @description
             // Returns the InventoryTag with a certain quantity of an item added.
+            //
+            // @example
+            // # Open a virtual 27-slot chest inventory containing 16 cooked beef.
+            // - inventory open destination:<inventory[generic[size=27]].include[<item[cooked_beef]>].quantity[16]>
             // -->
             if (attribute.startsWith("quantity", 2) && attribute.hasContext(2)) {
                 int qty = attribute.getIntContext(2);
@@ -1334,6 +1360,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns InventoryTag
         // @description
         // Returns a copy of the InventoryTag with all matching items excluded.
+        //
+        // @example
+        // # Opens a copy of the player's inventory with all dirt items excluded.
+        // - inventory open destination:<player.inventory.exclude_item[dirt]>
         // -->
         tagProcessor.registerTag(InventoryTag.class, "exclude_item", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1357,6 +1387,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // @returns InventoryTag
             // @description
             // Returns the InventoryTag with a certain quantity of matching items excluded.
+            //
+            // @example
+            // # Opens a copy of the player's inventory with 5 emeralds excluded.
+            // - inventory open destination:<player.inventory.exclude_item[emerald].quantity[5]>
             // -->
             if (attribute.startsWith("quantity", 2) && attribute.hasContext(2)) {
                 quantity = attribute.getIntContext(2);
@@ -1416,6 +1450,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the inventory is empty.
+        //
+        // @example
+        // # Check if the player's inventory is completely empty.
+        // - if <player.inventory.is_empty>:
+        //     - narrate "Your inventory is empty."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_empty", (attribute, object) -> {
             boolean empty = true;
@@ -1433,6 +1472,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the inventory is completely full.
+        //
+        // @example
+        // # Warn the player if their inventory is completely full.
+        // - if <player.inventory.is_full>:
+        //     - narrate "Your inventory is completely full!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_full", (attribute, object) -> {
             boolean full = true;
@@ -1454,6 +1498,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @description
         // Returns whether the inventory contains any item that matches the specified item matcher.
         // Uses the system behind <@link language Advanced Object Matching>.
+        //
+        // @example
+        // # Check if the player is carrying any sword in their inventory.
+        // - if <player.inventory.contains_item[*_sword]>:
+        //     - narrate "You are carrying a sword."
         // -->
         tagProcessor.registerTag(ElementTag.class, "contains_item", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1468,6 +1517,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // @description
             // Returns whether the inventory contains a certain number of items that match the specified item matcher.
             // Uses the system behind <@link language Advanced Object Matching>.
+            //
+            // @example
+            // # Check if the player has at least 10 diamonds in their inventory.
+            // - if <player.inventory.contains_item[diamond].quantity[10]>:
+            //     - narrate "You have enough diamonds to trade."
             // -->
             if (attribute.startsWith("quantity", 2) && attribute.hasContext(2)) {
                 qty = attribute.getIntContext(2);
@@ -1495,6 +1549,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // Returns whether the inventory contains an item with the specified display name.
             // Use 'strict:' in front of the search element to ensure the display name is EXACTLY the search element,
             // otherwise the searching will only check if the search element is contained in the display name.
+            //
+            // @example
+            // # Check if the player's inventory contains an item with the exact display name "Excalibur".
+            // - if <player.inventory.contains.display[strict:Excalibur]>:
+            //     - narrate "You are carrying Excalibur!"
             // -->
             if (attribute.startsWith("display", 2)) {
                 if (!attribute.hasContext(2)) {
@@ -1518,6 +1577,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                 // Returns whether the inventory contains a certain quantity of an item with the specified display name.
                 // Use 'strict:' in front of the search element to ensure the display name is EXACTLY the search element,
                 // otherwise the searching will only check if the search element is contained in the display name.
+                //
+                // @example
+                // # Check if the player has at least 3 items whose display name contains "Token".
+                // - if <player.inventory.contains.display[Token].quantity[3]>:
+                //     - narrate "You have enough tokens."
                 // -->
                 if (attribute.startsWith("quantity", 3) && attribute.hasContext(3)) {
                     qty = attribute.getIntContext(3);
@@ -1574,6 +1638,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             // Returns whether the inventory contains an item with the specified lore.
             // Use 'strict:' in front of the search elements to ensure all lore lines are EXACTLY the search elements,
             // otherwise the searching will only check if the search elements are contained in the lore.
+            //
+            // @example
+            // # Check if the player's inventory contains an item whose lore includes "Soulbound".
+            // - if <player.inventory.contains.lore[Soulbound]>:
+            //     - narrate "You are carrying a soulbound item."
             // -->
             if (attribute.startsWith("lore", 2)) {
                 if (!attribute.hasContext(2)) {
@@ -1598,6 +1667,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                 // Returns whether the inventory contains a certain quantity of an item with the specified lore.
                 // Use 'strict:' in front of the search elements to ensure all lore lines are EXACTLY the search elements,
                 // otherwise the searching will only check if the search elements are contained in the lore.
+                //
+                // @example
+                // # Check if the player has at least 2 items whose lore includes "Quest".
+                // - if <player.inventory.contains.lore[Quest].quantity[2]>:
+                //     - narrate "You have enough quest items."
                 // -->
                 if (attribute.startsWith("quantity", 3) && attribute.hasContext(3)) {
                     qty = attribute.getIntContext(3);
@@ -1831,6 +1905,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @description
         // Returns the location of the first empty slot.
         // Returns -1 if the inventory is full.
+        //
+        // @example
+        // # Narrate the index of the first empty slot in the player's inventory.
+        // - narrate "First empty slot: <player.inventory.first_empty>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "first_empty", (attribute, object) -> {
             int val = object.firstEmpty(0, null);
@@ -1844,6 +1922,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Returns the location of the first slot that contains an item that matches the given item matcher.
         // Returns -1 if there's no match.
         // Uses the system behind <@link language Advanced Object Matching>.
+        //
+        // @example
+        // # Narrates the first slot in the player's inventory containing a diamond pickaxe.
+        // - narrate "Diamond pickaxe slot: <player.inventory.find_item[diamond_pickaxe]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "find_item", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1868,6 +1950,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Returns a list of the location of all slots that contains an item that matches the given item matcher.
         // Returns an empty list if there's no match.
         // Uses the system behind <@link language Advanced Object Matching>.
+        //
+        // @example
+        // # Narrates all slot numbers in the player's inventory that hold any wool block.
+        // - narrate "Wool slots: <player.inventory.find_all_items[*_wool]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_all_items", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1978,6 +2064,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag
         // @description
         // Returns Denizen's type ID for this inventory (player, location, etc.).
+        //
+        // @example
+        // # Narrate Denizen's internal inventory ID type for the player's open inventory.
+        // - narrate "Open inventory ID type: <player.open_inventory.id_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "id_type", (attribute, object) -> {
             return new ElementTag(object.idType);
@@ -1988,6 +2078,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag
         // @description
         // Gets the name of a noted InventoryTag. If the inventory isn't noted, this is null.
+        //
+        // @example
+        // # Narrate the note name of the player's open inventory, or "none" if it is not noted.
+        // - narrate "Noted inventory: <player.open_inventory.note_name.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "note_name", (attribute, object) -> {
             String noteName = NoteManager.getSavedId(object);
@@ -2002,6 +2096,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns LocationTag
         // @description
         // Returns the location of this inventory's holder.
+        //
+        // @example
+        // # Narrate the world location of the player's open inventory holder, or "none" if it is virtual.
+        // - narrate "Inventory location: <player.open_inventory.location.simple.if_null[none]>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "location", (attribute, object) -> {
             return object.getLocation();
@@ -2014,6 +2112,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Returns the combined quantity of itemstacks that match an item matcher if one is specified,
         // or the combined quantity of all itemstacks if one is not.
         // Uses the system behind <@link language Advanced Object Matching>.
+        //
+        // @example
+        // # Narrate the total number of arrows in the player's inventory.
+        // - narrate "You have <player.inventory.quantity_item[arrow]> arrows."
         // -->
         tagProcessor.registerTag(ElementTag.class, "quantity_item", (attribute, object) -> {
             String matcher = attribute.hasParam() ? attribute.getParam() : null;
@@ -2068,6 +2170,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag(Number)
         // @description
         // Returns the number of itemstacks that match an item if one is specified, or the number of all itemstacks if one is not.
+        //
+        // @example
+        // # Narrate how many stacks of cobblestone are in the player's inventory.
+        // - narrate "Cobblestone stacks: <player.inventory.stacks[<item[cobblestone]>]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "stacks", (attribute, object) -> {
             ItemTag stacksOf = attribute.hasParam() ? attribute.paramAsTypeIfMatches(ItemTag.class, ItemTag::matches) : null;
@@ -2085,6 +2191,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @description
         // If just a single slot is specified, returns the ItemTag in the specified slot.
         // If a list is specified, returns a ListTag(ItemTag) of the item in each given slot.
+        //
+        // @example
+        // # Narrate the material name of the item in slot 1 of the player's inventory.
+        // - narrate "Slot 1 item: <player.inventory.slot[1].material.name>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "slot", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2136,6 +2246,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag
         // @description
         // Returns the type of the inventory (e.g. "PLAYER", "CRAFTING", "HORSE").
+        //
+        // @example
+        // # Narrate the type of the inventory the player currently has open.
+        // - narrate "Open inventory type: <player.open_inventory.inventory_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "inventory_type", (attribute, object) -> {
             return new ElementTag(object.inventory instanceof HorseInventory ? "HORSE" : object.getInventory().getType().name());
@@ -2149,6 +2263,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Output keys for players are boots, leggings,  chestplate, helmet.
         // Output keys for horses are saddle, armor.
         // Air items will be left out of the map.
+        //
+        // @example
+        // # Narrates a map of the player's equipped armor items.
+        // - narrate <player.inventory.equipment_map>
         // -->
         tagProcessor.registerTag(MapTag.class, "equipment_map", (attribute, object) -> {
             return object.getEquipmentMap();
@@ -2161,6 +2279,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Returns the equipment of an inventory as a list of items.
         // For players, the order is boots|leggings|chestplate|helmet.
         // For horses, the order is saddle|armor.
+        //
+        // @example
+        // # Narrates the list of items equipped in the player's armor slots.
+        // - narrate <player.inventory.equipment>
         // -->
         tagProcessor.registerTag(ListTag.class, "equipment", (attribute, object) -> {
             return object.getEquipment();
@@ -2172,6 +2294,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.matrix
         // @description
         // Returns the items currently in a crafting inventory's matrix.
+        //
+        // @example
+        // # Narrates the items in the player's open crafting inventory matrix.
+        // - narrate <player.open_inventory.matrix>
         // -->
         tagProcessor.registerTag(ListTag.class, "matrix", (attribute, object) -> {
             if (!(object.inventory instanceof CraftingInventory)) {
@@ -2195,6 +2321,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @description
         // Returns the recipe ID for the recipe currently formed in a crafting inventory.
         // Returns a list in the Namespace:Key format, for example "minecraft:stick".
+        //
+        // @example
+        // # Narrate the recipe ID currently formed in the player's open crafting or smithing inventory.
+        // - narrate "Current recipe: <player.open_inventory.recipe.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "recipe", (attribute, object) -> {
             Recipe recipe;
@@ -2218,6 +2348,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag(Number)
         // @description
         // Returns the quantity of items that would be received if this crafting inventory were fully crafted (eg via a shift click).
+        //
+        // @example
+        // # Narrate the maximum number of items craftable by shift-clicking the player's open crafting grid.
+        // - narrate "Craftable quantity: <player.open_inventory.craftable_quantity.if_null[0]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "craftable_quantity", (attribute, object) -> {
             Recipe recipe;
@@ -2239,6 +2373,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.result
         // @description
         // Returns the item currently in the result section of a crafting inventory or furnace inventory.
+        //
+        // @example
+        // # Narrate the material of the item in the result slot of the player's open crafting table or furnace.
+        // - if <player.open_inventory.result.exists>:
+        //     - narrate "Result item: <player.open_inventory.result.material.name>"
         // -->
         tagProcessor.registerTag(ItemTag.class, "result", (attribute, object) -> {
             ItemStack result;
@@ -2263,6 +2402,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.anvil_repair_cost
         // @description
         // Returns the current repair cost on an anvil.
+        //
+        // @example
+        // # Narrate the current repair cost in levels of the player's open anvil.
+        // - if <player.open_inventory.inventory_type> == ANVIL:
+        //     - narrate "Repair cost: <player.open_inventory.anvil_repair_cost> levels"
         // -->
         tagProcessor.registerTag(ElementTag.class, "anvil_repair_cost", (attribute, object) -> {
             if (!(object.inventory instanceof AnvilInventory)) {
@@ -2277,6 +2421,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.anvil_max_repair_cost
         // @description
         // Returns the maximum repair cost on an anvil.
+        //
+        // @example
+        // # Narrate the maximum repair cost in levels of the player's open anvil.
+        // - if <player.open_inventory.inventory_type> == ANVIL:
+        //     - narrate "Max repair cost: <player.open_inventory.anvil_max_repair_cost> levels"
         // -->
         tagProcessor.registerTag(ElementTag.class, "anvil_max_repair_cost", (attribute, object) -> {
             if (!(object.inventory instanceof AnvilInventory)) {
@@ -2290,6 +2439,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ElementTag
         // @description
         // Returns the current entered renaming text on an anvil.
+        //
+        // @example
+        // # Narrate the rename text currently entered in the player's open anvil.
+        // - if <player.open_inventory.inventory_type> == ANVIL:
+        //     - narrate "Rename text: <player.open_inventory.anvil_rename_text>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "anvil_rename_text", (attribute, object) -> {
             if (!(object.inventory instanceof AnvilInventory)) {
@@ -2304,6 +2458,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.fuel
         // @description
         // Returns the item currently in the fuel section of a furnace or brewing stand inventory.
+        //
+        // @example
+        // # Narrate the fuel item in the player's open furnace or brewing stand.
+        // - if <player.open_inventory.fuel.exists>:
+        //     - narrate "Fuel item: <player.open_inventory.fuel.material.name>"
         // -->
         tagProcessor.registerTag(ItemTag.class, "fuel", (attribute, object) -> {
             if (object.getInventory() instanceof FurnaceInventory) {
@@ -2321,6 +2480,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @mechanism InventoryTag.input
         // @description
         // Returns the item currently in the smelting slot of a furnace inventory, or the ingredient slot of a brewing stand inventory.
+        //
+        // @example
+        // # Narrate the smelting or ingredient item in the player's open furnace or brewing stand.
+        // - if <player.open_inventory.input.exists>:
+        //     - narrate "Input item: <player.open_inventory.input.material.name>"
         // -->
         tagProcessor.registerTag(ItemTag.class, "input", (attribute, object) -> {
             if (object.getInventory() instanceof FurnaceInventory) {
@@ -2338,6 +2502,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ListTag(PlayerTag)
         // @description
         // Returns a list of players viewing the inventory.
+        //
+        // @example
+        // # Narrates the players currently viewing the player's open inventory.
+        // - narrate <player.open_inventory.viewers>
         // -->
         tagProcessor.registerTag(ListTag.class, "viewers", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -2354,6 +2522,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @returns ListTag
         // @description
         // Returns the index of all the empty slots in an inventory.
+        //
+        // @example
+        // # Narrates all empty slot numbers in the player's inventory.
+        // - narrate "Empty slots: <player.inventory.find_empty_slots>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_empty_slots", (attribute, object) -> {
             if (object == null) {
@@ -2395,6 +2567,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the items in the matrix slots of this crafting inventory.
         // @tags
         // <InventoryTag.matrix>
+        //
+        // @example
+        // # Place oak planks into the first two slots of the player's open crafting table matrix.
+        // - if <player.open_inventory.inventory_type> == WORKBENCH:
+        //     - adjust <player.open_inventory> matrix:<list[<item[oak_planks]>|<item[oak_planks]>]>
         // -->
         if (mechanism.matches("matrix") && mechanism.requireObject(ListTag.class)) {
             if (!(inventory instanceof CraftingInventory)) {
@@ -2419,6 +2596,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the item in the result slot of this crafting inventory or furnace inventory.
         // @tags
         // <InventoryTag.result>
+        //
+        // @example
+        // # Set the result slot of the player's open crafting table to a diamond.
+        // - if <player.open_inventory.inventory_type> == WORKBENCH:
+        //     - adjust <player.open_inventory> result:<item[diamond]>
         // -->
         if (mechanism.matches("result") && mechanism.requireObject(ItemTag.class)) {
             if (inventory instanceof CraftingInventory) {
@@ -2443,6 +2625,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the item in the fuel slot of this furnace or brewing stand inventory.
         // @tags
         // <InventoryTag.fuel>
+        //
+        // @example
+        // # Place a block of coal into the fuel slot of the player's open furnace.
+        // - if <player.open_inventory.inventory_type> == FURNACE:
+        //     - adjust <player.open_inventory> fuel:<item[coal_block]>
         // -->
         if (mechanism.matches("fuel") && mechanism.requireObject(ItemTag.class)) {
             if (inventory instanceof FurnaceInventory) {
@@ -2464,6 +2651,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the item in the smelting slot of a furnace inventory, or ingredient slot of a brewing stand inventory.
         // @tags
         // <InventoryTag.input>
+        //
+        // @example
+        // # Place raw iron into the smelting slot of the player's open furnace.
+        // - if <player.open_inventory.inventory_type> == FURNACE:
+        //     - adjust <player.open_inventory> input:<item[raw_iron]>
         // -->
         if ((mechanism.matches("input") || mechanism.matches("smelting")) && mechanism.requireObject(ItemTag.class)) {
             if (inventory instanceof FurnaceInventory) {
@@ -2485,6 +2677,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the maximum repair cost of an anvil.
         // @tags
         // <InventoryTag.anvil_max_repair_cost>
+        //
+        // @example
+        // # Raise the maximum repair cost of the player's open anvil to 100 levels.
+        // - if <player.open_inventory.inventory_type> == ANVIL:
+        //     - adjust <player.open_inventory> anvil_max_repair_cost:100
         // -->
         if (mechanism.matches("anvil_max_repair_cost") && mechanism.requireInteger()) {
             if (!(inventory instanceof AnvilInventory)) {
@@ -2502,6 +2699,11 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // Sets the current repair cost of an anvil.
         // @tags
         // <InventoryTag.anvil_repair_cost>
+        //
+        // @example
+        // # Set the current repair cost of the player's open anvil to 5 levels.
+        // - if <player.open_inventory.inventory_type> == ANVIL:
+        //     - adjust <player.open_inventory> anvil_repair_cost:5
         // -->
         if (mechanism.matches("anvil_repair_cost") && mechanism.requireInteger()) {
             if (!(inventory instanceof AnvilInventory)) {
@@ -2521,6 +2723,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // This essentially just parses the item to Denizen text, back to an item, and replaces the slot.
         // Input can be "scripts" to only change items spawned by item scripts, or "all" to change ALL items.
         // Most users are recommended to only use "scripts".
+        //
+        // @example
+        // # Reformat item-script items in the player's inventory so they stack cleanly with newly generated ones.
+        // - adjust <player.inventory> reformat:scripts
         // -->
         if (mechanism.matches("reformat")) {
             ItemStack[] items = inventory.getContents();

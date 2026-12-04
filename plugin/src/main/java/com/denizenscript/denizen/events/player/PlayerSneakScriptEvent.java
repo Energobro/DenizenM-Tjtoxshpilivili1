@@ -29,6 +29,10 @@ public class PlayerSneakScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player Always.
     //
+    // @example
+    // # Shows the player's sneaking state on their actionbar whenever they toggle sneaking.
+    // after player toggles sneaking:
+    // - actionbar "Sneaking: <context.state>"
     // -->
 
     public PlayerSneakScriptEvent() {

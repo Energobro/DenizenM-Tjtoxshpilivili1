@@ -60,6 +60,11 @@ public class EntityRiptide implements Property {
         // @group properties
         // @description
         // Returns whether this entity is using the Riptide enchantment.
+        //
+        // @example
+        // # Checks whether the player is currently spinning with the Riptide enchantment.
+        // - if <player.is_using_riptide>:
+        //     - narrate "You are launching with Riptide!"
         // -->
         if (attribute.startsWith("is_using_riptide")) {
             return new ElementTag(entity.getLivingEntity().isRiptiding())
@@ -80,6 +85,10 @@ public class EntityRiptide implements Property {
         // Sets whether this entity is using the Riptide enchantment.
         // @tags
         // <EntityTag.is_using_riptide>
+        //
+        // @example
+        // # Activates the Riptide spin animation on the player.
+        // - adjust <player> is_using_riptide:true
         // -->
         if (mechanism.matches("is_using_riptide") && mechanism.requireBoolean()) {
             boolean shouldRiptide = mechanism.getValue().asBoolean();

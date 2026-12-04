@@ -33,6 +33,12 @@ public class PlayerLeashesEntityScriptEvent extends BukkitScriptEvent implements
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from leashing named horses.
+    // on player leashes horse:
+    // - if <context.entity.custom_name.exists>:
+    //     - narrate "You cannot leash <context.entity.custom_name>!"
+    //     - determine cancelled
     // -->
 
     public PlayerLeashesEntityScriptEvent() {

@@ -71,6 +71,10 @@ public class ItemCanDestroy implements Property {
         // @mechanism ItemTag.can_destroy
         // @description
         // Returns a list of materials this item can destroy while in adventure mode, if any.
+        //
+        // @example
+        // # Narrate the materials the player's held item can destroy in adventure mode.
+        // - narrate "Can destroy: <player.item_in_hand.can_destroy.if_null[none]>"
         // -->
         if (attribute.startsWith("can_destroy")) {
             ListTag materials = getMaterials();
@@ -105,6 +109,10 @@ public class ItemCanDestroy implements Property {
         // Leave empty to remove this property.
         // @tags
         // <ItemTag.can_destroy>
+        //
+        // @example
+        // # Gives the player a diamond pickaxe that can destroy stone and cobblestone in adventure mode.
+        // - give <item[diamond_pickaxe].with[can_destroy=<list[stone|cobblestone]>]>
         // -->
         if (mechanism.matches("can_destroy")) {
             if (item.getMaterial().getMaterial() == Material.AIR) {

@@ -27,6 +27,15 @@ public class MaterialAttached extends MaterialProperty<ElementTag> {
     // Updating the property on a tripwire hook will change the texture to indicate a connected string, but will not have any effect when used on the tripwire string itself.
     // It may however still be used to check whether the string forms a circuit.
     // For hanging signs, this affects signs hanging below a block and changes whether the chains are vertical (false) or diagonal (true).
+    //
+    // @tag-example
+    // # Check whether the lantern or attachable block the player is looking at is attached.
+    // - if <player.cursor_on.material.attached>:
+    //     - narrate "That block is attached."
+    //
+    // @mechanism-example
+    // # Place a ceiling-hanging lantern above the player.
+    // - modifyblock <player.location.above[2]> <material[lantern].with[attached=true]>
     // -->
 
     public static boolean describes(MaterialTag material) {

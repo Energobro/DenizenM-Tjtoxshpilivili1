@@ -34,6 +34,10 @@ public class NPCSpawnScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @NPC Always.
     //
+    // @example
+    // # Logs the spawn location and reason whenever a new NPC is created.
+    // after npc spawns reason:create:
+    // - debug log "NPC <npc.name> spawned at <context.location.simple> (<context.reason>)."
     // -->
 
     public NPCSpawnScriptEvent() {

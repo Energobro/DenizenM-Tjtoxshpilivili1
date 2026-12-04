@@ -360,6 +360,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns whether the chunk is forced to stay loaded at all times.
         // @example
+        // # Narrates whether the player's current chunk is force-loaded.
         // - if <player.location.chunk.force_loaded>:
         //     - narrate "This chunk is being forced to stay loaded!"
         // - else:
@@ -666,11 +667,13 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // If no number is supplied, is_flat will return true if all the blocks are less than 2 blocks apart in height.
         // Specifying a number will modify the number criteria for determining if it is flat.
         // @example
+        // # Narrates whether the player's current chunk has flat terrain within the default height variance.
         // - if <player.location.chunk.is_flat>:
         //     - narrate "Wow! That is a flat chunk!"
         // - else:
         //     - narrate "Watch out! This chunk has a more rugged terrain!"
         // @example
+        // # Narrates whether the player's current chunk has blocks within 4 blocks of height variance.
         // - if <player.location.chunk.is_flat[4]>:
         //     - narrate "Wow! This chunk's blocks are all less than 4 blocks apart in height!"
         // - else:
@@ -750,6 +753,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns whether the chunk is a specially located 'slime spawner' chunk.
         // @example
+        // # Narrates whether slimes can naturally spawn in the player's current chunk.
         // - if <player.location.chunk.spawn_slimes>:
         //     - narrate "Watch out! Slimes can spawn here!"
         // - else:
@@ -808,6 +812,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @tags
         // <ChunkTag.inhabited_time>
         // @example
+        // # Sets the player's current chunk's inhabited time to 5 days.
         // - adjust <player.location.chunk> inhabited_time:5d
         // -->
         if (mechanism.matches("inhabited_time") && mechanism.requireObject(DurationTag.class)) {
@@ -823,6 +828,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @tags
         // <ChunkTag.is_loaded>
         // @example
+        // # Unloads and saves a chunk offset by 20,20 from the player's current chunk.
         // - adjust <player.location.chunk.add[20,20]> unload
         // -->
         if (mechanism.matches("unload")) {
@@ -836,8 +842,9 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Removes a chunk from memory without saving any recent changes.
         // @tags
-        // <chunk.is_loaded>
+        // <ChunkTag.is_loaded>
         // @example
+        // # Unloads a chunk offset by 20,20 from the player's current chunk without saving changes.
         // - adjust <player.location.chunk.add[20,20]> unload_without_saving
         // -->
         if (mechanism.matches("unload_without_saving")) {
@@ -854,6 +861,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @tags
         // <ChunkTag.force_loaded>
         // @example
+        // # Force-loads the player's current chunk so it stays loaded.
         // - adjust <player.location.chunk> force_loaded:true
         // -->
         if (mechanism.matches("force_loaded") && mechanism.requireBoolean()) {
@@ -888,6 +896,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @tags
         // <ChunkTag.is_loaded>
         // @example
+        // # Loads a chunk offset by 100 chunks on the X axis from the player's current chunk.
         // - adjust <player.location.chunk.add[100,0]> load
         // -->
         if (mechanism.matches("load")) {
@@ -916,6 +925,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Refreshes the chunk, sending any changed properties to players.
         // @example
+        // # Refreshes the player's current chunk for nearby players.
         // - adjust <player.location.chunk> refresh_chunk
         // -->
         if (mechanism.matches("refresh_chunk")) {
@@ -947,8 +957,8 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Sets all biomes in the chunk to the given biome.
         // @example
+        // # Sets all biomes in the player's current chunk to savanna and refreshes the chunk for players.
         // - adjust <player.location.chunk> set_all_biomes:<biome[savanna]>
-        // # Allow players to see the biome change:
         // - adjust <player.location.chunk> refresh_chunk
         // -->
         if (mechanism.matches("set_all_biomes") && mechanism.requireObject(BiomeTag.class)) {

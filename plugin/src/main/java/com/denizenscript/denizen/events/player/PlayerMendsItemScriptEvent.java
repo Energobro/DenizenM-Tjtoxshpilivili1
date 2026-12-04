@@ -39,6 +39,10 @@ public class PlayerMendsItemScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Doubles the durability restored when a player mends an elytra.
+    // on player mends elytra:
+    // - determine <context.repair_amount.mul[2]>
     // -->
 
     public PlayerMendsItemScriptEvent() {

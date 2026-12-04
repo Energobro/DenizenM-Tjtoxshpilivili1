@@ -33,6 +33,11 @@ public class VaultChangesStateScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player when the change is triggered by a player.
     //
+    // @example
+    // # Announce when a player begins unlocking a trial chamber vault.
+    // on vault changes state:
+    // - if <player.exists> && <context.new_state> == unlocking:
+    //     - announce "<player.name> is unlocking a vault at <context.location.simple>!"
     // -->
 
     public VaultChangesStateScriptEvent() {

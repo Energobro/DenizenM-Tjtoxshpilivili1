@@ -18,6 +18,14 @@ public class ItemModelAdapter extends DataComponentAdapter.Valued<ElementTag, Ke
     // This can also be used to display item models from your own custom resource packs.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the item model key of the player's held item.
+    // - narrate <player.item_in_hand.item_model>
+    //
+    // @mechanism-example
+    // # Sets the player's held item to use the diamond sword item model.
+    // - inventory adjust slot:hand item_model:diamond_sword
     // -->
 
     public ItemModelAdapter() {

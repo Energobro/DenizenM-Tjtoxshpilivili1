@@ -43,6 +43,15 @@ public class EntityPicksUpItemScriptEvent extends BukkitScriptEvent implements L
     //
     // @NPC when the entity picking up the item is an npc.
     //
+    // @example
+    // # Prevent zombies from picking up items off the ground.
+    // on zombie picks up item:
+    // - determine cancelled
+    //
+    // @example
+    // # Turn picked-up raw gold into gold ingots for players.
+    // on player picks up raw_gold:
+    // - determine item:<item[gold_ingot].with[quantity=<context.item.quantity>]>
     // -->
 
     public EntityPicksUpItemScriptEvent() {

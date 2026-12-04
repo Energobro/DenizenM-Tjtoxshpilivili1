@@ -12,6 +12,15 @@ public class TradePriceMultiplier extends TradeProperty<ElementTag> {
     // @input ElementTag(Decimal)
     // @description
     // Controls the price multiplier for this trade.
+    //
+    // @tag-example
+    // # Narrate the price multiplier of a trade.
+    // - narrate "Price multiplier: <player.target.trades.first.price_multiplier>"
+    //
+    // @mechanism-example
+    // # Set a trade's price multiplier to 0.2.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> price_multiplier:0.2
     // -->
 
     public static boolean describes(TradeTag recipe) {

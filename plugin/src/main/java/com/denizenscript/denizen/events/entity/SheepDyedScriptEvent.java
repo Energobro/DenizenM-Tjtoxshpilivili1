@@ -33,6 +33,11 @@ public class SheepDyedScriptEvent extends BukkitScriptEvent implements Listener 
     // @Determine
     // ElementTag that matches DyeColor to dye it a different color.
     //
+    // @example
+    // # Prevents sheep from being dyed red and logs the sheep's location.
+    // on sheep dyed red:
+    // - debug log "Blocked dyeing sheep at <context.entity.location.simple> to <context.color.to_lowercase>."
+    // - determine cancelled
     // -->
 
     public SheepDyedScriptEvent() {

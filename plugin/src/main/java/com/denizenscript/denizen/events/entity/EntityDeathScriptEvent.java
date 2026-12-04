@@ -63,6 +63,17 @@ public class EntityDeathScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @NPC when the entity that died is an NPC.
     //
+    // @example
+    // # Let players keep their inventory and experience level when dying from fall damage.
+    // on player dies cause:fall:
+    // - determine passively keep_inv
+    // - determine keep_level
+    //
+    // @example
+    // # Replace zombie drops with an emerald and 25 XP when killed by a player.
+    // on zombie dies by:player:
+    // - determine passively 25
+    // - determine <list[<item[emerald]>]>
     // -->
 
     public EntityDeathScriptEvent() {

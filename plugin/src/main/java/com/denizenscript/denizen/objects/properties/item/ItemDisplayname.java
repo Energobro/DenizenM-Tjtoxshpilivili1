@@ -63,6 +63,10 @@ public class ItemDisplayname implements Property {
         // @description
         // Returns the display name of the item, as set by plugin or an anvil.
         // See also <@link property ItemTag.item_name>.
+        //
+        // @example
+        // # Narrate the custom display name of the player's held item.
+        // - narrate "Item name: <player.item_in_hand.display.if_null[Unnamed]>"
         // -->
         if (attribute.startsWith("display")) {
             if (hasDisplayName()) {
@@ -79,6 +83,11 @@ public class ItemDisplayname implements Property {
         // @description
         // Returns whether the item has a custom set display name.
         // See also <@link property ItemTag.item_name>.
+        //
+        // @example
+        // # Check whether the player's held item has a custom display name.
+        // - if <player.item_in_hand.has_display>:
+        //     - narrate "Renamed item: <player.item_in_hand.display>"
         // -->
         if (attribute.startsWith("has_display")) {
             return new ElementTag(hasDisplayName())
@@ -121,6 +130,10 @@ public class ItemDisplayname implements Property {
         // See also <@link property ItemTag.item_name> to set the item's default name, which cannot be changed by players.
         // @tags
         // <ItemTag.display>
+        //
+        // @example
+        // # Rename the item in the player's hand to a golden title.
+        // - inventory adjust slot:hand "display:<gold>Blade of Dawn"
         // -->
         if (mechanism.matches("display")) {
             if (!mechanism.hasValue()) {

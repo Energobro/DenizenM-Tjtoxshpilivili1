@@ -36,6 +36,15 @@ public class EntitySpawnScriptEvent extends BukkitScriptEvent implements Listene
     // <context.reason> returns the reason the entity spawned, can be ENTITY_SPAWN or any of: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
     // <context.spawner_location> returns the location of the mob spawner, when reason is SPAWNER.
     //
+    // @example
+    // # Prevent phantoms from spawning naturally.
+    // on phantom spawns because natural:
+    // - determine cancelled
+    //
+    // @example
+    // # Equip newly spawned zombies with a golden helmet.
+    // after zombie spawns:
+    // - equip <context.entity> head:golden_helmet
     // -->
 
     public EntitySpawnScriptEvent() {

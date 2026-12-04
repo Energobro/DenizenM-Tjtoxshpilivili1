@@ -19,6 +19,14 @@ public class EntityAware extends EntityProperty<ElementTag> {
     // Unaware entities will not perform any actions on their own, such as pathfinding or attacking.
     // Similar to <@link property EntityTag.has_ai>, except allows the entity to be moved by gravity, being pushed or attacked, etc.
     // For interaction entities, this is whether interacting with them should trigger a response (arm swings, sounds, etc.).
+    //
+    // @tag-example
+    // # Checks whether an entity is aware of its surroundings.
+    // - narrate "Is aware: <player.target.is_aware>"
+    //
+    // @mechanism-example
+    // # Makes an entity unaware of its surroundings.
+    // - adjust <player.target> is_aware:false
     // -->
 
     public static boolean describes(EntityTag entity) {

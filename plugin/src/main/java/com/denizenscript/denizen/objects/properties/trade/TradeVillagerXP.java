@@ -12,6 +12,15 @@ public class TradeVillagerXP extends TradeProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the amount of experience a villager gains from this trade.
+    //
+    // @tag-example
+    // # Narrate how much experience a villager gains from a trade.
+    // - narrate "Villager XP: <player.target.trades.first.villager_xp>"
+    //
+    // @mechanism-example
+    // # Set the experience a villager gains from a trade to 10.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> villager_xp:10
     // -->
 
     public static boolean describes(TradeTag recipe) {

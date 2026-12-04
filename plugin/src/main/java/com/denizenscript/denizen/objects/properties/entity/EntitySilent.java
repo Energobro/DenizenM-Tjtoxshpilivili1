@@ -60,6 +60,11 @@ public class EntitySilent implements Property {
         // @group attributes
         // @description
         // Returns whether the entity is silent (Plays no sounds).
+        //
+        // @example
+        // # Checks whether the targeted entity is silent.
+        // - if <player.target.exists>:
+        //     - narrate "Entity silent: <player.target.silent>"
         // -->
         if (attribute.startsWith("silent")) {
             return new ElementTag(entity.getBukkitEntity().isSilent())
@@ -81,6 +86,10 @@ public class EntitySilent implements Property {
         // If you set a player as silent, it may also prevent the player from *hearing* sound.
         // @tags
         // <EntityTag.silent>
+        //
+        // @example
+        // # Silences an entity so it plays no sounds.
+        // - adjust <player.target> silent:true
         // -->
         if (mechanism.matches("silent") && mechanism.requireBoolean()) {
             entity.getBukkitEntity().setSilent(mechanism.getValue().asBoolean());

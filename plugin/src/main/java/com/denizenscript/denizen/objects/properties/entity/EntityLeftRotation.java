@@ -16,6 +16,14 @@ public class EntityLeftRotation extends EntityProperty<QuaternionTag> {
     // @description
     // A display entity's "left" rotation.
     // Note that <@link mechanism EntityTag.right_rotation> is also available, but should normally use this instead.
+    //
+    // @tag-example
+    // # Narrates a display entity's left rotation quaternion.
+    // - narrate "Left rotation: <player.target.left_rotation.xyzw>"
+    //
+    // @mechanism-example
+    // # Rotates a display entity 90 degrees around the Y axis.
+    // - adjust <player.target> left_rotation:<location[0,1,0].to_axis_angle_quaternion[<util.pi.div[2]>]>
     // -->
 
     public static boolean describes(EntityTag entity) {

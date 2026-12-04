@@ -867,6 +867,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Only works for block types that have directionality (such as signs, chests, stairs, etc.).
         // This can return for example "1,0,0" to mean the block is facing towards the positive X axis.
         // You can use <some_block_location.add[<some_block_location.block_facing>]> to get the block directly in front of this block (based on its facing direction).
+        //
+        // @example
+        // # Narrates the facing direction vector of the directional block the player is looking at.
+        // - narrate "Facing vector: <player.cursor_on.block_facing>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "block_facing", (attribute, object) -> {
             BlockData block = object.getBlockDataForTag(attribute);
@@ -892,6 +896,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the location with its direction set to the block's facing direction.
         // Only works for block types that have directionality (such as signs, chests, stairs, etc.).
         // You can use <some_block_location.with_facing_direction.forward[1]> to get the block directly in front of this block (based on its facing direction).
+        //
+        // @example
+        // # Teleports the player 1 block in front of the directional block they are looking at, facing the same direction.
+        // - teleport <player> <player.cursor_on.center.with_facing_direction.forward[1]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "with_facing_direction", (attribute, object) -> {
             BlockData block = object.getBlockDataForTag(attribute);
@@ -918,6 +926,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location above this location. Optionally specify a number of blocks to go up.
         // This just moves straight along the Y axis, equivalent to <@link tag VectorObject.add> with input 0,1,0 (or the input value instead of '1').
+        //
+        // @example
+        // # Teleports the player 5 blocks straight above their current location.
+        // - teleport <player> <player.location.above[5]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "above", (attribute, object) -> {
             return new LocationTag(object.clone().add(0, attribute.hasParam() ? attribute.getDoubleParam() : 1, 0));
@@ -930,6 +942,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location below this location. Optionally specify a number of blocks to go down.
         // This just moves straight along the Y axis, equivalent to <@link tag VectorObject.sub> with input 0,1,0 (or the input value instead of '1').
+        //
+        // @example
+        // # Narrates the material of the block directly beneath the player's feet.
+        // - narrate "You are standing on <player.location.below.material.name>."
         // -->
         tagProcessor.registerTag(LocationTag.class, "below", (attribute, object) -> {
             return new LocationTag(object.clone().subtract(0, attribute.hasParam() ? attribute.getDoubleParam() : 1, 0));
@@ -941,6 +957,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location in front of this location based on yaw but not pitch. Optionally specify a number of blocks to go forward.
+        //
+        // @example
+        // # Teleports the player 5 blocks forward horizontally, ignoring their pitch.
+        // - teleport <player> <player.location.forward_flat[5]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "forward_flat", (attribute, object) -> {
             Location loc = object.clone();
@@ -956,6 +976,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location behind this location based on yaw but not pitch. Optionally specify a number of blocks to go backward.
         // This is equivalent to <@link tag LocationTag.forward_flat> in the opposite direction.
+        //
+        // @example
+        // # Teleports the player 3 blocks backward horizontally, ignoring their pitch.
+        // - teleport <player> <player.location.backward_flat[3]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "backward_flat", (attribute, object) -> {
             Location loc = object.clone();
@@ -970,6 +994,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location in front of this location based on pitch and yaw. Optionally specify a number of blocks to go forward.
+        //
+        // @example
+        // # Plays a flame particle 2 blocks directly in front of the player's eyes.
+        // - playeffect effect:flame at:<player.eye_location.forward[2]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "forward", (attribute, object) -> {
             Vector vector = object.getDirection().multiply(attribute.hasParam() ? attribute.getDoubleParam() : 1);
@@ -983,6 +1011,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location behind this location based on pitch and yaw. Optionally specify a number of blocks to go backward.
         // This is equivalent to <@link tag LocationTag.forward> in the opposite direction.
+        //
+        // @example
+        // # Teleports the player 2 blocks backward along the direction they are facing.
+        // - teleport <player> <player.location.backward[2]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "backward", (attribute, object) -> {
             Vector vector = object.getDirection().multiply(attribute.hasParam() ? attribute.getDoubleParam() : 1);
@@ -996,6 +1028,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location to the left of this location based on pitch and yaw. Optionally specify a number of blocks to go left.
         // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the yaw and the pitch set to 0.
+        //
+        // @example
+        // # Plays a flame effect 2 blocks to the left of the player.
+        // - playeffect effect:flame at:<player.location.left[2]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "left", (attribute, object) -> {
             Location loc = object.clone();
@@ -1011,6 +1047,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location to the right of this location based on pitch and yaw. Optionally specify a number of blocks to go right.
         // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the yaw and the pitch set to 0.
+        //
+        // @example
+        // # Plays a flame effect 2 blocks to the right of the player.
+        // - playeffect effect:flame at:<player.location.right[2]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "right", (attribute, object) -> {
             Location loc = object.clone();
@@ -1027,6 +1067,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the location above this location based on pitch and yaw. Optionally specify a number of blocks to go up.
         // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the pitch.
         // To just get the location above this location, use <@link tag LocationTag.above> instead.
+        //
+        // @example
+        // # Plays a flame particle 1.5 blocks above the player's line of sight relative to their pitch and yaw.
+        // - playeffect effect:flame at:<player.eye_location.up[1.5]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "up", (attribute, object) -> {
             Location loc = object.clone();
@@ -1043,6 +1087,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the location below this location based on pitch and yaw. Optionally specify a number of blocks to go down.
         // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the pitch.
         // To just get the location above this location, use <@link tag LocationTag.below> instead.
+        //
+        // @example
+        // # Plays a flame particle 1 block below the player's line of sight relative to their pitch and yaw.
+        // - playeffect effect:flame at:<player.eye_location.down[1]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "down", (attribute, object) -> {
             Location loc = object.clone();
@@ -1059,6 +1107,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the location relative to this location. Input is a vector location of the form left,up,forward.
         // For example, input -1,1,1 will return a location 1 block to the right, 1 block up, and 1 block forward.
         // To just get the location relative to this without rotation math, use <@link tag VectorObject.add> instead.
+        //
+        // @example
+        // # Plays a flame particle 1 block right, 0.5 blocks up, and 2 blocks forward from the player's eyes.
+        // - playeffect effect:flame at:<player.eye_location.relative[-1,0.5,2]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "relative", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1089,6 +1141,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Note that you almost never actually need this tag. This does not "get the block", this just rounds coordinates down.
         // If you have this in a script, it is more likely to be a mistake than actually needed.
         // Consider using <@link tag LocationTag.round_down> instead.
+        //
+        // @example
+        // # Narrates the integer block coordinates of the player's current location without decimals or direction.
+        // - narrate "Current block location: <player.location.block.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "block", (attribute, object) -> {
             return new LocationTag(object.getBlockX(), object.getBlockY(), object.getBlockZ(), object.getWorldName());
@@ -1100,6 +1156,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location at the center of the block this location is on.
+        //
+        // @example
+        // # Teleports the player to the center of the block they are currently standing on.
+        // - teleport <player> <player.location.center>
         // -->
         tagProcessor.registerTag(LocationTag.class, "center", (attribute, object) -> {
             // By world name rather than by world object: getWorld() resolves through Bukkit and writes the result back into the source
@@ -1114,6 +1174,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the 3D simplex noise value (from -1 to 1) for this location's X/Y/Z.
         // See also <@link tag util.random_simplex>
+        //
+        // @example
+        // # Narrates the 3D simplex noise value at the player's current coordinates.
+        // - narrate "3D simplex noise here: <player.location.simplex_3d.round_to[3]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "simplex_3d", (attribute, object) -> {
             return new ElementTag(SimplexNoise.noise(object.getX(), object.getY(), object.getZ()));
@@ -1127,6 +1191,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a copy of this location, with the X/Y/Z offset by a random decimal value up to a given limit.
         // The limit can either be an X,Y,Z location vector like [3,1,3] or a single value like [3] (which is equivalent to [3,3,3]).
         // For example, for a location at 0,100,0, ".random_offset[1,2,3]" can return any decimal location within the cuboid from -1,98,-3 to 1,102,3.
+        //
+        // @example
+        // # Teleports the player to a random offset within 5 blocks horizontally and 1 block vertically.
+        // - teleport <player> <player.location.random_offset[5,1,5]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "random_offset", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1159,6 +1227,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the location of the highest solid block at the location.
+        //
+        // @example
+        // # Teleports the player on top of the highest solid block at their current X and Z position.
+        // - teleport <player> <player.location.highest.above[1]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "highest", (attribute, object) -> {
             Location result = object.getHighestBlockForTag(attribute);
@@ -1171,6 +1243,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the block at the location has an inventory.
+        //
+        // @example
+        // # Checks whether the block the player is looking at is a container with an inventory.
+        // - if <player.cursor_on.has_inventory>:
+        //     - narrate "That block has an inventory."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_inventory", (attribute, object) -> {
             return new ElementTag(object.getBlockStateForTag(attribute) instanceof InventoryHolder);
@@ -1183,6 +1260,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the InventoryTag of the block at the location. If the
         // block is not a container, returns null.
+        //
+        // @example
+        // # Narrates how many item stacks are stored in the container block the player is looking at.
+        // - if <player.cursor_on.has_inventory>:
+        //     - narrate "Container holds <player.cursor_on.inventory.list_contents.size> item stacks."
         // -->
         tagProcessor.registerTag(InventoryTag.class, "inventory", (attribute, object) -> {
             if (!object.isChunkLoadedSafe()) {
@@ -1197,6 +1279,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the material of the block at the location.
+        //
+        // @example
+        // # Narrates the material name of the block the player is looking at.
+        // - narrate "You are looking at <player.cursor_on.material.name>."
         // -->
         tagProcessor.registerTag(MaterialTag.class, "material", (attribute, object) -> {
             BlockData block = object.getBlockDataForTag(attribute);
@@ -1213,6 +1299,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns whether the block at this location is non-solid and can be walked through.
         // Note that for example an open door is still solid, and thus will return false.
+        //
+        // @example
+        // # Checks whether the block at the player's eye location is passable.
+        // - if <player.eye_location.is_passable>:
+        //     - narrate "The block at your head can be walked through."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_passable", (attribute, object) -> {
             Block block = object.getBlockForTag(attribute);
@@ -1232,6 +1323,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // The boxes are in world coordinates. Most blocks have one box, some have several (like stairs),
         // and blocks that can be walked through (like air, flowers, or an open fence gate) have none.
         // Blocks whose collision depends on what touches them (like scaffolding or powder snow) return the shape they have on their own.
+        //
+        // @example
+        // # Narrates how many collision boxes the block the player is looking at has.
+        // - narrate "Collision box count: <player.cursor_on.collision_boxes.size.div[2]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "collision_boxes", (attribute, object) -> {
             World world = object.getWorld();
@@ -1262,6 +1357,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Lists the patterns of the banner at this location in the form "COLOR/PATTERN|COLOR/PATTERN" etc.
         // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
         // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        //
+        // @example
+        // # Narrates the banner patterns on the banner block the player is looking at.
+        // - narrate "Banner patterns: <player.cursor_on.patterns>"
         // -->
         tagProcessor.registerTag(ListTag.class, "patterns", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -1278,6 +1377,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Gets the rotation of the head at this location. Can be 1-16.
+        //
+        // @example
+        // # Narrates the 1-16 rotation value of the skull block the player is looking at.
+        // - narrate "Head rotation: <player.cursor_on.head_rotation>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "head_rotation", (attribute, object) -> {
             return new ElementTag(object.getSkullRotation(((Skull) object.getBlockStateForTag(attribute)).getRotation()) + 1);
@@ -1291,6 +1394,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns whether the block at the location is considered to be switched on.
         // (For buttons, levers, etc.)
         // To change this, see <@link command Switch>
+        //
+        // @example
+        // # Checks whether the lever or button the player is looking at is switched on.
+        // - if <player.cursor_on.switched>:
+        //     - narrate "That switch is currently ON."
         // -->
         tagProcessor.registerTag(ElementTag.class, "switched", (attribute, object) -> {
             return new ElementTag(SwitchCommand.switchState(object.getBlockForTag(attribute)));
@@ -1303,6 +1411,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns a list of lines on a sign.
+        //
+        // @example
+        // # Narrates all lines of text on the sign the player is looking at.
+        // - narrate "Sign text: <player.cursor_on.sign_contents.separated_by[ | ]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "sign_contents", (attribute, object) -> {
             if (object.getBlockStateForTag(attribute) instanceof Sign sign) {
@@ -1318,6 +1430,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the type of entity spawned by a mob spawner, if any.
+        //
+        // @example
+        // # Narrates the mob type spawned by the monster spawner the player is looking at.
+        // - narrate "Spawner mob: <player.cursor_on.spawner_type.type>"
         // -->
         tagProcessor.registerTag(EntityTag.class, "spawner_type", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
@@ -1333,6 +1449,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the full "display entity" for the spawner. This can contain more data than just a type.
+        //
+        // @example
+        // # Narrates the full described display entity of the monster spawner the player is looking at.
+        // - narrate "Spawner display entity: <player.cursor_on.spawner_display_entity>"
         // -->
         tagProcessor.registerTag(EntityTag.class, "spawner_display_entity", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1351,6 +1471,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the current spawn delay for the spawner.
         // This changes over time between <@link tag LocationTag.spawner_minimum_spawn_delay> and <@link tag LocationTag.spawner_maximum_spawn_delay>.
+        //
+        // @example
+        // # Narrates the current remaining spawn delay in ticks of the spawner the player is looking at.
+        // - narrate "Current spawn delay: <player.cursor_on.spawner_spawn_delay> ticks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_spawn_delay", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1366,6 +1490,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the minimum spawn delay for the mob spawner.
+        //
+        // @example
+        // # Narrates the minimum spawn delay in ticks of the spawner the player is looking at.
+        // - narrate "Minimum spawn delay: <player.cursor_on.spawner_minimum_spawn_delay> ticks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_minimum_spawn_delay", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1381,6 +1509,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the maximum spawn delay for the mob spawner.
+        //
+        // @example
+        // # Narrates the maximum spawn delay in ticks of the spawner the player is looking at.
+        // - narrate "Maximum spawn delay: <player.cursor_on.spawner_maximum_spawn_delay> ticks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_maximum_spawn_delay", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof  CreatureSpawner)) {
@@ -1396,6 +1528,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the maximum player range for the spawner (ie how close a player must be for this spawner to be active).
+        //
+        // @example
+        // # Narrates how close a player must be to activate the spawner the player is looking at.
+        // - narrate "Required player range: <player.cursor_on.spawner_player_range> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_player_range", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1411,6 +1547,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the spawn range for the spawner (the radius mobs will spawn in).
+        //
+        // @example
+        // # Narrates the spawn radius of the spawner the player is looking at.
+        // - narrate "Spawner range: <player.cursor_on.spawner_range> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_range", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1426,6 +1566,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // 	Returns the maximum nearby entities for the spawner (the radius mobs will spawn in).
+        //
+        // @example
+        // # Narrates the maximum nearby entity cap of the spawner the player is looking at.
+        // - narrate "Max nearby entities: <player.cursor_on.spawner_max_nearby_entities>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_max_nearby_entities", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1441,6 +1585,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the spawn count for the spawner.
+        //
+        // @example
+        // # Narrates how many entities the spawner the player is looking at spawns per cycle.
+        // - narrate "Entities per spawn: <player.cursor_on.spawner_count>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_count", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
@@ -1456,6 +1604,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the password to a locked container.
+        //
+        // @example
+        // # Narrates the lock password of the locked container the player is looking at.
+        // - if <player.cursor_on.is_locked>:
+        //     - narrate "Container lock password: <player.cursor_on.lock>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "lock", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Lockable)) {
@@ -1472,6 +1625,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the container is locked.
+        //
+        // @example
+        // # Checks whether the lockable container the player is looking at is locked.
+        // - if <player.cursor_on.is_locked>:
+        //     - narrate "This container is locked."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_locked", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Lockable)) {
@@ -1487,6 +1645,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the container is lockable.
+        //
+        // @example
+        // # Checks whether the block the player is looking at is a lockable container.
+        // - if <player.cursor_on.is_lockable>:
+        //     - narrate "This container can be locked."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_lockable", (attribute, object) -> {
             return new ElementTag(object.getBlockStateForTag(attribute) instanceof Lockable);
@@ -1500,6 +1663,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns what items the block at the location would drop if broken naturally.
         // Optionally specifier a breaker item.
         // Not guaranteed to contain exactly correct or contain all possible drops (for things like plants that drop only when grown, ores that drop random amounts, etc).
+        //
+        // @example
+        // # Narrates the items the block the player is looking at would drop if broken with their held item.
+        // - narrate "Drops: <player.cursor_on.drops[<player.item_in_hand>]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "drops", (attribute, object) -> {
             ItemStack inputItem = null;
@@ -1522,6 +1689,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns 0 if a block wouldn't drop xp.
         // Optionally specifier a breaker item.
         // Not guaranteed to contain exactly the amount that actual drops if then broken later, as the value is usually randomized.
+        //
+        // @example
+        // # Narrates how much XP the block the player is looking at would drop if broken with their held item.
+        // - narrate "Estimated XP drop: <player.cursor_on.xp_drop[<player.item_in_hand>]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "xp_drop", (attribute, object) -> {
             ItemStack inputItem = new ItemStack(Material.AIR);
@@ -1537,6 +1708,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the number of bees inside a hive.
+        //
+        // @example
+        // # Narrates how many bees are currently inside the beehive or bee nest the player is looking at.
+        // - narrate "Bees inside hive: <player.cursor_on.hive_bee_count>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "hive_bee_count", (attribute, object) -> {
             return new ElementTag(((Beehive) object.getBlockStateForTag(attribute)).getEntityCount());
@@ -1549,6 +1724,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the maximum number of bees allowed inside a hive.
+        //
+        // @example
+        // # Narrates the maximum number of bees allowed inside the beehive the player is looking at.
+        // - narrate "Hive capacity: <player.cursor_on.hive_max_bees>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "hive_max_bees", (attribute, object) -> {
             return new ElementTag(((Beehive) object.getBlockStateForTag(attribute)).getMaxEntities());
@@ -1560,6 +1739,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the type of the skull.
+        //
+        // @example
+        // # Narrates the skull type of the head block the player is looking at.
+        // - narrate "Skull type: <player.cursor_on.skull_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "skull_type", (attribute, object) -> {
             BlockState blockState = object.getBlockStateForTag(attribute);
@@ -1577,6 +1760,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the name of the skin the skull is displaying.
+        //
+        // @example
+        // # Narrates the skin name displayed by the player head block the player is looking at.
+        // - narrate "Skull owner: <player.cursor_on.skull_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "skull_name", (attribute, object) -> {
             BlockState blockState = object.getBlockStateForTag(attribute);
@@ -1601,6 +1788,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the skin the skull is displaying - just the name or UUID as text, not a player object.
+        //
+        // @example
+        // # Narrates the skin UUID or name displayed by the player head block the player is looking at.
+        // - narrate "Skull skin: <player.cursor_on.skull_skin>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "skull_skin", (attribute, object) -> {
             BlockState blockState = object.getBlockStateForTag(attribute);
@@ -1622,6 +1813,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 // Returns the skin the skull item is displaying - just the name or UUID as text, not a player object,
                 // along with the permanently cached texture property.
                 // In format "uuid|texture" - separated by a pipe, but not a ListTag.
+                //
+                // @example
+                // # Narrates the full UUID and cached texture string of the player head block the player is looking at.
+                // - narrate "Skull skin data: <player.cursor_on.skull_skin.full>"
                 // -->
                 if (attribute.startsWith("full", 2)) {
                     attribute.fulfill(1);
@@ -1644,6 +1839,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // That is, each component (X, Y, Z, Yaw, Pitch) is rounded
         // (eg, 0.1 becomes 0.0, 0.5 becomes 1.0, 0.9 becomes 1.0).
         // This is NOT equivalent to the block coordinates. For that, use <@link tag LocationTag.round_down>.
+        //
+        // @example
+        // # Narrates the player's location with X, Y, Z, yaw, and pitch rounded to the nearest whole number.
+        // - narrate "Rounded location: <player.location.round.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "round", (attribute, object) -> {
             LocationTag result = object.clone();
@@ -1663,6 +1862,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a rounded-upward version of the LocationTag's coordinates.
         // That is, each component (X, Y, Z, Yaw, Pitch) is rounded upward
         // (eg, 0.1 becomes 1.0, 0.5 becomes 1.0, 0.9 becomes 1.0).
+        //
+        // @example
+        // # Narrates the player's location with each coordinate component rounded upward.
+        // - narrate "Rounded-up location: <player.location.round_up.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "round_up", (attribute, object) -> {
             LocationTag result = object.clone();
@@ -1683,6 +1886,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // That is, each component (X, Y, Z, Yaw, Pitch) is rounded downward
         // (eg, 0.1 becomes 0.0, 0.5 becomes 0.0, 0.9 becomes 0.0).
         // This is equivalent to the block coordinates of the location.
+        //
+        // @example
+        // # Narrates the player's location with each coordinate component rounded downward to block coordinates.
+        // - narrate "Block-aligned location: <player.location.round_down.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "round_down", (attribute, object) -> {
             LocationTag result = object.clone();
@@ -1702,6 +1909,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a rounded-to-precision version of the LocationTag's coordinates.
         // That is, each component (X, Y, Z, Yaw, Pitch) is rounded to the specified decimal place
         // (eg, 0.12345 .round_to[3] returns "0.123").
+        //
+        // @example
+        // # Rounds the player's location coordinates to 2 decimal places.
+        // - narrate "Rounded location: <player.location.round_to[2]>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "round_to", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1726,6 +1937,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a rounded-to-precision version of the LocationTag's coordinates.
         // That is, each component (X, Y, Z, Yaw, Pitch) is rounded to the specified precision value
         // (0.12345 .round_to_precision[0.005] returns "0.125").
+        //
+        // @example
+        // # Rounds the player's location coordinates to the nearest 0.5 increment.
+        // - narrate "Snapped location: <player.location.round_to_precision[0.5]>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "round_to_precision", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1750,6 +1965,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a simple version of the LocationTag's block coordinates.
         // In the format: x,y,z,world
         // For example: 1,2,3,world_nether
+        //
+        // @example
+        // # Displays the player's simple block coordinates (x,y,z,world).
+        // - narrate "You are at <player.location.simple>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "simple", (attribute, object) -> {
             // <--[tag]
@@ -1760,6 +1979,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // Returns the formatted simple version of the LocationTag's block coordinates.
             // In the format: X 'x', Y 'y', Z 'z', in world 'world'
             // For example, X '1', Y '2', Z '3', in world 'world_nether'
+            //
+            // @example
+            // # Narrates the player's block coordinates in a human-readable format.
+            // - narrate "Position: <player.location.simple.formatted>"
             // -->
             if (attribute.startsWith("formatted", 2)) {
                 attribute.fulfill(1);
@@ -2006,6 +2229,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns a list of all entities this location is pointing directly at (using precise ray trace logic), up to a given range limit.
+        //
+        // @example
+        // # Counts all entities directly along the player's line of sight within 30 blocks.
+        // - narrate "Entities aimed at: <player.eye_location.precise_target_list[30].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "precise_target_list", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2033,6 +2260,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the entity this location is pointing at, using precise ray trace logic.
         // Optionally, specify a maximum range to find the entity from (defaults to 100).
+        //
+        // @example
+        // # Displays the type of entity the player is precisely aiming at within 50 blocks.
+        // - narrate "Aiming at: <player.eye_location.precise_target[50].type.if_null[nothing]>"
         // -->
         tagProcessor.registerTag(EntityFormObject.class, "precise_target", (attribute, object) -> {
             double range = attribute.getDoubleParam();
@@ -2048,6 +2279,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // Returns the entity this location is pointing at, using precise ray trace logic.
             // Optionally, specify a maximum range to find the entity from (defaults to 100).
             // Accepts a list of types to trace against (types not listed will be ignored).
+            //
+            // @example
+            // # Narrates the zombie or skeleton the player is precisely aiming at within 40 blocks.
+            // - narrate <player.eye_location.precise_target[40].type[zombie|skeleton].if_null[none]>
             // -->
             if (attribute.startsWith("type", 2) && attribute.hasContext(2)) {
                 attribute.fulfill(1);
@@ -2112,6 +2347,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Finds all locations between this location and another, separated by 1 block-width each.
+        //
+        // @example
+        // # Plays flame particles at 1-block intervals between the player and the world spawn.
+        // - playeffect effect:flame at:<player.location.points_between[<player.world.spawn_location>]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(ListTag.class, "points_between", (attribute, object) -> {
             LocationTag target = attribute.paramAsType(LocationTag.class);
@@ -2125,6 +2364,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // @group math
             // @description
             // Finds all locations between this location and another, separated by the specified distance each.
+            //
+            // @example
+            // # Plays flame particles every 0.25 blocks for 10 blocks in front of the player.
+            // - playeffect effect:flame at:<player.eye_location.points_between[<player.eye_location.forward[10]>].distance[0.25]> quantity:1 offset:0
             // -->
             double rad = 1d;
             if (attribute.startsWith("distance", 2)) {
@@ -2161,6 +2404,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // For example a location at 0,0,0 facing straight up
         // will include 0,1,0 0,2,0 and so on.
         // This is an imperfect block line tracer.
+        //
+        // @example
+        // # Counts the block locations traced along the player's gaze up to 15 blocks away.
+        // - narrate "Blocks ahead: <player.eye_location.facing_blocks[15].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "facing_blocks", (attribute, object) -> {
             int range = attribute.getIntParam();
@@ -2187,6 +2434,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns whether the specified location is within this location's line of sight.
+        //
+        // @example
+        // # Checks whether the world spawn is within the player's line of sight.
+        // - if <player.eye_location.line_of_sight[<player.world.spawn_location>]>:
+        //     - narrate "You have a clear line of sight to spawn."
         // -->
         tagProcessor.registerTag(ElementTag.class, "line_of_sight", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2213,6 +2465,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the compass direction between two locations.
         // If no second location is specified, returns the direction of the location.
         // Example returns include "north", "southwest", ...
+        //
+        // @example
+        // # Narrates the compass direction the player is facing and the direction toward world spawn.
+        // - narrate "Facing <player.location.direction>; spawn is <player.location.direction[<player.world.spawn_location>]>."
         // -->
         tagProcessor.registerTag(ObjectTag.class, "direction", (attribute, object) -> {
             // <--[tag]
@@ -2221,6 +2477,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // @group math
             // @description
             // Returns the location's direction as a one-length vector.
+            //
+            // @example
+            // # Launches the player forward along their look direction vector.
+            // - adjust <player> velocity:<player.location.direction.vector.mul[1.5]>
             // -->
             if (attribute.startsWith("vector", 2)) {
                 attribute.fulfill(1);
@@ -2238,6 +2498,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 // @group math
                 // @description
                 // Returns the yaw direction between two locations.
+                //
+                // @example
+                // # Displays the yaw angle from the player's location toward the world spawn.
+                // - narrate "Yaw toward spawn: <player.location.direction[<player.world.spawn_location>].yaw.round_to[1]>"
                 // -->
                 if (attribute.startsWith("yaw", 2)) {
                     attribute.fulfill(1);
@@ -2263,6 +2527,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location with the yaw rotated the specified amount (eg 180 to face the location backwards).
+        //
+        // @example
+        // # Turns the player around 180 degrees.
+        // - teleport <player> <player.location.rotate_yaw[180]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "rotate_yaw", (attribute, object) -> {
             LocationTag loc = LocationTag.valueOf(object.identify(), attribute.context).clone();
@@ -2276,6 +2544,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location with the pitch rotated the specified amount. Note that this is capped to +/- 90.
+        //
+        // @example
+        // # Tilts the player's look pitch downward by 30 degrees.
+        // - teleport <player> <player.location.rotate_pitch[30]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "rotate_pitch", (attribute, object) -> {
             LocationTag loc = LocationTag.valueOf(object.identify(), attribute.context).clone();
@@ -2290,6 +2562,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a location containing a yaw/pitch that point from the current location
         // to the target location.
+        //
+        // @example
+        // # Turns the player to look directly at the world spawn.
+        // - teleport <player> <player.location.face[<player.world.spawn_location>]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "face", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2305,6 +2581,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns whether the location's yaw is facing another entity or location, within a limit of 45 degrees of yaw.
+        //
+        // @example
+        // # Checks whether the player is facing the world spawn within the default 45-degree yaw tolerance.
+        // - if <player.location.facing[<player.world.spawn_location>]>:
+        //     - narrate "You are facing toward spawn."
         // -->
         tagProcessor.registerTag(ElementTag.class, "facing", (attribute, object) -> {
             if (attribute.hasParam()) {
@@ -2329,6 +2610,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 // Returns whether the location's yaw is facing another
                 // entity or location, within a specified degree range.
                 // Optionally specify a pitch limit as well.
+                //
+                // @example
+                // # Checks whether the player is looking at the world spawn within 15 degrees of yaw and 20 degrees of pitch.
+                // - if <player.eye_location.facing[<player.world.spawn_location>].degrees[15,20]>:
+                //     - narrate "You are looking directly at spawn."
                 // -->
                 if (attribute.startsWith("degrees", 2) && attribute.hasContext(2)) {
                     String context = attribute.getContext(2);
@@ -2356,6 +2642,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the pitch of the object at the location.
+        //
+        // @example
+        // # Displays the player's current look pitch angle.
+        // - narrate "Current pitch: <player.location.pitch.round_to[1]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "pitch", (attribute, object) -> {
             return new ElementTag(object.getPitch());
@@ -2367,6 +2657,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the location with pitch and yaw.
+        //
+        // @example
+        // # Teleports the player to the world spawn with a pitch of 15 and a yaw of 90.
+        // - teleport <player> <player.world.spawn_location.with_pose[15,90]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "with_pose", (attribute, object) -> {
             String context = attribute.getParam();
@@ -2396,6 +2690,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the normalized yaw of the object at the location.
+        //
+        // @example
+        // # Displays the player's normalized yaw angle.
+        // - narrate "Current yaw: <player.location.yaw.round_to[1]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "yaw", (attribute, object) -> {
             // <--[tag]
@@ -2403,6 +2701,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // @returns ElementTag
             // @description
             // Returns the yaw as 'North', 'South', 'East', or 'West'.
+            //
+            // @example
+            // # Displays the player's cardinal facing direction (North, South, East, or West).
+            // - narrate "Heading: <player.location.yaw.simple>"
             // -->
             if (attribute.startsWith("simple", 2)) {
                 attribute.fulfill(1);
@@ -2430,6 +2732,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // @group identity
             // @description
             // Returns the raw (un-normalized) yaw of the object at the location.
+            //
+            // @example
+            // # Displays the player's raw, un-normalized yaw angle.
+            // - narrate "Raw yaw: <player.location.yaw.raw.round_to[1]>"
             // -->
             if (attribute.startsWith("raw", 2)) {
                 attribute.fulfill(1);
@@ -2445,6 +2751,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location-vector rotated around the x axis by a specified angle in radians.
         // Generally used in a format like <player.location.add[<location[0,1,0].rotate_around_x[<[some_angle]>]>]>.
+        //
+        // @example
+        // # Rotates an offset vector 90 degrees around the X axis and plays a flame particle there.
+        // - playeffect effect:flame at:<player.location.add[<location[0,2,0].rotate_around_x[<util.pi.div[2]>]>]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(LocationTag.class, "rotate_around_x", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2464,6 +2774,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location-vector rotated around the y axis by a specified angle in radians.
         // Generally used in a format like <player.location.add[<location[1,0,0].rotate_around_y[<[some_angle]>]>]>.
+        //
+        // @example
+        // # Rotates an offset vector 90 degrees around the Y axis and plays a flame particle there.
+        // - playeffect effect:flame at:<player.location.add[<location[2,0,0].rotate_around_y[<util.pi.div[2]>]>]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(LocationTag.class, "rotate_around_y", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2483,6 +2797,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location-vector rotated around the z axis by a specified angle in radians.
         // Generally used in a format like <player.location.add[<location[1,0,0].rotate_around_z[<[some_angle]>]>]>.
+        //
+        // @example
+        // # Rotates an offset vector 45 degrees around the Z axis and plays a flame particle there.
+        // - playeffect effect:flame at:<player.location.add[<location[2,0,0].rotate_around_z[<util.pi.div[4]>]>]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(LocationTag.class, "rotate_around_z", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2502,6 +2820,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a list of points in a circle around a location's x axis with the specified radius and number of points.
         // For example: <player.location.points_around_x[radius=10;points=16]>
+        //
+        // @example
+        // # Plays flame particles in a 16-point vertical ring around the X axis centered on the player.
+        // - playeffect effect:flame at:<player.location.points_around_x[radius=3;points=16]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(ListTag.class, "points_around_x", (attribute, object) -> {
             double[] values = parsePointsAroundArgs(attribute);
@@ -2524,6 +2846,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a list of points in a circle around a location's y axis with the specified radius and number of points.
         // For example: <player.location.points_around_y[radius=10;points=16]>
+        //
+        // @example
+        // # Plays flame particles in a 16-point horizontal ring around the player.
+        // - playeffect effect:flame at:<player.location.points_around_y[radius=3;points=16]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(ListTag.class, "points_around_y", (attribute, object) -> {
             double[] values = parsePointsAroundArgs(attribute);
@@ -2546,6 +2872,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a list of points in a circle around a location's z axis with the specified radius and number of points.
         // For example: <player.location.points_around_z[radius=10;points=16]>
+        //
+        // @example
+        // # Plays flame particles in a 16-point vertical ring around the Z axis centered on the player.
+        // - playeffect effect:flame at:<player.location.points_around_z[radius=3;points=16]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(ListTag.class, "points_around_z", (attribute, object) -> {
             double[] values = parsePointsAroundArgs(attribute);
@@ -2574,6 +2904,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // As this is potentially infinite should there be any opening however small, a limit must be given.
         // The limit value can be: a CuboidTag, an EllipsoidTag, or an ElementTag(Decimal) to use as a radius.
         // Note that the returned list will not be in any particular order.
+        //
+        // @example
+        // # Counts all connected blocks of the same material under the player within a 10-block radius.
+        // - narrate "Connected blocks: <player.location.below.flood_fill[10].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "flood_fill", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2614,6 +2948,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 // The limit value can be: a CuboidTag, an EllipsoidTag, or an ElementTag(Decimal) to use as a radius.
                 // Note that the returned list will not be in any particular order.
                 // The result will be an empty list if the block at the start location is not one of the input materials.
+                //
+                // @example
+                // # Counts all connected stone or deepslate blocks under the player within a 10-block radius.
+                // - narrate "Connected rock blocks: <player.location.below.flood_fill[10].types[stone|deepslate].size>"
                 // -->
                 if (attribute.startsWith("types", 2) && attribute.hasContext(2)) {
                     flooder.matcher = attribute.getContext(2);
@@ -2638,6 +2976,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the location of the nearest block of the given biome type (or null).
         // Warning: may be extremely slow to process. Use with caution.
+        //
+        // @example
+        // # Locates the nearest desert biome from the player's current position.
+        // - narrate "Nearest desert: <player.location.find_nearest_biome[<biome[desert]>].simple.if_null[not found]>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "find_nearest_biome", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2664,6 +3006,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Note: current implementation measures the center of nearby block's distance from the exact given location.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
         // Searches the internal flag lists, rather than through all possible blocks.
+        //
+        // @example
+        // # Counts all blocks flagged as 'treasure_chest' within 20 blocks of the player.
+        // - narrate "Nearby treasure chests: <player.location.find_blocks_flagged[treasure_chest].within[20].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_blocks_flagged", (attribute, object) -> {
             if (!attribute.hasParam() || !attribute.startsWith("within", 2) || !attribute.hasContext(2)) {
@@ -2716,6 +3062,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a list of entities within a radius, with an optional search parameter for the entity type.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
         // 02.05.2026 Added new sub-tag <.unsorted> if the distance between mobs doesn't matter
+        //
+        // @example
+        // # Counts all zombies within 25 blocks of the player.
+        // - narrate "Nearby zombies: <player.location.find_entities[zombie].within[25].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_entities", (attribute, object) -> {
             String matcher = attribute.hasParam() ? attribute.getParam() : null;
@@ -2774,6 +3124,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a list of blocks within a radius, with an optional search parameter for the block material.
         // Note: current implementation measures the center of nearby block's distance from the exact given location.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+        //
+        // @example
+        // # Counts all diamond ore blocks within 15 blocks of the player.
+        // - narrate "Nearby diamond ore: <player.location.find_blocks[diamond_ore].within[15].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_blocks", (attribute, object) -> {
             String matcher = attribute.hasParam() ? attribute.getParam() : null;
@@ -2805,6 +3159,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // This can be more efficient that <@link tag LocationTag.find_blocks.within> when only tile-entity blocks are relevant.
         // Note: current implementation measures the center of nearby block's distance from the exact given location.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+        //
+        // @example
+        // # Counts all chest tile entities within 20 blocks of the player.
+        // - narrate "Nearby chests: <player.location.find_tile_entities[chest].within[20].size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_tile_entities", (attribute, object) -> {
             String matcher = attribute.hasParam() ? attribute.getParam() : null;
@@ -2864,6 +3222,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a list of blocks within a radius, that are safe for spawning, with the same logic as <@link tag LocationTag.is_spawnable>.
         // Note: current implementation measures the center of nearby block's distance from the exact given location.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+        //
+        // @example
+        // # Narrates all safe spawnable block locations within 10 blocks of the player.
+        // - narrate <player.location.find_spawnable_blocks_within[10]>
         // -->
         tagProcessor.registerTag(ListTag.class, "find_spawnable_blocks_within", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2906,6 +3268,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a list of players within a radius.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+        //
+        // @example
+        // # Lists the names of all players within 30 blocks of the player.
+        // - narrate "Nearby players: <player.location.find_players_within[30].parse_tag[<[parse_value].name>].comma_separated>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_players_within", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2929,6 +3295,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a list of NPCs within a radius.
         // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+        //
+        // @example
+        // # Lists the names of all NPCs within 20 blocks of the player.
+        // - narrate "Nearby NPCs: <player.location.find_npcs_within[20].parse_tag[<[parse_value].name>].comma_separated>"
         // -->
         tagProcessor.registerTag(ListTag.class, "find_npcs_within", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3008,6 +3378,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // @description
             // Returns a list of matching surface blocks within a radius.
             // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+            //
+            // @example
+            // # Counts grass and sand surface blocks within 10 blocks of the player.
+            // - narrate "Surface blocks nearby: <player.location.find.surface_blocks[grass_block|sand].within[10].size>"
             // -->
             else if (attribute.startsWith("surface_blocks", 2)) {
                 ArrayList<LocationTag> found = new ArrayList<>();
@@ -3120,6 +3494,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // Returns a list of living entities within a radius.
             // This includes Players, mobs, NPCs, etc., but excludes dropped items, experience orbs, etc.
             // Result list is sorted by closeness (1 = closest, 2 = next closest, ... last = farthest).
+            //
+            // @example
+            // # Counts all living entities within 20 blocks of the player.
+            // - narrate "Nearby living entities: <player.location.find.living_entities.within[20].size>"
             // -->
             else if (attribute.startsWith("living_entities", 2)) {
                 ListTag found = new ListTag();
@@ -3190,6 +3568,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a full list of points along the path from this location to the given location.
         // Uses a max range of 100 blocks from the start.
+        //
+        // @example
+        // # Plays flame particles along the path from the player to the world spawn.
+        // - playeffect effect:flame at:<player.location.find_path[<player.world.spawn_location>]> quantity:1 offset:0
         // -->
         tagProcessor.registerTag(ListTag.class, "find_path", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3242,6 +3624,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the formatted version of the LocationTag.
         // In the format: X 'x.x', Y 'y.y', Z 'z.z', in world 'world'
         // For example: X '1.0', Y '2.0', Z '3.0', in world 'world_nether'
+        //
+        // @example
+        // # Narrates the player's current location in a human-readable format.
+        // - narrate "You are at <player.location.formatted>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "formatted", (attribute, object) -> {
             // <--[tag]
@@ -3252,6 +3638,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // Returns the location formatted for a Citizens command.
             // In the format: x.x:y.y:z.z:world
             // For example: 1.0:2.0:3.0:world_nether
+            //
+            // @example
+            // # Narrates the player's current location formatted for a Citizens command.
+            // - narrate <player.location.formatted.citizens>
             // -->
             if (attribute.startsWith("citizens", 2)) {
                 attribute.fulfill(1);
@@ -3269,6 +3659,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the chunk that this location belongs to.
+        //
+        // @example
+        // # Narrates the chunk containing the player's current location.
+        // - narrate "Current chunk: <player.location.chunk>"
         // -->
         tagProcessor.registerTag(ChunkTag.class, "chunk", (attribute, object) -> {
             return new ChunkTag(object);
@@ -3280,6 +3674,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the raw representation of this location, without any note name.
+        //
+        // @example
+        // # Narrates the raw coordinate string of a location without any note name.
+        // - narrate <player.location.raw>
         // -->
         tagProcessor.registerTag(ElementTag.class, "raw", (attribute, object) -> {
             return new ElementTag(object.identifyRaw());
@@ -3291,6 +3689,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns the world that the location is in.
+        //
+        // @example
+        // # Narrates the name of the world at the player's current location.
+        // - narrate "World: <player.location.world.name>"
         // -->
         tagProcessor.registerTag(WorldTag.class, "world", (attribute, object) -> {
             return object.getWorldName() == null ? null : new WorldTag(object.getWorldName());
@@ -3302,6 +3704,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns a copy of the location with a changed yaw value.
+        //
+        // @example
+        // # Teleports the player to their current location facing due south (yaw 0).
+        // - teleport <player> <player.location.with_yaw[0]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "with_yaw", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3318,6 +3724,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns a copy of the location with a changed pitch value.
+        //
+        // @example
+        // # Teleports the player to their current location looking straight ahead (pitch 0).
+        // - teleport <player> <player.location.with_pitch[0]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "with_pitch", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3334,6 +3744,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Returns a copy of the location with a changed world value.
+        //
+        // @example
+        // # Narrates a copy of the player's location moved into the main world.
+        // - narrate <player.location.with_world[<world[world]>]>
         // -->
         tagProcessor.registerTag(LocationTag.class, "with_world", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3351,6 +3765,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group identity
         // @description
         // Gets the name of a noted LocationTag. If the location isn't noted, this is null.
+        //
+        // @example
+        // # Narrates the note name of the player's current location if it is noted.
+        // - narrate "Note name: <player.location.note_name.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "note_name", (attribute, object) -> {
             String noteName = NoteManager.getSavedId((object));
@@ -3369,6 +3787,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // NORTH, EAST, SOUTH, WEST, UP, DOWN, NORTH_EAST, NORTH_WEST, SOUTH_EAST, SOUTH_WEST,
         // WEST_NORTH_WEST, NORTH_NORTH_WEST, NORTH_NORTH_EAST, EAST_NORTH_EAST, EAST_SOUTH_EAST,
         // SOUTH_SOUTH_EAST, SOUTH_SOUTH_WEST, WEST_SOUTH_WEST, SELF
+        //
+        // @example
+        // # Narrates the block face corresponding to an upward unit vector.
+        // - narrate "Face: <location[0,1,0].vector_to_face>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "vector_to_face", (attribute, object) -> {
             BlockFace face = Utilities.faceFor(object.toVector());
@@ -3384,6 +3806,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the distance between 2 locations, squared.
+        //
+        // @example
+        // # Checks if the player is within 10 blocks (squared distance <= 100) of the origin.
+        // - if <player.location.distance_squared[<location[0,64,0,world]>]> <= 100:
+        //     - narrate "You are near the origin!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "distance_squared", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3409,6 +3836,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the distance between 2 locations.
+        //
+        // @example
+        // # Narrates the distance in blocks between the player and the world spawn.
+        // - narrate "Distance to spawn: <player.location.distance[<player.world.spawn_location>].round>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "distance", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3419,7 +3850,26 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].horizontal>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the horizontal (X/Z) distance between 2 locations in the same world.
+                //
+                // @example
+                // # Narrates the horizontal distance between the player and the world spawn.
+                // - narrate "Horizontal distance: <player.location.distance[<player.world.spawn_location>].horizontal.round>"
+                // -->
+                // <--[tag]
+                // @attribute <LocationTag.distance[<location>].horizontal.multiworld>
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the horizontal (X/Z) distance between 2 locations, ignoring whether they are in different worlds.
+                //
+                // @example
+                // # Narrates the horizontal distance between two locations regardless of world.
+                // - narrate "Horizontal distance: <location[0,64,0,world].distance[<location[30,100,40,world_nether]>].horizontal.multiworld>"
+                // -->
                 if (attribute.startsWith("horizontal", 2)) {
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
@@ -3437,7 +3887,26 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].vertical>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the vertical (Y) distance between 2 locations in the same world.
+                //
+                // @example
+                // # Narrates the vertical distance between the player and the world spawn.
+                // - narrate "Vertical distance: <player.location.distance[<player.world.spawn_location>].vertical.round>"
+                // -->
+                // <--[tag]
+                // @attribute <LocationTag.distance[<location>].vertical.multiworld>
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the vertical (Y) distance between 2 locations, ignoring whether they are in different worlds.
+                //
+                // @example
+                // # Narrates the vertical distance between two locations regardless of world.
+                // - narrate "Vertical distance: <location[0,64,0,world].distance[<location[0,100,0,world_nether]>].vertical.multiworld>"
+                // -->
                 else if (attribute.startsWith("vertical", 2)) {
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
@@ -3468,6 +3937,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the location is within the world border.
+        //
+        // @example
+        // # Checks whether the player's current location is inside the world border.
+        // - if <player.location.is_within_border>:
+        //     - narrate "You are safely inside the world border."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_within_border", (attribute, object) -> {
             return new ElementTag(object.getWorld().getWorldBorder().isInside(object));
@@ -3479,6 +3953,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group areas
         // @description
         // Returns whether the location is within the specified area (cuboid, ellipsoid, polygon, ...).
+        //
+        // @example
+        // # Checks whether the player is inside a specific cuboid area.
+        // - if <player.location.is_within[<cuboid[world,0,64,0,10,74,10]>]>:
+        //     - narrate "You are inside the region."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_within", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3506,6 +3985,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns an ellipsoid centered at this location with the specified size.
         // Size input is a vector of x,y,z size.
+        //
+        // @example
+        // # Creates an ellipsoid centered on the player with a radius of 5 blocks on each axis.
+        // - narrate "Ellipsoid: <player.location.to_ellipsoid[5,5,5]>"
         // -->
         tagProcessor.registerTag(EllipsoidTag.class, "to_ellipsoid", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3521,6 +4004,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group areas
         // @description
         // Returns a cuboid from this location to the specified location.
+        //
+        // @example
+        // # Creates a cuboid from the player's location to 10 blocks above and narrates its volume.
+        // - narrate "Volume: <player.location.to_cuboid[<player.location.above[10]>].volume>"
         // -->
         tagProcessor.registerTag(CuboidTag.class, "to_cuboid", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -3537,6 +4024,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the biome at the location.
+        //
+        // @example
+        // # Narrates the name of the biome at the player's current location.
+        // - narrate "Current biome: <player.location.biome.name>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "biome", (attribute, object) -> {
             return new BiomeTag(object.getBiomeForTag(attribute));
@@ -3574,6 +4065,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a ListTag of all noted CuboidTags that include this location.
         // Optionally, specify a matcher to only include areas that match the given AreaObject matcher text.
+        //
+        // @example
+        // # Narrates the count of noted cuboids that contain the player's current location.
+        // - narrate "Cuboids here: <player.location.cuboids.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "cuboids", (attribute, object) -> {
             String matcher = attribute.getParam();
@@ -3595,6 +4090,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a ListTag of all noted EllipsoidTags that include this location.
         // Optionally, specify a matcher to only include areas that match the given AreaObject matcher text.
+        //
+        // @example
+        // # Narrates the count of noted ellipsoids that contain the player's current location.
+        // - narrate "Ellipsoids here: <player.location.ellipsoids.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "ellipsoids", (attribute, object) -> {
             String matcher = attribute.getParam();
@@ -3616,6 +4115,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a ListTag of all noted PolygonTags that include this location.
         // Optionally, specify a matcher to only include areas that match the given AreaObject matcher text.
+        //
+        // @example
+        // # Narrates the count of noted polygons that contain the player's current location.
+        // - narrate "Polygons here: <player.location.polygons.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "polygons", (attribute, object) -> {
             String matcher = attribute.getParam();
@@ -3636,6 +4139,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the block at the location is a liquid.
+        //
+        // @example
+        // # Checks whether the block at the player's feet is a liquid.
+        // - if <player.location.is_liquid>:
+        //     - narrate "You are standing in a liquid!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_liquid", (attribute, object) -> {
             Block b = object.getBlockForTag(attribute);
@@ -3657,6 +4165,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the total amount of light on the location.
+        //
+        // @example
+        // # Narrates the total light level at the player's current location.
+        // - narrate "Light level: <player.location.light>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "light", (attribute, object) -> {
             Block b = object.getBlockForTag(attribute);
@@ -3671,6 +4183,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                     // @description
                     // Returns the amount of light from light blocks that is
                     // on the location.
+                    //
+                    // @example
+                    // # Narrates the block light level at the player's current location.
+                    // - narrate "Block light: <player.location.light.blocks>"
                     // -->
                     if (attribute.startsWith("blocks", 2)) {
                         attribute.fulfill(1);
@@ -3684,6 +4200,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                     // @description
                     // Returns the amount of light from the sky that is
                     // on the location.
+                    //
+                    // @example
+                    // # Narrates the sky light level at the player's current location.
+                    // - narrate "Sky light: <player.location.light.sky>"
                     // -->
                     if (attribute.startsWith("sky", 2)) {
                         attribute.fulfill(1);
@@ -3704,6 +4224,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the current redstone power level of a block.
+        //
+        // @example
+        // # Narrates the redstone power level of the block beneath the player.
+        // - narrate "Redstone power: <player.location.below.power>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "power", (attribute, object) -> {
             Block b = object.getBlockForTag(attribute);
@@ -3744,6 +4268,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the current page on display in the book on this Lectern block.
+        //
+        // @example
+        // # Narrates the current page number displayed on the lectern the player is looking at.
+        // - narrate "Lectern page: <player.cursor_on.page>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "page", (attribute, object) -> {
             if (object.getBlockState() instanceof Lectern lectern) {
@@ -3759,6 +4287,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns an element indicating whether the chest at this location has a loot-table set.
+        //
+        // @example
+        // # Checks whether the container the player is looking at has a loot table set.
+        // - if <player.cursor_on.has_loot_table>:
+        //     - narrate "This container has a loot table."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_loot_table", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -3775,6 +4308,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns an element indicating the minecraft key for the loot-table for the chest at this location (if any).
+        //
+        // @example
+        // # Narrates the loot table ID of the container the player is looking at.
+        // - narrate "Loot table: <player.cursor_on.loot_table_id.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "loot_table_id", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -3816,6 +4353,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the name a command block is set to.
+        //
+        // @example
+        // # Narrates the custom name of the command block the player is looking at.
+        // - narrate "Command block name: <player.cursor_on.command_block_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "command_block_name", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock)) {
@@ -3831,6 +4372,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the command a command block is set to.
+        //
+        // @example
+        // # Narrates the command stored in the command block the player is looking at.
+        // - narrate "Command: <player.cursor_on.command_block>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "command_block", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock)) {
@@ -3846,6 +4391,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the brewing time a brewing stand has left.
+        //
+        // @example
+        // # Narrates the remaining brewing time of the brewing stand the player is looking at.
+        // - narrate "Brewing time left: <player.cursor_on.brewing_time>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "brewing_time", (attribute, object) -> {
             return new DurationTag((long) ((BrewingStand) object.getBlockStateForTag(attribute)).getBrewingTime());
@@ -3858,6 +4407,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the level of fuel a brewing stand has. Each unit of fuel can power one brewing operation.
+        //
+        // @example
+        // # Narrates the remaining fuel level of the brewing stand the player is looking at.
+        // - narrate "Brewing fuel: <player.cursor_on.brewing_fuel_level>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "brewing_fuel_level", (attribute, object) -> {
             return new ElementTag(((BrewingStand) object.getBlockStateForTag(attribute)).getFuelLevel());
@@ -3870,6 +4423,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the burn time a furnace has left.
+        //
+        // @example
+        // # Narrates the remaining fuel burn duration of the furnace the player is looking at.
+        // - narrate "Burn time left: <player.cursor_on.furnace_burn_duration>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "furnace_burn_duration", (attribute, object) -> {
             return new DurationTag((long) ((Furnace) object.getBlockStateForTag(attribute)).getBurnTime());
@@ -3886,6 +4443,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the cook time a furnace has been cooking its current item for.
+        //
+        // @example
+        // # Narrates how long the furnace the player is looking at has been cooking its current item.
+        // - narrate "Cook time: <player.cursor_on.furnace_cook_duration>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "furnace_cook_duration", (attribute, object) -> {
             return new DurationTag((long) ((Furnace) object.getBlockStateForTag(attribute)).getCookTime());
@@ -3902,6 +4463,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the total cook time a furnace has left.
+        //
+        // @example
+        // # Narrates the total cook duration required for the furnace the player is looking at.
+        // - narrate "Total cook time: <player.cursor_on.furnace_cook_duration_total>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "furnace_cook_duration_total", (attribute, object) -> {
             return new DurationTag((long) ((Furnace) object.getBlockStateForTag(attribute)).getCookTimeTotal());
@@ -3917,6 +4482,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the tier level of a beacon pyramid (0-4).
+        //
+        // @example
+        // # Narrates the pyramid tier level (0-4) of the beacon the player is looking at.
+        // - narrate "Beacon tier: <player.cursor_on.beacon_tier>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "beacon_tier", (attribute, object) -> {
             return new ElementTag(((Beacon) object.getBlockStateForTag(attribute)).getTier());
@@ -3929,6 +4498,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the primary effect of the beacon. The return is simply a potion effect type name.
+        //
+        // @example
+        // # Narrates the primary potion effect of the beacon the player is looking at.
+        // - narrate "Primary effect: <player.cursor_on.beacon_primary_effect.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "beacon_primary_effect", (attribute, object) -> {
             PotionEffect effect = ((Beacon) object.getBlockStateForTag(attribute)).getPrimaryEffect();
@@ -3945,6 +4518,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the secondary effect of the beacon. The return is simply a potion effect type name.
+        //
+        // @example
+        // # Narrates the secondary potion effect of the beacon the player is looking at.
+        // - narrate "Secondary effect: <player.cursor_on.beacon_secondary_effect.if_null[none]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "beacon_secondary_effect", (attribute, object) -> {
             PotionEffect effect = ((Beacon) object.getBlockStateForTag(attribute)).getSecondaryEffect();
@@ -3961,6 +4538,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the block this block is attached to.
         // (For buttons, levers, signs, torches, etc).
+        //
+        // @example
+        // # Narrates the location of the block that the targeted block is attached to.
+        // - narrate "Attached to: <player.cursor_on.attached_to.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "attached_to", (attribute, object) -> {
             BlockFace face = BlockFace.SELF;
@@ -4000,6 +4581,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // If the location is part of a double-block structure (double chests, double plants, doors, beds, etc),
         // returns the location of the other block in the double-block structure.
+        //
+        // @example
+        // # Narrates the location of the other half of a double-block structure the player is looking at.
+        // - narrate "Other half: <player.cursor_on.other_block.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "other_block", (attribute, object) -> {
             BlockData b = object.getBlockDataForTag(attribute);
@@ -4025,6 +4610,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the custom name of this block.
         // Only works for nameable blocks, such as chests and dispensers.
+        //
+        // @example
+        // # Narrates the custom name of the container block the player is looking at.
+        // - narrate "Custom name: <player.cursor_on.custom_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "custom_name", (attribute, object) -> {
             if (object.getBlockStateForTag(attribute) instanceof Nameable) {
@@ -4040,6 +4629,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the local difficulty (damage scaler) at the location.
         // This is based internally on multiple factors, including <@link tag ChunkTag.inhabited_time> and <@link tag WorldTag.difficulty>.
+        //
+        // @example
+        // # Narrates the regional local difficulty at the player's current location.
+        // - narrate "Local difficulty: <player.location.local_difficulty>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "local_difficulty", (attribute, object) -> {
             return new ElementTag(NMSHandler.worldHelper.getLocalDifficulty(object));
@@ -4053,6 +4646,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the record item currently inside the jukebox.
         // If there's no record, will return air.
+        //
+        // @example
+        // # Narrates the material name of the music disc inside the targeted jukebox.
+        // - narrate "Record: <player.cursor_on.jukebox_record.material.name>"
         // -->
         tagProcessor.registerTag(ItemTag.class, "jukebox_record", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4071,6 +4668,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the jukebox is currently playing a song.
+        //
+        // @example
+        // # Checks whether the targeted jukebox is currently playing a music disc.
+        // - if <player.cursor_on.jukebox_is_playing>:
+        //     - narrate "The jukebox is currently playing."
         // -->
         tagProcessor.registerTag(ElementTag.class, "jukebox_is_playing", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4089,6 +4691,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the age of an end gateway.
+        //
+        // @example
+        // # Narrates the age of the end gateway block the player is looking at.
+        // - narrate "Gateway age: <player.cursor_on.age>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "age", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4107,6 +4713,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether an end gateway is 'exact teleport' - if false, the destination will be randomly chosen *near* the destination.
+        //
+        // @example
+        // # Checks whether the targeted end gateway teleports entities to its exact exit location.
+        // - if <player.cursor_on.is_exact_teleport>:
+        //     - narrate "This end gateway uses exact teleportation."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_exact_teleport", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4125,6 +4736,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the exit location of an end gateway block.
+        //
+        // @example
+        // # Narrates the exit location configured for the targeted end gateway block.
+        // - narrate "Exit location: <player.cursor_on.exit_location.simple>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "exit_location", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4146,6 +4761,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns whether the location is in an area, using the same logic as an event "in" switch.
         // Invalid input may produce odd error messages, as this is passed through the event system as a fake event.
+        //
+        // @example
+        // # Checks whether the player's current location is in a desert biome.
+        // - if <player.location.is_in[desert]>:
+        //     - narrate "You are in a desert."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_in", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -4163,6 +4783,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns a list of items currently in this campfire.
         // This list has air items in empty slots, and is always sized exactly the same as the number of spaces a campfire has.
         // (A standard campfire has exactly 4 slots).
+        //
+        // @example
+        // # Narrates the items currently placed on the campfire block the player is looking at.
+        // - narrate <player.cursor_on.campfire_items>
         // -->
         tagProcessor.registerTag(ListTag.class, "campfire_items", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4188,6 +4812,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // - The block at this location is non-solid.
         // - The block below this location is solid.
         // - All relevant blocks are not dangerous (like fire, lava, etc.), or unstable/small/awkward (like fences, doors, etc.) or otherwise likely to go wrong (like pressure plates).
+        //
+        // @example
+        // # Checks whether the location one block above the player is safe to spawn at.
+        // - if <player.location.above.is_spawnable>:
+        //     - narrate "This location is safe to spawn at."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_spawnable", (attribute, object) -> {
             return new ElementTag(SpawnableHelper.isSpawnable(object));
@@ -4200,6 +4829,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns whether the location is a Sign block that is glowing.
+        //
+        // @example
+        // # Checks whether the front of the sign block the player is looking at is glowing.
+        // - if <player.cursor_on.sign_glowing>:
+        //     - narrate "The front of this sign is glowing."
         // -->
         tagProcessor.registerTag(ElementTag.class, "sign_glowing", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Sign sign)) {
@@ -4217,6 +4851,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the name of the glow color of the sign at the location.
         // See also <@link tag LocationTag.sign_glowing>
+        //
+        // @example
+        // # Narrates the glow color of the front of the sign block the player is looking at.
+        // - narrate "Sign glow color: <player.cursor_on.sign_glow_color>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "sign_glow_color", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Sign sign)) {
@@ -4234,6 +4872,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns the contents on the back of a sign block.
         // For the contents on the front, see <@link tag LocationTag.sign_contents>.
+        //
+        // @example
+        // # Narrates the lines of text on the back of the sign block the player is looking at.
+        // - narrate <player.cursor_on.sign_back_contents.separated_by[, ]>
         // -->
         tagProcessor.registerTag(ListTag.class, "sign_back_contents", (attribute, object) -> {
             if (object.getBlockStateForTag(attribute) instanceof Sign sign) {
@@ -4251,6 +4893,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // To set the contents of the front, see <@link mechanism LocationTag.sign_contents>.
         // @tags
         // <LocationTag.sign_back_contents>
+        //
+        // @example
+        // # Sets the lines of text on the back of the sign block the player is looking at.
+        // - adjust <player.cursor_on> "sign_back_contents:Back Line 1|Back Line 2"
         // -->
         tagProcessor.registerMechanism("sign_back_contents", false, ListTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof Sign sign)) {
@@ -4280,6 +4926,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns whether the back of a Sign block at this location is glowing.
         // To get the glowing state of the front, see <@link tag LocationTag.sign_glowing>.
+        //
+        // @example
+        // # Checks whether the back of the sign block the player is looking at is glowing.
+        // - if <player.cursor_on.sign_back_glowing>:
+        //     - narrate "The back of this sign is glowing."
         // -->
         tagProcessor.registerTag(ElementTag.class, "sign_back_glowing", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Sign sign)) {
@@ -4299,6 +4950,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @tags
         // <LocationTag.sign_back_glow_color>
         // <LocationTag.sign_back_glowing>
+        //
+        // @example
+        // # Makes the text on the back of the sign block the player is looking at glow.
+        // - adjust <player.cursor_on> sign_back_glowing:true
         // -->
         tagProcessor.registerMechanism("sign_back_glowing", false, ElementTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof Sign sign)) {
@@ -4319,6 +4974,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the name of the glow color on the back of the sign at the location.
         // To get the color of the front, see <@link tag LocationTag.sign_glow_color>.
         // See also <@link tag LocationTag.sign_back_glowing>.
+        //
+        // @example
+        // # Narrates the glow color on the back of the sign block the player is looking at.
+        // - narrate "Back glow color: <player.cursor_on.sign_back_glow_color>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "sign_back_glow_color", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Sign sign)) {
@@ -4341,6 +5000,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @tags
         // <LocationTag.sign_back_glow_color>
         // <LocationTag.sign_back_glowing>
+        //
+        // @example
+        // # Sets the glow color on the back of the sign block the player is looking at to cyan.
+        // - adjust <player.cursor_on> sign_back_glow_color:cyan
         // -->
         tagProcessor.registerMechanism("sign_back_glow_color", false, ElementTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof Sign sign)) {
@@ -4358,6 +5021,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Returns the color of the block at the location, as seen in a map.
+        //
+        // @example
+        // # Narrates the map color of the block directly beneath the player.
+        // - narrate <player.location.below.map_color>
         // -->
         tagProcessor.registerTag(ColorTag.class, "map_color", (attribute, object) -> {
             Block block = object.getBlockForTag(attribute);
@@ -4389,6 +5056,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // - box_visible: ElementTag(Boolean): Whether the structure's bounding box is visible, only applies in LOAD mode.
         // - ignore_entities: ElementTag(Boolean): Whether entities in the structure are ignored, only applies in SAVE mode.
         // - show_invisible: ElementTag(Boolean): Whether invisible blocks in the structure are shown.
+        //
+        // @example
+        // # Narrates the structure name configured in the structure block the player is looking at.
+        // - narrate <player.cursor_on.structure_block_data.get[structure_name]>
         // -->
         tagProcessor.registerTag(MapTag.class, "structure_block_data", (attribute, object) -> {
             BlockState state = object.getBlockStateForTag(attribute);
@@ -4453,6 +5124,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @mechanism LocationTag.last_interacted_slot
         // @description
         // Returns the last interacted slot of a Chiseled Bookshelf inventory.
+        //
+        // @example
+        // # Narrates the last interacted slot number of the chiseled bookshelf the player is looking at.
+        // - narrate <player.cursor_on.last_interacted_slot>
         // -->
         tagProcessor.registerTag(ElementTag.class, "last_interacted_slot", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof ChiseledBookshelf chiseledBookshelf)) {
@@ -4556,10 +5231,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.sherds>
         // @example
         // # Sets a decorated pot's left side to a random sherd.
-        // - adjust <[potLocation]> sherds:[left=<server.vanilla_tagged_materials[decorated_pot_sherds].random>]
+        // - adjust <player.cursor_on> sherds:[left=<server.vanilla_tagged_materials[decorated_pot_sherds].random>]
         // @example
         // # Removes a decorated pot's sherds.
-        // - adjust <[potLocation]> sherds:[left=brick;right=brick;front=brick;back=brick]
+        // - adjust <player.cursor_on> sherds:[left=brick;right=brick;front=brick;back=brick]
         // -->
         tagProcessor.registerMechanism("sherds", false, MapTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof DecoratedPot decoratedPot)) {
@@ -4588,6 +5263,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @mechanism LocationTag.buried_item
         // @description
         // Returns the item buried in a brushable block (also referred to as "suspicious blocks"). Returns air if there is no item buried.
+        //
+        // @example
+        // # Narrates the item buried inside the suspicious block the player is looking at.
+        // - narrate <player.cursor_on.buried_item>
         // -->
         tagProcessor.registerTag(ItemTag.class, "buried_item", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof BrushableBlock brushableBlock)) {
@@ -4604,6 +5283,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the buried item in a brushable block (also referred to as "suspicious blocks"). Set to air to have no item buried.
         // @tags
         // <LocationTag.buried_item>
+        //
+        // @example
+        // # Buries a diamond inside the suspicious block the player is looking at.
+        // - adjust <player.cursor_on> buried_item:<item[diamond]>
         // -->
         tagProcessor.registerMechanism("buried_item", false, ItemTag.class, (object, mechanism, item) -> {
             if (!(object.getBlockState() instanceof BrushableBlock brushableBlock)) {
@@ -4621,6 +5304,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // If the location is a sign block, returns whether it is waxed (locked to prevent players editing the text).
+        //
+        // @example
+        // # Checks whether the sign block the player is looking at is waxed.
+        // - if <player.cursor_on.waxed>:
+        //     - narrate "This sign is waxed and cannot be edited."
         // -->
         tagProcessor.registerTag(ElementTag.class, "waxed", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Sign sign)) {
@@ -4638,6 +5326,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets whether the sign at the location is waxed (locked to prevent players editing the text).
         // @tags
         // <LocationTag.waxed>
+        //
+        // @example
+        // # Waxes the sign block the player is looking at so players cannot edit it.
+        // - adjust <player.cursor_on> waxed:true
         // -->
         tagProcessor.registerMechanism("waxed", false, ElementTag.class, (object, mechanism, value) -> {
             if (!mechanism.requireBoolean()) {
@@ -4679,6 +5371,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns which slots in a crafter are disabled.
         // The slots are arranged from left to right, top to bottom.
+        //
+        // @example
+        // # Narrates which slots are currently disabled in the crafter block the player is looking at.
+        // - narrate <player.cursor_on.disabled_slots.separated_by[, ]>
         // -->
         tagProcessor.registerTag(ListTag.class, "disabled_slots", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof Crafter crafter)) {
@@ -4741,6 +5437,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Provide no input to unset (only on 1.20 and above).
         // @tags
         // <LocationTag.spawner_type>
+        //
+        // @example
+        // # Sets the mob spawner the player is looking at to spawn zombies.
+        // - adjust <player.cursor_on> spawner_type:zombie
         // -->
         tagProcessor.registerMechanism("spawner_type", false, (object, mechanism) -> {
             if (!(object.getBlockState() instanceof CreatureSpawner spawner)) {
@@ -4765,6 +5465,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the last interacted slot of a Chiseled Bookshelf inventory.
         // @tags
         // <LocationTag.last_interacted_slot>
+        //
+        // @example
+        // # Sets the last interacted slot of the chiseled bookshelf the player is looking at to slot 1.
+        // - adjust <player.cursor_on> last_interacted_slot:1
         // -->
         tagProcessor.registerMechanism("last_interacted_slot", false, ElementTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof ChiseledBookshelf chiseledBookshelf)) {
@@ -4784,6 +5488,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the page currently displayed on the book in a lectern block.
         // @tags
         // <LocationTag.page>
+        //
+        // @example
+        // # Sets the book in the lectern the player is looking at to display page 2.
+        // - adjust <player.cursor_on> page:2
         // -->
         tagProcessor.registerMechanism("page", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireInteger()) {
@@ -4808,6 +5516,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // To set the contents of the back, see <@link mechanism LocationTag.sign_back_contents>.
         // @tags
         // <LocationTag.sign_contents>
+        //
+        // @example
+        // # Sets the lines of text on the front of the sign block the player is looking at.
+        // - adjust <player.cursor_on> "sign_contents:Line 1|Line 2"
         // -->
         tagProcessor.registerMechanism("sign_contents", false, ListTag.class, (object, mechanism, value) -> {
             if (!(object.getBlockState() instanceof Sign sign)) {
@@ -4840,6 +5552,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @tags
         // <LocationTag.sign_glow_color>
         // <LocationTag.sign_glowing>
+        //
+        // @example
+        // # Makes the text on the front of the sign block the player is looking at glow.
+        // - adjust <player.cursor_on> sign_glowing:true
         // -->
         tagProcessor.registerMechanism("sign_glowing", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireBoolean()) {
@@ -4867,6 +5583,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @tags
         // <LocationTag.sign_glow_color>
         // <LocationTag.sign_glowing>
+        //
+        // @example
+        // # Sets the glow color on the front of the sign block the player is looking at to yellow.
+        // - adjust <player.cursor_on> sign_glow_color:yellow
         // -->
         tagProcessor.registerMechanism("sign_glow_color", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireEnum(DyeColor.class)) {
@@ -4903,6 +5623,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the facing direction of the block, as a vector.
         // @tags
         // <LocationTag.block_facing>
+        //
+        // @example
+        // # Faces the directional block the player is looking at toward positive Z (south).
+        // - adjust <player.cursor_on> block_facing:<location[0,0,1]>
         // -->
         if (mechanism.matches("block_facing") && mechanism.requireObject(LocationTag.class)) {
             LocationTag faceVec = mechanism.valueAsType(LocationTag.class);
@@ -4924,6 +5648,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the type of the block.
         // @tags
         // <LocationTag.material>
+        //
+        // @example
+        // # Changes the block directly beneath the player to stone without triggering block physics.
+        // - adjust <player.location.below> block_type:<material[stone]>
         // -->
         if (mechanism.matches("block_type") && mechanism.requireObject(MaterialTag.class)) {
             MaterialTag mat = mechanism.valueAsType(MaterialTag.class);
@@ -4938,6 +5666,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the biome of the block.
         // @tags
         // <LocationTag.biome>
+        //
+        // @example
+        // # Sets the biome at the player's location to plains.
+        // - adjust <player.location> biome:<biome[plains]>
         // -->
         if (mechanism.matches("biome") && mechanism.requireObject(BiomeTag.class)) {
             mechanism.valueAsType(BiomeTag.class).getBiome().setTo(getBlock());
@@ -4949,6 +5681,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input MapTag
         // @description
         // Sets the custom spawner rules for this spawner. Input is a map, like: [sky_min=0;sky_max=15;block_min=0;block_max=15]
+        //
+        // @example
+        // # Sets custom sky and block light spawn rules on the mob spawner the player is looking at.
+        // - adjust <player.cursor_on> spawner_custom_rules:[sky_min=0;sky_max=15;block_min=0;block_max=7]
         // -->
         if (mechanism.matches("spawner_custom_rules") && mechanism.requireObject(MapTag.class) && getBlockState() instanceof CreatureSpawner) {
             CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
@@ -4973,6 +5709,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.spawner_spawn_delay>
         // <LocationTag.spawner_minimum_spawn_delay>
         // <LocationTag.spawner_maximum_spawn_delay>
+        //
+        // @example
+        // # Configures the spawn delay and min/max delay range on the mob spawner the player is looking at.
+        // - adjust <player.cursor_on> spawner_delay_data:-1|200|800
         // -->
         if (mechanism.matches("spawner_delay_data") && getBlockState() instanceof CreatureSpawner) {
             ListTag list = mechanism.valueAsType(ListTag.class);
@@ -5003,6 +5743,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the maximum nearby entities of the spawner.
         // @tags
         // <LocationTag.spawner_max_nearby_entities>
+        //
+        // @example
+        // # Limits the mob spawner the player is looking at to at most 6 nearby entities.
+        // - adjust <player.cursor_on> spawner_max_nearby_entities:6
         // -->
         if (mechanism.matches("spawner_max_nearby_entities") && mechanism.requireInteger() && getBlockState() instanceof CreatureSpawner) {
             CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
@@ -5018,6 +5762,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the maximum player range of the spawner.
         // @tags
         // <LocationTag.spawner_player_range>
+        //
+        // @example
+        // # Sets the player activation radius of the mob spawner the player is looking at to 16 blocks.
+        // - adjust <player.cursor_on> spawner_player_range:16
         // -->
         if (mechanism.matches("spawner_player_range") && mechanism.requireInteger() && getBlockState() instanceof CreatureSpawner) {
             CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
@@ -5033,6 +5781,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the spawn range of the spawner (the radius mobs will spawn in).
         // @tags
         // <LocationTag.spawner_range>
+        //
+        // @example
+        // # Sets the spawn radius of the mob spawner the player is looking at to 4 blocks.
+        // - adjust <player.cursor_on> spawner_range:4
         // -->
         if (mechanism.matches("spawner_range") && mechanism.requireInteger() && getBlockState() instanceof CreatureSpawner) {
             CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
@@ -5048,6 +5800,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the spawn count of the spawner.
         // @tags
         // <LocationTag.spawner_count>
+        //
+        // @example
+        // # Sets the mob spawner the player is looking at to spawn 4 entities per cycle.
+        // - adjust <player.cursor_on> spawner_count:4
         // -->
         if (mechanism.matches("spawner_count") && mechanism.requireInteger() && getBlockState() instanceof CreatureSpawner) {
             CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
@@ -5067,6 +5823,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.lock>
         // <LocationTag.is_locked>
         // <LocationTag.is_lockable>
+        //
+        // @example
+        // # Locks the container the player is looking at so it requires an item named 'Secret Key' to open.
+        // - adjust <player.cursor_on> "lock:Secret Key"
         // -->
         if (mechanism.matches("lock") && getBlockState() instanceof Lockable) {
             BlockState state = getBlockState();
@@ -5085,6 +5845,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Optionally, use the third ElementTag for a player name.
         // @tags
         // <LocationTag.skull_skin>
+        //
+        // @example
+        // # Sets the skull block the player is looking at to use the player's skin.
+        // - adjust <player.cursor_on> skull_skin:<player.skull_skin>
         // -->
         if (mechanism.matches("skull_skin")) {
             final BlockState blockState = getBlockState();
@@ -5129,6 +5893,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the maximum allowed number of bees in a beehive.
         // @tags
         // <LocationTag.hive_max_bees>
+        //
+        // @example
+        // # Sets the maximum number of bees allowed in the beehive the player is looking at to 5.
+        // - adjust <player.cursor_on> hive_max_bees:5
         // -->
         if (mechanism.matches("hive_max_bees") && mechanism.requireInteger()) {
             Beehive hive = (Beehive) getBlockState();
@@ -5145,6 +5913,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Will do nothing if the hive is empty.
         // @tags
         // <LocationTag.hive_bee_count>
+        //
+        // @example
+        // # Releases all bees currently inside the beehive the player is looking at.
+        // - adjust <player.cursor_on> release_bees
         // -->
         if (mechanism.matches("release_bees")) {
             Beehive hive = (Beehive) getBlockState();
@@ -5161,6 +5933,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Will do nothing if there's no room left in the hive.
         // @tags
         // <LocationTag.hive_bee_count>
+        //
+        // @example
+        // # Adds a bee entity into the beehive the player is looking at.
+        // - adjust <player.cursor_on> add_bee:<player.location.find_entities[bee].within[10].first>
         // -->
         if (mechanism.matches("add_bee") && mechanism.requireObject(EntityTag.class)) {
             Beehive hive = (Beehive) getBlockState();
@@ -5176,6 +5952,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the name of a command block.
         // @tags
         // <LocationTag.command_block_name>
+        //
+        // @example
+        // # Sets the display name of the command block the player is looking at.
+        // - adjust <player.cursor_on> command_block_name:Announcer
         // -->
         if (mechanism.matches("command_block_name")) {
             if (getBlock().getState() instanceof CommandBlock) {
@@ -5193,6 +5973,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the command of a command block.
         // @tags
         // <LocationTag.command_block>
+        //
+        // @example
+        // # Sets the command executed by the command block the player is looking at.
+        // - adjust <player.cursor_on> "command_block:/say Hello!"
         // -->
         if (mechanism.matches("command_block")) {
             if (getBlock().getState() instanceof CommandBlock) {
@@ -5211,6 +5995,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Use no value to reset the block's name.
         // @tags
         // <LocationTag.custom_name>
+        //
+        // @example
+        // # Sets the custom name of the container block the player is looking at.
+        // - adjust <player.cursor_on> "custom_name:Treasure Chest"
         // -->
         if (mechanism.matches("custom_name")) {
             if (getBlockState() instanceof Nameable) {
@@ -5232,6 +6020,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the brewing time a brewing stand has left.
         // @tags
         // <LocationTag.brewing_time>
+        //
+        // @example
+        // # Sets the remaining brewing time on the brewing stand the player is looking at to 5 seconds.
+        // - adjust <player.cursor_on> brewing_time:5s
         // -->
         if (mechanism.matches("brewing_time")) {
             if (getBlockState() instanceof BrewingStand) {
@@ -5249,6 +6041,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the brewing fuel level a brewing stand has.
         // @tags
         // <LocationTag.brewing_fuel_level>
+        //
+        // @example
+        // # Sets the fuel level of the brewing stand the player is looking at to 20.
+        // - adjust <player.cursor_on> brewing_fuel_level:20
         // -->
         if (mechanism.matches("brewing_fuel_level")) {
             if (getBlockState() instanceof BrewingStand) {
@@ -5266,6 +6062,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the burn time for a furnace in ticks. Maximum is 32767 ticks.
         // @tags
         // <LocationTag.furnace_burn_duration>
+        //
+        // @example
+        // # Sets the remaining fuel burn duration of the furnace the player is looking at to 10 seconds.
+        // - adjust <player.cursor_on> furnace_burn_duration:10s
         // -->
         if (mechanism.matches("furnace_burn_duration") && mechanism.requireObject(DurationTag.class)) {
             if (getBlockState() instanceof Furnace) {
@@ -5291,6 +6091,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the current cook time for a furnace in ticks. Maximum is 32767 ticks.
         // @tags
         // <LocationTag.furnace_cook_duration>
+        //
+        // @example
+        // # Sets the current item cook progress of the furnace the player is looking at to 5 seconds.
+        // - adjust <player.cursor_on> furnace_cook_duration:5s
         // -->
         if (mechanism.matches("furnace_cook_duration")) {
             if (getBlockState() instanceof Furnace) {
@@ -5316,6 +6120,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the total cook time for a furnace in ticks. Maximum is 32767 ticks.
         // @tags
         // <LocationTag.furnace_cook_duration_total>
+        //
+        // @example
+        // # Sets the total cook duration required by the furnace the player is looking at to 10 seconds.
+        // - adjust <player.cursor_on> furnace_cook_duration_total:10s
         // -->
         if (mechanism.matches("furnace_cook_duration_total")) {
             if (getBlockState() instanceof Furnace) {
@@ -5344,6 +6152,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @tags
         // <LocationTag.patterns>
         // <server.pattern_types>
+        //
+        // @example
+        // # Applies a white creeper pattern and a black border pattern to the banner the player is looking at.
+        // - adjust <player.cursor_on> patterns:WHITE/CREEPER|BLACK/BORDER
         // -->
         if (mechanism.matches("patterns")) {
             List<org.bukkit.block.banner.Pattern> patterns = new ArrayList<>();
@@ -5372,6 +6184,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the rotation of the head at this location. Must be an integer 1 to 16.
         // @tags
         // <LocationTag.head_rotation>
+        //
+        // @example
+        // # Sets the rotation of the skull block the player is looking at to 1 (north).
+        // - adjust <player.cursor_on> head_rotation:1
         // -->
         if (mechanism.matches("head_rotation") && mechanism.requireInteger()) {
             Skull sk = (Skull) getBlockState();
@@ -5388,6 +6204,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // For a list of valid tree types, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeType.html>
         // @tags
         // <server.tree_types>
+        //
+        // @example
+        // # Generates an oak tree at the player's current location.
+        // - adjust <player.location> generate_tree:TREE
         // -->
         if (mechanism.matches("generate_tree") && mechanism.requireEnum(TreeType.class)) {
             boolean generated = getWorld().generateTree(this, TreeType.valueOf(mechanism.getValue().asString().toUpperCase()));
@@ -5404,6 +6224,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the primary effect of a beacon, with input as just an effect type name.
         // @tags
         // <LocationTag.beacon_primary_effect>
+        //
+        // @example
+        // # Sets the primary effect of the beacon the player is looking at to Speed.
+        // - adjust <player.cursor_on> beacon_primary_effect:speed
         // -->
         if (mechanism.matches("beacon_primary_effect")) {
             Beacon beacon = (Beacon) getBlockState();
@@ -5419,6 +6243,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the secondary effect of a beacon, with input as just an effect type name.
         // @tags
         // <LocationTag.beacon_secondary_effect>
+        //
+        // @example
+        // # Sets the secondary effect of the beacon below the player to Regeneration.
+        // - adjust <player.location.below> beacon_secondary_effect:regeneration
         // -->
         if (mechanism.matches("beacon_secondary_effect")) {
             Beacon beacon = (Beacon) getBlockState();
@@ -5433,6 +6261,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Activates the block at the location if possible.
         // Works for blocks like dispensers, which have explicit 'activation' methods.
+        //
+        // @example
+        // # Activates the dispenser or dropper below the player.
+        // - adjust <player.location.below> activate
         // -->
         if (mechanism.matches("activate")) {
             BlockState state = getBlockState();
@@ -5477,6 +6309,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Removes the loot table from the chest at this location.
         // @tags
         // <LocationTag.has_loot_table>
+        //
+        // @example
+        // # Clears the loot table from the chest below the player.
+        // - adjust <player.location.below> clear_loot_table
         // -->
         if (mechanism.matches("clear_loot_table")) {
             BlockState state = getBlockState();
@@ -5528,6 +6364,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // See also <@link mechanism LocationTag.jukebox_play>.
         // @tags
         // <LocationTag.jukebox_record>
+        //
+        // @example
+        // # Places a music disc into the jukebox below the player.
+        // - adjust <player.location.below> jukebox_record:<item[music_disc_cat]>
         // -->
         if (mechanism.matches("jukebox_record")) {
             if (!(getBlockState() instanceof Jukebox jukebox)) {
@@ -5556,6 +6396,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // See also <@link mechanism LocationTag.jukebox_record>.
         // @tags
         // <LocationTag.jukebox_is_playing>
+        //
+        // @example
+        // # Starts playing the record inside the jukebox below the player.
+        // - adjust <player.location.below> jukebox_play:true
         // -->
         if (mechanism.matches("jukebox_play") && mechanism.requireBoolean()) {
             BlockState state = getBlockState();
@@ -5586,6 +6430,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the age of an end gateway.
         // @tags
         // <LocationTag.age>
+        //
+        // @example
+        // # Sets the age of the end gateway below the player to 10 seconds.
+        // - adjust <player.location.below> age:10s
         // -->
         if (mechanism.matches("age") && mechanism.requireObject(DurationTag.class)) {
             BlockState state = getBlockState();
@@ -5606,6 +6454,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets whether an end gateway is 'exact teleport' - if false, the destination will be randomly chosen *near* the destination.
         // @tags
         // <LocationTag.is_exact_teleport>
+        //
+        // @example
+        // # Configures the end gateway below the player to teleport to its exact exit location.
+        // - adjust <player.location.below> is_exact_teleport:true
         // -->
         if (mechanism.matches("is_exact_teleport") && mechanism.requireBoolean()) {
             BlockState state = getBlockState();
@@ -5627,6 +6479,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // See also <@link mechanism LocationTag.is_exact_teleport>.
         // @tags
         // <LocationTag.exit_location>
+        //
+        // @example
+        // # Sets the exit location of the end gateway below the player.
+        // - adjust <player.location.below> exit_location:<location[100,64,100,world]>
         // -->
         if (mechanism.matches("exit_location") && mechanism.requireObject(LocationTag.class)) {
             BlockState state = getBlockState();
@@ -5645,6 +6501,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input None
         // @description
         // Causes an immediate vanilla tick at a block location (normally processed at random according to the randomTickSpeed gamerule).
+        //
+        // @example
+        // # Triggers an immediate random block tick at the location below the player.
+        // - adjust <player.location.below> vanilla_tick
         // -->
         if (mechanism.matches("vanilla_tick")) {
             NMSHandler.blockHelper.doRandomTick(this);
@@ -5657,6 +6517,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Applies bonemeal to the block, on the given block face. Input is NORTH, EAST, SOUTH, WEST, UP, or DOWN.
         // For example: - adjust <player.location.below> apply_bonemeal:up
+        //
+        // @example
+        // # Applies bonemeal to the top face of the block below the player.
+        // - adjust <player.location.below> apply_bonemeal:up
         // -->
         if (mechanism.matches("apply_bonemeal") && mechanism.requireEnum(BlockFace.class)) {
             getBlock().applyBoneMeal(BlockFace.valueOf(mechanism.getValue().asString().toUpperCase()));
@@ -5670,6 +6534,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Sets the items in this campfire, as a list of items, where the index in the list directly corresponds to index in the campfire slots.
         // @tags
         // <LocationTag.campfire_items>
+        //
+        // @example
+        // # Places raw beef and porkchop onto the campfire below the player.
+        // - adjust <player.location.below> campfire_items:<list[<item[beef]>|<item[porkchop]>]>
         // -->
         if (mechanism.matches("campfire_items") && mechanism.requireObject(ListTag.class)) {
             BlockState state = getBlockState();
@@ -5709,6 +6577,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input None
         // @description
         // Causes the bell to ring.
+        //
+        // @example
+        // # Rings the bell below the player.
+        // - adjust <player.location.below> ring_bell
         // -->
         if (mechanism.matches("ring_bell")) {
             BlockState state = getBlockState();
@@ -5743,6 +6615,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // - show_invisible: ElementTag(Boolean): Whether invisible blocks in the structure are shown.
         // @tags
         // <LocationTag.structure_block_data>
+        //
+        // @example
+        // # Configures the structure block below the player to save a 10x10x10 structure.
+        // - adjust <player.location.below> structure_block_data:<map[structure_name=my_house;mode=SAVE;size=10,10,10]>
         // -->
         if (mechanism.matches("structure_block_data") && mechanism.requireObject(MapTag.class)) {
             BlockState state = getBlockState();

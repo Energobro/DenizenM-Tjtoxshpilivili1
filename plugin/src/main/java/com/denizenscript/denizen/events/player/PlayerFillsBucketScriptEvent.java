@@ -34,6 +34,11 @@ public class PlayerFillsBucketScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from scooping lava into a bucket.
+    // on player fills lava_bucket:
+    // - narrate "You cannot collect <context.material.name> at <context.location.simple>!"
+    // - determine cancelled
     // -->
 
     public PlayerFillsBucketScriptEvent() {

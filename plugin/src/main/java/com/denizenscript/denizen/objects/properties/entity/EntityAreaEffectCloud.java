@@ -137,6 +137,10 @@ public class EntityAreaEffectCloud implements Property {
         // @group properties
         // @description
         // Returns the Area Effect Cloud's particle.
+        //
+        // @example
+        // # Narrates the particle type of an area effect cloud.
+        // - narrate "Cloud particle: <player.target.particle>"
         // -->
         if (attribute.startsWith("particle")) {
             attribute = attribute.fulfill(1);
@@ -164,6 +168,10 @@ public class EntityAreaEffectCloud implements Property {
         // @group properties
         // @description
         // Returns the Area Effect Cloud's duration.
+        //
+        // @example
+        // # Narrates the duration of an area effect cloud.
+        // - narrate "Cloud duration: <player.target.duration>"
         // -->
         if (attribute.startsWith("duration")) {
             attribute = attribute.fulfill(1);
@@ -175,6 +183,10 @@ public class EntityAreaEffectCloud implements Property {
             // @description
             // Returns the duration the Area Effect Cloud
             // will increase by when it applies an effect to an entity.
+            //
+            // @example
+            // # Narrates the duration change applied when an area effect cloud affects an entity.
+            // - narrate "Duration on use: <player.target.duration.on_use>"
             // -->
             if (attribute.startsWith("on_use")) {
                 return new DurationTag(getHelper().getDurationOnUse())
@@ -191,6 +203,10 @@ public class EntityAreaEffectCloud implements Property {
         // @group properties
         // @description
         // Returns the Area Effect Cloud's radius.
+        //
+        // @example
+        // # Narrates the radius of an area effect cloud.
+        // - narrate "Cloud radius: <player.target.radius>"
         // -->
         if (attribute.startsWith("radius")) {
             attribute = attribute.fulfill(1);
@@ -202,6 +218,10 @@ public class EntityAreaEffectCloud implements Property {
             // @description
             // Returns the amount the Area Effect Cloud's radius
             // will increase by when it applies an effect to an entity.
+            //
+            // @example
+            // # Narrates the radius change applied when an area effect cloud affects an entity.
+            // - narrate "Radius on use: <player.target.radius.on_use>"
             // -->
             if (attribute.startsWith("on_use")) {
                 return new ElementTag(getHelper().getRadiusOnUse())
@@ -215,6 +235,10 @@ public class EntityAreaEffectCloud implements Property {
             // @description
             // Returns the amount the Area Effect Cloud's radius
             // will increase by every tick.
+            //
+            // @example
+            // # Narrates how much an area effect cloud's radius changes every tick.
+            // - narrate "Radius per tick: <player.target.radius.per_tick>"
             // -->
             if (attribute.startsWith("per_tick")) {
                 return new ElementTag(getHelper().getRadiusPerTick())
@@ -232,6 +256,10 @@ public class EntityAreaEffectCloud implements Property {
         // @description
         // Returns the duration an entity will be immune
         // from the Area Effect Cloud's subsequent exposure.
+        //
+        // @example
+        // # Narrates the reapplication delay of an area effect cloud.
+        // - narrate "Reapplication delay: <player.target.reapplication_delay>"
         // -->
         if (attribute.startsWith("reapplication_delay")) {
             return new DurationTag(getHelper().getReappDelay())
@@ -245,6 +273,10 @@ public class EntityAreaEffectCloud implements Property {
         // @group properties
         // @description
         // Returns the duration before the Area Effect Cloud starts applying potion effects.
+        //
+        // @example
+        // # Narrates how long an area effect cloud waits before applying potion effects.
+        // - narrate "Wait time: <player.target.wait_time>"
         // -->
         if (attribute.startsWith("wait_time")) {
             return new DurationTag(getHelper().getWaitTime())
@@ -281,6 +313,10 @@ public class EntityAreaEffectCloud implements Property {
         // @group properties
         // @description
         // Returns the source of the Area Effect Cloud.
+        //
+        // @example
+        // # Narrates the source entity of an area effect cloud.
+        // - narrate "Cloud source: <player.target.source.name>"
         // -->
         if (attribute.startsWith("source")) {
             ProjectileSource shooter = getHelper().getSource();
@@ -525,6 +561,10 @@ public class EntityAreaEffectCloud implements Property {
         // Sets the Area Effect Cloud's duration.
         // @tags
         // <EntityTag.duration>
+        //
+        // @example
+        // # Sets the area effect cloud's duration to 15 seconds.
+        // - adjust <player.target> duration:15s
         // -->
         if (mechanism.matches("duration") && mechanism.requireObject(DurationTag.class)) {
             getHelper().setDuration(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -539,6 +579,10 @@ public class EntityAreaEffectCloud implements Property {
         // will increase by when it applies an effect to an entity.
         // @tags
         // <EntityTag.duration.on_use>
+        //
+        // @example
+        // # Sets the duration change on use for an area effect cloud to 2 seconds.
+        // - adjust <player.target> duration_on_use:2s
         // -->
         if (mechanism.matches("duration_on_use") && mechanism.requireObject(DurationTag.class)) {
             getHelper().setDurationOnUse(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -552,6 +596,10 @@ public class EntityAreaEffectCloud implements Property {
         // Sets the particle of the Area Effect Cloud
         // @tags
         // <EntityTag.particle>
+        //
+        // @example
+        // # Sets the particle type of an area effect cloud to flame.
+        // - adjust <player.target> particle:flame
         // -->
         // TODO: some particles require additional data - need a new property that supports playeffect's special_data input
         if (mechanism.matches("particle") && Utilities.requireEnumlike(mechanism, Particle.class)) {
@@ -566,6 +614,10 @@ public class EntityAreaEffectCloud implements Property {
         // Sets the radius of the Area Effect Cloud
         // @tags
         // <EntityTag.radius>
+        //
+        // @example
+        // # Sets the radius of an area effect cloud to 4.5 blocks.
+        // - adjust <player.target> radius:4.5
         // -->
         if (mechanism.matches("radius") && mechanism.requireFloat()) {
             getHelper().setRadius(mechanism.getValue().asFloat());
@@ -580,6 +632,10 @@ public class EntityAreaEffectCloud implements Property {
         // will increase by when it applies an effect to an entity.
         // @tags
         // <EntityTag.radius.on_use>
+        //
+        // @example
+        // # Sets an area effect cloud's radius to shrink by 0.5 blocks on use.
+        // - adjust <player.target> radius_on_use:-0.5
         // -->
         if (mechanism.matches("radius_on_use") && mechanism.requireFloat()) {
             getHelper().setRadiusOnUse(mechanism.getValue().asFloat());
@@ -594,6 +650,10 @@ public class EntityAreaEffectCloud implements Property {
         // will increase by every tick.
         // @tags
         // <EntityTag.radius.per_tick>
+        //
+        // @example
+        // # Sets an area effect cloud's radius to shrink by 0.01 blocks per tick.
+        // - adjust <player.target> radius_per_tick:-0.01
         // -->
         if (mechanism.matches("radius_per_tick") && mechanism.requireFloat()) {
             getHelper().setRadiusPerTick(mechanism.getValue().asFloat());
@@ -608,6 +668,10 @@ public class EntityAreaEffectCloud implements Property {
         // from the Area Effect Cloud's subsequent exposure.
         // @tags
         // <EntityTag.reapplication_delay>
+        //
+        // @example
+        // # Sets the reapplication delay of an area effect cloud to 3 seconds.
+        // - adjust <player.target> reapplication_delay:3s
         // -->
         if (mechanism.matches("reapplication_delay") && mechanism.requireObject(DurationTag.class)) {
             getHelper().setReappDelay(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -621,6 +685,10 @@ public class EntityAreaEffectCloud implements Property {
         // Sets the source of the Area Effect Cloud
         // @tags
         // <EntityTag.source>
+        //
+        // @example
+        // # Sets the player as the source of an area effect cloud.
+        // - adjust <player.target> source:<player>
         // -->
         if (mechanism.matches("source") && mechanism.requireObject(EntityTag.class)) {
             getHelper().setSource((ProjectileSource) mechanism.valueAsType(EntityTag.class).getBukkitEntity());
@@ -634,6 +702,10 @@ public class EntityAreaEffectCloud implements Property {
         // Sets the duration before the Area Effect Cloud starts applying potion effects.
         // @tags
         // <EntityTag.wait_time>
+        //
+        // @example
+        // # Sets an area effect cloud's wait time before applying effects to 2 seconds.
+        // - adjust <player.target> wait_time:2s
         // -->
         if (mechanism.matches("wait_time") && mechanism.requireObject(DurationTag.class)) {
             getHelper().setWaitTime(mechanism.valueAsType(DurationTag.class).getTicksAsInt());

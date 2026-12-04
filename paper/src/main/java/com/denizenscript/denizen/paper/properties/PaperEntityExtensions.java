@@ -28,6 +28,10 @@ public class PaperEntityExtensions {
         // @description
         // Returns the entity's spawn reason.
         // Valid spawn reasons can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
+        //
+        // @example
+        // # Narrate the spawn reason of the entity the player is looking at.
+        // - narrate <player.target.spawn_reason>
         // -->
         EntityTag.tagProcessor.registerTag(ElementTag.class, "spawn_reason", (attribute, entity) -> {
             return new ElementTag(entity.getBukkitEntity().getEntitySpawnReason());
@@ -41,6 +45,10 @@ public class PaperEntityExtensions {
         // @description
         // If the entity is an experience orb, returns its spawn reason.
         // Valid spawn reasons can be found at <@link url https://papermc.io/javadocs/paper/1.17/org/bukkit/entity/ExperienceOrb.SpawnReason.html>
+        //
+        // @example
+        // # Narrate the spawn reason of an experience orb entity.
+        // - narrate "XP spawn reason: <player.target.xp_spawn_reason>"
         // -->
         EntityTag.tagProcessor.registerTag(ElementTag.class, "xp_spawn_reason", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
@@ -60,6 +68,10 @@ public class PaperEntityExtensions {
         // Restocks a villager's trades.
         // Note: this mechanism will fire the <@link event villager replenishes trade> event for every trade the villager is offering.
         // This mechanism also updates the villager's demand for offers, which may cause item trade prices to rise or fall.
+        //
+        // @example
+        // # Restock a villager's trades.
+        // - adjust <player.target> restock_trades
         // -->
         EntityTag.registerSpawnedOnlyMechanism("restock_trades", false, (object, mechanism) -> {
             if (object.getBukkitEntity() instanceof Villager villager) {
@@ -75,6 +87,10 @@ public class PaperEntityExtensions {
         // @description
         // If the entity is an experience orb, returns the entity that triggered it spawning (if any).
         // For example, if a player killed an entity this would return the player.
+        //
+        // @example
+        // # Narrate the name of the entity that triggered an experience orb to spawn.
+        // - narrate "Triggered by: <player.target.xp_trigger.name>"
         // -->
         EntityTag.tagProcessor.registerTag(EntityFormObject.class, "xp_trigger", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
@@ -100,6 +116,10 @@ public class PaperEntityExtensions {
         // @description
         // If the entity is an experience orb, returns the entity that it was created from (if any).
         // For example, if the xp orb was spawned from breeding this would return the baby.
+        //
+        // @example
+        // # Narrate the entity type that an experience orb was created from.
+        // - narrate "Sourced from: <player.target.xp_source.type>"
         // -->
         EntityTag.registerSpawnedOnlyTag(EntityFormObject.class, "xp_source", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
@@ -124,6 +144,10 @@ public class PaperEntityExtensions {
         // @Plugin Paper
         // @description
         // Returns the initial spawn location of this entity.
+        //
+        // @example
+        // # Narrate the initial spawn location of the entity the player is looking at.
+        // - narrate "Spawned at: <player.target.spawn_location.simple>"
         // -->
         EntityTag.tagProcessor.registerTag(LocationTag.class, "spawn_location", (attribute, entity) -> {
             Location loc = entity.getBukkitEntity().getOrigin();
@@ -137,6 +161,11 @@ public class PaperEntityExtensions {
         // @Plugin Paper
         // @description
         // Returns whether the entity was spawned from a spawner.
+        //
+        // @example
+        // # Check whether the entity the player is looking at came from a mob spawner.
+        // - if <player.target.from_spawner>:
+        //     - narrate "This entity came from a mob spawner!"
         // -->
         EntityTag.tagProcessor.registerTag(ElementTag.class, "from_spawner", (attribute, entity) -> {
             return new ElementTag(entity.getBukkitEntity().fromMobSpawner());
@@ -150,6 +179,10 @@ public class PaperEntityExtensions {
         // @group paper
         // @description
         // Causes a goat to ram the specified entity.
+        //
+        // @example
+        // # Cause a goat to ram the player.
+        // - adjust <player.target> goat_ram:<player>
         // -->
         EntityTag.registerSpawnedOnlyMechanism("goat_ram", false, EntityTag.class, (object, mechanism, input) -> {
             if (object.getBukkitEntity() instanceof Goat goat) {
@@ -166,6 +199,11 @@ public class PaperEntityExtensions {
         // Returns whether the entity's bounding box would collide if the entity was moved to the given location.
         // This checks for any colliding entities (like boats and shulkers), the world border and regular blocks.
         // (Note that this won't load chunks at the location.)
+        //
+        // @example
+        // # Check whether the target entity would collide if moved to the player's location.
+        // - if <player.target.collides_at[<player.location>]>:
+        //     - narrate "That entity would collide at your location!"
         // -->
         EntityTag.tagProcessor.registerTag(ElementTag.class, LocationTag.class, "collides_at", (attribute, entity, location) -> {
             return new ElementTag(entity.getBukkitEntity().collidesAt(location));

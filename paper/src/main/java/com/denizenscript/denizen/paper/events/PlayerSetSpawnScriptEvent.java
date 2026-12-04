@@ -45,6 +45,10 @@ public class PlayerSetSpawnScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Customize the notification message when a player sets their spawn point at a bed.
+    // on player sets spawn cause:bed:
+    // - determine "message:Your home spawn point has been saved!"
     // -->
 
     public PlayerSetSpawnScriptEvent() {

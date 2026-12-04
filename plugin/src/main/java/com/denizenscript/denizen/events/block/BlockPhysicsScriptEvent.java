@@ -37,6 +37,10 @@ public class BlockPhysicsScriptEvent extends BukkitScriptEvent implements Listen
     // <context.location> returns a LocationTag of the block the physics is affecting.
     // <context.new_material> returns a MaterialTag of what the block is becoming.
     //
+    // @example
+    // # Prevent redstone wire physics updates when adjacent to diamond blocks.
+    // on redstone_wire physics adjacent:diamond_block:
+    // - determine cancelled
     // -->
 
     public BlockPhysicsScriptEvent() {

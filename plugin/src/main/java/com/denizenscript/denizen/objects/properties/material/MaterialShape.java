@@ -45,6 +45,10 @@ public class MaterialShape implements Property {
         // @description
         // Returns the shape of a block.
         // For stairs, output is the corner shape as INNER_LEFT, INNER_RIGHT, OUTER_LEFT, OUTER_RIGHT, or STRAIGHT.
+        //
+        // @example
+        // # Narrate the corner shape of the stairs block the player is looking at.
+        // - narrate "Stairs shape: <player.cursor_on.material.shape>"
         // -->
         PropertyParser.registerStaticTag(MaterialShape.class, ElementTag.class, "shape", (attribute, material) -> {
             return new ElementTag(material.getStairs().getShape());
@@ -77,6 +81,10 @@ public class MaterialShape implements Property {
         // For stairs, input is the corner shape as INNER_LEFT, INNER_RIGHT, OUTER_LEFT, OUTER_RIGHT, or STRAIGHT.
         // @tags
         // <MaterialTag.shape>
+        //
+        // @example
+        // # Place oak stairs with an outer right corner shape below the player.
+        // - modifyblock <player.location.below> <material[oak_stairs].with[shape=OUTER_RIGHT]>
         // -->
         if (mechanism.matches("shape") && mechanism.requireEnum(Stairs.Shape.class)) {
             getStairs().setShape(Stairs.Shape.valueOf(mechanism.getValue().asString().toUpperCase()));

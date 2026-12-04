@@ -47,6 +47,10 @@ public class PlayerCraftsItemScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Tells the player how many diamond swords they crafted.
+    // after player crafts diamond_sword:
+    // - narrate "You crafted <context.amount>x <context.item.material.name>!"
     // -->
 
     public PlayerCraftsItemScriptEvent() {

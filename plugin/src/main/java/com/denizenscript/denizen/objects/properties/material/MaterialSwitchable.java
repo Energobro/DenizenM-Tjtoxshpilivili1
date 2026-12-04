@@ -75,6 +75,11 @@ public class MaterialSwitchable implements Property {
         // - an end portal frame has an ender eye in it
         // - a hopper is NOT being powered by redstone
         // - a sculk_shrieker can summon a warden
+        //
+        // @example
+        // # Check whether the switchable block (such as a lever, door, or redstone lamp) the player is looking at is switched on.
+        // - if <player.cursor_on.material.switched>:
+        //     - narrate "That block is switched on."
         // -->
         PropertyParser.registerStaticTag(MaterialSwitchable.class, ElementTag.class, "switched", (attribute, material) -> {
             return new ElementTag(material.getState());
@@ -245,6 +250,10 @@ public class MaterialSwitchable implements Property {
         // - a sculk_shrieker can summon a warden
         // @tags
         // <MaterialTag.switched>
+        //
+        // @example
+        // # Place an open oak trapdoor below the player.
+        // - modifyblock <player.location.below> <material[oak_trapdoor].with[switched=true]>
         // -->
         if (mechanism.matches("switched") && mechanism.requireBoolean()) {
             setState(mechanism.getValue().asBoolean());

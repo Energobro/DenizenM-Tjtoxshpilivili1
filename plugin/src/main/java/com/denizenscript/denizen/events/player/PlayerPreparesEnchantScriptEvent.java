@@ -39,6 +39,11 @@ public class PlayerPreparesEnchantScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Sets the first enchanting offer on a diamond sword to Sharpness III for 5 levels.
+    // on player prepares diamond_sword enchant:
+    // - if !<context.offers.first.is_empty>:
+    //     - determine offers:<context.offers.set[<map[cost=5;enchantment_type=sharpness;level=3]>].at[1]>
     // -->
 
     public PlayerPreparesEnchantScriptEvent() {

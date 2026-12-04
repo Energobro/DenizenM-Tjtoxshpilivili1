@@ -12,6 +12,11 @@ public class ServerStartScriptEvent extends BukkitScriptEvent {
     //
     // @Triggers when the server starts.
     //
+    // @example
+    // # Records a startup timestamp flag and announces completion to console when the server starts.
+    // on server start:
+    // - flag server last_startup:<util.time_now>
+    // - announce to_console "Server startup completed at <util.time_now.format>."
     // -->
 
     public ServerStartScriptEvent() {

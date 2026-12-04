@@ -32,6 +32,11 @@ public class PlayerPickupArrowScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from picking up arrows flagged as no_pickup.
+    // on player picks up launched arrow:
+    // - if <context.arrow.has_flag[no_pickup]>:
+    //     - determine cancelled
     // -->
 
     public PlayerPickupArrowScriptEvent() {

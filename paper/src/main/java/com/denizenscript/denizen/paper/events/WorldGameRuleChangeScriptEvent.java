@@ -46,6 +46,11 @@ public class WorldGameRuleChangeScriptEvent extends BukkitScriptEvent implements
     //
     // @Player when the sender of the command is a player.
     //
+    // @example
+    // # Force the keep_inventory gamerule to remain true whenever it is changed.
+    // on gamerule changes gamerule:keep_inventory:
+    // - debug log "<context.source_type> tried to set <context.gamerule> to <context.value> in <context.world.name>."
+    // - determine value:true
     // -->
 
     public WorldGameRuleChangeScriptEvent() {

@@ -79,6 +79,10 @@ public class EntityBoundingBox implements Property {
         // @group properties
         // @description
         // Returns the collision bounding box of the entity in the format "<low>|<high>", essentially a cuboid with decimals.
+        //
+        // @example
+        // # Narrates the collision bounding box of an entity.
+        // - narrate "Bounding box: <player.target.bounding_box>"
         // -->
         PropertyParser.registerTag(EntityBoundingBox.class, ListTag.class, "bounding_box", (attribute, object) -> {
             return object.getBoundingBox();
@@ -96,6 +100,10 @@ public class EntityBoundingBox implements Property {
         // Changes the collision bounding box of the entity in the format "<low>|<high>", essentially a cuboid with decimals.
         // @tags
         // <EntityTag.bounding_box>
+        //
+        // @example
+        // # Changes an entity's collision bounding box to a 2x2x2 cube around its location.
+        // - adjust <player.target> bounding_box:<list[<player.target.location.sub[1,0,1]>|<player.target.location.add[1,2,1]>]>
         // -->
         if (mechanism.matches("bounding_box") && mechanism.requireObject(ListTag.class)) {
             if (entity.isCitizensNPC()) {

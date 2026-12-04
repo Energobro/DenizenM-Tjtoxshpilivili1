@@ -35,6 +35,17 @@ public class PlayerPlacesHangingScriptEvent extends BukkitScriptEvent implements
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from placing hanging entities in protected locations.
+    // on player places hanging location_flagged:protected:
+    // - narrate "You cannot place <context.item.material.name> on <context.location.simple>."
+    // - determine cancelled
+    //
+    // @example
+    // # Blocks placing any hanging entity using an item flagged as no_place.
+    // on player places painting|item_frame item:item_flagged:no_place:
+    // - narrate "That hanging item cannot be placed."
+    // - determine cancelled
     // -->
 
     public PlayerPlacesHangingScriptEvent() {

@@ -14,6 +14,14 @@ public class EntityText extends EntityProperty<ElementTag> {
     // @input ElementTag
     // @description
     // A text display entity's text, supports new lines.
+    //
+    // @tag-example
+    // # Narrates the displayed text of a text display entity.
+    // - narrate <player.target.text>
+    //
+    // @mechanism-example
+    // # Sets a text display entity's displayed text.
+    // - adjust <player.target> "text:Hello, world!"
     // -->
 
     public static boolean describes(EntityTag entity) {

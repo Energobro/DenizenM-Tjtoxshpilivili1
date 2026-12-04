@@ -73,6 +73,10 @@ public class ItemArmorStand implements Property {
         // @description
         // Returns a map of basic armor stand data, with keys matching EntityTag property names.
         // Keys: base_plate, visible, marker, is_small, arms
+        //
+        // @example
+        // # Narrates the armor stand data map of the player's held armor stand item.
+        // - narrate <player.item_in_hand.armor_stand_data>
         // -->
         PropertyParser.registerTag(ItemArmorStand.class, MapTag.class, "armor_stand_data", (attribute, item) -> {
             return item.getDataMap();
@@ -93,6 +97,10 @@ public class ItemArmorStand implements Property {
         // Allowed keys: base_plate, visible, marker, is_small, arms
         // @tags
         // <ItemTag.armor_stand_data>
+        //
+        // @example
+        // # Gives the player an armor stand item configured to spawn small, with arms, and without a base plate.
+        // - give <item[armor_stand].with[armor_stand_data=<map[arms=true;base_plate=false;is_small=true]>]>
         // -->
         if (mechanism.matches("armor_stand_data") && mechanism.requireObject(MapTag.class)) {
             MapTag map = mechanism.valueAsType(MapTag.class);

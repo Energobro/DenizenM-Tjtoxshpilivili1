@@ -26,6 +26,10 @@ public class BlockFadesScriptEvent extends BukkitScriptEvent implements Listener
     // <context.location> returns the LocationTag the block faded at.
     // <context.material> returns the MaterialTag of the block that faded.
     //
+    // @example
+    // # Prevent ice blocks from melting.
+    // on ice fades:
+    // - determine cancelled
     // -->
 
     public BlockFadesScriptEvent() {

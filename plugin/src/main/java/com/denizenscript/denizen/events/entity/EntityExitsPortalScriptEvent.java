@@ -30,6 +30,10 @@ public class EntityExitsPortalScriptEvent extends BukkitScriptEvent implements L
     //
     // @NPC when the entity that exits the portal is an NPC.
     //
+    // @example
+    // # Notify a player when they exit a portal.
+    // on player exits portal:
+    // - narrate "You exited a portal at <context.location.simple>."
     // -->
 
     public EntityExitsPortalScriptEvent() {

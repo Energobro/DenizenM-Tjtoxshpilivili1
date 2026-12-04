@@ -15,6 +15,14 @@ public class EntityOpacity extends EntityProperty<ElementTag> {
     // A text display entity's text opacity, from 0 to 255.
     // Can be interpolated, see <@link language Display entity interpolation>.
     // Note that there's currently an edge-case/bug where 0-3 are completely opaque, and it only becomes transparent at 4.
+    //
+    // @tag-example
+    // # Narrates a text display entity's text opacity.
+    // - narrate "Text opacity: <player.target.opacity>"
+    //
+    // @mechanism-example
+    // # Sets a text display entity's text opacity to half-transparent.
+    // - adjust <player.target> opacity:128
     // -->
 
     public static boolean describes(EntityTag entity) {

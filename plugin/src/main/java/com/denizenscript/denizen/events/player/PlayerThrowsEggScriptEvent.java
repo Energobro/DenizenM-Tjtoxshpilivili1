@@ -35,6 +35,10 @@ public class PlayerThrowsEggScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Causes hatching thrown eggs to spawn a rabbit instead of a chicken.
+    // on player throws hatching egg:
+    // - determine <entity[rabbit]>
     // -->
 
     public PlayerThrowsEggScriptEvent() {

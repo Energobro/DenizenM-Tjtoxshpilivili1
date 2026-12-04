@@ -12,6 +12,15 @@ public class TradeMaxUses extends TradeProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the maximum amount of times that the trade can be used.
+    //
+    // @tag-example
+    // # Narrate the maximum number of times a trade can be used.
+    // - narrate "Max trade uses: <player.target.trades.first.max_uses>"
+    //
+    // @mechanism-example
+    // # Set a trade's maximum number of uses to 16.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> max_uses:16
     // -->
 
     public static boolean describes(TradeTag recipe) {

@@ -45,6 +45,10 @@ public class MaterialLeafSize implements Property {
         // @description
         // Returns the size of the leaves for this bamboo block.
         // Output is SMALL, LARGE, or NONE.
+        //
+        // @example
+        // # Narrate the leaf size of the bamboo block the player is looking at.
+        // - narrate "Bamboo leaf size: <player.cursor_on.material.leaf_size>"
         // -->
         PropertyParser.registerStaticTag(MaterialLeafSize.class, ElementTag.class, "leaf_size", (attribute, material) -> {
             return new ElementTag(material.getBamboo().getLeaves());
@@ -81,6 +85,10 @@ public class MaterialLeafSize implements Property {
         // Valid input is SMALL, LARGE, or NONE.
         // @tags
         // <MaterialTag.leaf_size>
+        //
+        // @example
+        // # Place a bamboo block with large leaves below the player.
+        // - modifyblock <player.location.below> <material[bamboo].with[leaf_size=LARGE]>
         // -->
         if (mechanism.matches("leaf_size") && mechanism.requireEnum(Bamboo.Leaves.class)) {
             setLeafSize(mechanism.getValue().asString().toUpperCase());

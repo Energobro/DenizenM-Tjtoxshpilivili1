@@ -33,6 +33,11 @@ public class PlayerClicksFakeEntityScriptEvent extends BukkitScriptEvent impleme
     //
     // @Player Always.
     //
+    // @example
+    // # Notify a player when they right-click a fake entity spawned with fakespawn.
+    // on player right clicks fake entity:
+    // - if <context.entity.exists>:
+    //     - narrate "You <context.click_type>-clicked a fake <context.entity.type> using <context.hand>."
     // -->
 
     public PlayerClicksFakeEntityScriptEvent() {

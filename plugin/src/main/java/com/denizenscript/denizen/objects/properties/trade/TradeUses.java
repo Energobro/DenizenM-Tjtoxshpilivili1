@@ -12,6 +12,15 @@ public class TradeUses extends TradeProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the amount of times the trade has been used.
+    //
+    // @tag-example
+    // # Narrate how many times a trade has been used.
+    // - narrate "Trade uses: <player.target.trades.first.uses>"
+    //
+    // @mechanism-example
+    // # Set a trade's recorded usage count to 3.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> uses:3
     // -->
 
     public static boolean describes(TradeTag recipe) {

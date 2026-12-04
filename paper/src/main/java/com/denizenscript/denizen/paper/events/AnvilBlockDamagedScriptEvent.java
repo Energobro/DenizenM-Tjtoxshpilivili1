@@ -37,6 +37,16 @@ public class AnvilBlockDamagedScriptEvent extends BukkitScriptEvent implements L
     // @Determine
     // "STATE:<ElementTag>" to set the anvil's new damage state.
     // "BREAK:<ElementTag(Boolean)>" to set whether the anvil will break.
+    //
+    // @example
+    // # Prevent anvils from breaking when damaged.
+    // on anvil block breaks:
+    // - determine cancelled
+    //
+    // @example
+    // # Keep anvils from becoming heavily damaged by setting them to the chipped state instead.
+    // on anvil block damaged state:damaged:
+    // - determine state:chipped
     // -->
 
     public AnvilBlockDamagedScriptEvent() {

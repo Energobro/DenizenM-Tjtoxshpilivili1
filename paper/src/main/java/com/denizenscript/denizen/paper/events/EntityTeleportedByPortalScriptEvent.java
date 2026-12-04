@@ -37,6 +37,16 @@ public class EntityTeleportedByPortalScriptEvent extends BukkitScriptEvent imple
     // "TARGET_WORLD:<WorldTag>" to set the world the entity will be teleported to.
     // "REMOVE_TARGET_WORLD" to remove the target world. Should usually cancel the event instead of using this.
     //
+    // @example
+    // # Prevent players from traveling to the Nether through a nether portal.
+    // on player teleported by portal portal_type:nether to:world_nether:
+    // - narrate "The Nether is currently closed!" targets:<context.entity>
+    // - determine cancelled
+    //
+    // @example
+    // # Redirect entities entering a nether portal to the main world instead.
+    // on entity teleported by portal portal_type:nether:
+    // - determine target_world:<world[world]>
     // -->
 
     public EntityTeleportedByPortalScriptEvent() {

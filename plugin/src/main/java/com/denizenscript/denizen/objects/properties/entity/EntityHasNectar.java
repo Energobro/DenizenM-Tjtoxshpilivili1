@@ -70,6 +70,11 @@ public class EntityHasNectar implements Property {
         // @group properties
         // @description
         // Returns whether a bee entity has nectar on it.
+        //
+        // @example
+        // # Check whether the targeted bee is carrying nectar.
+        // - if <player.target.has_nectar>:
+        //     - narrate "This bee is carrying nectar."
         // -->
         if (attribute.startsWith("has_nectar")) {
             return new ElementTag(getBee().hasNectar())
@@ -90,6 +95,10 @@ public class EntityHasNectar implements Property {
         // Changes whether a bee entity has nectar on it.
         // @tags
         // <EntityTag.has_nectar>
+        //
+        // @example
+        // # Marks a bee entity as carrying nectar.
+        // - adjust <player.target> has_nectar:true
         // -->
         if (mechanism.matches("has_nectar") && mechanism.requireBoolean()) {
             getBee().setHasNectar(mechanism.getValue().asBoolean());

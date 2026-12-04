@@ -42,6 +42,12 @@ public class PlayerRightClicksEntityScriptEvent extends BukkitScriptEvent implem
     //
     // @Player Always.
     //
+    // @example
+    // # Intercepts right-clicking a villager with an emerald in the main hand.
+    // on player right clicks villager with:emerald:
+    // - if <context.hand> == mainhand:
+    //     - narrate "You offered an emerald to this villager!"
+    //     - determine cancelled
     // -->
 
     PlayerInteractEntityEvent event;

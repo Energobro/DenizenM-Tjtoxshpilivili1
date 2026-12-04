@@ -24,6 +24,11 @@ public class ServerResourcesReloadedScriptEvent extends BukkitScriptEvent implem
     // @Context
     // <context.cause> Returns the cause of the resource reload. Refer to <@link url https://jd.papermc.io/paper/1.19/io/papermc/paper/event/server/ServerResourcesReloadedEvent.Cause.html>
     //
+    // @example
+    // # Reload Denizen scripts whenever vanilla server resources are reloaded by a command.
+    // on server resources reloaded cause:command:
+    // - debug log "Server resources reloaded (<context.cause>); reloading Denizen scripts."
+    // - reload
     // -->
 
     public ServerResourcesReloadedScriptEvent() {

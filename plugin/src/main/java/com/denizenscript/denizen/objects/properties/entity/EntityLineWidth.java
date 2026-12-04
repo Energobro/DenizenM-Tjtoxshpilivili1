@@ -13,6 +13,14 @@ public class EntityLineWidth extends EntityProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // A text display entity's line width, used to split lines (note that newlines can still be added as normal).
+    //
+    // @tag-example
+    // # Narrates a text display entity's line wrap width.
+    // - narrate "Line width: <player.target.line_width>"
+    //
+    // @mechanism-example
+    // # Sets a text display entity's line wrap width to 120 pixels.
+    // - adjust <player.target> line_width:120
     // -->
 
     public static boolean describes(EntityTag entity) {

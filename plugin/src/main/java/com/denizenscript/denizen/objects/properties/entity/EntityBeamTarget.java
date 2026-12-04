@@ -59,6 +59,10 @@ public class EntityBeamTarget implements Property {
         // @group properties
         // @description
         // Returns the target location of the ender crystal's beam, if any.
+        //
+        // @example
+        // # Narrates the beam target location of an end crystal, or "none" if unset.
+        // - narrate "Beam target: <player.target.beam_target.simple.if_null[none]>"
         // -->
         PropertyParser.registerTag(EntityBeamTarget.class, LocationTag.class, "beam_target", (attribute, object) -> {
             Location beamTarget = object.getCrystal().getBeamTarget();
@@ -81,6 +85,10 @@ public class EntityBeamTarget implements Property {
         // Provide no input to remove the beam.
         // @tags
         // <EntityTag.beam_target>
+        //
+        // @example
+        // # Points an end crystal's beam at the player's current location.
+        // - adjust <player.target> beam_target:<player.location>
         // -->
         if (mechanism.matches("beam_target")) {
             if (mechanism.hasValue()) {

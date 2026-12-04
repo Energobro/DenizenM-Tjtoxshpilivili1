@@ -34,6 +34,12 @@ public class PlayerEmptiesBucketScriptEvent extends BukkitScriptEvent implements
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents non-operators from pouring lava buckets.
+    // on player empties lava_bucket:
+    // - if !<player.is_op>:
+    //     - narrate "You cannot empty a <context.item.material.name> at <context.relative.simple>!"
+    //     - determine cancelled
     // -->
 
     public PlayerEmptiesBucketScriptEvent() {

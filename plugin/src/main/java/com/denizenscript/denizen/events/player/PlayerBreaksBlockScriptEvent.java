@@ -49,6 +49,11 @@ public class PlayerBreaksBlockScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Make diamond ore drop two diamonds and double XP when mined with an iron pickaxe.
+    // on player breaks diamond_ore with:iron_pickaxe:
+    // - determine passively <list[<item[diamond].with[quantity=2]>]>
+    // - determine <context.xp.mul[2]>
     // -->
 
     public PlayerBreaksBlockScriptEvent() {

@@ -39,6 +39,16 @@ public class EntityAirLevelChangeScriptEvent extends BukkitScriptEvent implement
     //
     // @NPC when the entity that's air level has changed is an NPC.
     //
+    // @example
+    // # Keep air supply full for players with a water_breathing flag.
+    // on player changes air level flagged:water_breathing:
+    // - determine 15s
+    //
+    // @example
+    // # Warn a player on their actionbar when their air supply runs low.
+    // on player changes air level:
+    // - if <context.air_duration.in_seconds> <= 3:
+    //     - actionbar "<&c>Low oxygen: <context.air_duration> remaining!"
     // -->
 
     public EntityAirLevelChangeScriptEvent() {

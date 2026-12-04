@@ -35,6 +35,16 @@ public class EntityDropsItemScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player When the entity dropping an item is a player.
     //
+    // @example
+    // # Prevent players from dropping diamond swords.
+    // on player drops diamond_sword:
+    // - determine passively cancelled
+    // - narrate "<&c>You cannot drop your diamond sword!"
+    //
+    // @example
+    // # Notify a player when they drop diamonds.
+    // after player drops diamond:
+    // - narrate "You dropped <context.item.quantity> diamond(s) at <context.location.simple>."
     // -->
 
     public EntityDropsItemScriptEvent() {

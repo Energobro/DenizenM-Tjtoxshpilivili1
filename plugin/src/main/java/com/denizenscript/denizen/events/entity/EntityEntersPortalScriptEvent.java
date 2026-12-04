@@ -30,6 +30,11 @@ public class EntityEntersPortalScriptEvent extends BukkitScriptEvent implements 
     //
     // @NPC when the entity that entered the portal is an NPC.
     //
+    // @example
+    // # Play a teleport sound when a player steps into a portal block.
+    // on player enters portal:
+    // - ratelimit <player> 2s
+    // - playsound <player> sound:entity_enderman_teleport
     // -->
 
     public EntityEntersPortalScriptEvent() {

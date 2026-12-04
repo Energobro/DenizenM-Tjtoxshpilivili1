@@ -59,6 +59,10 @@ public class EntityPickupStatus implements Property {
         // @group properties
         // @description
         // If the entity is an arrow or trident, returns the pickup status of the arrow/trident.
+        //
+        // @example
+        // # Narrates the pickup status of an arrow or trident entity.
+        // - narrate "Pickup status: <player.target.pickup_status>"
         // -->
         if (attribute.startsWith("pickup_status")) {
             return new ElementTag(((AbstractArrow) dentity.getBukkitEntity()).getPickupStatus())
@@ -80,6 +84,10 @@ public class EntityPickupStatus implements Property {
         // Available pickup statuses can be found here: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/AbstractArrow.PickupStatus.html>
         // @tags
         // <EntityTag.pickup_status>
+        //
+        // @example
+        // # Prevents an arrow or trident entity from being picked up by players.
+        // - adjust <player.target> pickup_status:DISALLOWED
         // -->
         if (mechanism.matches("pickup_status") && mechanism.requireEnum(AbstractArrow.PickupStatus.class)) {
             ((AbstractArrow) dentity.getBukkitEntity()).setPickupStatus(mechanism.getValue().asEnum(AbstractArrow.PickupStatus.class));

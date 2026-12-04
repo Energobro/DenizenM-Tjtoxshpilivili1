@@ -73,6 +73,10 @@ public class EntityHive implements Property {
         // @group properties
         // @description
         // Returns the location of a bee's hive (if any).
+        //
+        // @example
+        // # Narrate the home hive location of the targeted bee, if it has one.
+        // - narrate "Bee hive: <player.target.hive.simple.if_null[none]>"
         // -->
         if (attribute.startsWith("hive")) {
             if (getBee().getHive() == null) {
@@ -97,6 +101,10 @@ public class EntityHive implements Property {
         // Give no input to unset the bee's hive.
         // @tags
         // <EntityTag.hive>
+        //
+        // @example
+        // # Sets a bee entity's home hive location.
+        // - adjust <player.target> hive:<location[0,64,0,world]>
         // -->
         if (mechanism.matches("hive")) {
             if (mechanism.hasValue() && mechanism.requireObject(LocationTag.class)) {

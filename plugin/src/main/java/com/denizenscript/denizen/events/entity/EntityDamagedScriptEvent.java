@@ -29,7 +29,7 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
     // @group Useful Lists
     // @description
     // Possible damage causes: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>
-    // These are used in <@link event entity damage>, <@link tag server.damage_causes>, <@link tag EntityTag.last_damage.cause>, ...
+    // These are used in <@link event entity damaged by entity>, <@link tag server.damage_causes>, <@link tag EntityTag.last_damage.cause>, ...
     // -->
 
     // <--[event]
@@ -70,14 +70,17 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
     // @NPC when the damager or damaged entity is an NPC. Cannot be both.
     //
     // @Example
+    // # Announces when any entity takes damage.
     // on entity damaged:
-    // - announce "A <context.entity.entity_type> took damage!"
+    // - announce "A <context.entity.type> took damage!"
     //
     // @Example
+    // # Announces when a player damages a cow.
     // on player damages cow:
     // - announce "<player.name> damaged a cow at <context.entity.location.simple>"
     //
     // @Example
+    // # Prevents players from damaging farm animals while holding a hoe.
     // on player damages cow|sheep|chicken with:*_hoe:
     // - narrate "Whoa there farmer, you almost hurt your farm animals with that farmin' tool!"
     // - determine cancelled

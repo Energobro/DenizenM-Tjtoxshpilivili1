@@ -36,6 +36,11 @@ public class PlayerShieldDisableScriptEvent extends BukkitScriptEvent implements
     //
     // @Player Always.
     //
+    // @example
+    // # Shorten the shield disable cooldown to 2 seconds and alert the player.
+    // on player shield disables:
+    // - narrate "Your shield was disabled by <context.damager.name>!"
+    // - determine cooldown:2s
     // -->
 
     public PlayerShieldDisableScriptEvent() {

@@ -17,6 +17,14 @@ public class TooltipStyleAdapter extends DataComponentAdapter.Valued<ElementTag,
     // This can be used to display custom tooltip styles from your own resource packs.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the tooltip style key of the player's held item.
+    // - narrate <player.item_in_hand.tooltip_style.if_null[none]>
+    //
+    // @mechanism-example
+    // # Sets a custom tooltip style on the player's held item.
+    // - inventory adjust slot:hand tooltip_style:my_pack:custom_tooltip
     // -->
 
     public TooltipStyleAdapter() {

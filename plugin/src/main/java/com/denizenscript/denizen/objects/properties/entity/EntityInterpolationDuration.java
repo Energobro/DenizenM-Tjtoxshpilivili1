@@ -14,6 +14,14 @@ public class EntityInterpolationDuration extends EntityProperty<DurationTag> {
     // @description
     // The duration a display entity will spend interpolating between interpolated value(s).
     // See also <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's interpolation duration.
+    // - narrate "Interpolation duration: <player.target.interpolation_duration>"
+    //
+    // @mechanism-example
+    // # Sets a display entity's interpolation duration to 2 seconds.
+    // - adjust <player.target> interpolation_duration:2s
     // -->
 
     public static boolean describes(EntityTag entity) {

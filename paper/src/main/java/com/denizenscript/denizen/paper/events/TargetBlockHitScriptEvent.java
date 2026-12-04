@@ -36,6 +36,12 @@ public class TargetBlockHitScriptEvent extends BukkitScriptEvent implements List
     // @Player when the shooter is a player.
     //
     // @NPC when the shooter is a npc.
+    //
+    // @example
+    // # Congratulate a player when they score a bullseye (signal strength 15) on a target block.
+    // on target block hit:
+    // - if <player.exists> && <context.strength> == 15:
+    //     - narrate "Bullseye! You hit the target at <context.hit_block.simple>!"
     // -->
 
     public TargetBlockHitScriptEvent() {

@@ -44,7 +44,7 @@ public class BlockEquipsItemScriptEvent extends BukkitScriptEvent implements Lis
     // @Example
     // # Will cause leather armor to be dispensed like a normal item and not be equipped on an armor stand.
     // on block equips leather* on:armor_stand:
-    // - determined cancelled
+    // - determine cancelled
     //
     // @Example
     // # Will equip a golden helmet if a leather helmet is originally being equipped.

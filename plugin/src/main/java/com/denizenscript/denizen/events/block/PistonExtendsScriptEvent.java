@@ -33,6 +33,16 @@ public class PistonExtendsScriptEvent extends BukkitScriptEvent implements Liste
     // <context.sticky> returns an ElementTag of whether the piston is sticky.
     // <context.direction> returns a vector location of the direction that blocks will move.
     //
+    // @example
+    // # Prevent pistons from pushing more than 5 blocks at once.
+    // on piston extends:
+    // - if <context.length> > 5:
+    //     - determine cancelled
+    //
+    // @example
+    // # Prevent sticky pistons from extending.
+    // on sticky_piston extends:
+    // - determine cancelled
     // -->
 
     public PistonExtendsScriptEvent() {

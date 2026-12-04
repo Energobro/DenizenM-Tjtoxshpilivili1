@@ -51,6 +51,11 @@ public class ListPingScriptEvent extends BukkitScriptEvent implements Listener {
     // "PLAYER_COUNT:<ElementTag(Number)>" to set the amount of players that are online (only on Paper). (Requires "Allow restricted actions" in Denizen/config.yml). Usage of this to display a higher number of players than are actually connected is forbidden.
     // "MOTD:<ElementTag>" to change the MOTD that will show.
     //
+    // @example
+    // # Customizes the server MOTD and displayed max players in the multiplayer server list.
+    // on server list ping:
+    // - determine passively "motd:Welcome to our server! Online: <context.num_players>"
+    // - determine max_players:100
     // -->
 
     public ListPingScriptEvent() {

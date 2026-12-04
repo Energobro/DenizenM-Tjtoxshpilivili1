@@ -31,6 +31,12 @@ public class ChunkLoadEntitiesScriptEvent extends BukkitScriptEvent implements L
     // <context.chunk> returns the loading chunk.
     // <context.entities> returns a ListTag of all entities to be loaded.
     //
+    // @example
+    // # Removes flagged temporary zombies whenever a chunk loads them back in.
+    // after chunk loads entities entity_type:zombie:
+    // - define temp <context.entities.filter_tag[<[filter_value].has_flag[temporary]>]>
+    // - if <[temp].any>:
+    //     - remove <[temp]>
     // -->
 
     public ChunkLoadEntitiesScriptEvent() {

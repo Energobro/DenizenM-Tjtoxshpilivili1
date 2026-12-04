@@ -26,13 +26,17 @@ public class PlayerWalksOverScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Cancellable true
     //
-    // @Triggers when a player walks over a noted location. In most cases, it is preferable to use <@link event player enters area> with a small cuboid.
+    // @Triggers when a player walks over a noted location. In most cases, it is preferable to use <@link event entity enters|exits area> with a small cuboid.
     //
     // @Context
     // <context.notable> returns an ElementTag of the notable location's name.
     //
     // @Player Always.
     //
+    // @example
+    // # Displays the name of any noted location the player walks over.
+    // after player walks over notable:
+    // - actionbar "Entered noted location: <context.notable>"
     // -->
 
     public PlayerWalksOverScriptEvent() {

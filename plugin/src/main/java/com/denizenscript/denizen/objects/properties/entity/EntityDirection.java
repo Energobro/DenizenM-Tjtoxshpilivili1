@@ -57,6 +57,10 @@ public class EntityDirection implements Property {
         // @group attributes
         // @description
         // Returns the movement/acceleration direction of a fireball entity, as a LocationTag vector.
+        //
+        // @example
+        // # Narrates a fireball's movement direction vector.
+        // - narrate "Fireball direction: <player.target.direction.xyz>"
         // -->
         PropertyParser.registerTag(EntityDirection.class, LocationTag.class, "direction", (attribute, object) -> {
             return new LocationTag(object.getFireball().getDirection());
@@ -74,6 +78,10 @@ public class EntityDirection implements Property {
         // Sets the movement/acceleration direction of a fireball entity, as a LocationTag vector.
         // @tags
         // <EntityTag.direction>
+        //
+        // @example
+        // # Sets a fireball's movement direction to match the player's facing vector.
+        // - adjust <player.target> direction:<player.location.direction.vector>
         // -->
         if (mechanism.matches("direction") && mechanism.requireObject(LocationTag.class)) {
             getFireball().setDirection(mechanism.valueAsType(LocationTag.class).toVector());

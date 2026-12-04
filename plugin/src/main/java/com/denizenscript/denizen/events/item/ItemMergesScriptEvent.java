@@ -30,6 +30,10 @@ public class ItemMergesScriptEvent extends BukkitScriptEvent implements Listener
     // <context.target> returns the EntityTag being merged into.
     // <context.location> returns the location of the entity to be spawned.
     //
+    // @example
+    // # Prevents dropped diamond items from merging into a single item stack.
+    // on diamond merges:
+    // - determine cancelled
     // -->
 
     public ItemMergesScriptEvent() {

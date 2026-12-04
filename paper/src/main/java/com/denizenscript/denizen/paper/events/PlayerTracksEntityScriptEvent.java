@@ -38,6 +38,7 @@ public class PlayerTracksEntityScriptEvent extends BukkitScriptEvent implements 
     // - narrate "You are now tracking <context.entity.name> at <context.entity.location.simple>"
     //
     // @Example
+    // # Narrate when a player stops tracking a chicken.
     // on player untracks chicken:
     // - narrate "CHICKEN: No! Come back! :("
     // -->

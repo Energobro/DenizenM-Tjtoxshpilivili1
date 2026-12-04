@@ -33,6 +33,16 @@ public class PistonRetractsScriptEvent extends BukkitScriptEvent implements List
     // <context.sticky> returns an ElementTag of whether the piston is sticky.
     // <context.direction> returns a vector location of the direction that blocks will move.
     //
+    // @example
+    // # Prevent sticky pistons from pulling diamond blocks.
+    // on sticky_piston retracts:
+    // - if <context.retract_location.material.name> == diamond_block:
+    //     - determine cancelled
+    //
+    // @example
+    // # Log when any piston retracts.
+    // after piston retracts:
+    // - debug log "Piston at <context.location.simple> retracted (sticky: <context.sticky>)."
     // -->
 
     public PistonRetractsScriptEvent() {

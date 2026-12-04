@@ -19,6 +19,14 @@ public class EntitySize extends EntityProperty<ElementTag> {
     // Cube-type (slime, magma cube, sulfur cube) mob sizes are between 1 and 127.
     // Phantom mob sizes are between 0 and 64.
     // Pufferfish mob sizes are between 0 and 2.
+    //
+    // @tag-example
+    // # Narrates a slime, phantom, or pufferfish entity's size.
+    // - narrate <player.target.size>
+    //
+    // @mechanism-example
+    // # Sets a slime's size to 5.
+    // - adjust <player.target> size:5
     // -->
 
     public static boolean describes(EntityTag entityTag) {

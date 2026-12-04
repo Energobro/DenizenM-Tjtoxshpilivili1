@@ -40,6 +40,10 @@ public class BiomeEnterExitScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Displays an actionbar message when a player enters a desert biome.
+    // after player enters biome biome:desert:
+    // - actionbar "Entered <context.new_biome.name> from <context.old_biome.name>."
     // -->
 
     public BiomeEnterExitScriptEvent() {

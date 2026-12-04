@@ -14,6 +14,14 @@ public class EntityViewRange extends EntityProperty<ElementTag> {
     // @description
     // A display entity's view range, how far away from a player will it still be visible to them.
     // Note that the final value used depends on client settings such as entity distance scaling, and is multiplied by 64 client-side.
+    //
+    // @tag-example
+    // # Narrates a display entity's view range multiplier.
+    // - narrate <player.target.view_range>
+    //
+    // @mechanism-example
+    // # Doubles a display entity's view range multiplier.
+    // - adjust <player.target> view_range:2.0
     // -->
 
     public static boolean describes(EntityTag entity) {

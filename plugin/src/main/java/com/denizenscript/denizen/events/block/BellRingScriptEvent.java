@@ -32,6 +32,11 @@ public class BellRingScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @Player when the ringing entity is a player.
     //
+    // @example
+    // # Announce when a player rings a bell and the direction it was rung.
+    // on bell rings:
+    // - if <player.exists>:
+    //     - announce "<player.name> rang the bell at <context.location.simple> facing <context.direction>!"
     // -->
 
     public BellRingScriptEvent() {

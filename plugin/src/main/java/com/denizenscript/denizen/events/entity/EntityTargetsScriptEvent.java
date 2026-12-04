@@ -35,6 +35,15 @@ public class EntityTargetsScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Player when the entity being targetted is a player.
     //
+    // @example
+    // # Prevent zombies from targeting disguised players.
+    // on zombie targets player flagged:zombie_disguise:
+    // - determine cancelled
+    //
+    // @example
+    // # Prevent hostile monsters from targeting players on sight.
+    // on monster targets player because closest_player:
+    // - determine cancelled
     // -->
 
     public EntityTargetsScriptEvent() {

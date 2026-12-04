@@ -37,6 +37,10 @@ public class PlayerIncreasesExhaustionLevelScriptEvent extends BukkitScriptEvent
     //
     // @Warning This event may fire very rapidly.
     //
+    // @example
+    // # Cuts hunger exhaustion in half while a player is sprinting.
+    // on player exhaustion level increases reason:sprint:
+    // - determine <context.exhaustion.div[2]>
     // -->
 
     public PlayerIncreasesExhaustionLevelScriptEvent() {

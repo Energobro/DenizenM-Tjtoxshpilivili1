@@ -31,6 +31,10 @@ public class PlayerAbsorbsExperienceScriptEvent extends BukkitScriptEvent implem
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player how much XP an experience orb gave them when absorbing it.
+    // on player absorbs experience:
+    // - narrate "You absorbed an experience orb worth <context.entity.experience> XP!"
     // -->
 
     public PlayerAbsorbsExperienceScriptEvent() {

@@ -62,6 +62,10 @@ public class EntityBodyArrows implements Property {
         // @description
         // Returns the number of arrows stuck in the entity's body.
         // Note: Body arrows will only be visible for players or player-type npcs.
+        //
+        // @example
+        // # Tells the player how many arrows are currently stuck in their body.
+        // - narrate "You have <player.body_arrows> arrows stuck in your body."
         // -->
         PropertyParser.registerTag(EntityBodyArrows.class, ElementTag.class, "body_arrows", (attribute, object) -> {
             return new ElementTag(object.getBodyArrows());
@@ -80,6 +84,10 @@ public class EntityBodyArrows implements Property {
         // Note: Body arrows will only be visible for players or player-type npcs.
         // @tags
         // <EntityTag.body_arrows>
+        //
+        // @example
+        // # Visually sticks 5 arrows into the player's body.
+        // - adjust <player> body_arrows:5
         // -->
         if (mechanism.matches("body_arrows") && mechanism.requireInteger()) {
             setBodyArrows(mechanism.getValue().asInt());
@@ -94,6 +102,10 @@ public class EntityBodyArrows implements Property {
         // Note: Body arrows will only be visible for players or player-type npcs.
         // @tags
         // <EntityTag.body_arrows>
+        //
+        // @example
+        // # Removes all arrows visually stuck in the player's body.
+        // - adjust <player> clear_body_arrows
         // -->
         if (mechanism.matches("clear_body_arrows")) {
             setBodyArrows(0);

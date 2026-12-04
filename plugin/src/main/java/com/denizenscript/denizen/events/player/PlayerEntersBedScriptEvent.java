@@ -31,6 +31,11 @@ public class PlayerEntersBedScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Saves the bed's location in a player flag when they climb into bed.
+    // after player enters bed:
+    // - flag <player> last_bed:<context.location>
+    // - narrate "Resting at <context.location.simple>."
     // -->
 
     public PlayerEntersBedScriptEvent() {

@@ -73,6 +73,10 @@ public class EntityItemInOffHand implements Property {
         // @group inventory
         // @description
         // Returns the item the entity is holding in their off hand, or air if none.
+        //
+        // @example
+        // # Narrate the material name of the item held in the targeted entity's off-hand.
+        // - narrate "Off-hand item: <player.target.item_in_offhand.material.name>"
         // -->
         if (attribute.startsWith("item_in_offhand")) {
             if (!entity.isSpawnedOrValidForTag()) {
@@ -96,6 +100,10 @@ public class EntityItemInOffHand implements Property {
         // The entity must be living.
         // @tags
         // <EntityTag.item_in_offhand>
+        //
+        // @example
+        // # Gives an entity a shield in its offhand.
+        // - adjust <player.target> item_in_offhand:<item[shield]>
         // -->
         if (mechanism.matches("item_in_offhand")) {
             entity.getLivingEntity().getEquipment().setItemInOffHand(mechanism.valueAsType(ItemTag.class).getItemStack());

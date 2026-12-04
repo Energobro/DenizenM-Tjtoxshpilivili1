@@ -26,6 +26,10 @@ public class ChunkUnloadScriptEvent extends BukkitScriptEvent implements Listene
     // @Context
     // <context.chunk> returns the unloading chunk.
     //
+    // @example
+    // # Logs when a chunk flagged as tracked is unloaded.
+    // after chunk unloads in:chunk_flagged:tracked:
+    // - debug log "Tracked chunk <context.chunk.xz> unloaded."
     // -->
 
     public ChunkUnloadScriptEvent() {

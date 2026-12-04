@@ -35,6 +35,11 @@ public class PlayerChangesXPScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Doubles all positive experience gained by players.
+    // on player changes xp:
+    // - if <context.amount> > 0:
+    //     - determine <context.amount.mul[2]>
     // -->
 
     public PlayerChangesXPScriptEvent() {

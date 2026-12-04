@@ -40,6 +40,11 @@ public class PlayerBeaconEffectScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player Always.
     //
+    // @example
+    // # Upgrade primary beacon effects to Speed II for 10 seconds.
+    // on player beacon effect applied:
+    // - if <context.is_primary>:
+    //     - determine speed,1,200
     // -->
 
     public PlayerBeaconEffectScriptEvent() {

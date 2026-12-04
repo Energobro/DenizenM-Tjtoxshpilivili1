@@ -37,6 +37,15 @@ public class NoteBlockPlaysNoteScriptEvent extends BukkitScriptEvent implements 
     // <context.sharp> returns a boolean indicating whether the note is sharp.
     // <context.pitch> returns the computed pitch value (that fits into <@link command playsound>). Note that volume is always 3.
     //
+    // @example
+    // # Spawn note particles above a note block whenever it plays a piano note.
+    // after noteblock plays note instrument:piano:
+    // - playeffect effect:note at:<context.location.above.center> quantity:3
+    //
+    // @example
+    // # Prevent bell note blocks from playing sounds.
+    // on noteblock plays note instrument:bell:
+    // - determine cancelled
     // -->
 
     public NoteBlockPlaysNoteScriptEvent() {

@@ -870,6 +870,7 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
         // Returns a boolean indicating whether the specified location is inside this polygon.
         // Uses block-inclusive containment: contains a wider section of blocks along the edge (this mode is equivalent to WorldEdit's block selection).
         // @example
+        // # Narrates whether the player's location is inside the polygon 'my_polygon'.
         // - if <polygon[my_polygon].contains_inclusive[<player.location>]>:
         //     - narrate "The player's location is contained within the polygon!"
         // - else:

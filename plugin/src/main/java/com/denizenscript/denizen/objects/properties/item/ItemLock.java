@@ -63,6 +63,10 @@ public class ItemLock implements Property {
         // @group properties
         // @description
         // Returns the lock password of this item.
+        //
+        // @example
+        // # Narrate the lock password of the container item in the player's hand.
+        // - narrate "Lock password: <player.item_in_hand.lock.if_null[unlocked]>"
         // -->
         if (attribute.startsWith("lock")) {
             if (!isLocked()) {
@@ -78,6 +82,11 @@ public class ItemLock implements Property {
         // @group properties
         // @description
         // Returns whether this item has a lock password.
+        //
+        // @example
+        // # Check whether the container item in the player's hand has a lock password.
+        // - if <player.item_in_hand.is_locked>:
+        //     - narrate "Locked with key: <player.item_in_hand.lock>"
         // -->
         if (attribute.startsWith("is_locked")) {
             return new ElementTag(isLocked()).getObjectAttribute(attribute.fulfill(1));
@@ -110,6 +119,10 @@ public class ItemLock implements Property {
         // <ItemTag.lock>
         // <ItemTag.is_locked>
         // <ItemTag.is_lockable>
+        //
+        // @example
+        // # Gives the player a chest item locked with the password "Vault Key".
+        // - give "<item[chest].with[lock=Vault Key]>"
         // -->
         if (mechanism.matches("lock")) {
             BlockStateMeta bsm = ((BlockStateMeta) item.getItemMeta());

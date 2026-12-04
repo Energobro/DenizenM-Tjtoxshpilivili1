@@ -15,6 +15,14 @@ public class EntityLeftHanded extends EntityProperty<ElementTag> {
     // @plugin Paper
     // @description
     // Whether a mob is left-handed. Mobs have a rare chance of spawning left-handed.
+    //
+    // @tag-example
+    // # Checks whether the targeted mob is left-handed.
+    // - narrate <player.target.left_handed>
+    //
+    // @mechanism-example
+    // # Makes the targeted mob left-handed.
+    // - adjust <player.target> left_handed:true
     // -->
 
     public static boolean describes(EntityTag entity) {

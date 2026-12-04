@@ -25,6 +25,10 @@ public class ChunkLoadScriptEvent extends BukkitScriptEvent implements Listener 
     // @Context
     // <context.chunk> returns the loading chunk.
     //
+    // @example
+    // # Logs newly generated chunks in the main world when loaded for the first time.
+    // after chunk loads for the first time in:world:
+    // - debug log "Generated new chunk at <context.chunk.xz>."
     // -->
 
     public ChunkLoadScriptEvent() {

@@ -22,6 +22,14 @@ public class ItemNameAdapter extends DataComponentAdapter.Valued<ElementTag, Com
     // Provide no input to reset the item to its default value.
     // @tag
     // By default, this will return the item's vanilla display name.
+    //
+    // @tag-example
+    // # Narrates the default item name of the player's held item.
+    // - narrate <player.item_in_hand.item_name>
+    //
+    // @mechanism-example
+    // # Sets the default item name of the player's held item.
+    // - inventory adjust slot:hand "item_name:<aqua>Enchanted Relic"
     // -->
 
     public ItemNameAdapter() {

@@ -34,6 +34,17 @@ public class TNTPrimesScriptEvent extends BukkitScriptEvent implements Listener 
     //
     // @Player when the priming entity is a player.
     //
+    // @example
+    // # Prevent TNT from being primed by redstone.
+    // on tnt primes:
+    // - if <context.cause> == REDSTONE:
+    //     - determine cancelled
+    //
+    // @example
+    // # Warn a player when they prime TNT.
+    // on tnt primes:
+    // - if <player.exists>:
+    //     - narrate "<&c>Careful! You primed TNT at <context.location.simple>!"
     // -->
 
     public TNTPrimesScriptEvent() {

@@ -31,6 +31,15 @@ public class EntityFormsBlockScriptEvent extends BukkitScriptEvent implements Li
     // <context.material> returns the MaterialTag of what the block will become.
     // <context.entity> returns the EntityTag that formed the block.
     //
+    // @example
+    // # Prevent snow golems from leaving snow trails behind.
+    // on snow_golem forms snow:
+    // - determine cancelled
+    //
+    // @example
+    // # Prevent players from forming frosted ice with Frost Walker boots.
+    // on player forms frosted_ice:
+    // - determine cancelled
     // -->
 
     public EntityFormsBlockScriptEvent() {

@@ -33,6 +33,12 @@ public class VillagerChangesProfessionScriptEvent extends BukkitScriptEvent impl
     //
     // @Determine
     // ElementTag to change the profession.
+    //
+    // @example
+    // # Turn any villager changing to the nitwit profession into a librarian instead.
+    // on villager changes profession:
+    // - if <context.profession> == nitwit:
+    //     - determine librarian
     // -->
 
     public VillagerChangesProfessionScriptEvent() {

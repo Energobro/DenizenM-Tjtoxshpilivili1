@@ -26,6 +26,14 @@ public class CustomModelDataAdapter extends DataComponentAdapter.Valued<ObjectTa
     // Alternatively, provide a single number to set only a float value (legacy behavior).
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the custom model data map of the player's held item.
+    // - narrate <player.item_in_hand.custom_model_data>
+    //
+    // @mechanism-example
+    // # Sets custom model data floats and strings on the player's held item.
+    // - inventory adjust slot:hand custom_model_data:<map[floats=<list[1001]>;strings=<list[ruby_sword]>]>
     // -->
 
     public CustomModelDataAdapter() {

@@ -35,6 +35,10 @@ public class PlayerTakesFromFurnaceScriptEvent extends BukkitScriptEvent impleme
     //
     // @Player Always.
     //
+    // @example
+    // # Grants 5 experience per iron ingot taken from a furnace.
+    // on player takes iron_ingot from furnace:
+    // - determine <context.item.quantity.mul[5]>
     // -->
 
     public PlayerTakesFromFurnaceScriptEvent() {

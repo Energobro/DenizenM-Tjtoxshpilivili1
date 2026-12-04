@@ -50,6 +50,11 @@ public class UnknownCommandScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player when source_type is player.
     //
+    // @example
+    // # Display a custom error message when a player runs an unknown command.
+    // on command unknown:
+    // - if <context.source_type> == player:
+    //     - determine "Unknown command '/<context.command>'. Type /help for a list of commands."
     // -->
 
     public UnknownCommandScriptEvent() {

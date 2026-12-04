@@ -13,6 +13,14 @@ public class EntityArrowPierceLevel extends EntityProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // The number of entities an arrow will pierce through while flying. Must be between 0 and 127.
+    //
+    // @tag-example
+    // # Narrates how many entities an arrow can pierce through.
+    // - narrate "Pierce level: <player.target.pierce_level>"
+    //
+    // @mechanism-example
+    // # Sets an arrow's pierce level to 3.
+    // - adjust <player.target> pierce_level:3
     // -->
 
     public static boolean describes(EntityTag entity) {

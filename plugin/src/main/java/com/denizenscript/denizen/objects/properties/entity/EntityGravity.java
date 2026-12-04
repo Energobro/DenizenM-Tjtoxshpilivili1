@@ -66,6 +66,11 @@ public class EntityGravity implements Property {
         // @group properties
         // @description
         // Returns whether the entity has gravity.
+        //
+        // @example
+        // # Check whether the targeted entity is affected by gravity.
+        // - if <player.target.gravity>:
+        //     - narrate "The targeted entity is affected by gravity."
         // -->
         if (attribute.startsWith("gravity")) {
             if (dentity.isCitizensNPC()) {
@@ -92,6 +97,10 @@ public class EntityGravity implements Property {
         // When set false (no gravity), side effects may also occur, eg all movement entirely being blocked.
         // @tags
         // <EntityTag.gravity>
+        //
+        // @example
+        // # Disables gravity on an entity so it does not fall.
+        // - adjust <player.target> gravity:false
         // -->
         if (mechanism.matches("gravity") && mechanism.requireBoolean()) {
             if (dentity.isCitizensNPC()) {

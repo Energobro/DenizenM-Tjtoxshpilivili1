@@ -35,6 +35,11 @@ public class PlayerTakesFromLecternScriptEvent extends BukkitScriptEvent impleme
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from taking written books out of locked lecterns.
+    // on player takes written_book from lectern location_flagged:locked_lectern:
+    // - narrate "This lectern at <context.location.simple> is locked."
+    // - determine cancelled
     // -->
 
     public PlayerTakesFromLecternScriptEvent() {

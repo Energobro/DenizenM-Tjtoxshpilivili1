@@ -31,6 +31,14 @@ public class ItemComponentsPatch extends ItemProperty<MapTag> {
     // Note that this is just data that isn't already controlled by other ItemTag properties, see <@link tag ItemTag.full_components_patch> for the complete component patch.
     // @warning
     // Due to this being a direct representation of internal data, compatibility for script usage across versions is not guaranteed.
+    //
+    // @tag-example
+    // # Narrates the unhandled internal component patch on the player's held item.
+    // - narrate <player.item_in_hand.components_patch>
+    //
+    // @mechanism-example
+    // # Applies a raw data component patch to the item in the player's hand.
+    // - inventory adjust slot:hand components_patch:<map[minecraft:enchantment_glint_override=byte:1]>
     // -->
 
     public static final String DATA_VERSION_KEY = "denizen:__data_version";
@@ -111,6 +119,10 @@ public class ItemComponentsPatch extends ItemProperty<MapTag> {
         // Returns the item's entire internal component patch (see <@link tag ItemTag.components_patch>).
         // @warning
         // Due to this being a direct representation of internal data, compatibility for script usage across versions is not guaranteed.
+        //
+        // @example
+        // # Narrate the complete internal component patch of the player's held item.
+        // - narrate "Full components: <player.item_in_hand.full_components_patch>"
         // -->
         PropertyParser.registerTag(ItemComponentsPatch.class, MapTag.class, "full_components_patch", (attribute, property) -> {
             return NMSHandler.itemHelper.getRawComponentsPatch(property.getItemStack(), false);

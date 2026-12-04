@@ -62,6 +62,10 @@ public class EntityMaxFuseTicks implements Property {
         // @group properties
         // @description
         // Returns the default number of ticks until the creeper explodes when primed (NOT the time remaining if already primed).
+        //
+        // @example
+        // # Narrate the default fuse length in ticks of the targeted creeper.
+        // - narrate "Creeper fuse ticks: <player.target.max_fuse_ticks>"
         // -->
         if (attribute.startsWith("max_fuse_ticks")) {
             return new ElementTag(((Creeper) entity.getBukkitEntity()).getMaxFuseTicks())
@@ -82,6 +86,10 @@ public class EntityMaxFuseTicks implements Property {
         // Sets the default number of ticks until the creeper explodes when primed (NOT the time remaining if already primed).
         // @tags
         // <EntityTag.max_fuse_ticks>
+        //
+        // @example
+        // # Sets a creeper entity's fuse length to 60 ticks before exploding.
+        // - adjust <player.target> max_fuse_ticks:60
         // -->
         if (mechanism.matches("max_fuse_ticks") && mechanism.requireInteger()) {
             ((Creeper) entity.getBukkitEntity()).setMaxFuseTicks(mechanism.getValue().asInt());

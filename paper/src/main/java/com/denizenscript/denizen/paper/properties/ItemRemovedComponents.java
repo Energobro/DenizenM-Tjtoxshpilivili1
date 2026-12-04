@@ -20,6 +20,14 @@ public class ItemRemovedComponents extends ItemProperty<ListTag> {
     // This can be used to remove item's default behavior, such as making consumable items non-consumable.
     // Alternatively, use <@link mechanism ItemTag.remove_component> to remove a single component.
     // See <@link language Item Components> for more information.
+    //
+    // @tag-example
+    // # Narrates any default item components removed from the player's held item.
+    // - narrate <player.item_in_hand.removed_components.comma_separated>
+    //
+    // @mechanism-example
+    // # Gives the player an apple with its consumable and food components removed so it cannot be eaten.
+    // - give <item[apple].with[removed_components=<list[consumable|food]>]>
     // -->
 
     public static boolean describes(ItemTag item) {
@@ -73,6 +81,10 @@ public class ItemRemovedComponents extends ItemProperty<ListTag> {
         // Removes the specified item component from the item, see <@link language Item Components> for more information.
         // This can be used to remove item's default behavior, such as making consumable items non-consumable.
         // See also <@link property ItemTag.removed_components>.
+        //
+        // @example
+        // # Removes the consumable component from the player's held item so it cannot be eaten.
+        // - inventory adjust slot:hand remove_component:consumable
         // -->
         PropertyParser.registerMechanism(ItemRemovedComponents.class, ElementTag.class, "remove_component", (prop, mechanism, input) -> {
             DataComponentType componentType = DataComponentAdapter.getComponentType(input.asString());

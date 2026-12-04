@@ -32,6 +32,15 @@ public class EntitySpawnerSpawnScriptEvent extends BukkitScriptEvent implements 
     // <context.location> returns the LocationTag the entity will spawn at.
     // <context.spawner_location> returns the LocationTag of the monster spawner.
     //
+    // @example
+    // # Prevent monster spawners from spawning skeletons.
+    // on spawner spawns skeleton:
+    // - determine cancelled
+    //
+    // @example
+    // # Flag entities spawned from a monster spawner with the spawner's location.
+    // after spawner spawns entity:
+    // - flag <context.entity> from_spawner:<context.spawner_location>
     // -->
 
     public EntitySpawnerSpawnScriptEvent() {

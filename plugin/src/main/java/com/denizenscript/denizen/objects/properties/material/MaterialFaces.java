@@ -46,6 +46,10 @@ public class MaterialFaces implements Property {
         // @description
         // Returns a list of faces that are valid for a material that has multiple faces.
         // See also <@link tag MaterialTag.faces>
+        //
+        // @example
+        // # Narrate all valid faces for a red mushroom block.
+        // - narrate "Valid faces: <material[red_mushroom_block].valid_faces>"
         // -->
         PropertyParser.registerStaticTag(MaterialFaces.class, ListTag.class, "valid_faces", (attribute, material) -> {
             ListTag toReturn = new ListTag();
@@ -63,6 +67,10 @@ public class MaterialFaces implements Property {
         // @description
         // Returns a list of the current faces for a material that has multiple faces (like a mushroom block).
         // Output is a direction name like "NORTH".
+        //
+        // @example
+        // # Narrate the currently enabled faces on the multi-faced block the player is looking at.
+        // - narrate "Active faces: <player.cursor_on.material.faces>"
         // -->
         PropertyParser.registerStaticTag(MaterialFaces.class, ListTag.class, "faces", (attribute, material) -> {
             return material.getFaceList();
@@ -103,6 +111,10 @@ public class MaterialFaces implements Property {
         // @tags
         // <MaterialTag.faces>
         // <MaterialTag.valid_faces>
+        //
+        // @example
+        // # Place a red mushroom block with only its north, south, and up faces enabled below the player.
+        // - modifyblock <player.location.below> <material[red_mushroom_block].with[faces=<list[north|south|up]>]>
         // -->
         if (mechanism.matches("faces")) {
             MultipleFacing facing = getFaces();

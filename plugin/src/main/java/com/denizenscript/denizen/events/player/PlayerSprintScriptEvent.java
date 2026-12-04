@@ -29,6 +29,11 @@ public class PlayerSprintScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players with the exhausted flag from sprinting.
+    // on player starts sprinting flagged:exhausted:
+    // - actionbar "You are too exhausted to sprint!"
+    // - determine cancelled
     // -->
 
     public PlayerSprintScriptEvent() {

@@ -33,6 +33,11 @@ public class BlockDispensesScriptEvent extends BukkitScriptEvent implements List
     // LocationTag to set the velocity the item will be shot at.
     // "ITEM:<ItemTag>" to set the item being shot.
     //
+    // @example
+    // # Double the launch velocity and replace dispensed arrows with spectral arrows.
+    // on dispenser dispenses arrow:
+    // - determine passively <context.velocity.mul[2]>
+    // - determine item:<item[spectral_arrow]>
     // -->
 
     public BlockDispensesScriptEvent() {

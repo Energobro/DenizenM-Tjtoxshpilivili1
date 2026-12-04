@@ -23,6 +23,11 @@ public class PaperPlayerExtensions {
         // @Plugin Paper
         // @description
         // Returns whether the player affects monster spawning. When false, no monsters will spawn naturally because of this player.
+        //
+        // @example
+        // # Check whether natural monster spawning is disabled around the player.
+        // - if !<player.affects_monster_spawning>:
+        //     - narrate "Monsters will not naturally spawn around you."
         // -->
         PlayerTag.registerOnlineOnlyTag(ElementTag.class, "affects_monster_spawning", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getAffectsSpawning());
@@ -51,6 +56,10 @@ public class PaperPlayerExtensions {
         //   - 'right_pants' (ElementTag(Boolean)): whether the player's right pants is enabled.
         // - 'text_filtering_enabled' (ElementTag(Boolean)): whether the player has text filtering enabled. Available only on MC 1.19+.
         // - 'view_distance' (ElementTag(Number)): the player's current view distance.
+        //
+        // @example
+        // # Narrate the player's client locale from their client options.
+        // - narrate "Locale: <player.client_options.get[locale]>"
         // -->
         PlayerTag.registerOnlineOnlyTag(MapTag.class, "client_options", (attribute, object) -> {
             MapTag map = new MapTag();
@@ -83,6 +92,10 @@ public class PaperPlayerExtensions {
         // @Plugin Paper
         // @description
         // Returns this player's view distance, or the view distance of the world they're in if unset.
+        //
+        // @example
+        // # Narrate the player's current server-side view distance.
+        // - narrate "Your view distance is <player.view_distance> chunks."
         // -->
         PlayerTag.registerOnlineOnlyTag(ElementTag.class, "view_distance", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getViewDistance());
@@ -98,6 +111,10 @@ public class PaperPlayerExtensions {
         // Sets whether this player affects monster spawning. When false, no monsters will spawn naturally because of this player.
         // @tags
         // <PlayerTag.affects_monster_spawning>
+        //
+        // @example
+        // # Prevent natural monster spawning around the player.
+        // - adjust <player> affects_monster_spawning:false
         // -->
         PlayerTag.registerOnlineOnlyMechanism("affects_monster_spawning", ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -114,6 +131,11 @@ public class PaperPlayerExtensions {
         // @description
         // Firework boosts the player with the specified firework rocket.
         // The player must be gliding.
+        //
+        // @example
+        // # Boost a gliding player with a firework rocket.
+        // - if <player.gliding>:
+        //     - adjust <player> firework_boost:<item[firework_rocket]>
         // -->
         PlayerTag.registerOnlineOnlyMechanism("firework_boost", ItemTag.class, (object, mechanism, input) -> {
             if (!object.getPlayerEntity().isGliding()) {
@@ -138,6 +160,10 @@ public class PaperPlayerExtensions {
         // Input should be a number from 0 to 4, 0 indicating not op and 4 indicating maximum level op.
         // The input number value corresponds to "op-permission-level" in the server.properties. See also <@link url https://minecraft.wiki/w/Permission_level>
         // This will be reset when a player rejoins, changes world, has their real op status changed, ...
+        //
+        // @example
+        // # Send fake operator level 4 to the player's client to enable client-side op hotkeys.
+        // - adjust <player> fake_op_level:4
         // -->
         PlayerTag.registerOnlineOnlyMechanism("fake_op_level", ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
@@ -145,6 +171,9 @@ public class PaperPlayerExtensions {
             }
         });
 
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name view_distance
         // @input ElementTag(Number)
         // @Plugin Paper
         // @group paper
@@ -153,6 +182,10 @@ public class PaperPlayerExtensions {
         // This will be reset when a player rejoins. Provide no input to unset.
         // @tags
         // <PlayerTag.view_distance>
+        //
+        // @example
+        // # Set the player's personal view distance to 8 chunks.
+        // - adjust <player> view_distance:8
         // -->
         PlayerTag.registerOnlineOnlyMechanism("view_distance", (object, mechanism) -> {
             if (!mechanism.hasValue()) {

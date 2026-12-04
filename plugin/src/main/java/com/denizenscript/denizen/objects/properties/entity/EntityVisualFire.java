@@ -12,6 +12,15 @@ public class EntityVisualFire extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Whether an entity has a fake fire effect. For actual fire, see <@link command burn> and <@link tag EntityTag.on_fire>.
+    //
+    // @tag-example
+    // # Checks whether the player currently has the visual fire effect enabled.
+    // - if <player.visual_fire>:
+    //     - narrate "You appear to be on fire!"
+    //
+    // @mechanism-example
+    // # Enables the fake visual fire effect on the player without dealing fire damage.
+    // - adjust <player> visual_fire:true
     // -->
 
     public static boolean describes(EntityTag entity) {

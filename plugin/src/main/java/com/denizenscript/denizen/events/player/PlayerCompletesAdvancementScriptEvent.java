@@ -35,6 +35,11 @@ public class PlayerCompletesAdvancementScriptEvent extends BukkitScriptEvent imp
     //
     // @Player Always.
     //
+    // @example
+    // # Rewards players with an emerald and customizes the message upon completing the diamond advancement.
+    // on player completes advancement name:story/mine_diamond:
+    // - give emerald
+    // - determine "<player.name> completed <context.advancement>!"
     // -->
 
     public PlayerCompletesAdvancementScriptEvent() {

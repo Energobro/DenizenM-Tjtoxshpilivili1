@@ -57,6 +57,10 @@ public class EntityStrength implements Property {
         // @description
         // Returns the strength of a Llama. A llama's inventory contains (strength times three) slots.
         // Can be from 1 to 5 (inclusive).
+        //
+        // @example
+        // # Narrates the carrying strength of the targeted llama.
+        // - narrate "Llama strength: <player.target.strength>"
         // -->
         PropertyParser.registerTag(EntityStrength.class, ElementTag.class, "strength", (attribute, object) -> {
             return object.getStrength();
@@ -75,6 +79,10 @@ public class EntityStrength implements Property {
         // Can be from 1 to 5 (inclusive).
         // @tags
         // <EntityTag.strength>
+        //
+        // @example
+        // # Sets a llama's carrying strength to the maximum value of 5.
+        // - adjust <player.target> strength:5
         // -->
         if (mechanism.matches("strength") && mechanism.requireInteger()) {
             ((Llama) entity.getBukkitEntity()).setStrength(mechanism.getValue().asInt());

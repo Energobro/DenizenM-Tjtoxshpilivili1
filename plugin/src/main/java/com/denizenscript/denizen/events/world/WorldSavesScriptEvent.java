@@ -20,6 +20,10 @@ public class WorldSavesScriptEvent extends BukkitScriptEvent implements Listener
     // @Context
     // <context.world> returns the WorldTag that was saved.
     //
+    // @example
+    // # Logs a message to the console whenever a world is saved.
+    // on world saves:
+    // - debug log "World '<context.world.name>' has been saved."
     // -->
 
     public WorldSavesScriptEvent() {

@@ -25,6 +25,10 @@ public class PlayerTagBase implements Listener {
         // Returns a player object constructed from the input value.
         // Refer to <@link objecttype PlayerTag>.
         // If no input value is specified, returns the linked player.
+        //
+        // @example
+        // # Narrates the linked player's name.
+        // - narrate "Welcome back, <player.name>!"
         // -->
         Bukkit.getServer().getPluginManager().registerEvents(this, Denizen.getInstance());
         TagManager.registerTagHandler(PlayerTag.class, "player", (attribute) -> {

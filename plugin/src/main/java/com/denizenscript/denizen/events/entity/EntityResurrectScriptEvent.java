@@ -32,6 +32,16 @@ public class EntityResurrectScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player when the entity being resurrected is a player.
     //
+    // @example
+    // # Disable totems of undying in the 'arena' area.
+    // on player resurrected in:arena:
+    // - determine passively cancelled
+    // - narrate "<&c>Totems of Undying cannot save you here!"
+    //
+    // @example
+    // # Announce when a player cheats death with a Totem of Undying.
+    // after player resurrected:
+    // - announce "<&6><player.name> cheated death using a totem in their <context.hand>!"
     // -->
 
     public EntityResurrectScriptEvent() {

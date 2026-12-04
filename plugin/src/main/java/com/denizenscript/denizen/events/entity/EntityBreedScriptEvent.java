@@ -35,6 +35,15 @@ public class EntityBreedScriptEvent extends BukkitScriptEvent implements Listene
     // @Determine
     // ElementTag(Number) to set the amount of experience granted by breeding.
     //
+    // @example
+    // # Triple the experience awarded when cows breed.
+    // on cow breeds:
+    // - determine <context.experience.mul[3]>
+    //
+    // @example
+    // # Prevent villagers from breeding.
+    // on villager breeds:
+    // - determine cancelled
     // -->
 
     public EntityBreedScriptEvent() {

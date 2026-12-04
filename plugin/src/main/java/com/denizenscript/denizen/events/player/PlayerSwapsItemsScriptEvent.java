@@ -39,6 +39,11 @@ public class PlayerSwapsItemsScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from swapping a totem of undying into their off-hand.
+    // on player swaps items offhand:totem_of_undying:
+    // - narrate "You cannot swap <context.offhand.material.name> into your off-hand."
+    // - determine cancelled
     // -->
 
     public PlayerSwapsItemsScriptEvent() {

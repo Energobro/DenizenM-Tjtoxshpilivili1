@@ -33,6 +33,17 @@ public class PlayerFlyingScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents non-operators from starting to fly.
+    // on player starts flying:
+    // - if !<player.is_op>:
+    //     - narrate "Flight is not allowed here!"
+    //     - determine cancelled
+    //
+    // @example
+    // # Shows an actionbar update whenever a player toggles flight on or off.
+    // after player toggles flying:
+    // - actionbar "Flight is now <context.state.if_true[enabled].if_false[disabled]>."
     // -->
 
     public PlayerFlyingScriptEvent() {

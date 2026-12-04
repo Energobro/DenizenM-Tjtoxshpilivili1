@@ -22,6 +22,14 @@ public class EntityMaterial extends EntityProperty<MaterialTag> {
     // For endermen, this is the block being held.
     // For minecarts, this is the block being carried.
     // For block displays, this is the block being displayed.
+    //
+    // @tag-example
+    // # Narrates the block material associated with an entity.
+    // - narrate "Entity material: <player.target.material.name>"
+    //
+    // @mechanism-example
+    // # Sets an entity's associated block material to a diamond block.
+    // - adjust <player.target> material:<material[diamond_block]>
     // -->
 
     public static boolean describes(EntityTag entity) {

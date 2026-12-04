@@ -770,6 +770,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a list of the last 10 things the player has said, less if the player hasn't said all that much.
         // Works with offline players, if the player previously joined and typed in chat since the last server restart.
+        //
+        // @example
+        // # Narrates a list of the player's last 10 chat messages.
+        // - narrate "Recent chat: <player.chat_history_list>"
         // -->
         tagProcessor.registerTag(ListTag.class, "chat_history_list", (attribute, object) -> {
             List<String> history = PlayerTagBase.playerChatHistory.get(object.getUUID());
@@ -783,6 +787,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the last thing the player said.
         // If a number is specified, returns an earlier thing the player said.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the second-most-recent chat message the player sent.
+        // - if <player.chat_history[2].exists>:
+        //     - narrate "Previous message: <player.chat_history[2]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "chat_history", (attribute, object) -> {
             int x = 1;
@@ -806,6 +815,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @plugin Vault
         // @description
         // Returns the formatted form of the player's money balance in the registered Economy system.
+        //
+        // @example
+        // # Narrates the player's formatted economy balance.
+        // - narrate "Your balance is <player.formatted_money>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "formatted_money", (attribute, object) -> {
             if (Depends.economy == null) {
@@ -824,6 +837,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the amount of money the player has with the registered Economy system.
         // May work offline depending on economy provider.
+        //
+        // @example
+        // # Checks whether the player has at least 100 money.
+        // - if <player.money> >= 100:
+        //     - narrate "You can afford this!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "money", (attribute, object) -> {
             if (Depends.economy == null) {
@@ -848,6 +866,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the entity that the player is looking at, within a maximum range of 50 blocks,
         // or null if the player is not looking at an entity.
         // Optionally, specify an entity type matcher to only count matches as possible targets.
+        //
+        // @example
+        // # Checks what entity the player is looking at within 50 blocks.
+        // - if <player.target.exists>:
+        //     - narrate "Looking at: <player.target.type>"
         // -->
         registerOnlineOnlyTag(ObjectTag.class, "target", (attribute, object) -> {
             double range = 50;
@@ -860,6 +883,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns the living entity that the player is looking at within the specified range limit,
             // or null if the player is not looking at an entity.
             // Optionally, specify an entity type matcher to only count matches as possible targets.
+            //
+            // @example
+            // # Narrates the living entity the player is looking at within 10 blocks.
+            // - narrate <player.target.within[10].if_null[none]>
             // -->
             if (attribute.startsWith("within", 2) && attribute.hasContext(2)) {
                 range = attribute.getDoubleContext(2);
@@ -892,6 +919,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the location of the player's bed spawn location, or null if it doesn't exist.
         // Works with offline players.
+        //
+        // @example
+        // # Teleports the player to their bed spawn location if one is set.
+        // - if <player.bed_spawn.exists>:
+        //     - teleport <player> <player.bed_spawn>
         // -->
         registerOfflineTag(LocationTag.class, "bed_spawn", (attribute, object) -> {
             Location bedSpawn = object.isOnline() ? NMSHandler.playerHelper.getBedSpawnLocation(object.getPlayerEntity()) : object.getOfflinePlayer().getBedSpawnLocation();
@@ -905,6 +937,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's calculated bed spawn location.
         // This is a location around their set spawn where they could actually spawn, such as a safe block next to a bed.
         // See <@link tag PlayerTag.bed_spawn> for the actual spawn location they have set.
+        //
+        // @example
+        // # Teleports the player to a safe location near their bed spawn if available.
+        // - if <player.calculated_bed_spawn.exists>:
+        //     - teleport <player> <player.calculated_bed_spawn>
         // -->
         registerOnlineOnlyTag(LocationTag.class, "calculated_bed_spawn", (attribute, object) -> {
             try {
@@ -937,6 +974,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns DurationTag
         // @description
         // Returns the cooldown duration remaining on player's material.
+        //
+        // @example
+        // # Narrates the remaining cooldown on ender pearls for the player.
+        // - narrate "Ender pearl cooldown: <player.item_cooldown[ender_pearl]>"
         // -->
         registerOnlineOnlyTag(DurationTag.class, "item_cooldown", (attribute, object) -> {
             MaterialTag mat = new ElementTag(attribute.getParam()).asType(MaterialTag.class, attribute.context);
@@ -952,6 +993,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the time of when the player first logged on to this server.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates when the player first joined the server.
+        // - narrate "First joined: <player.first_played_time.format>"
         // -->
         tagProcessor.registerTag(TimeTag.class, "first_played_time", (attribute, object) -> {
             return new TimeTag(object.getOfflinePlayer().getFirstPlayed());
@@ -967,6 +1012,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns true if the player has played before, or is currently online. Returns false if this PlayerTag refers to a UUID that has never been on the server.
         // Works with offline players.
+        //
+        // @example
+        // # Checks whether the player has played on the server before.
+        // - if <player.has_played_before>:
+        //     - narrate "Welcome back, <player.name>!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_played_before", (attribute, object) -> {
             return new ElementTag(object.isValid());
@@ -980,6 +1030,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's exhaustion value. Exhaustion is increased in vanilla when a player sprints or jumps, and is used to reduce food saturation over time.
         // This can reach a maximum value of 40, and decreases by 4 every tick.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current exhaustion level.
+        // - narrate "Exhaustion: <player.exhaustion>"
         // -->
         registerOfflineTag(ElementTag.class, "exhaustion", (attribute, object) -> {
             if (object.isOnline()) {
@@ -1004,6 +1058,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player's health bar is currently being scaled.
+        //
+        // @example
+        // # Checks whether the player's health bar is currently scaled.
+        // - if <player.health_is_scaled>:
+        //     - narrate "Your health bar is currently scaled."
         // -->
         registerOfflineTag(ElementTag.class, "health_is_scaled", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().isHealthScaled());
@@ -1015,6 +1074,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.health_scale
         // @description
         // Returns the current scale for the player's health bar.
+        //
+        // @example
+        // # Narrates the current scale of the player's health bar.
+        // - narrate "Health scale: <player.health_scale>"
         // -->
         registerOfflineTag(ElementTag.class, "health_scale", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getHealthScale());
@@ -1047,6 +1110,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player is banned.
+        //
+        // @example
+        // # Checks whether the player is currently banned.
+        // - if <player.is_banned>:
+        //     - narrate "This player is currently banned."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_banned", (attribute, object) -> {
             if (object.getName() == null) {
@@ -1068,6 +1136,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player is currently online.
         // Works with offline players (returns false in that case).
+        //
+        // @example
+        // # Checks whether the player is currently online.
+        // - if <player.is_online>:
+        //     - narrate "The player is online."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_online", (attribute, object) -> {
             return new ElementTag(object.isOnline());
@@ -1080,6 +1153,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player is a full server operator.
         // Works with offline players.
+        //
+        // @example
+        // # Checks whether the player is a server operator.
+        // - if <player.is_op>:
+        //     - narrate "You have operator permissions."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_op", (attribute, object) -> {
             return new ElementTag(object.getOfflinePlayer().isOp());
@@ -1092,6 +1170,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player is whitelisted.
         // Works with offline players.
+        //
+        // @example
+        // # Checks whether the player is on the server whitelist.
+        // - if <player.whitelisted>:
+        //     - narrate "You are whitelisted."
         // -->
         tagProcessor.registerTag(ElementTag.class, "whitelisted", (attribute, object) -> {
             return new ElementTag(object.getOfflinePlayer().isWhitelisted());
@@ -1104,6 +1187,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the time of when the player was last seen.
         // Works with offline players.
         // Not very useful for online players.
+        //
+        // @example
+        // # Narrates when the player was last seen on the server.
+        // - narrate "Last seen: <player.last_played_time.format>"
         // -->
         tagProcessor.registerTag(TimeTag.class, "last_played_time", (attribute, object) -> {
             if (object.isOnline()) {
@@ -1125,6 +1212,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a list of all groups the player is in.
         // May work with offline players, depending on permission plugin.
+        //
+        // @example
+        // # Narrates all permission groups the player belongs to.
+        // - narrate "Your groups: <player.groups>"
         // -->
         tagProcessor.registerTag(ListTag.class, "groups", (attribute, object) -> {
             if (Depends.permissions == null) {
@@ -1156,6 +1247,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the expiration of the player's ban, if they are banned.
         // Potentially can be null.
+        //
+        // @example
+        // # Narrates when the player's temporary ban expires, if they are banned.
+        // - if <player.ban_expiration_time.exists>:
+        //     - narrate "Ban expires: <player.ban_expiration_time.format>"
         // -->
         tagProcessor.registerTag(TimeTag.class, "ban_expiration_time", (attribute, object) -> {
             if (object.getName() == null) {
@@ -1184,6 +1280,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the reason for the player's ban, if they are banned.
+        //
+        // @example
+        // # Narrates the reason for the player's ban, if they are banned.
+        // - if <player.ban_reason.exists>:
+        //     - narrate "Ban reason: <player.ban_reason>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "ban_reason", (attribute, object) -> {
             if (object.getName() == null) {
@@ -1201,6 +1302,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns TimeTag
         // @description
         // Returns when the player's ban was created, if they are banned.
+        //
+        // @example
+        // # Narrates when the player's ban was created, if they are banned.
+        // - if <player.ban_created_time.exists>:
+        //     - narrate "Banned on: <player.ban_created_time.format>"
         // -->
         tagProcessor.registerTag(TimeTag.class, "ban_created_time", (attribute, object) -> {
             if (object.getName() == null) {
@@ -1229,6 +1335,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the source of the player's ban, if they are banned.
+        //
+        // @example
+        // # Narrates who or what issued the player's ban, if they are banned.
+        // - if <player.ban_source.exists>:
+        //     - narrate "Banned by: <player.ban_source>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "ban_source", (attribute, object) -> {
             if (object.getName() == null) {
@@ -1280,6 +1391,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player is in the specified group.
         // (May work with offline players, depending on your permissions system.)
+        //
+        // @example
+        // # Checks whether the player is in the vip permission group.
+        // - if <player.in_group[vip]>:
+        //     - narrate "Welcome, VIP!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "in_group", (attribute, object) -> {
             if (Depends.permissions == null) {
@@ -1299,6 +1415,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // player's current world.
             // (Works with offline players)
             // (Note: This may or may not be functional with your permissions system.)
+            //
+            // @example
+            // # Checks whether the player is in the admin group globally.
+            // - if <player.in_group[admin].global>:
+            //     - narrate "You are a global admin."
             // -->
 
             // Non-world specific permission
@@ -1314,6 +1435,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns whether the player has the group in regards to a specific world.
             // (Works with offline players)
             // (Note: This may or may not be functional with your permissions system.)
+            //
+            // @example
+            // # Checks whether the player is in the builder group in the main world.
+            // - if <player.in_group[builder].world[world]>:
+            //     - narrate "You can build in the main world."
             // -->
 
             // Permission in certain world
@@ -1346,6 +1472,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player has the specified node.
         // (May work with offline players, depending on your permissions system.)
+        //
+        // @example
+        // # Checks whether the player has the specified permission node.
+        // - if <player.has_permission[myplugin.use]>:
+        //     - narrate "Permission granted."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_permission", (attribute, object) -> {
             String permission = attribute.getParam();
@@ -1357,6 +1488,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns whether the player has the specified node, regardless of world.
             // (Works with offline players)
             // (Note: this may or may not be functional with your permissions system.)
+            //
+            // @example
+            // # Checks whether the player has the specified permission node globally.
+            // - if <player.has_permission[myplugin.admin].global>:
+            //     - narrate "You have global admin permission."
             // -->
 
             // Non-world specific permission
@@ -1380,6 +1516,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // specified world.
             // (Works with offline players)
             // (Note: This may or may not be functional with your permissions system.)
+            //
+            // @example
+            // # Checks whether the player has the specified permission node in the main world.
+            // - if <player.has_permission[myplugin.build].world[world]>:
+            //     - narrate "You have build permission in the main world."
             // -->
 
             // Permission in certain world
@@ -1415,6 +1556,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's current value for the specified statistic.
         // Valid statistics: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>
         // Works with offline players.
+        //
+        // @example
+        // # Narrates how many times the player has jumped.
+        // - narrate "Total jumps: <player.statistic[jump]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "statistic", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1437,6 +1582,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // specified qualifier, which can be either an entity or material.
             // Valid statistics: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>
             // To check a statistic type dynamically, refer to <@link tag server.statistic_type>.
+            //
+            // @example
+            // # Narrates how many diamond ore blocks the player has mined.
+            // - narrate "Diamond ore mined: <player.statistic[mine_block].qualifier[<material[diamond_ore]>]>"
             // -->
             if (attribute.startsWith("qualifier", 2)) {
                 ObjectTag obj = ObjectFetcher.pickObjectFor(attribute.getContext(2), attribute.context);
@@ -1472,6 +1621,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the UUID of the player.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's UUID.
+        // - narrate "Your UUID is <player.uuid>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "uuid", (attribute, object) -> {
             return new ElementTag(object.getUUID().toString());
@@ -1483,6 +1636,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.player_list_name
         // @description
         // Returns the name of the player as shown in the player list.
+        //
+        // @example
+        // # Narrates the player's name as shown in the tab list.
+        // - narrate "Tab list name: <player.list_name>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "list_name", (attribute, object) -> {
             return new ElementTag(PaperAPITools.instance.getPlayerListName(object.getPlayerEntity()), true);
@@ -1494,6 +1651,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.display_name
         // @description
         // Returns the display name of the player, which may contain prefixes and suffixes, colors, etc.
+        //
+        // @example
+        // # Narrates the player's display name.
+        // - narrate "Display name: <player.display_name>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "display_name", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getDisplayName(), true);
@@ -1515,6 +1676,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the brand of the client, as sent via the "minecraft:brand" packet.
         // On normal clients, will say "vanilla". On broken clients, will say "unknown". Modded clients will identify themselves (though not guaranteed!).
+        //
+        // @example
+        // # Narrates the brand reported by the player's Minecraft client.
+        // - narrate "Client brand: <player.client_brand>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "client_brand", (attribute, object) -> {
             return new ElementTag(PaperAPITools.instance.getClientBrand(object.getPlayerEntity()), true);
@@ -1527,6 +1692,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the plugin messaging channels the client has registered via "minecraft:register", like "fabric:registry/sync" or "voicechat:state".
         // Includes the channels registered during the configuration phase. A vanilla client registers none.
         // Server plugins can add channels for a player too, so a channel on this list is not always one the client sent.
+        //
+        // @example
+        // # Narrates the plugin messaging channels registered by the player's client.
+        // - narrate "Channels: <player.plugin_channels>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "plugin_channels", (attribute, object) -> {
             return new ListTag(object.getPlayerEntity().getListeningPluginChannels(), true);
@@ -1537,6 +1706,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the current locale of the player.
+        //
+        // @example
+        // # Narrates the player's client language locale.
+        // - narrate "Client locale: <player.locale>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "locale", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getLocale(), true);
@@ -1552,6 +1725,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a InventoryTag of the player's current inventory.
         // Works with offline players.
+        //
+        // @example
+        // # Checks whether the player's inventory contains at least one diamond.
+        // - if <player.inventory.contains_item[diamond]>:
+        //     - narrate "You have a diamond!"
         // -->
         registerOfflineTag(InventoryTag.class, "inventory", (attribute, object) -> {
             return object.getInventory();
@@ -1563,6 +1741,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Gets the player's enderchest inventory.
         // Works with offline players.
+        //
+        // @example
+        // # Opens the player's ender chest inventory.
+        // - inventory open destination:<player.enderchest>
         // -->
         registerOfflineTag(InventoryTag.class, "enderchest", (attribute, object) -> {
             return object.getEnderChest();
@@ -1578,6 +1760,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Gets the inventory the player currently has open. If the player has no open
         // inventory, this returns the player's inventory.
+        //
+        // @example
+        // # Narrates the title of the inventory the player currently has open.
+        // - narrate "Open inventory: <player.open_inventory.title>"
         // -->
         registerOnlineOnlyTag(InventoryTag.class, "open_inventory", (attribute, object) -> {
             return InventoryTag.mirrorBukkitInventory(InventoryViewUtil.getTopInventory(object.getPlayerEntity().getOpenInventory()));
@@ -1588,6 +1774,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ListTag
         // @description
         // Returns a list of the recipes the player has discovered, in the Namespace:Key format, for example "minecraft:gold_nugget".
+        //
+        // @example
+        // # Checks whether the player has discovered the gold nugget recipe.
+        // - if <player.discovered_recipes.contains[minecraft:gold_nugget]>:
+        //     - narrate "You have discovered the gold nugget recipe."
         // -->
         registerOnlineOnlyTag(ListTag.class, "discovered_recipes", (attribute, object) -> {
             ListTag result = new ListTag();
@@ -1602,6 +1793,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Number)
         // @description
         // Returns the index of the trade the player is currently viewing, if any.
+        //
+        // @example
+        // # Narrates the index of the trade the player currently has selected.
+        // - if <player.selected_trade_index.exists>:
+        //     - narrate "Selected trade slot: <player.selected_trade_index>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "selected_trade_index", (attribute, object) -> {
             if (InventoryViewUtil.getTopInventory(object.getPlayerEntity().getOpenInventory()) instanceof MerchantInventory) {
@@ -1633,6 +1829,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the item on the player's cursor, if any. This includes
         // chest interfaces, inventories, and hotbars, etc.
+        //
+        // @example
+        // # Narrates the material name of the item currently on the player's cursor.
+        // - if <player.item_on_cursor.material.name> != air:
+        //     - narrate "Item on cursor: <player.item_on_cursor.material.name>"
         // -->
         registerOnlineOnlyTag(ItemTag.class, "item_on_cursor", (attribute, object) -> {
             return new ItemTag(object.getPlayerEntity().getItemOnCursor());
@@ -1644,6 +1845,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @synonyms PlayerTag.selected_hotbar_slot,PlayerTag.hot_bar_slot
         // @description
         // Returns the slot location of the player's selected item.
+        //
+        // @example
+        // # Narrates the hotbar slot number the player currently has selected.
+        // - narrate "Selected hotbar slot: <player.held_item_slot>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "held_item_slot", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getInventory().getHeldItemSlot() + 1);
@@ -1658,6 +1863,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ListTag
         // @description
         // Returns the current lines set on the player's Sidebar via <@link command sidebar>.
+        //
+        // @example
+        // # Narrates the lines currently displayed on the player's sidebar.
+        // - narrate "Sidebar lines: <player.sidebar_lines.if_null[none]>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "sidebar_lines", (attribute, object) -> {
             Sidebar sidebar = SidebarCommand.getSidebar(object);
@@ -1672,6 +1881,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the current title set on the player's Sidebar via <@link command sidebar>.
+        //
+        // @example
+        // # Narrates the title currently displayed on the player's sidebar.
+        // - if <player.sidebar_title.exists>:
+        //     - narrate "Sidebar title: <player.sidebar_title>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "sidebar_title", (attribute, object) -> {
             Sidebar sidebar = SidebarCommand.getSidebar(object);
@@ -1687,6 +1901,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the current scores set on the player's Sidebar via <@link command sidebar>,
         // in the same order as <@link tag PlayerTag.sidebar_lines>.
+        //
+        // @example
+        // # Narrates the scores currently displayed on the player's sidebar.
+        // - narrate "Sidebar scores: <player.sidebar_scores.if_null[none]>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "sidebar_scores", (attribute, object) -> {
             Sidebar sidebar = SidebarCommand.getSidebar(object);
@@ -1741,6 +1959,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's current skin blob.
         // In the format: "texture;signature" (two values separated by a semicolon).
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Stores the player's current skin blob in a flag for later use.
+        // - flag <player> saved_skin:<player.skin_blob>
         // -->
         registerOnlineOnlyTag(ElementTag.class, "skin_blob", (attribute, object) -> {
             return new ElementTag(NMSHandler.instance.getProfileEditor().getPlayerSkinBlob(object.getPlayerEntity()));
@@ -1753,6 +1975,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's current skin blob, formatted for input to a Player Skull item.
         // In the format: "UUID|Texture|Name" (three values separated by pipes).
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Gives the player a player head item using their own skin.
+        // - give <item[player_head].with[skull_skin=<player.skull_skin>]>
         // -->
         registerOnlineOnlyTag(ElementTag.class, "skull_skin", (attribute, object) -> {
             String skin = NMSHandler.instance.getProfileEditor().getPlayerSkinBlob(object.getPlayerEntity());
@@ -1769,6 +1995,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a Player_Head item with the skin of the player.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Gives the player a skull item with their own skin.
+        // - give <player.skull_item>
         // -->
         registerOnlineOnlyTag(ItemTag.class, "skull_item", (attribute, object) -> {
             ItemStack item = new ItemStack(Material.PLAYER_HEAD);
@@ -1804,6 +2034,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the player's main hand, either LEFT or RIGHT.
+        //
+        // @example
+        // # Narrates whether the player's main hand is LEFT or RIGHT.
+        // - narrate "Your main hand is <player.main_hand>."
         // -->
         registerOnlineOnlyTag(ElementTag.class, "main_hand", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getMainHand().toString());
@@ -1819,6 +2053,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.selected_npc
         // @description
         // Returns the NPCTag that the player currently has selected with '/npc select', null if no NPC selected.
+        //
+        // @example
+        // # Narrates the name of the player's currently selected NPC, if any.
+        // - narrate "Selected NPC: <player.selected_npc.name||none>"
         // -->
         registerOnlineOnlyTag(NPCTag.class, "selected_npc", (attribute, object) -> {
             if (object.getPlayerEntity().hasMetadata("selected")) {
@@ -1837,6 +2075,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the EntityTag object of the player.
         // (Note: This should never actually be needed. PlayerTags are considered valid EntityTags.)
+        //
+        // @example
+        // # Narrates the EntityTag representation of the player.
+        // - narrate "Player entity: <player.entity>"
         // -->
         registerOnlineOnlyTag(EntityTag.class, "entity", (attribute, object) -> {
             return new EntityTag(object.getPlayerEntity());
@@ -1851,6 +2093,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the player's IP address, without port or hostname.
+        //
+        // @example
+        // # Narrates the player's IP address without port or hostname.
+        // - narrate "IP address: <player.ip_address>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "ip_address", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getAddress().getAddress().toString());
@@ -1861,6 +2107,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the player's IP address host name.
+        //
+        // @example
+        // # Narrates the player's IP address host name.
+        // - narrate "Host name: <player.ip>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "ip", (attribute, object) -> {
             // <--[tag]
@@ -1868,6 +2118,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @returns ElementTag
             // @description
             // Returns the player's IP address with port (without triggering an rdns lookup).
+            //
+            // @example
+            // # Narrates the player's IP address and port without triggering an rDNS lookup.
+            // - narrate "Address: <player.ip.address_only>"
             // -->
             if (attribute.startsWith("address_only", 2)) {
                 attribute.fulfill(1);
@@ -1880,6 +2134,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @returns ElementTag
             // @description
             // Returns the player's IP address with port (usually including an rdns host path).
+            //
+            // @example
+            // # Narrates the player's IP address with port.
+            // - narrate "Full address: <player.ip.address>"
             // -->
             if (attribute.startsWith("address", 2)) {
                 attribute.fulfill(1);
@@ -1893,6 +2151,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the displayed text in the nameplate of the player.
+        //
+        // @example
+        // # Narrates the text displayed on the player's nameplate.
+        // - narrate "Nameplate: <player.nameplate>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "nameplate", (attribute, object) -> {
             return new ElementTag(NMSHandler.instance.getProfileEditor().getPlayerName(object.getPlayerEntity()), true);
@@ -1907,6 +2169,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns LocationTag
         // @description
         // Returns the location of the player's compass target.
+        //
+        // @example
+        // # Narrates the coordinates of the player's compass target.
+        // - narrate "Compass target: <player.compass_target.simple>"
         // -->
         registerOnlineOnlyTag(LocationTag.class, "compass_target", (attribute, object) -> {
             Location target = object.getPlayerEntity().getCompassTarget();
@@ -1921,6 +2187,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player has the chunk loaded on their client.
+        //
+        // @example
+        // # Checks whether the player has chunk 0,0 loaded on their client.
+        // - if <player.chunk_loaded[<chunk[0,0,world]>]>:
+        //     - narrate "Chunk 0,0 is loaded for you."
         // -->
         registerOnlineOnlyTag(ElementTag.class, "chunk_loaded", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -1944,6 +2215,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player is allowed to fly.
         // Works with offline players.
+        //
+        // @example
+        // # Checks whether the player is allowed to fly.
+        // - if <player.can_fly>:
+        //     - narrate "You are allowed to fly."
         // -->
         registerOfflineTag(ElementTag.class, "can_fly", (attribute, object) -> {
             if (object.isOnline()) {
@@ -1962,6 +2238,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the speed the player can fly at.
         // Default value is '0.2'.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current fly speed.
+        // - narrate "Fly speed: <player.fly_speed>"
         // -->
         registerOfflineTag(ElementTag.class, "fly_speed", (attribute, object) -> {
             if (object.isOnline()) {
@@ -1979,6 +2259,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the speed the player can walk at.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current walk speed.
+        // - narrate "Walk speed: <player.walk_speed>"
         // -->
         registerOfflineTag(ElementTag.class, "walk_speed", (attribute, object) -> {
             if (object.isOnline()) {
@@ -1996,6 +2280,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the current food saturation of the player.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current food saturation level.
+        // - narrate "Saturation: <player.saturation>"
         // -->
         registerOfflineTag(ElementTag.class, "saturation", (attribute, object) -> {
             if (object.isOnline()) {
@@ -2013,6 +2301,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a 'formatted' value of the player's current food level.
         // May be 'starving', 'famished', 'parched, 'hungry', or 'healthy'.
+        //
+        // @example
+        // # Narrates a descriptive label for the player's food level out of a max of 20.
+        // - narrate "Hunger status: <player.formatted_food_level[20]>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "formatted_food_level", (attribute, object) -> {
             double maxHunger = object.getPlayerEntity().getMaxHealth();
@@ -2044,6 +2336,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.food_level
         // @description
         // Returns the current food level (aka hunger) of the player.
+        //
+        // @example
+        // # Narrates the player's current food level.
+        // - narrate "Food level: <player.food_level>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "food_level", (attribute, object) -> {
             return new ElementTag(object.getFoodLevel());
@@ -2056,6 +2352,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the name of the gamemode the player is currently set to.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current gamemode.
+        // - narrate "Gamemode: <player.gamemode>"
         // -->
         registerOfflineTag(ElementTag.class, "gamemode", (attribute, object) -> {
             if (object.isOnline()) {
@@ -2069,6 +2369,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player is currently blocking.
+        //
+        // @example
+        // # Checks whether the player is currently blocking.
+        // - if <player.is_blocking>:
+        //     - narrate "You are currently blocking."
         // -->
         registerOnlineOnlyTag(ElementTag.class, "is_blocking", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().isBlocking());
@@ -2079,6 +2384,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Number)
         // @description
         // Returns the player's current ping.
+        //
+        // @example
+        // # Narrates the player's current network ping.
+        // - narrate "Ping: <player.ping>ms"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "ping", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getPing());
@@ -2089,6 +2398,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player is currently flying.
+        //
+        // @example
+        // # Checks whether the player is currently flying.
+        // - if <player.is_flying>:
+        //     - narrate "You are currently flying."
         // -->
         registerOnlineOnlyTag(ElementTag.class, "is_flying", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().isFlying());
@@ -2100,6 +2414,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.sprinting
         // @description
         // Returns whether the player is currently sprinting.
+        //
+        // @example
+        // # Checks whether the player is currently sprinting.
+        // - if <player.is_sprinting>:
+        //     - narrate "You are currently sprinting."
         // -->
         registerOnlineOnlyTag(ElementTag.class, "is_sprinting", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().isSprinting());
@@ -2110,6 +2429,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the player has completed the specified advancement.
+        //
+        // @example
+        // # Checks whether the player has completed the Diamonds advancement.
+        // - if <player.has_advancement[minecraft:story/mine_diamond]>:
+        //     - narrate "You have mined diamonds!"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "has_advancement", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2131,6 +2455,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ListTag
         // @description
         // Returns a list of the names of all advancements the player has completed.
+        //
+        // @example
+        // # Narrates all advancements the player has completed.
+        // - narrate "Completed advancements: <player.advancements>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "advancements", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -2147,6 +2475,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns DurationTag
         // @description
         // Returns the time the player has been asleep.
+        //
+        // @example
+        // # Narrates how long the player has been asleep.
+        // - narrate "Time asleep: <player.time_asleep>"
         // -->
         registerOnlineOnlyTag(DurationTag.class, "time_asleep", (attribute, object) -> {
             return new DurationTag((long) object.getPlayerEntity().getSleepTicks());
@@ -2158,6 +2490,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the time the player is currently experiencing.
         // This time could differ from the time that the rest of the world is currently experiencing if <@link command time> is being used on the player.
+        //
+        // @example
+        // # Narrates the time of day the player is currently experiencing.
+        // - narrate "Player time: <player.time>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "time", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().getPlayerTime());
@@ -2171,6 +2507,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // from the weather currently in the world that the player is residing in if
         // the weather is currently being forced onto the player.
         // Returns null if the player does not currently have any forced weather.
+        //
+        // @example
+        // # Narrates the forced weather applied to the player, if any.
+        // - narrate "Forced weather: <player.weather||none>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "weather", (attribute, object) -> {
             if (object.getPlayerEntity().getPlayerWeather() != null) {
@@ -2187,6 +2527,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the calculated total amount of XP the player has, based on the amount of experience needed per level, for each level the player has.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the calculated total XP points the player currently holds.
+        // - narrate "Calculated XP: <player.calculate_xp>"
         // -->
         registerOfflineTag(ElementTag.class, "calculate_xp", (attribute, object) -> {
             int level = object.getLevel();
@@ -2199,6 +2543,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the number of XP levels the player has.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the player's current XP level.
+        // - narrate "XP level: <player.xp_level>"
         // -->
         registerOfflineTag(ElementTag.class, "xp_level", (attribute, object) -> {
             return new ElementTag(object.getLevel());
@@ -2210,6 +2558,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the amount of XP the player needs to get to the next level.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the amount of XP needed to reach the next level.
+        // - narrate "XP to next level: <player.xp_to_next_level>"
         // -->
         registerOfflineTag(ElementTag.class, "xp_to_next_level", (attribute, object) -> {
             return new ElementTag(ExperienceCommand.XP_FOR_NEXT_LEVEL(object.getLevel()));
@@ -2223,6 +2575,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This is how much XP the player has ever received, not a current value.
         // To get the current total, use <@link tag PlayerTag.calculate_xp>.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the lifetime total XP points the player has earned.
+        // - narrate "Lifetime XP: <player.xp_total>"
         // -->
         registerOfflineTag(ElementTag.class, "xp_total", (attribute, object) -> {
             return new ElementTag(object.getTotalExperience());
@@ -2233,6 +2589,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Decimal)
         // @description
         // Returns the percentage of experience points to the next level.
+        //
+        // @example
+        // # Narrates the percentage of XP progress toward the next level.
+        // - narrate "XP progress: <player.xp.round>%"
         // -->
         registerOfflineTag(ElementTag.class, "xp", (attribute, object) -> {
             return new ElementTag(object.getExp() * 100);
@@ -2247,6 +2607,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's chat prefix.
         // NOTE: May work with offline players.
         // Requires a Vault-compatible chat plugin.
+        //
+        // @example
+        // # Narrates the player's Vault chat prefix, if any.
+        // - narrate "Chat prefix: <player.chat_prefix||none>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "chat_prefix", (attribute, object) -> {
             if (Depends.chat == null) {
@@ -2271,6 +2635,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the player's chat suffix.
         // NOTE: May work with offline players.
         // Requires a Vault-compatible chat plugin.
+        //
+        // @example
+        // # Narrates the player's Vault chat suffix, if any.
+        // - narrate "Chat suffix: <player.chat_suffix||none>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "chat_suffix", (attribute, object) -> {
             if (Depends.chat == null) {
@@ -2291,6 +2659,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ListTag(LocationTag)
         // @description
         // Returns a list of locations that the player will see a fake block at, as set by <@link command showfake> or connected commands.
+        //
+        // @example
+        // # Narrates the locations of fake blocks currently shown to the player.
+        // - narrate "Fake block locations: <player.fake_block_locations>"
         // -->
         tagProcessor.registerTag(ListTag.class, "fake_block_locations", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -2310,6 +2682,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the fake material that the player will see at the input location, as set by <@link command showfake> or connected commands.
         // Works best alongside <@link tag PlayerTag.fake_block_locations>.
         // Returns null if the player doesn't have a fake block at the location.
+        //
+        // @example
+        // # Narrates the fake block material shown below the player, if any.
+        // - narrate "Fake block below: <player.fake_block[<player.location.below>].name||none>"
         // -->
         tagProcessor.registerTag(MaterialTag.class, "fake_block", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2332,6 +2708,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a list of fake entities the player can see, as set by <@link command fakespawn>.
         // Note that these entities are not being tracked by the server, so many operations may not be possible on them.
+        //
+        // @example
+        // # Narrates how many fake entities are currently visible to the player.
+        // - narrate "Fake entities: <player.fake_entities.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "fake_entities", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -2351,6 +2731,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the fake entity used to disguise the entity in the player's self-view (only relevant to players), either globally (if no context input given), or to the specified player.
         // Relates to <@link command disguise>.
+        //
+        // @example
+        // # Narrates the entity type used to disguise the player in their own view, if any.
+        // - narrate "Self-view disguise: <player.disguise_to_self.type||none>"
         // -->
         tagProcessor.registerTag(EntityTag.class, "disguise_to_self", (attribute, object) -> {
             Map<UUID, DisguiseCommand.TrackedDisguise> map = DisguiseCommand.disguises.get(object.getUUID());
@@ -2387,6 +2771,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.spectator_target
         // @description
         // Returns the entity that a spectator-mode player is currently spectating, if any.
+        //
+        // @example
+        // # Narrates the entity type the player is currently spectating, if any.
+        // - narrate "Spectating: <player.spectator_target.type||none>"
         // -->
         registerOnlineOnlyTag(ObjectTag.class, "spectator_target", (attribute, object) -> {
             if (object.getPlayerEntity().getGameMode() != GameMode.SPECTATOR) {
@@ -2405,6 +2793,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a total count of how many network packets have been sent to this player while they have been online.
         // It may be ideal to change setting "Packets.Auto init" in the Denizen config to "true" to guarantee this tag functions as expected.
+        //
+        // @example
+        // # Narrates how many network packets have been sent to the player.
+        // - narrate "Packets sent: <player.packets_sent>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "packets_sent", (attribute, object) -> {
             NetworkInterceptHelper.enable();
@@ -2417,6 +2809,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a total count of how many network packets have been received from this player while they have been online.
         // It may be ideal to change setting "Packets.Auto init" in the Denizen config to "true" to guarantee this tag functions as expected.
+        //
+        // @example
+        // # Narrates how many network packets have been received from the player.
+        // - narrate "Packets received: <player.packets_received>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "packets_received", (attribute, object) -> {
             NetworkInterceptHelper.enable();
@@ -2428,6 +2824,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns EntityTag
         // @description
         // Returns the fishing hook a player has cast (if any).
+        //
+        // @example
+        // # Narrates the location of the player's active fishing hook, if any.
+        // - narrate "Fish hook location: <player.fish_hook.location.simple||none>"
         // -->
         registerOnlineOnlyTag(EntityTag.class, "fish_hook", (attribute, object) -> {
             FishHook hook = NMSHandler.fishingHelper.getHookFrom(object.getPlayerEntity());
@@ -2443,6 +2843,11 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.spawn_forced
         // @description
         // Returns whether the player's bed spawn location is forced (ie still valid even if a bed is missing).
+        //
+        // @example
+        // # Checks whether the player's bed spawn location is forced.
+        // - if <player.spawn_forced>:
+        //     - narrate "Your spawn location is forced."
         // -->
         registerOfflineTag(ElementTag.class, "spawn_forced", (attribute, object) -> {
             if (object.isOnline()) {
@@ -2456,6 +2861,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns TimeTag
         // @description
         // Returns the time of the last direct input from the player. Internally used with <@link tag server.idle_timeout>.
+        //
+        // @example
+        // # Narrates the formatted timestamp of the player's last direct input action.
+        // - narrate "Last action: <player.last_action_time.format>"
         // -->
         registerOnlineOnlyTag(TimeTag.class, "last_action_time", (attribute, object) -> {
             // The internal time values use monotonic time - this converts to real time.
@@ -2468,6 +2877,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the ID of the scoreboard from <@link command scoreboard> that a player is currently viewing, if any.
+        //
+        // @example
+        // # Narrates the ID of the Denizen scoreboard the player is viewing, if any.
+        // - narrate "Scoreboard ID: <player.scoreboard_id||none>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "scoreboard_id", (attribute, object) -> {
             String id = ScoreboardHelper.viewerMap.get(object.getUUID());
@@ -2483,6 +2896,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the name of the team the player is in for a given scoreboard, if any.
         // If no scoreboard is specified, uses the default (main) board.
+        //
+        // @example
+        // # Narrates the player's team name on the main scoreboard, if any.
+        // - narrate "Scoreboard team: <player.scoreboard_team_name||none>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "scoreboard_team_name", (attribute, object) -> {
             Scoreboard board = attribute.hasParam() ? ScoreboardHelper.getScoreboard(attribute.getParam()) : ScoreboardHelper.getMain();
@@ -2499,6 +2916,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns a list of all bossbars from <@link command bossbar> that this player can see.
         // Does not list bossbars created by any other source.
+        //
+        // @example
+        // # Narrates the IDs of all Denizen bossbars visible to the player.
+        // - narrate "Bossbar IDs: <player.bossbar_ids>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "bossbar_ids", (attribute, object) -> {
             ListTag result = new ListTag();
@@ -2519,6 +2940,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Input must necessarily contain at least one space.
         // For example: "<player.tab_completions[npc ]>" will return all /NPC sub command names available to the player.
         // This is only compatible with commands registered in Spigot. Meaning in particular, vanilla commands are not recognized or supported.
+        //
+        // @example
+        // # Narrates the available tab completions for the '/npc ' command.
+        // - narrate "NPC subcommands: <player.tab_completions[npc ]>"
         // -->
         registerOnlineOnlyTag(ListTag.class, "tab_completions", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2549,6 +2974,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the player's skin model, either CLASSIC or SLIM.
+        //
+        // @example
+        // # Narrates the player's skin model type.
+        // - narrate "Skin model: <player.skin_model>"
         // -->
         registerOnlineOnlyTag(ElementTag.class, "skin_model", (attribute, object) -> {
             return MultiVersionHelper1_18.getSkinModel(object.getPlayerEntity());
@@ -2561,6 +2990,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the location where the player last died, if any.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the coordinates of the player's last death location, if recorded.
+        // - narrate "Last death: <player.last_death_location.simple||none>"
         // -->
         registerOfflineTag(LocationTag.class, "last_death_location", (attribute, object) -> {
             Location deathLoc = object.getOfflinePlayer().getLastDeathLocation();
@@ -2577,6 +3010,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // See also <@link mechanism PlayerTag.refresh_player>.
         // @tags
         // <PlayerTag.last_death_location>
+        //
+        // @example
+        // # Sets the player's last death location to their current location.
+        // - adjust <player> last_death_location:<player.location>
         // -->
         registerOfflineMechanism("last_death_location", LocationTag.class, (object, mechanism, input) -> {
             if (object.isOnline()) {
@@ -2593,6 +3030,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Refreshes the player's client, resending some internal data.
+        //
+        // @example
+        // # Refreshes the player's client by resending internal player data.
+        // - adjust <player> refresh_player
         // -->
         registerOnlineOnlyMechanism("refresh_player", (object, mechanism) -> {
             NMSHandler.playerHelper.refreshPlayer(object.getPlayerEntity());
@@ -2607,6 +3048,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.whitelisted>
+        //
+        // @example
+        // # Adds the player to the server whitelist.
+        // - adjust <player> whitelisted:true
         // -->
         tagProcessor.registerMechanism("whitelisted", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -2625,6 +3070,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Provide no input to unset.
         // @tags
         // <PlayerTag.bed_spawn>
+        //
+        // @example
+        // # Sets the player's bed spawn location to their current location.
+        // - adjust <player> bed_spawn_location:<player.location>
         // -->
         registerOfflineMechanism("bed_spawn_location", (object, mechanism) -> {
             if (!mechanism.hasValue()) {
@@ -2643,6 +3092,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether the player's bed spawn location is forced (ie still valid even if a bed is missing).
         // @tags
         // <PlayerTag.spawn_forced>
+        //
+        // @example
+        // # Forces the player's bed spawn location to remain valid even without a bed.
+        // - adjust <player> spawn_forced:true
         // -->
         registerOfflineMechanism("spawn_forced", ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireBoolean()) {
@@ -2664,6 +3117,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sends the specified list of server links to the player. This will override existing links player has.
         // Each item in the list must be a MapTag in <@link language Server Links Format>.
         // Generally prefer <@link mechanism PlayerTag.add_links>.
+        //
+        // @example
+        // # Replaces the player's server links list with a custom link.
+        // - adjust <player> links:<list_single[<map[display=Website;link=https://example.com]>]>
         // -->
         registerOnlineOnlyMechanism("links", ListTag.class, (player, mechanism, input) -> {
             player.getPlayerEntity().sendLinks(Utilities.replaceServerLinks(Bukkit.getServerLinks().copy(), input, mechanism.context));
@@ -2675,6 +3132,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ListTag(MapTag)
         // @description
         // Adds the specified list of server links to the player. Each item in the list must be a MapTag in <@link language Server Links Format>.
+        //
+        // @example
+        // # Adds a custom link to the player's server links list.
+        // - adjust <player> add_links:<list_single[<map[display=Wiki;link=https://example.com/wiki]>]>
         // -->
         registerOnlineOnlyMechanism("add_links", ListTag.class, (player, mechanism, input) -> {
             player.getPlayerEntity().sendLinks(Utilities.fillServerLinks(Bukkit.getServerLinks().copy(), input, mechanism.context));
@@ -2686,6 +3147,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Forces the player to respawn if they are on the death screen.
+        //
+        // @example
+        // # Forces the player to respawn if they are on the death screen.
+        // - adjust <player> respawn
         // -->
         registerOnlineOnlyMechanism("respawn", (object, mechanism) -> {
             NMSHandler.packetHelper.respawn(object.getPlayerEntity());
@@ -2732,6 +3197,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This is useful alongside <@link command showfake>.
         // Note that this may sometimes be imperfect / sometimes momentarily continue to clip block.
         // Note that this may also prevent other collisions (eg projectile impact) but is not guaranteed to.
+        //
+        // @example
+        // # Allows the player to pass through blocks serverside.
+        // - adjust <player> noclip:true
         // -->
         tagProcessor.registerMechanism("noclip", false, ElementTag.class, (object, mechanism, input) -> {
             if (input.asBoolean()) {
@@ -2751,6 +3220,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // ENDERMAN, CAVE_SPIDER, SPIDER, CREEPER
         // Provide no value to reset the player's vision.
         // Note: This is powered by a bug in Minecraft that has been present for a long time, but may at some point be 'fixed' by Mojang.
+        //
+        // @example
+        // # Changes the player's screen vision to match a creeper's view.
+        // - adjust <player> vision:creeper
         // -->
         registerOnlineOnlyMechanism("vision", (object, mechanism) -> {
             if (!mechanism.hasValue()) {
@@ -2770,6 +3243,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the level on the player. Does not affect the current progression of experience towards next level.
         // @tags
         // <PlayerTag.xp_level>
+        //
+        // @example
+        // # Sets the player's experience level to 30.
+        // - adjust <player> level:30
         // -->
         tagProcessor.registerMechanism("level", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
@@ -2786,6 +3263,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.held_item_slot>
+        //
+        // @example
+        // # Switches the player's selected hotbar slot to slot 1.
+        // - adjust <player> item_slot:1
         // -->
         tagProcessor.registerMechanism("item_slot", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
@@ -2808,6 +3289,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This includes chest interfaces, inventories, and hotbars, etc.
         // @tags
         // <PlayerTag.item_on_cursor>
+        //
+        // @example
+        // # Places a diamond onto the player's cursor.
+        // - adjust <player> item_on_cursor:<item[diamond]>
         // -->
         registerOnlineOnlyMechanism("item_on_cursor", ItemTag.class, (object, mechanism, input) -> {
             object.getPlayerEntity().setItemOnCursor(input.getItemStack());
@@ -2819,6 +3304,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Decimal)
         // @description
         // Shows the player fake absorption health that persists on damage.
+        //
+        // @example
+        // # Displays 4 fake absorption health points to the player.
+        // - adjust <player> fake_absorption_health:4
         // -->
         registerOnlineOnlyMechanism("fake_absorption_health", (object, mechanism) -> {
             if (mechanism.requireFloat()) {
@@ -2837,6 +3326,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Player relogging will reset this mechanism.
         // @tags
         // <PlayerTag.health_scale>
+        //
+        // @example
+        // # Scales the player's displayed health bar to 40 (20 hearts).
+        // - adjust <player> health_scale:40
         // -->
         registerOnlineOnlyMechanism("health_scale", (object, mechanism) -> {
             if (mechanism.requireDouble()) {
@@ -2853,6 +3346,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // amount of hearts being shown.
         // @tags
         // <PlayerTag.health_is_scaled>
+        //
+        // @example
+        // # Enables health scaling for the player.
+        // - adjust <player> scale_health:true
         // -->
         registerOnlineOnlyMechanism("scale_health", (object, mechanism) -> {
             if (mechanism.requireBoolean()) {
@@ -2882,6 +3379,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.saturation>
+        //
+        // @example
+        // # Sets the player's food saturation level to 10.
+        // - adjust <player> saturation:10
         // -->
         tagProcessor.registerMechanism("saturation", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -2904,6 +3405,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Input is of the form PROPERTY,VALUE where the value is a number.
         // Note that any adjusted window properties are entirely clientside.
         // Valid properties: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryView.Property.html>
+        //
+        // @example
+        // # Sets the open page of the player's current lectern window to page 2 (0-indexed).
+        // - adjust <player> window_property:BOOK_PAGE,1
         // -->
         registerOnlineOnlyMechanism("window_property", (object, mechanism) -> {
             String[] split = mechanism.getValue().asString().split(",", 2);
@@ -2941,6 +3446,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the current food level of a player. Typically, '20' is full.
         // @tags
         // <PlayerTag.food_level>
+        //
+        // @example
+        // # Restores the player's hunger bar to full.
+        // - adjust <player> food_level:20
         // -->
         tagProcessor.registerMechanism("food_level", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
@@ -2957,6 +3466,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.can_fly>
+        //
+        // @example
+        // # Allows the player to fly.
+        // - adjust <player> can_fly:true
         // -->
         tagProcessor.registerMechanism("can_fly", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -2977,6 +3490,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Forces a player to receive the entirety of the specified map ID instantly.
         // This is mainly used as a way to correct bugs in map rendering.
+        //
+        // @example
+        // # Forces the player's client to re-receive map ID 1.
+        // - adjust <player> send_map:1
         // -->
         registerOnlineOnlyMechanism("send_map", (object, mechanism) -> {
             if (mechanism.requireInteger()) {
@@ -2999,6 +3516,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether the player is sprinting.
         // @tags
         // <PlayerTag.is_sprinting>
+        //
+        // @example
+        // # Sets the player's sprinting state to true.
+        // - adjust <player> sprinting:true
         // -->
         registerOnlineOnlyMechanism("sprinting", (object, mechanism) -> {
             if (mechanism.requireBoolean()) {
@@ -3015,6 +3536,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.fly_speed>
+        //
+        // @example
+        // # Sets the player's flight speed to 0.2.
+        // - adjust <player> fly_speed:0.2
         // -->
         tagProcessor.registerMechanism("fly_speed", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -3040,6 +3565,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether the player is flying.
         // @tags
         // <PlayerTag.is_flying>
+        //
+        // @example
+        // # Puts the player into flying mode (requires can_fly:true).
+        // - adjust <player> flying:true
         // -->
         registerOnlineOnlyMechanism("flying", (object, mechanism) -> {
             if (mechanism.requireBoolean()) {
@@ -3062,6 +3591,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.gamemode>
+        //
+        // @example
+        // # Sets the player's game mode to creative.
+        // - adjust <player> gamemode:creative
         // -->
         tagProcessor.registerMechanism("gamemode", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireEnum(GameMode.class)) {
@@ -3094,6 +3627,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Awards an advancement to the player.
         // @tags
         // <PlayerTag.has_advancement[<name>]>
+        //
+        // @example
+        // # Awards the 'Stone Age' advancement to the player.
+        // - adjust <player> award_advancement:minecraft:story/mine_stone
         // -->
         registerOnlineOnlyMechanism("award_advancement", (object, mechanism) -> {
             Advancement adv = AdvancementHelper.getAdvancement(mechanism.getValue().asString());
@@ -3117,6 +3654,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Un-awards an advancement from the player.
         // @tags
         // <PlayerTag.has_advancement[<name>]>
+        //
+        // @example
+        // # Revokes the 'Stone Age' advancement from the player.
+        // - adjust <player> revoke_advancement:minecraft:story/mine_stone
         // -->
         registerOnlineOnlyMechanism("revoke_advancement", (object, mechanism) -> {
             Advancement adv = AdvancementHelper.getAdvancement(mechanism.getValue().asString());
@@ -3140,6 +3681,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the entry that is shown in the 'player list' that is shown when pressing tab.
         // @tags
         // <PlayerTag.list_name>
+        //
+        // @example
+        // # Sets the player's display name in the tab player list.
+        // - adjust <player> player_list_name:<green><player.name>
         // -->
         registerOnlineOnlyMechanism("player_list_name", (object, mechanism) -> {
             PaperAPITools.instance.setPlayerListName(object.getPlayerEntity(), mechanism.getValue().asString());
@@ -3154,6 +3699,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This only applies if there's a chat plugin using it.
         // @tags
         // <PlayerTag.display_name>
+        //
+        // @example
+        // # Sets the player's chat display name.
+        // - adjust <player> display_name:<green><player.name>
         // -->
         registerOnlineOnlyMechanism("display_name", (object, mechanism) -> {
             object.getPlayerEntity().setDisplayName(mechanism.getValue().asString());
@@ -3165,6 +3714,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input LocationTag
         // @description
         // Shows the player a workbench GUI corresponding to a given location.
+        //
+        // @example
+        // # Opens a crafting table GUI for the player at their current location.
+        // - adjust <player> show_workbench:<player.location>
         // -->
         registerOnlineOnlyMechanism("show_workbench", LocationTag.class, (object, mechanism, input) -> {
             object.getPlayerEntity().openWorkbench(input, true);
@@ -3179,6 +3732,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Otherwise, sets the player's next spawn location.
         // @tags
         // <PlayerTag.location>
+        //
+        // @example
+        // # Teleports the player to the spawn location of the default world.
+        // - adjust <player> location:<world[world].spawn_location>
         // -->
         tagProcessor.registerMechanism("location", false, LocationTag.class, (object, mechanism, input) -> {
             object.setLocation(input);
@@ -3215,6 +3772,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.walk_speed>
+        //
+        // @example
+        // # Sets the player's walk speed to 0.3.
+        // - adjust <player> walk_speed:0.3
         // -->
         tagProcessor.registerMechanism("walk_speed", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -3241,6 +3802,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // @tags
         // <PlayerTag.exhaustion>
+        //
+        // @example
+        // # Resets the player's food exhaustion level to 0.
+        // - adjust <player> exhaustion:0
         // -->
         tagProcessor.registerMechanism("exhaustion", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -3262,6 +3827,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Shows the player a previously hidden entity.
         // To show for everyone, use <@link mechanism EntityTag.show_to_players>.
         // See also <@link mechanism PlayerTag.hide_entity>.
+        //
+        // @example
+        // # Shows a previously hidden target entity to the player.
+        // - adjust <player> show_entity:<player.target>
         // -->
         registerOnlineOnlyMechanism("show_entity", EntityTag.class, (object, mechanism, input) -> {
             HideEntitiesHelper.unhideEntity(object.getPlayerEntity(), input.getBukkitEntity());
@@ -3275,6 +3844,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Hides an entity from the player.
         // To hide from everyone, use <@link mechanism EntityTag.hide_from_players>.
         // See also <@link mechanism PlayerTag.show_entity>.
+        //
+        // @example
+        // # Hides the entity the player is looking at from the player.
+        // - adjust <player> hide_entity:<player.target>
         // -->
         registerOnlineOnlyMechanism("hide_entity", (object, mechanism) -> {
             if (mechanism.getValue().asString().isEmpty()) {
@@ -3305,6 +3878,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // To hide a specific entity from the player, use <@link mechanism PlayerTag.hide_entity>.
         // To remove hide sets, use <@link mechanism PlayerTag.unhide_entities>.
         // Note that dynamic matchables like 'entity_flagged' will behave in unexpected ways when dynamically changing.
+        //
+        // @example
+        // # Hides all zombies from the player.
+        // - adjust <player> hide_entities:zombie
         // -->
         tagProcessor.registerMechanism("hide_entities", false, ElementTag.class, (object, mechanism, input) -> {
             HideEntitiesHelper.PlayerHideMap map = HideEntitiesHelper.getPlayerMapFor(object.getUUID());
@@ -3325,6 +3902,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag
         // @description
         // Removes any entity hides added by <@link mechanism PlayerTag.hide_entities>. Input must exactly match the input given to the hide mechanism.
+        //
+        // @example
+        // # Stops hiding zombies previously hidden with 'hide_entities'.
+        // - adjust <player> unhide_entities:zombie
         // -->
         tagProcessor.registerMechanism("unhide_entities", false, ElementTag.class, (object, mechanism, input) -> {
             HideEntitiesHelper.PlayerHideMap map = HideEntitiesHelper.getPlayerMapFor(object.getUUID());
@@ -3367,6 +3948,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Use with no input value to reset to the player's normal experience.
         // Optionally, you can specify a fake experience level.
         // For example: - adjust <player> fake_experience:0.5|5
+        //
+        // @example
+        // # Shows the player a fake experience bar at 50% progress and level 5.
+        // - adjust <player> fake_experience:0.5|5
         // -->
         registerOnlineOnlyMechanism("fake_experience", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {
@@ -3401,6 +3986,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // - adjust <player> fake_health:1
         // - adjust <player> fake_health:10|15
         // - adjust <player> fake_health:<player.health>|3|0
+        //
+        // @example
+        // # Shows the player a fake health bar with 10 health and 15 food.
+        // - adjust <player> fake_health:10|15
         // -->
         registerOnlineOnlyMechanism("fake_health", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {
@@ -3440,6 +4029,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Using a health of '0' will make your mount look dead but continue to function.
         // For example:
         // - adjust <player> fake_mount_health:10|15
+        //
+        // @example
+        // # Shows the player a fake health bar of 10 out of 20 for their current mount.
+        // - adjust <player> fake_mount_health:10|20
         // -->
         registerOnlineOnlyMechanism("fake_mount_health", (object, mechanism) -> {
             if (!object.getPlayerEntity().isInsideVehicle()) {
@@ -3479,6 +4072,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Using health of '0' can cause an entity to look dead.
         // For example:
         // - adjust <player> fake_entity_health:[entity=<player.target>;health=0]
+        //
+        // @example
+        // # Makes the player's target entity appear to have 0 health to the player.
+        // - adjust <player> fake_entity_health:<map[entity=<player.target>;health=0]>
         // -->
         registerOnlineOnlyMechanism("fake_entity_health", MapTag.class, (object, mechanism, input) -> {
             EntityTag entity = input.getObjectAs("entity", EntityTag.class, mechanism.context);
@@ -3509,6 +4106,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // - adjust <player> fake_equipment:<[some_entity]>|chest|diamond_chestplate
         // - adjust <player> fake_equipment:<player>|head|jack_o_lantern
         // Consider instead using <@link command fakeequip>.
+        //
+        // @example
+        // # Shows the player a fake diamond chestplate on their target entity.
+        // - adjust <player> fake_equipment:<player.target>|chest|<item[diamond_chestplate]>
         // -->
         registerOnlineOnlyMechanism("fake_equipment", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {
@@ -3555,6 +4156,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the player's field of view multiplier.
         // Leave input empty to reset.
         // Note: Values outside a (-1, 1) range will have little effect on the player's fov.
+        //
+        // @example
+        // # Adjusts the player's field of view multiplier.
+        // - adjust <player> fov_multiplier:0.5
         // -->
         registerOnlineOnlyMechanism("fov_multiplier", (object, mechanism) -> {
             if (mechanism.hasValue() && mechanism.requireFloat()) {
@@ -3576,6 +4181,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Shows the player the end credits.
+        //
+        // @example
+        // # Displays the Minecraft end credits screen to the player.
+        // - adjust <player> show_endcredits
         // -->
         registerOnlineOnlyMechanism("show_endcredits", (object, mechanism) -> {
             NMSHandler.playerHelper.showEndCredits(object.getPlayerEntity());
@@ -3587,6 +4196,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Shows the player the demo screen.
+        //
+        // @example
+        // # Displays the Minecraft demo welcome screen to the player.
+        // - adjust <player> show_demo
         // -->
         registerOnlineOnlyMechanism("show_demo", (object, mechanism) -> {
             NMSHandler.packetHelper.showDemoScreen(object.getPlayerEntity());
@@ -3602,6 +4215,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Give no input to detach the player from any target.
         // @tags
         // <PlayerTag.spectator_target>
+        //
+        // @example
+        // # Puts the player into spectator mode and spectates their target entity.
+        // - adjust <player> spectator_target:<player.target>
         // -->
         registerOnlineOnlyMechanism("spectator_target", (object, mechanism) -> {
             if (mechanism.hasValue()) {
@@ -3624,6 +4241,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Note that in some cases you may want to force the player into the spectate gamemode prior to using this mechanism.
         // Note: They cannot cancel the spectating without a re-log -- you must make them spectate themselves to cancel the effect.
         // Like: - adjust <player> spectate:<player>
+        //
+        // @example
+        // # Forces the player to view from their target entity's perspective clientside.
+        // - adjust <player> spectate:<player.target>
         // -->
         registerOnlineOnlyMechanism("spectate", EntityTag.class, (object, mechanism, input) -> {
             NMSHandler.packetHelper.forceSpectate(object.getPlayerEntity(), input.getBukkitEntity());
@@ -3636,6 +4257,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Forces the player to open the written book in their hand.
         // The book can safely be removed from the player's hand without the player closing the book.
+        //
+        // @example
+        // # Opens the written book currently held in the player's main hand.
+        // - adjust <player> open_book
         // -->
         registerOnlineOnlyMechanism("open_book", (object, mechanism) -> {
             ItemStack book = object.getPlayerEntity().getEquipment().getItemInMainHand();
@@ -3651,6 +4276,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Forces the player to open the written book in their offhand.
         // The book can safely be removed from the player's offhand without the player closing the book.
+        //
+        // @example
+        // # Opens the written book currently held in the player's offhand.
+        // - adjust <player> open_offhand_book
         // -->
         registerOnlineOnlyMechanism("open_offhand_book", (object, mechanism) -> {
             ItemStack book = object.getPlayerEntity().getEquipment().getItemInOffHand();
@@ -3666,6 +4295,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Displays a book to a player. Must be a WRITTEN_BOOK item.
         // For simple usage, consider specifying a book script name as the input.
+        //
+        // @example
+        // # Opens a written book GUI for the player.
+        // - adjust <player> show_book:<item[written_book].with[book_title=Guide;book_author=Server;book_pages=Welcome!]>
         // -->
         registerOnlineOnlyMechanism("show_book", ItemTag.class, (object, mechanism, input) -> {
             if (input.getBukkitMaterial() != Material.WRITTEN_BOOK) {
@@ -3683,6 +4316,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sends the player a list of the full details of all recipes on the server.
         // This is useful when reloading new item scripts with custom recipes.
         // This will automatically resend discovered recipes at the same time (otherwise the player will seemingly have no recipes unlocked).
+        //
+        // @example
+        // # Resends all server recipe details and discovered recipes to the player.
+        // - adjust <player> resend_recipes
         // -->
         registerOnlineOnlyMechanism("resend_recipes", (object, mechanism) -> {
             NMSHandler.playerHelper.resendRecipeDetails(object.getPlayerEntity());
@@ -3696,6 +4333,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Sends the player the full list of recipes they have discovered over again.
         // This is useful when used alongside <@link mechanism PlayerTag.quietly_discover_recipe>.
+        //
+        // @example
+        // # Resends the player's list of discovered recipes.
+        // - adjust <player> resend_discovered_recipes
         // -->
         registerOnlineOnlyMechanism("resend_discovered_recipes", (object, mechanism) -> {
             NMSHandler.playerHelper.resendDiscoveredRecipes(object.getPlayerEntity());
@@ -3708,6 +4349,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Allows the player to edit an existing sign. To create a sign, see <@link command Sign>.
         // Give no input to make a fake edit interface.
+        //
+        // @example
+        // # Opens the sign edit interface for the sign the player is looking at.
+        // - adjust <player> edit_sign:<player.cursor_on>
         // -->
         registerOnlineOnlyMechanism("edit_sign", (object, mechanism) -> {
             if (mechanism.hasValue() && mechanism.requireObject(LocationTag.class)) {
@@ -3731,6 +4376,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Causes the player to discover a recipe, or list of recipes, without being notified or updated about this happening.
         // Generally helpful to follow this with <@link mechanism PlayerTag.resend_discovered_recipes>.
         // Input is in the Namespace:Key format, for example "minecraft:gold_nugget".
+        //
+        // @example
+        // # Quietly unlocks recipes for the player without a toast notification.
+        // - adjust <player> quietly_discover_recipe:minecraft:gold_nugget|minecraft:iron_ingot
         // -->
         registerOnlineOnlyMechanism("quietly_discover_recipe", ListTag.class, (object, mechanism, input) -> {
             for (String keyText : input) {
@@ -3745,6 +4394,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ListTag
         // @description
         // Causes the player to discover a recipe, or list of recipes. Input is in the Namespace:Key format, for example "minecraft:gold_nugget".
+        //
+        // @example
+        // # Unlocks the gold nugget recipe for the player.
+        // - adjust <player> discover_recipe:minecraft:gold_nugget
         // -->
         registerOnlineOnlyMechanism("discover_recipe", ListTag.class, (object, mechanism, input) -> {
             List<NamespacedKey> keys = new ArrayList<>();
@@ -3760,6 +4413,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ListTag
         // @description
         // Causes the player to forget ('undiscover') a recipe, or list of recipes. Input is in the Namespace:Key format, for example "minecraft:gold_nugget".
+        //
+        // @example
+        // # Removes the gold nugget recipe from the player's discovered recipes.
+        // - adjust <player> forget_recipe:minecraft:gold_nugget
         // -->
         registerOnlineOnlyMechanism("forget_recipe", ListTag.class, (object, mechanism, input) -> {
             List<NamespacedKey> keys = new ArrayList<>();
@@ -3776,6 +4433,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Show the player some text in the header and footer area in their tab list.
         // - adjust <player> tab_list_info:<header>|<footer>
+        //
+        // @example
+        // # Sets the header and footer text of the player's tab list.
+        // - adjust <player> "tab_list_info:Welcome to the Server|Players Online: <server.online_players.size>"
         // -->
         registerOnlineOnlyMechanism("tab_list_info", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {
@@ -3800,6 +4461,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag
         // @description
         // Shows the player fake lines on a sign, with input in the format of LocationTag|ListTag.
+        //
+        // @example
+        // # Displays fake text lines on a sign for the player without changing the actual block.
+        // - adjust <player> "sign_update:<player.location.below>|Line 1|Line 2|Line 3|Line 4"
         // -->
         registerOnlineOnlyMechanism("sign_update", (object, mechanism) -> {
             String value = mechanism.getValue().asString();
@@ -3822,6 +4487,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Shows the player fake patterns on a banner. Input must be in the form: "LOCATION|COLOR/PATTERN|..."
         // As of Minecraft 1.13, the base color is unique material types, and so <@link command showfake> must be used for base color changes.
         // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        //
+        // @example
+        // # Shows fake banner patterns on a banner at the target location for the player.
+        // - adjust <player> banner_update:<player.location.below>|RED/BORDER|WHITE/CROSS
         // -->
         registerOnlineOnlyMechanism("banner_update", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {
@@ -3861,6 +4530,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Valid types are AMBIENT, BLOCKS, HOSTILE, MASTER, MUSIC, NEUTRAL, PLAYERS, RECORDS, VOICE, and WEATHER
         // Instead of a type, you can specify a full sound key, which usually has the 'minecraft:' prefix.
         // If no sound type is specified, all types will be stopped.
+        //
+        // @example
+        // # Stops all music category sounds currently playing for the player.
+        // - adjust <player> stop_sound:MUSIC
         // -->
         registerOnlineOnlyMechanism("stop_sound", (object, mechanism) -> {
             SoundCategory category = null;
@@ -3884,6 +4557,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Updates the player's client-side advancements to match their server data.
+        //
+        // @example
+        // # Syncs the player's client-side advancements with their server advancement data.
+        // - adjust <player> update_advancements
         // -->
         registerOnlineOnlyMechanism("update_advancements", (object, mechanism) -> {
             NMSHandler.advancementHelper.update(object.getPlayerEntity());
@@ -3897,6 +4574,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Changes the name on this player's nameplate.
         // @tags
         // <PlayerTag.name>
+        //
+        // @example
+        // # Changes the player's nameplate to a custom name up to 16 characters.
+        // - adjust <player> name:Hero
         // -->
         registerOnlineOnlyMechanism("name", ElementTag.class, (object, mechanism, input) -> {
             String name = input.asString();
@@ -3915,6 +4596,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Changes the skin of the player to the skin of the given player name.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Changes the player's skin to match the skin of the named player.
+        // - adjust <player> skin:Notch
         // -->
         registerOnlineOnlyMechanism("skin", ElementTag.class, (object, mechanism, input) -> {
             String name = input.asString();
@@ -3935,6 +4620,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // See also <@link language Player Entity Skins (Skin Blobs)>.
         // @tags
         // <PlayerTag.skin_blob>
+        //
+        // @example
+        // # Copies another player's skin blob onto the player.
+        // - adjust <player> skin_blob:<server.online_players.first.skin_blob>
         // -->
         registerOnlineOnlyMechanism("skin_blob", ElementTag.class, (object, mechanism, input) -> {
             PaperAPITools.instance.setSkinBlob(object.getPlayerEntity(), input.asString());
@@ -3948,6 +4637,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Changes whether the player is a server operator or not.
         // @tags
         // <PlayerTag.is_op>
+        //
+        // @example
+        // # Grants the player server operator status.
+        // - adjust <player> is_op:true
         // -->
         tagProcessor.registerMechanism("is_op", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -3980,6 +4673,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Requires a Vault-compatible chat plugin.
         // @tags
         // <PlayerTag.chat_prefix>
+        //
+        // @example
+        // # Sets the player's Vault chat prefix.
+        // - adjust <player> "chat_prefix:[VIP] "
         // -->
         registerOnlineOnlyMechanism("chat_prefix", (object, mechanism) -> {
             if (Depends.chat == null) {
@@ -3999,6 +4696,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Requires a Vault-compatible chat plugin.
         // @tags
         // <PlayerTag.chat_suffix>
+        //
+        // @example
+        // # Sets the player's Vault chat suffix.
+        // - adjust <player> "chat_suffix: [Veteran]"
         // -->
         registerOnlineOnlyMechanism("chat_suffix", (object, mechanism) -> {
             if (Depends.chat == null) {
@@ -4016,6 +4717,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the NPC that the player has selected.
         // @tags
         // <PlayerTag.selected_npc>
+        //
+        // @example
+        // # Sets the player's currently selected NPC to the linked NPC.
+        // - adjust <player> selected_npc:<npc>
         // -->
         registerOnlineOnlyMechanism("selected_npc", (object, mechanism) -> {
             if (Depends.citizens != null && mechanism.requireObject(NPCTag.class)) {
@@ -4032,6 +4737,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Input is the particle type name - refer to <@link tag server.particle_types>.
         // Give no input to remove all hides from a player.
         // Hides will persist through players reconnecting, but not through servers restarting.
+        //
+        // @example
+        // # Hides all flame particles from being displayed to the player.
+        // - adjust <player> hide_particles:FLAME
         // -->
         tagProcessor.registerMechanism("hide_particles", false, (object, mechanism) -> {
             if (!mechanism.hasValue()) {
@@ -4053,6 +4762,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Sends the player to the specified Bungee server.
         // This also works with other Bungee-Messaging compatible proxy systems, such as Velocity.
+        //
+        // @example
+        // # Sends the player to the lobby server on the proxy network.
+        // - adjust <player> send_to:lobby
         // -->
         registerOnlineOnlyMechanism("send_to", ElementTag.class, (object, mechanism, input) -> {
             Depends.bungeeSendPlayer(object.getPlayerEntity(), input.asString());
@@ -4064,6 +4777,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag
         // @description
         // Sends the player a fake server brand, that will be displayed in the F3 Debug screen.
+        //
+        // @example
+        // # Displays a custom server brand name in the player's F3 debug screen.
+        // - adjust <player> "send_server_brand:My Custom Server"
         // -->
         registerOnlineOnlyMechanism("send_server_brand", ElementTag.class, (object, mechanism, input) -> {
             NMSHandler.packetHelper.sendBrand(object.getPlayerEntity(), input.asString());

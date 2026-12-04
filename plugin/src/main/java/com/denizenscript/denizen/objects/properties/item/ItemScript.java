@@ -54,6 +54,10 @@ public class ItemScript implements Property {
         // @group scripts
         // @description
         // Returns the script of the item if it was created by an item script.
+        //
+        // @example
+        // # Narrate the item script name of the held item, or 'none' if it is a vanilla item.
+        // - narrate "Item script: <player.item_in_hand.script.name.if_null[none]>"
         // -->
         if (attribute.startsWith("script")) {
             ItemScriptContainer container = ItemScriptHelper.getItemScriptContainer(item.getItemStack());

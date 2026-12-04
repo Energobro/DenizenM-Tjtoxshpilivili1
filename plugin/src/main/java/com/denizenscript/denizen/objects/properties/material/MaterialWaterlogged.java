@@ -44,6 +44,11 @@ public class MaterialWaterlogged implements Property {
         // @group properties
         // @description
         // Returns whether this block is waterlogged or not.
+        //
+        // @example
+        // # Check whether the block the player is looking at is waterlogged.
+        // - if <player.cursor_on.material.waterlogged>:
+        //     - narrate "That block is waterlogged."
         // -->
         PropertyParser.registerStaticTag(MaterialWaterlogged.class, ElementTag.class, "waterlogged", (attribute, material) -> {
             return new ElementTag(material.isWaterlogged());
@@ -79,6 +84,10 @@ public class MaterialWaterlogged implements Property {
         // Sets this block to be waterlogged, or not.
         // @tags
         // <MaterialTag.waterlogged>
+        //
+        // @example
+        // # Place a waterlogged oak stairs block below the player.
+        // - modifyblock <player.location.below> <material[oak_stairs].with[waterlogged=true]>
         // -->
         if (mechanism.matches("waterlogged") && mechanism.requireBoolean()) {
             getWaterlogged().setWaterlogged(mechanism.getValue().asBoolean());

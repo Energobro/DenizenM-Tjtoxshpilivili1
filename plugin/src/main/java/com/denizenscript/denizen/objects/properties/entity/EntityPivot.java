@@ -14,6 +14,14 @@ public class EntityPivot extends EntityProperty<ElementTag> {
     // @synonyms EntityTag.billboard
     // @description
     // A display entity's pivot point/axes, can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Display.Billboard.html>.
+    //
+    // @tag-example
+    // # Narrates a display entity's current pivot mode.
+    // - narrate <player.target.pivot>
+    //
+    // @mechanism-example
+    // # Sets a display entity to rotate on all axes to always face the viewer.
+    // - adjust <player.target> pivot:CENTER
     // -->
 
     public static boolean describes(EntityTag entity) {

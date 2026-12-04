@@ -54,6 +54,10 @@ public class ItemChargedProjectile implements Property {
         // @group properties
         // @description
         // Returns a list of charged projectile items on this crossbow.
+        //
+        // @example
+        // # Narrates the projectiles currently charged in the player's held crossbow.
+        // - narrate <player.item_in_hand.charged_projectiles>
         // -->
         if (attribute.startsWith("charged_projectiles")) {
             return getChargedProjectiles()
@@ -67,6 +71,11 @@ public class ItemChargedProjectile implements Property {
         // @group properties
         // @description
         // Returns whether this crossbow is charged.
+        //
+        // @example
+        // # Tell the player if their held crossbow is currently charged.
+        // - if <player.item_in_hand.is_charged>:
+        //     - narrate "Your crossbow is ready to fire!"
         // -->
         if (attribute.startsWith("is_charged")) {
             return new ElementTag(((CrossbowMeta) item.getItemMeta()).hasChargedProjectiles())
@@ -112,6 +121,10 @@ public class ItemChargedProjectile implements Property {
         // @tags
         // <ItemTag.charged_projectiles>
         // <ItemTag.is_charged>
+        //
+        // @example
+        // # Gives the player a crossbow pre-loaded with a spectral arrow.
+        // - give <item[crossbow].with[charged_projectiles=<list[<item[spectral_arrow]>]>]>
         // -->
         if (mechanism.matches("charged_projectiles")) {
             CrossbowMeta meta = (CrossbowMeta) item.getItemMeta();
@@ -136,6 +149,10 @@ public class ItemChargedProjectile implements Property {
         // @tags
         // <ItemTag.charged_projectiles>
         // <ItemTag.is_charged>
+        //
+        // @example
+        // # Loads an additional firework rocket into the crossbow in the player's hand.
+        // - inventory adjust slot:hand add_charged_projectile:<item[firework_rocket]>
         // -->
         if (mechanism.matches("add_charged_projectile") && mechanism.requireObject(ItemTag.class)) {
             CrossbowMeta meta = (CrossbowMeta) item.getItemMeta();
@@ -157,6 +174,10 @@ public class ItemChargedProjectile implements Property {
         // @tags
         // <ItemTag.charged_projectiles>
         // <ItemTag.is_charged>
+        //
+        // @example
+        // # Unloads all charged projectiles from the crossbow in the player's hand.
+        // - inventory adjust slot:hand remove_charged_projectiles
         // -->
         if (mechanism.matches("remove_charged_projectiles")) {
             CrossbowMeta meta = (CrossbowMeta) item.getItemMeta();

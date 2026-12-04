@@ -28,6 +28,11 @@ public class PlayerRecipeDiscoverScriptEvent extends BukkitScriptEvent implement
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from unlocking the TNT recipe in their recipe book.
+    // on player discovers recipe:
+    // - if <context.recipe_id> == minecraft:tnt:
+    //     - determine cancelled
     // -->
 
     public PlayerRecipeDiscoverScriptEvent() {

@@ -16,6 +16,14 @@ public class EntityDisplay extends EntityProperty<ElementTag> {
     // @description
     // For an item display entity this is the model transform it will display, can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/ItemDisplay.ItemDisplayTransform.html>.
     // For a text display entity this is its text alignment, can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/TextDisplay.html>.
+    //
+    // @tag-example
+    // # Narrates the display transform or text alignment of a display entity.
+    // - narrate "Display mode: <player.target.display>"
+    //
+    // @mechanism-example
+    // # Aligns a text display entity's text to the left.
+    // - adjust <player.target> display:left
     // -->
 
     public static boolean describes(EntityTag entity) {

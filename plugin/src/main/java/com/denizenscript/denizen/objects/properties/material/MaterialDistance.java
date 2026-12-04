@@ -47,6 +47,10 @@ public class MaterialDistance implements Property {
         // @description
         // Returns the horizontal distance between a scaffolding block and the nearest scaffolding block placed above a 'bottom' scaffold,
         // or between a leaves block and the nearest log (a distance of 7 will cause a leaf to decay if 'persistent' is also false, less than 7 will prevent decay).
+        //
+        // @example
+        // # Narrate the distance value of the leaves or scaffolding block the player is looking at.
+        // - narrate "Block distance: <player.cursor_on.material.distance>"
         // -->
         PropertyParser.registerStaticTag(MaterialDistance.class, ElementTag.class, "distance", (attribute, material) -> {
             return new ElementTag(material.getDistance());
@@ -100,6 +104,10 @@ public class MaterialDistance implements Property {
         // Sets the horizontal distance between a scaffolding block and the nearest scaffolding block placed above a 'bottom' scaffold, or between a leaves block and the nearest log.
         // @tags
         // <MaterialTag.distance>
+        //
+        // @example
+        // # Place an oak leaves block with a log distance of 3 below the player.
+        // - modifyblock <player.location.below> <material[oak_leaves].with[distance=3]>
         // -->
         if (mechanism.matches("distance") && mechanism.requireInteger()) {
             int distance = mechanism.getValue().asInt();

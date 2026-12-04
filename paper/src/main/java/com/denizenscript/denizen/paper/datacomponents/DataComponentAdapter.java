@@ -82,6 +82,11 @@ public abstract class DataComponentAdapter<D extends ObjectTag, C extends DataCo
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether an item has a specific item component type overridden, see <@link language Item Components>.
+        //
+        // @example
+        // # Checks whether the player's held item has a custom food component override.
+        // - if <player.item_in_hand.is_overridden[food]>:
+        //     - narrate "This item's food component is overridden!"
         // -->
         ItemTag.tagProcessor.registerTag(ElementTag.class, ElementTag.class, "is_overridden", (attribute, object, param) -> {
             DataComponentType componentType = getComponentType(param.asString());

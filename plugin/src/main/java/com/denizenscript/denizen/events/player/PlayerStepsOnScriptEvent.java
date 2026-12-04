@@ -36,6 +36,11 @@ public class PlayerStepsOnScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents flagged players from stepping onto magma blocks.
+    // on player steps on magma_block flagged:protect_feet:
+    // - actionbar "Protected from stepping on magma at <context.location.simple>."
+    // - determine cancelled
     // -->
 
     public PlayerStepsOnScriptEvent() {

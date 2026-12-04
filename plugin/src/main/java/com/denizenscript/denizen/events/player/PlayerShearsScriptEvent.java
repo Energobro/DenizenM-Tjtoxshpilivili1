@@ -32,6 +32,11 @@ public class PlayerShearsScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player Always.
     //
+    // @example
+    // # Rewards a player with an emerald when they shear a pink sheep.
+    // after player shears pink sheep:
+    // - narrate "You sheared a rare pink sheep!"
+    // - give emerald
     // -->
 
     public PlayerShearsScriptEvent() {

@@ -30,6 +30,11 @@ public class RedstoneScriptEvent extends BukkitScriptEvent implements Listener {
     // @Determine
     // ElementTag(Number) set the current value to a specific value.
     //
+    // @example
+    // # Boost weak redstone signals to full power when activated.
+    // on redstone recalculated:
+    // - if <context.old_current> == 0 && <context.new_current> > 0:
+    //     - determine 15
     // -->
 
     public RedstoneScriptEvent() {

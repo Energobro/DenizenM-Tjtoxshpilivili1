@@ -50,6 +50,10 @@ public class EntityTrapTime implements Property {
         // Returns the skeleton horse's trap time in ticks.
         // Trap time will go up every tick for as long as the horse is trapped (see <@link tag EntityTag.trapped>).
         // A trapped horse will despawn after it reaches 18000 ticks (15 minutes).
+        //
+        // @example
+        // # Narrates how long a skeleton horse has been trapped.
+        // - narrate "Trap time: <player.target.trap_time>"
         // -->
         PropertyParser.registerTag(EntityTrapTime.class, DurationTag.class, "trap_time", (attribute, object) -> {
             return new DurationTag((long) object.getSkeletonHorse().getTrapTime());
@@ -65,6 +69,10 @@ public class EntityTrapTime implements Property {
         // A trap time greater than 18000 ticks (15 minutes) will despawn the horse on the next tick.
         // @tags
         // <EntityTag.trapped>
+        //
+        // @example
+        // # Sets a skeleton horse's trap timer to 10 minutes.
+        // - adjust <player.target> trap_time:10m
         // -->
         PropertyParser.registerMechanism(EntityTrapTime.class, DurationTag.class, "trap_time", (object, mechanism, duration) -> {
             object.getSkeletonHorse().setTrapTime(duration.getTicksAsInt());

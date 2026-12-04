@@ -50,6 +50,10 @@ public class PlayerReceivesTablistUpdateScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @example
+    // # Forces tablist latency updates to always display 0ms ping.
+    // on player receives tablist update mode:*update_latency*:
+    // - determine latency:0
     // -->
 
     public PlayerReceivesTablistUpdateScriptEvent() {

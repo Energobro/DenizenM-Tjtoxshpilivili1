@@ -34,6 +34,16 @@ public class BrewsScriptEvent extends BukkitScriptEvent implements Listener {
     // @Determine
     // "RESULT:<ListTag(ItemTag)>" to change the items that are brewed.
     //
+    // @example
+    // # Replace brewed potion results with honey bottles when fuel is low.
+    // on brewing stand brews:
+    // - if <context.fuel_level> < 5:
+    //     - determine result:<list[<item[honey_bottle]>]>
+    //
+    // @example
+    // # Announce how many items a brewing stand brewed.
+    // after brewing stand brews:
+    // - announce "A brewing stand at <context.location.simple> brewed <context.result.size> item(s)."
     // -->
 
     public BrewsScriptEvent() {

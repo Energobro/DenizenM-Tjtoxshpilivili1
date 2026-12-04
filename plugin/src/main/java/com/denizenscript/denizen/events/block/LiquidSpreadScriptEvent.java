@@ -30,6 +30,17 @@ public class LiquidSpreadScriptEvent extends BukkitScriptEvent implements Listen
     // <context.location> returns the LocationTag the block spread location.
     // <context.material> returns the MaterialTag of the block that spread.
     //
+    // @example
+    // # Prevent lava from spreading.
+    // on liquid spreads type:lava:
+    // - determine cancelled
+    //
+    // @example
+    // # Freeze spreading water into ice in snowy plains biomes.
+    // on liquid spreads type:water:
+    // - if <context.destination.biome.name> == snowy_plains:
+    //     - determine passively cancelled
+    //     - modifyblock <context.destination> ice
     // -->
 
     public LiquidSpreadScriptEvent() {

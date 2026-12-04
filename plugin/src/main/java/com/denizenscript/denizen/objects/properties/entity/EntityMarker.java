@@ -68,6 +68,11 @@ public class EntityMarker implements Property {
         // @description
         // If the entity is an armor stand, returns whether the armor stand is a marker.
         // Marker armor stands have a tiny hitbox.
+        //
+        // @example
+        // # Check whether the targeted armor stand is a marker with a tiny hitbox.
+        // - if <player.target.marker>:
+        //     - narrate "This armor stand is a marker."
         // -->
         if (attribute.startsWith("marker")) {
             return new ElementTag(((ArmorStand) dentity.getBukkitEntity()).isMarker())
@@ -88,6 +93,10 @@ public class EntityMarker implements Property {
         // Changes the marker state of an armor stand.
         // @tags
         // <EntityTag.marker>
+        //
+        // @example
+        // # Enables marker mode on an armor stand for a minimal hitbox.
+        // - adjust <player.target> marker:true
         // -->
         if (mechanism.matches("marker") && mechanism.requireBoolean()) {
             ((ArmorStand) dentity.getBukkitEntity()).setMarker(mechanism.getValue().asBoolean());

@@ -61,6 +61,10 @@ public class MaterialHalf implements Property {
         // Output for "Bisected" blocks (doors/double plants/...) is "BOTTOM" or "TOP".
         // Output for beds is "HEAD" or "FOOT".
         // Output for chests is "LEFT" or "RIGHT".
+        //
+        // @example
+        // # Narrate which half of a bisected block (such as a door or bed) the player is looking at.
+        // - narrate "Block half: <player.cursor_on.material.half>"
         // -->
         PropertyParser.registerStaticTag(MaterialHalf.class, ElementTag.class, "half", (attribute, material) -> {
             String halfName = material.getHalfName();
@@ -77,6 +81,10 @@ public class MaterialHalf implements Property {
         // @group properties
         // @description
         // Returns a vector location of the other block for a bisected material.
+        //
+        // @example
+        // # Narrate the offset vector to the other half of the bisected block the player is looking at.
+        // - narrate "Other half offset: <player.cursor_on.material.relative_vector>"
         // -->
         PropertyParser.registerStaticTag(MaterialHalf.class, LocationTag.class, "relative_vector", (attribute, material) -> {
             Vector vector = material.getRelativeBlockVector();
@@ -173,6 +181,10 @@ public class MaterialHalf implements Property {
         // Sets the current half for a bisected material (like a door, double-plant, chest, or a bed).
         // @tags
         // <MaterialTag.half>
+        //
+        // @example
+        // # Place upside-down (top half) oak stairs below the player.
+        // - modifyblock <player.location.below> <material[oak_stairs].with[half=TOP]>
         // -->
         if (mechanism.matches("half")) {
             setHalfByName(material.getModernData(), mechanism.getValue().asString().toUpperCase());

@@ -15,6 +15,14 @@ public class EntityEggLayTime extends EntityProperty<DurationTag> {
     // @plugin Paper
     // @description
     // If the entity is a chicken, controls the duration of time until it next lays an egg.
+    //
+    // @tag-example
+    // # Narrates how long until the targeted chicken will lay its next egg.
+    // - narrate <player.target.egg_lay_time>
+    //
+    // @mechanism-example
+    // # Sets the targeted chicken to lay an egg in 5 seconds.
+    // - adjust <player.target> egg_lay_time:5s
     // -->
 
     public static boolean describes(EntityTag entity) {

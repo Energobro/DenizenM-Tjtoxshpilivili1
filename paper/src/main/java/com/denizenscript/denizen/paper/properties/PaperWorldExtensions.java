@@ -39,6 +39,10 @@ public class PaperWorldExtensions  {
             // @description
             // Returns the number of end gateway portals.
             // Only works if the world is an end world.
+            //
+            // @example
+            // # Narrate the number of end gateway portals in the End world.
+            // - narrate "End gateways: <world[world_the_end].gateway_count>"
             // -->
             WorldTag.tagProcessor.registerTag(ElementTag.class, "gateway_count", (attribute, object) -> {
                 DragonBattle battle = object.getWorld().getEnderDragonBattle();
@@ -57,6 +61,10 @@ public class PaperWorldExtensions  {
             // @description
             // Returns a ListTag of the healing end crystals located on top of the obsidian towers.
             // Only works if the world is an end world.
+            //
+            // @example
+            // # Narrate how many active healing end crystals remain in the End world.
+            // - narrate "Healing crystals remaining: <world[world_the_end].healing_crystals.size>"
             // -->
             WorldTag.tagProcessor.registerTag(ListTag.class, "healing_crystals", (attribute, object) -> {
                 DragonBattle battle = object.getWorld().getEnderDragonBattle();
@@ -75,6 +83,10 @@ public class PaperWorldExtensions  {
             // @description
             // Returns a ListTag of the respawn end crystals located at the end exit portal.
             // Only works if the world is an end world.
+            //
+            // @example
+            // # Narrate how many respawn end crystals are placed on the End exit portal.
+            // - narrate "Respawn crystals placed: <world[world_the_end].respawn_crystals.size>"
             // -->
             WorldTag.tagProcessor.registerTag(ListTag.class, "respawn_crystals", (attribute, object) -> {
                 DragonBattle battle = object.getWorld().getEnderDragonBattle();
@@ -95,6 +107,10 @@ public class PaperWorldExtensions  {
             // Spawns a new end gateway portal at the specified location.
             // If no location is specified, tries to spawn a new end gateway using default game mechanics.
             // Only works if the world is an end world.
+            //
+            // @example
+            // # Spawn a new end gateway portal at a specific location in the End world.
+            // - adjust <world[world_the_end]> spawn_gateway:<location[0,75,50,world_the_end]>
             // -->
             WorldTag.tagProcessor.registerMechanism("spawn_gateway", false, (object, mechanism) -> {
                 DragonBattle battle = object.getWorld().getEnderDragonBattle();
@@ -124,6 +140,10 @@ public class PaperWorldExtensions  {
         // @tags
         // <WorldTag.view_distance>
         // <server.view_distance>
+        //
+        // @example
+        // # Set the player's current world view distance to 10 chunks.
+        // - adjust <player.world> view_distance:10
         // -->
         WorldTag.tagProcessor.registerMechanism("view_distance", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
@@ -150,6 +170,10 @@ public class PaperWorldExtensions  {
         // @tags
         // <WorldTag.view_distance>
         // <server.view_distance>
+        //
+        // @example
+        // # Set the player's current world simulation distance to 8 chunks.
+        // - adjust <player.world> simulation_distance:8
         // -->
         WorldTag.tagProcessor.registerMechanism("simulation_distance", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {

@@ -54,6 +54,10 @@ public class ItemSpawnerMaxNearbyEntities implements Property {
         // @group properties
         // @description
         // Returns the maximum nearby entities for a spawner block item.
+        //
+        // @example
+        // # Narrate the maximum nearby entities limit of the held spawner item.
+        // - narrate "Max nearby entities: <player.item_in_hand.spawner_max_nearby_entities>"
         // -->
         if (attribute.startsWith("spawner_max_nearby_entities")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -88,6 +92,10 @@ public class ItemSpawnerMaxNearbyEntities implements Property {
         // Sets the maximum nearby entities of a spawner block item.
         // @tags
         // <ItemTag.spawner_max_nearby_entities>
+        //
+        // @example
+        // # Give the player a spawner item that pauses spawning when 10 entities are nearby.
+        // - give <item[spawner].with[spawner_max_nearby_entities=10]>
         // -->
         if (mechanism.matches("spawner_max_nearby_entities") && mechanism.requireInteger()) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();

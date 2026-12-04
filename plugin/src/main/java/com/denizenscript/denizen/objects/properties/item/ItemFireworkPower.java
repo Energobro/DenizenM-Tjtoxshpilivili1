@@ -14,6 +14,14 @@ public class ItemFireworkPower extends ItemProperty<ElementTag> {
     // @description
     // Controls the firework's power.
     // Power primarily affects how high the firework flies, with each level of power corresponding to approximately half a second of additional flight time.
+    //
+    // @tag-example
+    // # Narrates the flight power of the firework rocket in the player's hand.
+    // - narrate <player.item_in_hand.firework_power>
+    //
+    // @mechanism-example
+    // # Gives the player a firework rocket with flight power 2.
+    // - give <item[firework_rocket].with[firework_power=2]>
     // -->
 
     public static boolean describes(ItemTag item) {

@@ -18,6 +18,16 @@ public class InventoryTrades extends ObjectProperty<InventoryTag, ListTag> {
     // @input ListTag(TradeTag)
     // @description
     // Controls the trade recipe list for a merchant inventory.
+    //
+    // @tag-example
+    // # Narrates the number of trades available in the player's open merchant inventory.
+    // - if <player.open_inventory.inventory_type> == MERCHANT:
+    //     - narrate "Merchant trades: <player.open_inventory.trades.size>"
+    //
+    // @mechanism-example
+    // # Replaces the trades offered in the player's currently open merchant inventory.
+    // - if <player.open_inventory.inventory_type> == MERCHANT:
+    //     - adjust <player.open_inventory> trades:<list[<trade[trade[result=emerald;inputs=diamond]]>]>
     // -->
 
     public static boolean describes(InventoryTag inventory) {

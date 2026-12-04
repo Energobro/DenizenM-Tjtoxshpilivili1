@@ -66,6 +66,10 @@ public class EntityPainting implements Property {
         // @group properties
         // @description
         // If the entity is a painting, returns its width.
+        //
+        // @example
+        // # Narrates the width in blocks of a painting entity.
+        // - narrate "Painting width: <player.target.painting_width>"
         // -->
         if (attribute.startsWith("painting_width")) {
             return new ElementTag(NMSHandler.entityHelper.getBlockWidth(((Painting) painting.getBukkitEntity()).getArt()))
@@ -79,6 +83,10 @@ public class EntityPainting implements Property {
         // @group properties
         // @description
         // If the entity is a painting, returns its height.
+        //
+        // @example
+        // # Narrates the height in blocks of a painting entity.
+        // - narrate "Painting height: <player.target.painting_height>"
         // -->
         if (attribute.startsWith("painting_height")) {
             return new ElementTag(NMSHandler.entityHelper.getBlockHeight(((Painting) painting.getBukkitEntity()).getArt()))
@@ -93,6 +101,10 @@ public class EntityPainting implements Property {
         // @description
         // If the entity is a painting, returns what art it shows.
         // See also <@link tag server.art_types>.
+        //
+        // @example
+        // # Narrates the artwork shown by a painting entity.
+        // - narrate "Painting art: <player.target.painting>"
         // -->
         if (attribute.startsWith("painting")) {
             return Utilities.enumlikeToElement(((Painting) painting.getBukkitEntity()).getArt())
@@ -114,6 +126,10 @@ public class EntityPainting implements Property {
         // @tags
         // <EntityTag.painting>
         // <server.art_types>
+        //
+        // @example
+        // # Changes the artwork shown by a painting entity to sunset.
+        // - adjust <player.target> painting:sunset
         // -->
         if (mechanism.matches("painting") && Utilities.requireEnumlike(mechanism, Art.class)) {
             Art art = Registry.ART.get(Utilities.parseNamespacedKey(mechanism.getValue().asString()));

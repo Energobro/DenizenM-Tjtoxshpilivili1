@@ -36,7 +36,7 @@ public class PlayerPreLoginScriptEvent extends BukkitScriptEvent implements List
     // This is during the EARLY authentication process, and should NOT be confused with <@link event player joins>.
     //
     // @Warning This is a very special-case handler, that delays logins until the events are handled on the main thread.
-    // Generally, prefer <@link event on player logs in>.
+    // Generally, prefer <@link event player logs in for the first time>.
     //
     // @Context
     // <context.hostname> returns an ElementTag of the player's hostname.
@@ -50,6 +50,11 @@ public class PlayerPreLoginScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player When the player has previously joined (and thus the UUID is valid).
     //
+    // @example
+    // # Rejects a player during early pre-login if their UUID is flagged as banned on the server.
+    // on player prelogin:
+    // - if <server.has_flag[banned_uuids.<context.uuid>]>:
+    //     - determine "kicked You are banned from this server."
     // -->
 
     public PlayerPreLoginScriptEvent() {

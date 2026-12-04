@@ -443,6 +443,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns LocationTag
         // @description
         // Returns the NPC's previous navigated location.
+        //
+        // @example
+        // # Teleports the NPC back to its previous navigated location if available.
+        // - if <npc.previous_location.exists>:
+        //     - teleport <npc> <npc.previous_location>
         // -->
         tagProcessor.registerTag(LocationTag.class, "previous_location", (attribute, object) -> {
             return NPCTagBase.previousLocations.get(object.getId());
@@ -458,6 +463,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns true if the NPC has a nickname.
+        //
+        // @example
+        // # Checks whether the NPC has a custom nickname set.
+        // - if <npc.has_nickname>:
+        //     - narrate "NPC nickname: <npc.nickname>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_nickname", (attribute, object) -> {
             NPC citizen = object.getCitizen();
@@ -469,6 +479,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns true if the NPC is sitting. Relates to <@link command sit>.
+        //
+        // @example
+        // # Checks whether the NPC is currently sitting.
+        // - if <npc.is_sitting>:
+        //     - narrate "<npc.name> is currently sitting."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_sitting", (attribute, object) -> {
             NPC citizen = object.getCitizen();
@@ -480,6 +495,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns true if the NPC is sleeping. Relates to <@link command sleep>.
+        //
+        // @example
+        // # Checks whether the NPC is currently sleeping.
+        // - if <npc.is_sleeping>:
+        //     - narrate "<npc.name> is currently sleeping."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_sleeping", (attribute, object) -> {
             NPC citizen = object.getCitizen();
@@ -491,6 +511,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag
         // @description
         // Returns the NPC's display name, as set by the Nickname trait (or the default NPC name).
+        //
+        // @example
+        // # Displays the NPC's nickname to the player.
+        // - narrate "Hello, my name is <npc.nickname>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "nickname", (attribute, object) -> {
             return new ElementTag(object.getCitizen().hasTrait(NicknameTrait.class) ? object.getCitizen().getOrAddTrait(NicknameTrait.class)
@@ -507,6 +531,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ListTag
         // @description
         // Returns a list of all the NPC's traits.
+        //
+        // @example
+        // # Narrates all Citizens traits currently attached to the NPC.
+        // - narrate "NPC traits: <npc.traits>"
         // -->
         tagProcessor.registerTag(ListTag.class, "traits", (attribute, object) -> {
             List<String> list = new ArrayList<>();
@@ -521,6 +549,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC has a specified trait.
+        //
+        // @example
+        // # Checks whether the NPC has the lookclose trait enabled.
+        // - if <npc.has_trait[lookclose]>:
+        //     - narrate "<npc.name> has the lookclose trait."
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "has_trait", (attribute, object, param) -> {
             Class<? extends Trait> trait = CitizensAPI.getTraitFactory().getTraitClass(param.asString());
@@ -532,6 +565,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC is pushable.
+        //
+        // @example
+        // # Checks whether the NPC can be pushed by entities.
+        // - if <npc.pushable>:
+        //     - narrate "<npc.name> is pushable."
         // -->
         tagProcessor.registerTag(ElementTag.class, "pushable", (attribute, object) -> {
             return new ElementTag(object.getPushableTrait().isPushable());
@@ -542,6 +580,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC has a specified trigger.
+        //
+        // @example
+        // # Checks whether the NPC has a click trigger enabled.
+        // - if <npc.has_trigger[click]>:
+        //     - narrate "Click <npc.name> to interact."
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "has_trigger", (attribute, object, param) -> {
             if (!object.getCitizen().hasTrait(TriggerTrait.class)) {
@@ -556,6 +599,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC has anchors assigned.
+        //
+        // @example
+        // # Checks whether the NPC has any anchors assigned.
+        // - if <npc.has_anchors>:
+        //     - narrate "Assigned anchors: <npc.list_anchors>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_anchors", (attribute, object) -> {
             return new ElementTag(!object.getCitizen().getOrAddTrait(Anchors.class).getAnchors().isEmpty());
@@ -566,6 +614,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ListTag
         // @description
         // Returns a list of anchor names currently assigned to the NPC.
+        //
+        // @example
+        // # Narrates all anchor names assigned to the NPC.
+        // - narrate "NPC anchors: <npc.list_anchors>"
         // -->
         tagProcessor.registerTag(ListTag.class, "list_anchors", (attribute, object) -> {
             return new ListTag(object.getCitizen().getOrAddTrait(Anchors.class).getAnchors(), anchor -> new ElementTag(anchor.getName(), true));
@@ -576,6 +628,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns LocationTag
         // @description
         // Returns the location associated with the specified anchor, or null if it doesn't exist.
+        //
+        // @example
+        // # Teleports the NPC to its 'home' anchor location if assigned.
+        // - if <npc.list_anchors.contains[home]>:
+        //     - teleport <npc> <npc.anchor[home]>
         // -->
         tagProcessor.registerTag(ObjectTag.class, "anchor", (attribute, object) -> {
             Anchors trait = object.getCitizen().getOrAddTrait(Anchors.class);
@@ -600,6 +657,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag
         // @description
         // Returns the specified constant from the NPC.
+        //
+        // @example
+        // # Displays the value of a custom constant stored on the NPC.
+        // - narrate "Greeting: <npc.constant[greeting].if_null[Hello!]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "constant", (attribute, object, param) -> {
             if (object.getCitizen().hasTrait(ConstantsTrait.class)
@@ -616,6 +677,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns true if the NPC has the specified pose, otherwise returns false.
+        //
+        // @example
+        // # Checks whether the NPC has a saved pose named 'guard'.
+        // - if <npc.has_pose[guard]>:
+        //     - narrate "The guard pose is saved on <npc.name>."
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "has_pose", (attribute, object, param) -> {
             return new ElementTag(object.getCitizen().getOrAddTrait(Poses.class).hasPose(param.asString()));
@@ -627,6 +693,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns the pose as a LocationTag with x, y, and z set to 0, and the world set to the first
         // possible available world Bukkit knows about.
+        //
+        // @example
+        // # Reads the yaw and pitch of the NPC's saved 'guard' pose.
+        // - if <npc.has_pose[guard]>:
+        //     - narrate "Guard pose facing: yaw=<npc.pose[guard].yaw>, pitch=<npc.pose[guard].pitch>"
         // -->
         tagProcessor.registerTag(LocationTag.class, ElementTag.class, "pose", (attribute, object, param) -> {
             Pose pose = object.getCitizen().getOrAddTrait(Poses.class).getPose(param.asString());
@@ -639,6 +710,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns the NPCTag of a hologram attached to this NPC as its nameplate (if any).
         // Note that this can regenerate at any time.
+        //
+        // @example
+        // # Displays the ID of the NPC's nameplate hologram NPC if present.
+        // - if <npc.name_hologram_npc.exists>:
+        //     - narrate "Nameplate hologram NPC ID: <npc.name_hologram_npc.id>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "name_hologram_npc", (attribute, object) -> {
             if (!object.getCitizen().hasTrait(HologramTrait.class)) {
@@ -658,6 +734,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns the list of hologram NPCs attached to an NPC (if any).
         // Note that these can regenerate at any time.
+        //
+        // @example
+        // # Counts how many hologram NPCs are attached to this NPC.
+        // - if <npc.hologram_npcs.exists>:
+        //     - narrate "Hologram NPC count: <npc.hologram_npcs.size>"
         // -->
         tagProcessor.registerTag(ListTag.class, "hologram_npcs", (attribute, object) -> {
             if (!object.getCitizen().hasTrait(HologramTrait.class)) {
@@ -677,6 +758,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.hologram_lines
         // @description
         // Returns the list of hologram lines attached to an NPC.
+        //
+        // @example
+        // # Displays all hologram text lines attached to the NPC.
+        // - if <npc.hologram_lines.exists>:
+        //     - narrate "Hologram lines: <npc.hologram_lines.separated_by[ | ]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "hologram_lines", (attribute, object) -> {
             if (!object.getCitizen().hasTrait(HologramTrait.class)) {
@@ -710,6 +796,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.hologram_line_height
         // @description
         // Returns the line height for an NPC's hologram. Can be -1, indicating a default value should be used.
+        //
+        // @example
+        // # Displays the line height configured for the NPC's hologram.
+        // - if <npc.hologram_line_height.exists>:
+        //     - narrate "Hologram line height: <npc.hologram_line_height>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "hologram_line_height", (attribute, object) -> {
             if (!object.getCitizen().hasTrait(HologramTrait.class)) {
@@ -725,6 +816,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns whether the NPC is currently engaged.
         // See <@link command engage>
+        //
+        // @example
+        // # Checks whether the NPC is globally engaged or engaged with the player.
+        // - if <npc.engaged> || <npc.engaged[<player>]>:
+        //     - narrate "<npc.name> is currently busy."
         // -->
         tagProcessor.registerTag(ElementTag.class, "engaged", (attribute, object) -> {
             return new ElementTag(EngageCommand.getEngaged(object.getCitizen(), attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : null));
@@ -736,6 +832,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns whether the NPC is currently invulnerable.
         // See <@link command vulnerable>
+        //
+        // @example
+        // # Checks whether the NPC is currently invulnerable.
+        // - if <npc.invulnerable>:
+        //     - narrate "<npc.name> cannot take damage."
         // -->
         tagProcessor.registerTag(ElementTag.class, "invulnerable", (attribute, object) -> {
             return new ElementTag(object.getCitizen().data().get(NPC.Metadata.DEFAULT_PROTECTED, true));
@@ -746,6 +847,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Number)
         // @description
         // Returns the NPC's ID number.
+        //
+        // @example
+        // # Displays the NPC's numeric Citizens ID.
+        // - narrate "NPC ID: <npc.id>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "id", (attribute, object) -> {
             return new ElementTag(object.getId());
@@ -757,6 +862,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.owner
         // @description
         // Returns the owner of the NPC as a PlayerTag, if any.
+        //
+        // @example
+        // # Displays the name of the player who owns the NPC, if any.
+        // - if <npc.owner.exists>:
+        //     - narrate "NPC owner: <npc.owner.name>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "owner", (attribute, object) -> {
             UUID owner = object.getOwner();
@@ -776,6 +886,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.skin
         // @description
         // Returns whether the NPC has a custom skin.
+        //
+        // @example
+        // # Checks whether the NPC has a custom skin configured.
+        // - if <npc.has_skin>:
+        //     - narrate "Custom skin: <npc.skin>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_skin", (attribute, object) -> {
             return new ElementTag(object.getCitizen().hasTrait(SkinTrait.class) && object.getCitizen().getOrAddTrait(SkinTrait.class).getSkinName() != null);
@@ -789,6 +904,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Returns the NPC's custom skin blob, if any.
         // In the format: "texture;signature" (two values separated by a semicolon).
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Applies the NPC's custom skin blob to the player if present.
+        // - if <npc.skin_blob.exists>:
+        //     - adjust <player> skin_blob:<npc.skin_blob>
         // -->
         tagProcessor.registerTag(ElementTag.class, "skin_blob", (attribute, object) -> {
             if (object.getCitizen().hasTrait(SkinTrait.class)) {
@@ -810,6 +930,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Returns the NPC's current skin blob, formatted for input to a Player Skull item.
         // In the format: "UUID|Texture" (two values separated by pipes).
         // See also <@link language Player Entity Skins (Skin Blobs)>.
+        //
+        // @example
+        // # Gives the player a head item textured with the NPC's skin.
+        // - if <npc.has_skin>:
+        //     - give <item[player_head].with[skull_skin=<npc.skull_skin>]>
         // -->
         tagProcessor.registerTag(ElementTag.class, "skull_skin", (attribute, object) -> {
             if (!object.getCitizen().hasTrait(SkinTrait.class)) {
@@ -825,6 +950,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.skin
         // @description
         // Returns the NPC's custom skin, if any.
+        //
+        // @example
+        // # Displays the NPC's custom skin name if one is set.
+        // - if <npc.has_skin>:
+        //     - narrate "NPC skin name: <npc.skin>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "skin", (attribute, object) -> {
             if (object.getCitizen().hasTrait(SkinTrait.class)) {
@@ -839,6 +969,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.auto_update_skin
         // @description
         // Returns whether the NPC is set to automatically update skins from name.
+        //
+        // @example
+        // # Checks whether the NPC automatically updates its skin from its name.
+        // - if <npc.auto_update_skin.if_null[false]>:
+        //     - narrate "<npc.name> updates its skin automatically."
         // -->
         tagProcessor.registerTag(ElementTag.class, "auto_update_skin", (attribute, object) -> {
             if (object.getCitizen().hasTrait(SkinTrait.class)) {
@@ -852,6 +987,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns InventoryTag
         // @description
         // Returns the InventoryTag of the NPC.
+        //
+        // @example
+        // # Opens the NPC's inventory for the player.
+        // - inventory open destination:<npc.inventory>
         // -->
         tagProcessor.registerTag(InventoryTag.class, "inventory", (attribute, object) -> {
             return object.getDenizenInventory();
@@ -862,6 +1001,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC is spawned.
+        //
+        // @example
+        // # Checks whether the NPC is currently spawned in the world.
+        // - if <npc.is_spawned>:
+        //     - narrate "<npc.name> is spawned at <npc.location.simple>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_spawned", (attribute, object) -> {
             return new ElementTag(object.isSpawned());
@@ -872,6 +1016,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC is protected.
+        //
+        // @example
+        // # Checks whether the NPC is protected from damage.
+        // - if <npc.is_protected>:
+        //     - narrate "<npc.name> is protected."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_protected", (attribute, object) -> {
             return new ElementTag(object.getCitizen().isProtected());
@@ -883,6 +1032,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.lookclose
         // @description
         // Returns whether the NPC has lookclose enabled.
+        //
+        // @example
+        // # Checks whether the NPC has lookclose enabled.
+        // - if <npc.lookclose>:
+        //     - narrate "<npc.name> is watching nearby players."
         // -->
         tagProcessor.registerTag(ElementTag.class, "lookclose", (attribute, object) -> {
             NPC citizen = object.getCitizen();
@@ -902,6 +1056,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.controllable
         // @description
         // Returns whether the NPC has controllable enabled.
+        //
+        // @example
+        // # Checks whether players can ride and control the NPC.
+        // - if <npc.controllable>:
+        //     - narrate "Right-click <npc.name> to ride and control it."
         // -->
         tagProcessor.registerTag(ElementTag.class, "controllable", (attribute, object) -> {
             if (object.getCitizen().hasTrait(Controllable.class)) {
@@ -916,6 +1075,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.targetable
         // @description
         // Returns whether the NPC is targetable.
+        //
+        // @example
+        // # Checks whether entities can target the NPC.
+        // - if <npc.targetable>:
+        //     - narrate "<npc.name> can be targeted by mobs."
         // -->
         tagProcessor.registerTag(ElementTag.class, "targetable", (attribute, object) -> {
             TargetableTrait trait = object.getCitizen().getTraitNullable(TargetableTrait.class);
@@ -931,6 +1095,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.teleport_on_stuck
         // @description
         // Returns whether the NPC teleports when it is stuck.
+        //
+        // @example
+        // # Checks whether the NPC teleports when pathfinding gets stuck.
+        // - if <npc.teleport_on_stuck>:
+        //     - narrate "<npc.name> teleports when stuck."
         // -->
         tagProcessor.registerTag(ElementTag.class, "teleport_on_stuck", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getDefaultParameters().stuckAction() == TeleportStuckAction.INSTANCE);
@@ -964,6 +1133,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ListTag(ScriptTag)
         // @description
         // Returns a list of all assignment scripts on the NPC. Returns null if none.
+        //
+        // @example
+        // # Narrates the names of all assignment scripts assigned to the NPC.
+        // - narrate "Assigned scripts: <npc.scripts.parse[name].if_null[none]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "scripts", (attribute, object) -> {
             NPC citizen = object.getCitizen();
@@ -981,6 +1154,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.distance_margin
         // @description
         // Returns the NPC's current pathfinding distance margin. That is, how close it needs to get to its destination (in block-lengths).
+        //
+        // @example
+        // # Displays how close the NPC needs to get to its navigation destination.
+        // - narrate "Destination distance margin: <npc.distance_margin> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "distance_margin", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getDefaultParameters().distanceMargin());
@@ -992,6 +1169,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.path_distance_margin
         // @description
         // Returns the NPC's current pathfinding distance margin. That is, how close it needs to get to individual points along its path.
+        //
+        // @example
+        // # Displays how close the NPC needs to get to each waypoint along its path.
+        // - narrate "Path distance margin: <npc.path_distance_margin> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "path_distance_margin", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getDefaultParameters().pathDistanceMargin());
@@ -1004,6 +1185,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // If output is 'true', the NPC uses the 'new' Citizens A-Star pathfinder.
         // if 'false', the NPC uses the 'old' minecraft vanilla mob pathfinder.
+        //
+        // @example
+        // # Checks whether the NPC uses the Citizens A-Star pathfinder.
+        // - if <npc.use_new_finder>:
+        //     - narrate "<npc.name> uses the Citizens A-Star pathfinder."
         // -->
         tagProcessor.registerTag(ElementTag.class, "use_new_finder", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getDefaultParameters().useNewPathfinder());
@@ -1014,6 +1200,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC is currently navigating.
+        //
+        // @example
+        // # Checks whether the NPC is currently navigating somewhere.
+        // - if <npc.is_navigating>:
+        //     - narrate "<npc.name> is currently walking."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_navigating", (attribute, object) -> {
             return new ElementTag(object.getNavigator().isNavigating());
@@ -1025,6 +1216,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.speed
         // @description
         // Returns the current speed of the NPC.
+        //
+        // @example
+        // # Displays the NPC's current navigation speed.
+        // - narrate "NPC speed: <npc.speed>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "speed", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().speed());
@@ -1036,6 +1231,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.range
         // @description
         // Returns the NPC's current maximum pathfinding range.
+        //
+        // @example
+        // # Displays the NPC's maximum pathfinding range in blocks.
+        // - narrate "Max pathfinding range: <npc.range> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "range", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().range());
@@ -1047,6 +1246,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.attack_range
         // @description
         // Returns the NPC's current navigator attack range limit.
+        //
+        // @example
+        // # Displays the NPC's navigator attack range limit.
+        // - narrate "Navigator attack range: <npc.attack_range> blocks"
         // -->
         tagProcessor.registerTag(ElementTag.class, "attack_range", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().attackRange());
@@ -1058,6 +1261,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns the NPC's current navigator attack strategy.
         // Not related to Sentinel combat.
+        //
+        // @example
+        // # Displays the NPC's current navigator attack strategy.
+        // - narrate "Attack strategy: <npc.attack_strategy>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "attack_strategy", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().attackStrategy().toString(), true);
@@ -1068,6 +1275,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Decimal)
         // @description
         // Returns the NPC's current movement speed modifier (a multiplier applied over their base speed).
+        //
+        // @example
+        // # Displays the NPC's current movement speed multiplier.
+        // - narrate "Speed modifier: <npc.speed_modifier>x"
         // -->
         tagProcessor.registerTag(ElementTag.class, "speed_modifier", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().speedModifier());
@@ -1078,6 +1289,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Decimal)
         // @description
         // Returns the NPC's base navigation speed.
+        //
+        // @example
+        // # Displays the NPC's base navigation speed before modifiers.
+        // - narrate "Base speed: <npc.base_speed>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "base_speed", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().baseSpeed());
@@ -1088,6 +1303,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the NPC will avoid water.
+        //
+        // @example
+        // # Checks whether the NPC avoids water while pathfinding.
+        // - if <npc.avoid_water>:
+        //     - narrate "<npc.name> avoids water."
         // -->
         tagProcessor.registerTag(ElementTag.class, "avoid_water", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getLocalParameters().avoidWater());
@@ -1098,6 +1318,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns LocationTag
         // @description
         // Returns the location the NPC is currently navigating towards (if any).
+        //
+        // @example
+        // # Displays the location the NPC is currently navigating towards.
+        // - if <npc.target_location.exists>:
+        //     - narrate "<npc.name> is heading to <npc.target_location.simple>."
         // -->
         tagProcessor.registerTag(LocationTag.class, "target_location", (attribute, object) -> {
             if (object.getNavigator().getTargetAsLocation() == null) {
@@ -1112,6 +1337,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.navigator_look_at
         // @description
         // Returns the location the NPC will currently look at while moving, if any.
+        //
+        // @example
+        // # Narrates the location the NPC is currently looking at while moving.
+        // - narrate "Looking at: <npc.navigator_look_at>"
         // -->
         tagProcessor.registerTag(LocationTag.class, "navigator_look_at", (attribute, object) -> {
             if (object.getNavigator().getLocalParameters().lookAtFunction() == null) {
@@ -1130,6 +1359,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Returns whether the NPC is currently targeting an entity for the Citizens internal punching pathfinder.
         // Not compatible with Sentinel.
+        //
+        // @example
+        // # Checks whether the NPC is currently targeting an entity for melee fighting.
+        // - if <npc.is_fighting>:
+        //     - narrate "<npc.name> is currently fighting!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_fighting", (attribute, object) -> {
             return new ElementTag(object.getNavigator().getEntityTarget() != null && object.getNavigator().getEntityTarget().isAggressive());
@@ -1140,6 +1374,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag
         // @description
         // Returns the entity type of the NPC's current navigation target (if any).
+        //
+        // @example
+        // # Narrates the entity type of the NPC's current navigation target.
+        // - narrate "Target type: <npc.target_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "target_type", (attribute, object) -> {
             if (object.getNavigator().getTargetType() == null) {
@@ -1153,6 +1391,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns EntityTag
         // @description
         // Returns the entity being targeted by the NPC's current navigation (if any).
+        //
+        // @example
+        // # Narrates the entity currently targeted by the NPC's navigation.
+        // - narrate "Targeting: <npc.target_entity>"
         // -->
         tagProcessor.registerTag(EntityFormObject.class, "target_entity", (attribute, object) -> {
             if (object.getNavigator().getEntityTarget() == null || object.getNavigator().getEntityTarget().getTarget() == null) {
@@ -1166,6 +1408,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag
         // @description
         // Returns the name of the registry this NPC came from.
+        //
+        // @example
+        // # Narrates the name of the Citizens registry this NPC belongs to.
+        // - narrate "Registry: <npc.registry_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "registry_name", (attribute, object) -> {
             return new ElementTag(object.getCitizen().getOwningRegistry().getName(), true);
@@ -1176,6 +1422,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag
         // @description
         // Returns the value of a Citizens NPC metadata key.
+        //
+        // @example
+        // # Narrates a Citizens metadata value stored on the NPC.
+        // - narrate "Nameplate setting: <npc.citizens_data[nameplate-visible]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "citizens_data", (attribute, object, param) -> {
             Object val = object.getCitizen().data().get(param.asString());
@@ -1187,6 +1437,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ListTag
         // @description
         // Returns a list of Citizens NPC metadata keys.
+        //
+        // @example
+        // # Narrates all Citizens metadata keys stored on the NPC.
+        // - narrate "Metadata keys: <npc.citizens_data_keys>"
         // -->
         tagProcessor.registerTag(ListTag.class, "citizens_data_keys", (attribute, object) -> {
             DataKey holder = new MemoryDataKey();
@@ -1204,6 +1458,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.waypoint_provider
         // @description
         // Returns the NPC's current Waypoint Provider type (default types: linear, wander, guided).
+        //
+        // @example
+        // # Narrates the NPC's current waypoint provider type.
+        // - narrate "Waypoint provider: <npc.waypoint_provider>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "waypoint_provider", (attribute, object) -> {
             Waypoints wp = object.getCitizen().getTraitNullable(Waypoints.class);
@@ -1219,6 +1477,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.wander_delay
         // @description
         // Returns the delay for the NPC's wander Waypoint Provider, if that provider is in use.
+        //
+        // @example
+        // # Narrates the delay duration of the NPC's wander waypoint provider.
+        // - narrate "Wander delay: <npc.wander_delay>"
         // -->
         tagProcessor.registerTag(DurationTag.class, "wander_delay", (attribute, object) -> {
             Waypoints wp = object.getCitizen().getTraitNullable(Waypoints.class);
@@ -1234,6 +1496,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.wander_xrange
         // @description
         // Returns the xrange for the NPC's wander Waypoint Provider, if that provider is in use.
+        //
+        // @example
+        // # Narrates the horizontal X range of the NPC's wander waypoint provider.
+        // - narrate "Wander X range: <npc.wander_xrange>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "wander_xrange", (attribute, object) -> {
             Waypoints wp = object.getCitizen().getTraitNullable(Waypoints.class);
@@ -1249,6 +1515,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @mechanism NPCTag.wander_yrange
         // @description
         // Returns the yrange for the NPC's wander Waypoint Provider, if that provider is in use.
+        //
+        // @example
+        // # Narrates the vertical Y range of the NPC's wander waypoint provider.
+        // - narrate "Wander Y range: <npc.wander_yrange>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "wander_yrange", (attribute, object) -> {
             Waypoints wp = object.getCitizen().getTraitNullable(Waypoints.class);
@@ -1263,6 +1533,11 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether an NPC can navigate to a specified location.
+        //
+        // @example
+        // # Checks whether the NPC can navigate to the player's current location.
+        // - if <npc.can_navigate_to[<player.location>]>:
+        //     - narrate "<npc.name> can reach your location."
         // -->
         tagProcessor.registerTag(ElementTag.class, LocationTag.class, "can_navigate_to", (attribute, object, param) -> {
             return new ElementTag(object.getCitizen().getNavigator().canNavigateTo(param));
@@ -1279,6 +1554,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // - A map with "text" (ElementTag) and "duration" (DurationTag) keys for a temporary hologram line that will disappear after the specified duration
         // @tags
         // <NPCTag.hologram_lines>
+        //
+        // @example
+        // # Sets a permanent hologram line and a temporary 10-second line above the NPC.
+        // - adjust <npc> hologram_lines:<list[Welcome!|<map[text=Limited Offer!;duration=10s]>]>
         // -->
         tagProcessor.registerMechanism("hologram_lines", false, ObjectTag.class, (object, mechanism, input) -> {
             HologramTrait hologram = object.getCitizen().getOrAddTrait(HologramTrait.class);
@@ -1307,6 +1586,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's waypoint provider (default options: linear, wander, guided).
         // @tags
         // <NPCTag.waypoint_provider>
+        //
+        // @example
+        // # Sets the NPC's waypoint provider to wander.
+        // - adjust <npc> waypoint_provider:wander
         // -->
         tagProcessor.registerMechanism("waypoint_provider", false, ElementTag.class, (object, mechanism, input) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);
@@ -1323,6 +1606,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Set to 0 to disable.
         // @tags
         // <NPCTag.wander_delay>
+        //
+        // @example
+        // # Sets the delay for the NPC's wander waypoint provider to 5 seconds.
+        // - adjust <npc> wander_delay:5s
         // -->
         tagProcessor.registerMechanism("wander_delay", false, DurationTag.class, (object, mechanism, input) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);
@@ -1343,6 +1630,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // <@link mechanism NPCTag.waypoint_provider> must be set to 'wander' before setting wander_xrange.
         // @tags
         // <NPCTag.wander_xrange>
+        //
+        // @example
+        // # Sets the horizontal wander range for the NPC to 15 blocks.
+        // - adjust <npc> wander_xrange:15
         // -->
         tagProcessor.registerMechanism("wander_xrange", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireInteger()) {
@@ -1366,6 +1657,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // <@link mechanism NPCTag.waypoint_provider> must be set to 'wander' before setting wander_yrange.
         // @tags
         // <NPCTag.wander_yrange>
+        //
+        // @example
+        // # Sets the vertical wander range for the NPC to 4 blocks.
+        // - adjust <npc> wander_yrange:4
         // -->
         tagProcessor.registerMechanism("wander_yrange", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireInteger()) {
@@ -1390,6 +1685,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's assignment script. Equivalent to 'clear_assignments' + 'add_assignment'.
         // @tags
         // <NPCTag.script>
+        //
+        // @example
+        // # Replaces the NPC's existing assignment scripts with the specified assignment script.
+        // - adjust <npc> set_assignment:<script[merchant_assignment]>
         // -->
         tagProcessor.registerMechanism("set_assignment", false, ScriptTag.class, (object, mechanism, input) -> {
             AssignmentTrait trait = object.getCitizen().getOrAddTrait(AssignmentTrait.class);
@@ -1405,6 +1704,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Adds an assignment script to the NPC.
         // @tags
         // <NPCTag.script>
+        //
+        // @example
+        // # Adds an assignment script to the NPC.
+        // - adjust <npc> add_assignment:<script[merchant_assignment]>
         // -->
         tagProcessor.registerMechanism("add_assignment", false, ScriptTag.class, (object, mechanism, input) -> {
             object.getCitizen().getOrAddTrait(AssignmentTrait.class).addAssignmentScript((AssignmentScriptContainer) input.getContainer(), null);
@@ -1418,6 +1721,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Removes an assignment script from the NPC.
         // @tags
         // <NPCTag.script>
+        //
+        // @example
+        // # Removes a specific assignment script from the NPC.
+        // - adjust <npc> remove_assignment:<script[merchant_assignment]>
         // -->
         tagProcessor.registerMechanism("remove_assignment", false, (object, mechanism) -> {
             if (!object.getCitizen().hasTrait(AssignmentTrait.class)) {
@@ -1443,6 +1750,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Removes all the NPC's assignment scripts.
         // @tags
         // <NPCTag.script>
+        //
+        // @example
+        // # Removes all assignment scripts from the NPC.
+        // - adjust <npc> clear_assignments
         // -->
         tagProcessor.registerMechanism("clear_assignments", false, (object, mechanism) -> {
             if (object.getCitizen().hasTrait(AssignmentTrait.class)) {
@@ -1477,6 +1788,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's hologram line height. Can be -1 to indicate a default value.
         // @tags
         // <NPCTag.hologram_line_height>
+        //
+        // @example
+        // # Sets the vertical spacing height between hologram lines above the NPC.
+        // - adjust <npc> hologram_line_height:0.3
         // -->
         tagProcessor.registerMechanism("hologram_line_height", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireDouble()) {
@@ -1492,6 +1807,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's nickname.
         // @tags
         // <NPCTag.nickname>
+        //
+        // @example
+        // # Sets the NPC's nickname.
+        // - adjust <npc> set_nickname:Blacksmith
         // -->
         tagProcessor.registerMechanism("set_nickname", false, ElementTag.class, (object, mechanism, input) -> {
             object.getNicknameTrait().setNickname(input.asString());
@@ -1505,6 +1824,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Removes the NPC's nickname.
         // @tags
         // <NPCTag.has_nickname>
+        //
+        // @example
+        // # Removes the NPC's nickname.
+        // - adjust <npc> remove_nickname
         // -->
         tagProcessor.registerMechanism("remove_nickname", false, (object, mechanism) -> {
             object.getNicknameTrait().removeNickname();
@@ -1518,6 +1841,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's entity type.
         // @tags
         // <NPCTag.entity_type>
+        //
+        // @example
+        // # Changes the NPC's entity type to a villager.
+        // - adjust <npc> set_entity_type:<entity[villager]>
         // -->
         tagProcessor.registerMechanism("set_entity_type", false, EntityTag.class, (object, mechanism, input) -> {
             object.getCitizen().setBukkitEntityType(input.getBukkitEntityType());
@@ -1531,6 +1858,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the name of the NPC.
         // @tags
         // <NPCTag.name>
+        //
+        // @example
+        // # Sets the name of the NPC.
+        // - adjust <npc> name:Merchant
         // -->
         tagProcessor.registerMechanism("name", false, ElementTag.class, (object, mechanism, input) -> {
             object.getCitizen().setName(input.asString().length() > 256 ? input.asString().substring(0, 256) : input.asString());
@@ -1544,6 +1875,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the owner of the NPC. Provide no input to set the server as the owner.
         // @tags
         // <NPCTag.owner>
+        //
+        // @example
+        // # Sets the player as the owner of the NPC.
+        // - adjust <npc> owner:<player>
         // -->
         tagProcessor.registerMechanism("owner", false, (object, mechanism) -> {
             object.getCitizen().getOrAddTrait(Owner.class).setOwner(mechanism.getValue().canBeType(PlayerTag.class) ? mechanism.valueAsType(PlayerTag.class).getUUID() : null);
@@ -1559,6 +1894,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // See also <@link language Player Entity Skins (Skin Blobs)>.
         // @tags
         // <NPCTag.skin>
+        //
+        // @example
+        // # Applies the player's current skin blob to the NPC.
+        // - adjust <npc> skin_blob:<player.skin_blob>;<player.name>
         // -->
         tagProcessor.registerMechanism("skin_blob", false, (object, mechanism) -> {
             if (!mechanism.hasValue()) {
@@ -1594,6 +1933,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // See also <@link language Player Entity Skins (Skin Blobs)>.
         // @tags
         // <NPCTag.skin>
+        //
+        // @example
+        // # Sets the NPC's skin by Minecraft username.
+        // - adjust <npc> skin:Notch
         // -->
         tagProcessor.registerMechanism("skin", false, (object, mechanism) -> {
             if (!mechanism.hasValue()) {
@@ -1620,6 +1963,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // If true, the NPC's skin will change when the relevant account owner changes their skin.
         // @tags
         // <NPCTag.auto_update_skin>
+        //
+        // @example
+        // # Enables automatic skin updates when the skin account owner changes their skin.
+        // - adjust <npc> auto_update_skin:true
         // -->
         tagProcessor.registerMechanism("auto_update_skin", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1633,6 +1980,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @input ItemTag
         // @description
         // Sets the item type of the item.
+        //
+        // @example
+        // # Changes the item displayed by an item-type NPC to a diamond.
+        // - adjust <npc> item_type:<item[diamond]>
         // -->
         tagProcessor.registerMechanism("item_type", false, ItemTag.class, (object, mechanism, input) -> {
             Material mat = input.getBukkitMaterial();
@@ -1675,6 +2026,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the maximum movement distance of the NPC.
         // @tags
         // <NPCTag.range>
+        //
+        // @example
+        // # Sets the maximum navigation range of the NPC to 32 blocks.
+        // - adjust <npc> range:32
         // -->
         tagProcessor.registerMechanism("range", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -1691,6 +2046,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the maximum attack distance of the NPC.
         // @tags
         // <NPCTag.attack_range>
+        //
+        // @example
+        // # Sets the NPC's maximum attack distance to 3.5 blocks.
+        // - adjust <npc> attack_range:3.5
         // -->
         tagProcessor.registerMechanism("attack_range", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -1707,6 +2066,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the movement speed of the NPC.
         // @tags
         // <NPCTag.speed>
+        //
+        // @example
+        // # Sets the NPC's movement speed modifier to 1.5.
+        // - adjust <npc> speed:1.5
         // -->
         tagProcessor.registerMechanism("speed", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireFloat()) {
@@ -1728,6 +2091,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether the NPC is sneaking or not. Only works for player-type NPCs.
         // @tags
         // <NPCTag.is_sneaking>
+        //
+        // @example
+        // # Makes a player-type NPC start sneaking.
+        // - adjust <npc> set_sneaking:true
         // -->
         tagProcessor.registerMechanism("set_sneaking", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireBoolean()) {
@@ -1750,6 +2117,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether or not the NPC is protected.
         // @tags
         // <NPCTag.is_protected>
+        //
+        // @example
+        // # Marks the NPC as protected so it cannot take damage.
+        // - adjust <npc> set_protected:true
         // -->
         tagProcessor.registerMechanism("set_protected", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1765,6 +2136,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's lookclose value.
         // @tags
         // <NPCTag.lookclose>
+        //
+        // @example
+        // # Enables lookclose so the NPC turns to look at nearby players.
+        // - adjust <npc> lookclose:true
         // -->
         tagProcessor.registerMechanism("lookclose", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1780,6 +2155,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether the NPC is controllable.
         // @tags
         // <NPCTag.controllable>
+        //
+        // @example
+        // # Enables the controllable trait so players can mount and steer the NPC.
+        // - adjust <npc> controllable:true
         // -->
         tagProcessor.registerMechanism("controllable", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1795,6 +2174,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether the NPC is targetable.
         // @tags
         // <NPCTag.targetable>
+        //
+        // @example
+        // # Sets whether entities can target the NPC.
+        // - adjust <npc> targetable:true
         // -->
         tagProcessor.registerMechanism("targetable", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1810,6 +2193,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether the NPC teleports when it is stuck.
         // @tags
         // <NPCTag.teleport_on_stuck>
+        //
+        // @example
+        // # Configures the NPC to teleport when it gets stuck while navigating.
+        // - adjust <npc> teleport_on_stuck:true
         // -->
         tagProcessor.registerMechanism("teleport_on_stuck", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1825,6 +2212,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's distance margin.
         // @tags
         // <NPCTag.distance_margin>
+        //
+        // @example
+        // # Sets the NPC's stopping distance margin to 1.5 blocks.
+        // - adjust <npc> distance_margin:1.5
         // -->
         tagProcessor.registerMechanism("distance_margin", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireDouble()) {
@@ -1841,6 +2232,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the NPC's path distance margin.
         // @tags
         // <NPCTag.path_distance_margin>
+        //
+        // @example
+        // # Sets the NPC's pathfinding waypoint distance margin to 1.0 block.
+        // - adjust <npc> path_distance_margin:1.0
         // -->
         tagProcessor.registerMechanism("path_distance_margin", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireDouble()) {
@@ -1858,6 +2253,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // if 'false', causes the NPC to use the 'old' minecraft vanilla mob pathfinder.
         // @tags
         // <NPCTag.use_new_finder>
+        //
+        // @example
+        // # Enables the Citizens A-Star pathfinder for the NPC.
+        // - adjust <npc> use_new_finder:true
         // -->
         tagProcessor.registerMechanism("use_new_finder", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
@@ -1875,6 +2274,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Should be set after the NPC has started moving.
         // @tags
         // <NPCTag.navigator_look_at>
+        //
+        // @example
+        // # Makes the NPC look toward the player's location while moving.
+        // - adjust <npc> navigator_look_at:<player.location>
         // -->
         tagProcessor.registerMechanism("navigator_look_at", false, (object, mechanism) -> {
             if (mechanism.hasValue() && mechanism.requireObject(LocationTag.class)) {
@@ -1894,6 +2297,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets whether the NPC's nameplate is visible. Input is 'true' (always visible), 'false' (never visible), or 'hover' (only visible while looking at the NPC).
         // @tags
         // TODO
+        //
+        // @example
+        // # Sets the NPC's nameplate to only be visible while a player looks directly at it.
+        // - adjust <npc> name_visible:hover
         // -->
         tagProcessor.registerMechanism("name_visible", false, ElementTag.class, (object, mechanism, input) -> {
             object.getCitizen().data().setPersistent(NPC.Metadata.NAMEPLATE_VISIBLE, input.asString());
@@ -1907,6 +2314,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Sets the color the NPC will glow with, when it's glowing. Input must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html>.
         // @tags
         // TODO
+        //
+        // @example
+        // # Sets the NPC's glowing outline color to gold.
+        // - adjust <npc> glow_color:GOLD
         // -->
         tagProcessor.registerMechanism("glow_color", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireEnum(ChatColor.class)) {
@@ -1922,6 +2333,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Clears all waypoint locations in the NPC's path.
         // @tags
         // TODO
+        //
+        // @example
+        // # Clears all waypoint locations from the NPC's path.
+        // - adjust <npc> clear_waypoints
         // -->
         tagProcessor.registerMechanism("clear_waypoints", false, (object, mechanism) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);
@@ -1944,6 +2359,10 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Add a waypoint location to the NPC's path.
         // @tags
         // TODO
+        //
+        // @example
+        // # Adds the player's current location as a waypoint on the NPC's path.
+        // - adjust <npc> add_waypoint:<player.location>
         // -->
         tagProcessor.registerMechanism("add_waypoint", false, LocationTag.class, (object, mechanism, input) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);

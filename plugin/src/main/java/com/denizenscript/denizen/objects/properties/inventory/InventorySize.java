@@ -16,6 +16,15 @@ public class InventorySize extends ObjectProperty<InventoryTag, ElementTag> {
     // @description
     // Controls the size of the inventory.
     // Note that the mechanism can only be set for "generic" chest inventories.
+    //
+    // @tag-example
+    // # Narrates the number of slots in the player's inventory.
+    // - narrate <player.inventory.size>
+    //
+    // @mechanism-example
+    // # Resizes the generic chest inventory to 54 slots.
+    // - define inv <inventory[generic]>
+    // - adjust <[inv]> size:54
     // -->
 
     public static boolean describes(ObjectTag inventory) {

@@ -15,6 +15,11 @@ public class BukkitQueueExtensions {
         // @mechanism QueueTag.linked_npc
         // @description
         // Returns the NPCTag linked to a queue.
+        //
+        // @example
+        // # Checks whether the current queue is linked to the active NPC and narrates its name.
+        // - if <queue.npc> == <npc>:
+        //     - narrate "Queue is linked to <queue.npc.name>."
         // -->
         QueueTag.tagProcessor.registerTag(NPCTag.class, "npc", (attribute, object) -> {
             NPCTag npc = null;
@@ -36,6 +41,11 @@ public class BukkitQueueExtensions {
         // @mechanism QueueTag.linked_player
         // @description
         // Returns the PlayerTag linked to a queue.
+        //
+        // @example
+        // # Checks whether the current queue is linked to the active player and narrates their name.
+        // - if <queue.player> == <player>:
+        //     - narrate "Queue is linked to <queue.player.name>."
         // -->
         QueueTag.tagProcessor.registerTag(PlayerTag.class, "player", (attribute, object) -> {
             PlayerTag player = null;
@@ -59,6 +69,10 @@ public class BukkitQueueExtensions {
         // Sets the linked player for the remainder of the queue.
         // @tags
         // <QueueTag.player>
+        //
+        // @example
+        // # Links the first online player to the remainder of the current queue.
+        // - adjust <queue> linked_player:<server.online_players.first>
         // -->
         QueueTag.tagProcessor.registerMechanism("linked_player", false, PlayerTag.class, (queue, mechanism, player) -> {
             queue.queue.forEachPendingEntry(entry -> ((BukkitScriptEntryData) entry.entryData).setPlayer(player));
@@ -72,6 +86,10 @@ public class BukkitQueueExtensions {
         // Sets the linked NPC for the remainder of the queue.
         // @tags
         // <QueueTag.npc>
+        //
+        // @example
+        // # Links the first registered NPC to the remainder of the current queue.
+        // - adjust <queue> linked_npc:<server.npcs.first>
         // -->
         QueueTag.tagProcessor.registerMechanism("linked_npc", false, NPCTag.class, (queue, mechanism, npc) -> {
             queue.queue.forEachPendingEntry(entry -> ((BukkitScriptEntryData) entry.entryData).setNPC(npc));

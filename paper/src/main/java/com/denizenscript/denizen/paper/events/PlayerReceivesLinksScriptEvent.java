@@ -32,6 +32,11 @@ public class PlayerReceivesLinksScriptEvent extends BukkitScriptEvent implements
     //
     // @Warning this may fire early in the player login process, during which the linked player is essentially an offline player.
     //
+    // @example
+    // # Add a custom website link to the server links sent to players.
+    // on player receives links:
+    // - define website <map.with[display].as[Website].with[link].as[https://example.com]>
+    // - determine add_links:<list_single[<[website]>]>
     // -->
 
     public PlayerLinksSendEvent event;

@@ -39,6 +39,10 @@ public class BlockDestroyedByExplosionEvent extends BukkitScriptEvent implements
     // <context.source_entity> returns the entity that exploded, if any.
     // <context.strength> returns an ElementTag(Decimal) of the strength of the explosion.
     //
+    // @example
+    // # Protect chests from being destroyed by creeper explosions.
+    // on chest destroyed by explosion source_entity:creeper:
+    // - determine cancelled
     // -->
 
     public BlockDestroyedByExplosionEvent() {

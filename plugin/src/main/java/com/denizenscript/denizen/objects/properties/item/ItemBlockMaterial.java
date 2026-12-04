@@ -52,6 +52,10 @@ public class ItemBlockMaterial implements Property {
         // @group properties
         // @description
         // Returns the material for an item with complex-block-data attached.
+        //
+        // @example
+        // # Narrates the block material data attached to the item in the player's hand, if present.
+        // - narrate "Block data: <player.item_in_hand.block_material.if_null[none]>"
         // -->
         if (attribute.startsWith("block_material")) {
             BlockDataMeta meta = (BlockDataMeta) item.getItemMeta();
@@ -89,6 +93,10 @@ public class ItemBlockMaterial implements Property {
         // Attaches complex-block-data from a material to an item.
         // @tags
         // <ItemTag.block_material>
+        //
+        // @example
+        // # Gives the player an oak stairs item with preset upside-down north-facing block data.
+        // - give <item[oak_stairs].with[block_material=<material[oak_stairs[direction=north;half=top]]>]>
         // -->
         if (mechanism.matches("block_material") && mechanism.requireObject(MaterialTag.class)) {
             BlockDataMeta meta = (BlockDataMeta) item.getItemMeta();

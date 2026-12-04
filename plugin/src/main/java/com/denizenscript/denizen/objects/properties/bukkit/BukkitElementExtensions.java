@@ -270,6 +270,10 @@ public class BukkitElementExtensions {
         // The width used is based on the vanilla minecraft font. This will not be accurate for other fonts.
         // This only currently supports ASCII symbols properly. Unicode symbols will be estimated as 6 pixels.
         // Spaces will be preferred to become newlines, unless a line does not contain any spaces.
+        //
+        // @example
+        // # Splits a long sentence into lines that fit within 120 pixels of default Minecraft font width.
+        // - narrate <element[A finely forged blade imbued with ancient magic from the deep mountains.].split_lines_by_width[120]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "split_lines_by_width", (attribute, object, widthText) -> {
             return new ElementTag(TextWidthHelper.splitLines(object.asString(), widthText.asInt()));
@@ -284,6 +288,10 @@ public class BukkitElementExtensions {
         // The width used is based on the vanilla minecraft font. This will not be accurate for other fonts.
         // This only currently supports ASCII symbols properly. Unicode symbols will be estimated as 6 pixels.
         // If the element contains newlines, will return the widest line width.
+        //
+        // @example
+        // # Displays the pixel width of a string in the default Minecraft font.
+        // - narrate "Text width: <element[Hello World].text_width>px"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "text_width", (attribute, object) -> {
             return new ElementTag(TextWidthHelper.getWidth(object.asString()));
@@ -296,6 +304,10 @@ public class BukkitElementExtensions {
         // @description
         // Returns a list of lines in the element, with colors spread over the lines manually.
         // Useful for things like item lore.
+        //
+        // @example
+        // # Splits colored multi-line text into a lore list while preserving color codes on each line.
+        // - inventory adjust slot:hand lore:<element[<green>Forged in dragonfire.<n>Deals bonus damage to undead.].lines_to_colored_list>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ListTag.class, "lines_to_colored_list", (attribute, object) -> {
             ListTag output = new ListTag();
@@ -313,6 +325,10 @@ public class BukkitElementExtensions {
         // @group text checking
         // @description
         // Returns the ChatColors used last in an element.
+        //
+        // @example
+        // # Gets the last color code used in a formatted string and applies it to appended text.
+        // - narrate "<element[<gold>Hero <aqua>of the Realm].last_color>Continued text"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "last_color", (attribute, object) -> {
             return new ElementTag(org.bukkit.ChatColor.getLastColors(object.asString()));
@@ -327,6 +343,10 @@ public class BukkitElementExtensions {
         // Optionally, specify a character to prefix the color ids. Defaults to '&' if not specified.
         // This allows old-style colors like '&b', or Essentials-style hex codes like '&#ff00ff'
         // See also <@link tag ElementTag.parse_minimessage>
+        //
+        // @example
+        // # Parses ampersand color codes and hex codes into Minecraft color formatting.
+        // - narrate <element[&aWelcome &#ff5500Adventurer&a!].parse_color>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "parse_color", (attribute, object) -> {
             char prefix = '&';
@@ -345,6 +365,10 @@ public class BukkitElementExtensions {
         // @description
         // Shortens the element down to an itemscript hash ID, made of invisible color codes.
         // This is considered a historical system, no longer relevant to modern Denizen.
+        //
+        // @example
+        // # Encodes an item script name into an invisible color-code hash.
+        // - narrate <element[my_custom_sword].to_itemscript_hash>
         // -->
         ElementTag.tagProcessor.registerTag(ElementTag.class, "to_itemscript_hash", (attribute, object) -> {
             return new ElementTag(ItemScriptHelper.createItemScriptID(object.asString()));
@@ -357,6 +381,10 @@ public class BukkitElementExtensions {
         // @description
         // Hides the element's text in invisible color codes.
         // Inverts <@link tag ElementTag.from_secret_colors>.
+        //
+        // @example
+        // # Hides secret text inside invisible color codes.
+        // - narrate "Visible text<element[secret_id_42].to_secret_colors>"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "to_secret_colors", (attribute, object) -> {
             String text = object.asString();
@@ -376,6 +404,10 @@ public class BukkitElementExtensions {
         // @description
         // Un-hides the element's text from invisible color codes back to normal text.
         // Inverts <@link tag ElementTag.to_secret_colors>.
+        //
+        // @example
+        // # Decodes text previously hidden inside invisible color codes back to plain text.
+        // - narrate <element[secret_id_42].to_secret_colors.from_secret_colors>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "from_secret_colors", (attribute, object) -> {
             String text = object.asString().replace(String.valueOf(ChatColor.COLOR_CHAR), "");
@@ -391,8 +423,8 @@ public class BukkitElementExtensions {
         // See <@link language Raw NBT Encoding> for more information on the returned MapTag.
         // See <@link url https://minecraft.wiki/w/NBT_format#SNBT_format> for more information on SNBT.
         // @example
-        // # Use to set certain SNBT data onto an entity.
-        // - adjust <[entity]> raw_nbt:<[snbt].snbt_to_map>
+        // # Parses an SNBT string and applies raw NBT onto the targeted entity.
+        // - adjust <player.target> raw_nbt:<element[{CustomName:'"Boss"'}].snbt_to_map>
         // -->
         ElementTag.tagProcessor.registerStaticTag(MapTag.class, "snbt_to_map", (attribute, object) -> {
             try {

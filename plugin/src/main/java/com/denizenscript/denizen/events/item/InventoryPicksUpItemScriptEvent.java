@@ -28,6 +28,11 @@ public class InventoryPicksUpItemScriptEvent extends BukkitScriptEvent implement
     // <context.item> returns the ItemTag.
     // <context.entity> returns a EntityTag of the item entity.
     //
+    // @example
+    // # Prevents hoppers from picking up dropped diamonds and logs the event.
+    // on hopper picks up diamond:
+    // - debug log "Blocked hopper from picking up <context.item.quantity>x <context.item.material.name> at <context.entity.location.simple>."
+    // - determine cancelled
     // -->
 
     public InventoryPicksUpItemScriptEvent() {

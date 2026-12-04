@@ -31,6 +31,14 @@ public class ItemInventoryContents extends ItemProperty<ListTag> {
     // @input ListTag(ItemTag)
     // @description
     // A container item's inventory contents.
+    //
+    // @tag-example
+    // # Narrates the contents stored inside the container item in the player's hand.
+    // - narrate <player.item_in_hand.inventory_contents>
+    //
+    // @mechanism-example
+    // # Gives the player a shulker box pre-filled with a diamond and an emerald.
+    // - give <item[shulker_box].with[inventory_contents=<list[<item[diamond]>|<item[emerald]>]>]>
     // -->
 
     public static boolean describes(ItemTag item) {

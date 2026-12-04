@@ -33,6 +33,11 @@ public class PlayerOpenSignScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent players from editing the back side of signs.
+    // on player opens sign:
+    // - if <context.side> == back:
+    //     - determine cancelled
     // -->
 
     public PlayerOpenSignScriptEvent() {

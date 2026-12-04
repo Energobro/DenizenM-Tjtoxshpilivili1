@@ -32,6 +32,10 @@ public class PlayerStandsOnScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Launches players upward when they stand on a stone pressure plate flagged as a launch pad.
+    // on player stands on stone_pressure_plate location_flagged:launch_pad:
+    // - adjust <player> velocity:0,1.2,0
     // -->
 
     public PlayerStandsOnScriptEvent() {

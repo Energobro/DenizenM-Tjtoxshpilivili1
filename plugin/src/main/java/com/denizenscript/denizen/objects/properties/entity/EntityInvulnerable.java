@@ -65,6 +65,11 @@ public class EntityInvulnerable implements Property {
         // @group properties
         // @description
         // Returns whether the entity is invulnerable (cannot be damaged).
+        //
+        // @example
+        // # Check whether the targeted entity is invulnerable to damage.
+        // - if <player.target.invulnerable>:
+        //     - narrate "That entity cannot be damaged."
         // -->
         if (attribute.startsWith("invulnerable")) {
             return new ElementTag(dentity.getBukkitEntity().isInvulnerable())
@@ -85,6 +90,10 @@ public class EntityInvulnerable implements Property {
         // Sets whether the entity is invulnerable (cannot be damaged).
         // @tags
         // <EntityTag.invulnerable>
+        //
+        // @example
+        // # Makes an entity invulnerable to damage.
+        // - adjust <player.target> invulnerable:true
         // -->
         if (mechanism.matches("invulnerable") && mechanism.requireBoolean()) {
             dentity.getBukkitEntity().setInvulnerable(mechanism.getValue().asBoolean());

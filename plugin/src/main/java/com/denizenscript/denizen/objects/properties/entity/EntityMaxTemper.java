@@ -24,6 +24,14 @@ public class EntityMaxTemper extends EntityProperty<ElementTag> {
     //
     // To control the entity's current temper, see <@link mechanism EntityTag.temper>.
     // To automatically tame an entity, see <@link mechanism EntityTag.tame>.
+    //
+    // @tag-example
+    // # Narrates a horse entity's maximum temper threshold.
+    // - narrate "Max temper: <player.target.max_temper>"
+    //
+    // @mechanism-example
+    // # Sets a horse entity's maximum temper threshold to 50.
+    // - adjust <player.target> max_temper:50
     // -->
 
     public static boolean describes(EntityTag entity) {

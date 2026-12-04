@@ -35,6 +35,10 @@ public class PlayerDamagesBlockScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player Always.
     //
+    // @example
+    // # Lets players instantly break obsidian when hitting it with a netherite pickaxe.
+    // on player damages obsidian with:netherite_pickaxe:
+    // - determine instabreak
     // -->
 
     public PlayerDamagesBlockScriptEvent() {

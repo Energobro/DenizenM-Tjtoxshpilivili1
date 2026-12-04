@@ -50,6 +50,10 @@ public class ItemMap implements Property {
         // @mechanism ItemTag.map
         // @description
         // Returns the ID number of the map item's map.
+        //
+        // @example
+        // # Narrate the map ID of the filled map the player is holding.
+        // - narrate "Map ID: <player.item_in_hand.map>"
         // -->
         PropertyParser.registerTag(ItemMap.class, ElementTag.class, "map", (attribute, object) -> {
             if (!object.hasMapId()) {
@@ -65,6 +69,10 @@ public class ItemMap implements Property {
         // @mechanism ItemTag.map
         // @description
         // Returns the scale of the map, from 0 (smallest) to 4 (largest).
+        //
+        // @example
+        // # Narrate the zoom scale of the filled map the player is holding.
+        // - narrate "Map scale: <player.item_in_hand.map_scale>"
         // -->
         PropertyParser.registerTag(ItemMap.class, ElementTag.class, "map_scale", (attribute, object) -> {
             if (!object.hasMapId()) {
@@ -84,6 +92,11 @@ public class ItemMap implements Property {
         // @mechanism ItemTag.map_locked
         // @description
         // Returns whether maps with the same ID as this map are locked.
+        //
+        // @example
+        // # Check whether the filled map the player is holding is locked.
+        // - if <player.item_in_hand.map_locked>:
+        //     - narrate "This map is locked."
         // -->
         PropertyParser.registerTag(ItemMap.class, ElementTag.class, "map_locked", (attribute, object) -> {
             if (!object.hasMapId()) {
@@ -104,6 +117,10 @@ public class ItemMap implements Property {
         // @description
         // Returns the center location on the map's display.
         // Note that there is no Y value (it's always 0), only X, Z, and a World.
+        //
+        // @example
+        // # Narrate the center coordinates of the filled map the player is holding.
+        // - narrate "Map center: <player.item_in_hand.map_center.simple>"
         // -->
         PropertyParser.registerTag(ItemMap.class, LocationTag.class, "map_center", (attribute, object) -> {
             if (!object.hasMapId()) {
@@ -159,6 +176,10 @@ public class ItemMap implements Property {
         // @tags
         // <ItemTag.map>
         // <ItemTag.map_scale>
+        //
+        // @example
+        // # Gives the player a filled map assigned to map ID 1.
+        // - give <item[filled_map].with[map=1]>
         // -->
         if (mechanism.matches("map") && mechanism.requireInteger()) {
             setMapId(mechanism.getValue().asInt());
@@ -218,6 +239,10 @@ public class ItemMap implements Property {
         // @tags
         // <ItemTag.map>
         // <ItemTag.map_locked>
+        //
+        // @example
+        // # Lock the filled map the player is holding.
+        // - inventory adjust slot:hand map_locked:true
         // -->
         if (mechanism.matches("map_locked") && mechanism.requireBoolean()) {
             MapMeta meta = getMapMeta();
@@ -236,6 +261,10 @@ public class ItemMap implements Property {
         // Sets the map's center location (the location in the middle of the map's display).
         // @tags
         // <ItemTag.map_center>
+        //
+        // @example
+        // # Center the filled map the player is holding on the player's current location.
+        // - inventory adjust slot:hand map_center:<player.location>
         // -->
         if (mechanism.matches("map_center") && mechanism.requireObject(LocationTag.class)) {
             LocationTag loc = mechanism.valueAsType(LocationTag.class);

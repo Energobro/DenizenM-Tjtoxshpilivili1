@@ -36,6 +36,21 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
     // where each modifier is a MapTag containing keys 'name', 'amount', 'slot', 'operation', and 'id'.
     // For use as a mechanism, this is a SET operation, meaning pre-existing modifiers are removed.
     // For format details, refer to <@link language attribute modifiers>.
+    //
+    // @tag-example
+    // # Narrates the custom attribute modifiers on the item in the player's hand.
+    // - narrate <player.item_in_hand.attribute_modifiers>
+    //
+    // @mechanism-example
+    // # Sets a +10 attack damage attribute modifier on the item in the player's hand, replacing existing modifiers.
+    // - definemap attributes:
+    //     attack_damage:
+    //         1:
+    //             key: my_project:bonus_damage
+    //             operation: ADD_NUMBER
+    //             amount: 10
+    //             slot: mainhand
+    // - inventory adjust slot:hand attribute_modifiers:<[attributes]>
     // -->
 
     public static boolean describes(ItemTag item) {
@@ -106,6 +121,10 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // Returns a map of all default attribute modifiers on the item based purely on its material type, for the given slot,
         // in the same format as <@link tag ItemTag.attribute_modifiers>
         // Slot must be one of: HAND, OFF_HAND, FEET, LEGS, CHEST, or HEAD
+        //
+        // @example
+        // # Narrates the default attribute modifiers of a diamond sword when held in the main hand.
+        // - narrate <item[diamond_sword].default_attribute_modifiers[hand]>
         // -->
         PropertyParser.registerTag(ItemAttributeModifiers.class, MapTag.class, "default_attribute_modifiers", (attribute, prop) -> {
             if (!attribute.hasParam() || !NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
@@ -128,6 +147,17 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // For input format details, refer to <@link language attribute modifiers>.
         // @tags
         // <ItemTag.attribute_modifiers>
+        //
+        // @example
+        // # Adds a +20 max health attribute modifier to the player's helmet.
+        // - definemap attributes:
+        //     max_health:
+        //         1:
+        //             key: my_project:add_health
+        //             operation: ADD_NUMBER
+        //             amount: 20
+        //             slot: head
+        // - inventory adjust slot:head add_attribute_modifiers:<[attributes]>
         // -->
         PropertyParser.registerMechanism(ItemAttributeModifiers.class, MapTag.class, "add_attribute_modifiers", (prop, mechanism, param) -> {
             ItemMeta meta = prop.getItemMeta();
@@ -149,6 +179,10 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // See also <@link language attribute modifiers>.
         // @tags
         // <ItemTag.attribute_modifiers>
+        //
+        // @example
+        // # Removes all attack_damage modifiers from the item in the player's hand.
+        // - inventory adjust slot:hand remove_attribute_modifiers:attack_damage
         // -->
         PropertyParser.registerMechanism(ItemAttributeModifiers.class, ListTag.class, "remove_attribute_modifiers", (prop, mechanism, param) -> {
             ItemMeta meta = prop.getItemMeta();

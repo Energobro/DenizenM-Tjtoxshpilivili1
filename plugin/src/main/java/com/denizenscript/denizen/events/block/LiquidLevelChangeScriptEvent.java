@@ -27,6 +27,16 @@ public class LiquidLevelChangeScriptEvent extends BukkitScriptEvent implements L
     // <context.old_material> returns the original MaterialTag data.
     // <context.new_material> returns the new MaterialTag data. Sometimes can be a different material (such as air).
     //
+    // @example
+    // # Prevent lava blocks from draining or changing level.
+    // on lava level changes:
+    // - determine cancelled
+    //
+    // @example
+    // # Log when a water block dries up into air.
+    // on water level changes:
+    // - if <context.new_material.name> == air:
+    //     - debug log "Water dried up at <context.location.simple>."
     // -->
 
     public LiquidLevelChangeScriptEvent() {

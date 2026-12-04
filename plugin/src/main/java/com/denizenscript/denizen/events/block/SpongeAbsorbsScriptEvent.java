@@ -28,6 +28,17 @@ public class SpongeAbsorbsScriptEvent extends BukkitScriptEvent implements Liste
     // <context.location> returns the location of the sponge.
     // <context.blocks> returns a ListTag(LocationTag) of blocks (of water) that are being removed.
     //
+    // @example
+    // # Prevent sponges from absorbing more than 20 water blocks at once.
+    // on sponge absorbs water:
+    // - if <context.blocks.size> > 20:
+    //     - determine cancelled
+    //
+    // @example
+    // # Announce how many water blocks a sponge absorbed, using ratelimit to avoid double-firing.
+    // after sponge absorbs water:
+    // - ratelimit <context.location> 1t
+    // - announce "A sponge at <context.location.simple> absorbed <context.blocks.size> water blocks!"
     // -->
 
     public SpongeAbsorbsScriptEvent() {

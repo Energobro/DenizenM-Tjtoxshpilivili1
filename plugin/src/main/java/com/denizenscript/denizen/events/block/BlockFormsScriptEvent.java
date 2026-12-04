@@ -26,6 +26,10 @@ public class BlockFormsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.location> returns the LocationTag the block that is forming.
     // <context.material> returns the MaterialTag of the block that is forming.
     //
+    // @example
+    // # Prevent snow layers from forming naturally during snowfall.
+    // on snow forms:
+    // - determine cancelled
     // -->
 
     public BlockFormsScriptEvent() {

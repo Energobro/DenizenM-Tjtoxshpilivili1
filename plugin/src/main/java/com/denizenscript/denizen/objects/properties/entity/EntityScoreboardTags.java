@@ -68,6 +68,10 @@ public class EntityScoreboardTags implements Property {
         // @group attributes
         // @description
         // Returns a list of the scoreboard tags on the entity.
+        //
+        // @example
+        // # Narrates all vanilla scoreboard tags attached to the player.
+        // - narrate "Scoreboard tags: <player.scoreboard_tags>"
         // -->
         if (attribute.startsWith("scoreboard_tags")) {
             return getTags().getObjectAttribute(attribute.fulfill(1));
@@ -87,6 +91,10 @@ public class EntityScoreboardTags implements Property {
         // Clears the list of the scoreboard tags on the entity.
         // @tags
         // <EntityTag.scoreboard_tags>
+        //
+        // @example
+        // # Removes all vanilla scoreboard tags from the player.
+        // - adjust <player> clear_scoreboard_tags
         // -->
         if (mechanism.matches("clear_scoreboard_tags")) {
             for (String str : getTags()) {
@@ -103,6 +111,10 @@ public class EntityScoreboardTags implements Property {
         // To clear existing scoreboard tags, use <@link mechanism EntityTag.clear_scoreboard_tags>.
         // @tags
         // <EntityTag.scoreboard_tags>
+        //
+        // @example
+        // # Adds vanilla scoreboard tags to an entity.
+        // - adjust <player.target> scoreboard_tags:<list[boss|dungeon_mob]>
         // -->
         if (mechanism.matches("scoreboard_tags") && mechanism.hasValue()) {
             ListTag list = mechanism.valueAsType(ListTag.class);

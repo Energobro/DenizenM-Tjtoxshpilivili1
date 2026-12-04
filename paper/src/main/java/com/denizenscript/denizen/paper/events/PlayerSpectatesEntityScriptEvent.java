@@ -31,6 +31,11 @@ public class PlayerSpectatesEntityScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent players from spectating creepers.
+    // on player spectates creeper:
+    // - narrate "You are not allowed to spectate <context.entity.type>s!"
+    // - determine cancelled
     // -->
 
     public PlayerSpectatesEntityScriptEvent() {

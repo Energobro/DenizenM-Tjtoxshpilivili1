@@ -16,6 +16,14 @@ public class RarityAdapter extends DataComponentAdapter.Valued<ElementTag, ItemR
     // See <@link url https://jd.papermc.io/paper/org/bukkit/inventory/ItemRarity.html> for valid rarity values.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the rarity of the player's held item.
+    // - narrate <player.item_in_hand.rarity>
+    //
+    // @mechanism-example
+    // # Sets the rarity of the player's held item to EPIC.
+    // - inventory adjust slot:hand rarity:EPIC
     // -->
 
     public RarityAdapter() {

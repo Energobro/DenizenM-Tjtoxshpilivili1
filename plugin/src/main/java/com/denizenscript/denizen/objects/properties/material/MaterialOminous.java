@@ -14,6 +14,15 @@ public class MaterialOminous extends MaterialProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a trial spawner or vault is in ominous mode.
+    //
+    // @tag-example
+    // # Check whether the trial spawner or vault the player is looking at is in ominous mode.
+    // - if <player.cursor_on.material.ominous>:
+    //     - narrate "That block is in ominous mode!"
+    //
+    // @mechanism-example
+    // # Place an ominous trial spawner below the player.
+    // - modifyblock <player.location.below> <material[trial_spawner].with[ominous=true]>
     // -->
 
     public static boolean describes(MaterialTag material) {

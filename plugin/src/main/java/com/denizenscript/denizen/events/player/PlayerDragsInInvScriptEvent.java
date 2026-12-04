@@ -50,6 +50,11 @@ public class PlayerDragsInInvScriptEvent extends BukkitScriptEvent implements Li
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from dragging diamonds across slots inside a chest inventory.
+    // on player drags diamond in chest:
+    // - narrate "You cannot drag <context.item.material.name> across slots <context.slots.comma_separated>!"
+    // - determine cancelled
     // -->
 
     public PlayerDragsInInvScriptEvent() {

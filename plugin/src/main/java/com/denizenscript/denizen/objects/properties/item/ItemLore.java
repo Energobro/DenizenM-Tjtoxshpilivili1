@@ -61,6 +61,11 @@ public class ItemLore implements Property {
         // @group properties
         // @description
         // Returns lore as a ListTag.
+        //
+        // @example
+        // # Narrate each lore line on the player's held item.
+        // - if <player.item_in_hand.has_lore>:
+        //     - narrate <player.item_in_hand.lore.separated_by[<n>]>
         // -->
         if (attribute.startsWith("lore")) {
             if (hasLore()) {
@@ -75,6 +80,11 @@ public class ItemLore implements Property {
         // @group properties
         // @description
         // Returns whether the item has lore set on it.
+        //
+        // @example
+        // # Check whether the player's held item has any lore lines.
+        // - if <player.item_in_hand.has_lore>:
+        //     - narrate "This item has <player.item_in_hand.lore.size> lines of lore."
         // -->
         if (attribute.startsWith("has_lore")) {
             return new ElementTag(hasLore())
@@ -119,6 +129,10 @@ public class ItemLore implements Property {
         // Sets the item's lore.
         // @tags
         // <ItemTag.lore>
+        //
+        // @example
+        // # Set two lines of lore on the item in the player's hand.
+        // - inventory adjust slot:hand "lore:<list[<gray>Forged in ancient fire|<gold>Legendary Weapon]>"
         // -->
         if (mechanism.matches("lore")) {
             ListTag lore = mechanism.valueAsType(ListTag.class);

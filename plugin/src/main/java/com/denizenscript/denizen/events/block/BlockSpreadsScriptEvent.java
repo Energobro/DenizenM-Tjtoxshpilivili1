@@ -30,6 +30,10 @@ public class BlockSpreadsScriptEvent extends BukkitScriptEvent implements Listen
     // <context.location> returns the LocationTag of the new block.
     // <context.material> returns the MaterialTag of the block that spread.
     //
+    // @example
+    // # Prevent fire from spreading to nearby blocks.
+    // on block spreads type:fire:
+    // - determine cancelled
     // -->
 
     public BlockSpreadsScriptEvent() {

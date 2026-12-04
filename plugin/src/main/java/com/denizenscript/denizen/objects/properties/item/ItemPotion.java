@@ -269,6 +269,10 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         // This applies to Potion items, Tipped Arrow items, and Suspicious Stews.
         // Note that for potions or tipped arrows (not suspicious stew) the first value in the list is the potion's base type.
         // All subsequent entries are potion effects in <@link language Potion Effect Format>.
+        //
+        // @example
+        // # Narrate the base potion type of the potion the player is holding.
+        // - narrate "Base potion: <player.item_in_hand.effects_data.first.get[base_type].if_null[none]>"
         // -->
         PropertyParser.registerTag(ItemPotion.class, ListTag.class, "effects_data", (attribute, prop) -> {
             return prop.getMapTagData(true);
@@ -299,6 +303,10 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         // <ItemTag.effects_data>
         // <server.potion_types>
         // <server.potion_effect_types>
+        //
+        // @example
+        // # Gives the player a swiftness potion with an added regeneration effect.
+        // - give <item[potion].with[potion_effects=<list[<map[base_type=swiftness]>|<map[effect=regeneration;duration=15s;amplifier=1]>]>]>
         // -->
         PropertyParser.registerMechanism(ItemPotion.class, ObjectTag.class, "potion_effects", (prop, mechanism, input) -> {
             prop.setPropertyValue(input, mechanism);
@@ -310,6 +318,11 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         // @mechanism ItemTag.potion_effects
         // @description
         // Returns whether the item (potion, tipped arrow, or suspicious stew) has a potion effect.
+        //
+        // @example
+        // # Check whether the potion, tipped arrow, or suspicious stew in hand has custom effects.
+        // - if <player.item_in_hand.has_potion_effect>:
+        //     - narrate "This item has custom potion effects."
         // -->
         PropertyParser.registerTag(ItemPotion.class, ElementTag.class, "has_potion_effect", (attribute, object) -> {
             return new ElementTag(object.getItemMeta() instanceof SuspiciousStewMeta suspiciousStewMeta ? suspiciousStewMeta.hasCustomEffects() : object.as(PotionMeta.class).hasCustomEffects());

@@ -13,6 +13,14 @@ public class EntityCanBreakDoors extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Whether a zombie can break doors.
+    //
+    // @tag-example
+    // # Checks whether a zombie can break wooden doors.
+    // - narrate "Can break doors: <player.target.can_break_doors>"
+    //
+    // @mechanism-example
+    // # Allows a zombie to break wooden doors.
+    // - adjust <player.target> can_break_doors:true
     // -->
 
     public static boolean describes(EntityTag entity) {

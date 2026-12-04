@@ -311,6 +311,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns the approximate foliage color of this biome. Foliage includes leaves and vines.
         // The "swamp", "mangrove_swamp", "badlands", "wooded_badlands", and "eroded_badlands" biomes are the only biomes with hard-coded foliage colors.
         // Biomes with no set foliage color already will have their foliage colors based on temperature and humidity of the biome.
+        //
+        // @example
+        // # Narrates the hex foliage color of the biome the player is standing in.
+        // - narrate "Foliage color: <player.location.biome.foliage_color.hex>"
         // -->
         tagProcessor.registerTag(ColorTag.class, "foliage_color", (attribute, object) -> {
             return ColorTag.fromRGB(object.biome.getFoliageColor());
@@ -325,8 +329,8 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // Generally <@link tag LocationTag.temperature> should be preferred, other than some special cases.
         // @example
         // # Gives the player water if they are standing in a warm location.
-        // - if <player.location.biome.temperature_at[<player.location]> > 0.5:
-        //   - give water_bucket
+        // - if <player.location.biome.temperature_at[<player.location>]> > 0.5:
+        //     - give water_bucket
         // -->
         tagProcessor.registerTag(ElementTag.class, LocationTag.class, "temperature_at", (attribute, object, param) -> {
             return new ElementTag(object.biome.getTemperatureAt(param));
@@ -356,9 +360,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // @example
         // # Tells the linked player whether there's a possibility of rain.
         // - if <player.location.biome.has_downfall>:
-        //   - narrate "It might rain or snow!"
+        //     - narrate "It might rain or snow!"
         // - else:
-        //   - narrate "It will be dry."
+        //     - narrate "It will be dry."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_downfall", (attribute, object) -> {
             return new ElementTag(object.biome.hasDownfall());

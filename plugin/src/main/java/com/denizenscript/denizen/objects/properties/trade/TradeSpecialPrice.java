@@ -12,6 +12,15 @@ public class TradeSpecialPrice extends TradeProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the special price for this trade.
+    //
+    // @tag-example
+    // # Narrate the special price modifier of a trade.
+    // - narrate "Special price: <player.target.trades.first.special_price>"
+    //
+    // @mechanism-example
+    // # Apply a special price discount of -2 to a trade.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> special_price:-2
     // -->
 
     public static boolean describes(TradeTag recipe) {

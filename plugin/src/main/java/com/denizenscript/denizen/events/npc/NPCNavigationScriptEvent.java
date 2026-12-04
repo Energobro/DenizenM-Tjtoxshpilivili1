@@ -31,6 +31,10 @@ public class NPCNavigationScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @NPC Always.
     //
+    // @example
+    // # Logs the destination whenever an NPC finishes navigating.
+    // after npc completes navigation:
+    // - debug log "NPC <npc.name> arrived at <npc.location.simple>."
     // -->
 
     public NPCNavigationScriptEvent() {

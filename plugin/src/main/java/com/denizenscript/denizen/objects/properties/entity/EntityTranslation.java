@@ -16,6 +16,14 @@ public class EntityTranslation extends EntityProperty<LocationTag> {
     // @description
     // A display entity's translation, represented as a <@link objecttype LocationTag> vector.
     // Can be interpolated, see <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's translation offset vector.
+    // - narrate <player.target.translation.simple>
+    //
+    // @mechanism-example
+    // # Shifts a display entity's rendered position upward by 1.5 blocks.
+    // - adjust <player.target> translation:<location[0,1.5,0]>
     // -->
 
     public static boolean describes(EntityTag entity) {

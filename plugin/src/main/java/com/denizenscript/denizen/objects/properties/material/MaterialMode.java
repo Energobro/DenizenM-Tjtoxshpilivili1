@@ -31,6 +31,14 @@ public class MaterialMode extends MaterialProperty<ElementTag> {
     // For tripwires, modes are ARMED and DISARMED.
     // For trial_spawners, modes are ACTIVE, COOLDOWN, EJECTING_REWARD, INACTIVE, WAITING_FOR_PLAYERS, and WAITING_FOR_REWARD_EJECTION.
     // For vaults, modes are ACTIVE, EJECTING, INACTIVE, and UNLOCKING.
+    //
+    // @tag-example
+    // # Narrate the current mode of the block the player is looking at (such as a comparator or daylight detector).
+    // - narrate "Block mode: <player.cursor_on.material.mode>"
+    //
+    // @mechanism-example
+    // # Place a redstone comparator set to subtract mode below the player.
+    // - modifyblock <player.location.below> <material[comparator].with[mode=SUBTRACT]>
     // -->
 
     public static boolean describes(MaterialTag material) {

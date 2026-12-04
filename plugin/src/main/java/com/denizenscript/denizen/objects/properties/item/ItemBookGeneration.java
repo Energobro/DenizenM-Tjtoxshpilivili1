@@ -52,6 +52,10 @@ public class ItemBookGeneration implements Property {
         // @group properties
         // @description
         // Returns the generation of the book (if any), as ORIGINAL, COPY_OF_ORIGINAL, COPY_OF_COPY, or TATTERED.
+        //
+        // @example
+        // # Narrate the generation of the written book the player is holding.
+        // - narrate "Book generation: <player.item_in_hand.book_generation.if_null[none]>"
         // -->
         if (attribute.startsWith("book_generation")) {
             BookMeta meta = (BookMeta) item.getItemMeta();
@@ -89,6 +93,10 @@ public class ItemBookGeneration implements Property {
         // Sets the generation of the book (if any), as ORIGINAL, COPY_OF_ORIGINAL, COPY_OF_COPY, or TATTERED.
         // @tags
         // <ItemTag.book_generation>
+        //
+        // @example
+        // # Gives the player a written book marked as a tattered copy.
+        // - give <item[written_book].with[book_generation=TATTERED]>
         // -->
         if (mechanism.matches("book_generation") && mechanism.requireEnum(BookMeta.Generation.class)) {
             BookMeta meta = (BookMeta) item.getItemMeta();

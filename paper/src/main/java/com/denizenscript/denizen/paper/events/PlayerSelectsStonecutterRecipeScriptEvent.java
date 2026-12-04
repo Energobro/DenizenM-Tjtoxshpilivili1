@@ -35,6 +35,10 @@ public class PlayerSelectsStonecutterRecipeScriptEvent extends BukkitScriptEvent
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player of the recipe ID and output when selecting a stonecutter recipe.
+    // on player selects stonecutter recipe:
+    // - narrate "Selected <context.recipe_id> to cut <context.input.material.name> into <context.result.material.name>."
     // -->
 
     public PlayerSelectsStonecutterRecipeScriptEvent() {

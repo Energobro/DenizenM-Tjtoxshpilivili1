@@ -28,6 +28,11 @@ public class VehicleCreatedScriptEvent extends BukkitScriptEvent implements List
     // @Context
     // <context.vehicle> returns the EntityTag of the vehicle.
     //
+    // @example
+    // # Flags newly created minecarts with their creation timestamp.
+    // after minecart created:
+    // - if <context.vehicle.is_spawned>:
+    //     - flag <context.vehicle> created_at:<util.time_now>
     // -->
 
     public VehicleCreatedScriptEvent() {

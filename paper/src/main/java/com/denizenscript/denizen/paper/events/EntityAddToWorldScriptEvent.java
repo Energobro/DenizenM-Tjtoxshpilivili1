@@ -28,6 +28,10 @@ public class EntityAddToWorldScriptEvent extends BukkitScriptEvent implements Li
     // <context.entity> returns the EntityTag that will be added. Note that this entity will not necessarily be fully spawned yet, so usage will be limited.
     // <context.location> returns the LocationTag that the entity will be added at.
     //
+    // @example
+    // # Log whenever a wither is added to the world.
+    // on wither added to world:
+    // - debug log "Wither <context.entity.uuid> added to world at <context.location.simple>."
     // -->
 
     public EntityAddToWorldScriptEvent() {

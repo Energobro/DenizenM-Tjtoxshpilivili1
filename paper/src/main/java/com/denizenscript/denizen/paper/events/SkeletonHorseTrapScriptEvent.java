@@ -28,6 +28,11 @@ public class SkeletonHorseTrapScriptEvent extends BukkitScriptEvent implements L
     // @Context
     // <context.entity> returns an EntityTag of the skeleton horse.
     // <context.players> returns a ListTag(PlayerTag) of the players involved in the trap.
+    //
+    // @example
+    // # Warn all players who triggered a skeleton horse trap.
+    // on skeleton horse trap:
+    // - narrate "Watch out! You triggered a skeleton horse trap!" targets:<context.players>
     // -->
 
     public SkeletonHorseTrapScriptEvent() {

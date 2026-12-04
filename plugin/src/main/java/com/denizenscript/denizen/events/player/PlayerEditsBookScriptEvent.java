@@ -44,6 +44,12 @@ public class PlayerEditsBookScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Prevents players from signing books that exceed 10 pages, keeping them unsigned.
+    // on player signs book:
+    // - if <context.pages> > 10:
+    //     - narrate "Books must be 10 pages or fewer before signing!"
+    //     - determine not_signing
     // -->
 
     public PlayerEditsBookScriptEvent() {

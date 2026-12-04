@@ -44,6 +44,10 @@ public class MaterialDelay implements Property {
         // @group properties
         // @description
         // Returns the current delay of a redstone repeater material.
+        //
+        // @example
+        // # Narrate the current tick delay of the redstone repeater the player is looking at.
+        // - narrate "Repeater delay: <player.cursor_on.material.delay>"
         // -->
         PropertyParser.registerStaticTag(MaterialDelay.class, ElementTag.class, "delay", (attribute, material) -> {
             return new ElementTag(material.getCurrent());
@@ -56,6 +60,10 @@ public class MaterialDelay implements Property {
         // @group properties
         // @description
         // Returns the maximum delay allowed for the redstone repeater material.
+        //
+        // @example
+        // # Narrate the maximum allowed delay of a redstone repeater.
+        // - narrate "Max repeater delay: <material[repeater].max_delay>"
         // -->
         PropertyParser.registerStaticTag(MaterialDelay.class, ElementTag.class, "max_delay", (attribute, material) -> {
             return new ElementTag(material.getMax());
@@ -68,6 +76,10 @@ public class MaterialDelay implements Property {
         // @group properties
         // @description
         // Returns the minimum delay allowed for the redstone repeater material.
+        //
+        // @example
+        // # Narrate the minimum allowed delay of a redstone repeater.
+        // - narrate "Min repeater delay: <material[repeater].min_delay>"
         // -->
         PropertyParser.registerStaticTag(MaterialDelay.class, ElementTag.class, "min_delay", (attribute, material) -> {
             return new ElementTag(material.getMin());
@@ -114,6 +126,10 @@ public class MaterialDelay implements Property {
         // <MaterialTag.delay>
         // <MaterialTag.max_delay>
         // <MaterialTag.min_delay>
+        //
+        // @example
+        // # Place a redstone repeater with a delay of 4 below the player.
+        // - modifyblock <player.location.below> <material[repeater].with[delay=4]>
         // -->
         if (mechanism.matches("delay") && mechanism.requireInteger()) {
             int delay = mechanism.getValue().asInt();

@@ -22,6 +22,14 @@ public class MaterialAge extends MaterialProperty<ElementTag> {
     // @description
     // Controls an ageable material's current age. This includes plant growth.
     // See also <@link tag MaterialTag.maximum_age>.
+    //
+    // @tag-example
+    // # Narrate the current growth age of the crop block the player is looking at.
+    // - narrate "Crop age: <player.cursor_on.material.age>"
+    //
+    // @mechanism-example
+    // # Place fully grown wheat at the player's location.
+    // - modifyblock <player.location> <material[wheat].with[age=7]>
     // -->
 
     public static boolean describes(MaterialTag material) {
@@ -79,6 +87,10 @@ public class MaterialAge extends MaterialProperty<ElementTag> {
         // @group properties
         // @description
         // Returns the maximum age for an ageable material. This includes plant growth.
+        //
+        // @example
+        // # Narrate the maximum growth age for wheat.
+        // - narrate "Max wheat age: <material[wheat].maximum_age>"
         // -->
         PropertyParser.registerStaticTag(MaterialAge.class, ElementTag.class, "maximum_age", (attribute, prop) -> {
             return new ElementTag(prop.getMax());

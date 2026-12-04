@@ -38,6 +38,10 @@ public class BlockDropsItemScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Report how many items dropped when a player mines diamond ore.
+    // after diamond_ore drops diamond from breaking:
+    // - narrate "Your <context.material.name> dropped <context.drop_entities.size> item(s)."
     // -->
 
     public BlockDropsItemScriptEvent() {

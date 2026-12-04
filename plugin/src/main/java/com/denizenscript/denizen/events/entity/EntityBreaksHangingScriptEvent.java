@@ -37,6 +37,17 @@ public class EntityBreaksHangingScriptEvent extends BukkitScriptEvent implements
     //
     // @NPC when the breaker is an npc.
     //
+    // @example
+    // # Prevent creepers from blowing up paintings.
+    // on creeper breaks painting because explosion:
+    // - determine cancelled
+    //
+    // @example
+    // # Require players to sneak in order to break item frames.
+    // on player breaks item_frame:
+    // - if !<player.is_sneaking>:
+    //     - determine passively cancelled
+    //     - narrate "<&c>Sneak to break item frames."
     // -->
 
     public EntityBreaksHangingScriptEvent() {

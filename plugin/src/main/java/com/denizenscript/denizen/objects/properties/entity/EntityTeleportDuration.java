@@ -14,6 +14,14 @@ public class EntityTeleportDuration extends EntityProperty<DurationTag> {
     // @description
     // The duration a display entity will spend teleporting between positions.
     // See also <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's teleport interpolation duration.
+    // - narrate <player.target.teleport_duration>
+    //
+    // @mechanism-example
+    // # Sets a display entity's teleport interpolation duration to 1 second.
+    // - adjust <player.target> teleport_duration:1s
     // -->
 
     public static boolean describes(EntityTag entity) {

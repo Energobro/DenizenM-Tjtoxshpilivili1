@@ -42,6 +42,14 @@ public class EntityVariant extends EntityProperty<ElementTag> {
     // A list of valid pig variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Pig.Variant.html>.
     // A list of valid wolf variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Wolf.Variant.html>.
     // A list of valid zombie nautilus variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/ZombieNautilus.Variant.html>.
+    //
+    // @tag-example
+    // # Narrates an entity's variant.
+    // - narrate <player.target.variant>
+    //
+    // @mechanism-example
+    // # Sets a wolf's variant to snowy.
+    // - adjust <player.target> variant:snowy
     // -->
 
     public static boolean describes(EntityTag entityTag) {

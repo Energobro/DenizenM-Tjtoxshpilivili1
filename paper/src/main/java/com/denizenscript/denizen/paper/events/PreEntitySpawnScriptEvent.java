@@ -37,6 +37,10 @@ public class PreEntitySpawnScriptEvent extends BukkitScriptEvent implements List
     // <context.reason> returns an ElementTag of the reason for spawning. Currently, this event only fires for NATURAL and SPAWNER reasons.
     // <context.spawner_location> returns the LocationTag of the spawner's location if this mob is spawning from a spawner.
     //
+    // @example
+    // # Prevent creepers from spawning naturally before the entity is created.
+    // on creeper prespawns because natural:
+    // - determine cancelled
     // -->
 
     public PreEntitySpawnScriptEvent() {

@@ -612,6 +612,11 @@ public class CommonRegistries {
         // @description
         // Returns a biome object constructed from the input value.
         // Refer to <@link objecttype BiomeTag>.
+        //
+        // @example
+        // # Checks whether the player is currently standing in a plains biome.
+        // - if <player.location.biome> == <biome[plains]>:
+        //     - narrate "You are standing in a plains biome!"
         // -->
         TYPE_BIOME = ObjectFetcher.registerWithObjectFetcher(BiomeTag.class, BiomeTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // b@
 
@@ -621,6 +626,10 @@ public class CommonRegistries {
         // @description
         // Returns a chunk object constructed from the input value.
         // Refer to <@link objecttype ChunkTag>.
+        //
+        // @example
+        // # Narrates the X and Z coordinates of chunk 0,0 in the default world.
+        // - narrate "Chunk coordinates: <chunk[0,0,world].x>, <chunk[0,0,world].z>"
         // -->
         TYPE_CHUNK = ObjectFetcher.registerWithObjectFetcher(ChunkTag.class, ChunkTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // ch@
 
@@ -630,6 +639,10 @@ public class CommonRegistries {
         // @description
         // Returns a cuboid object constructed from the input value.
         // Refer to <@link objecttype CuboidTag>.
+        //
+        // @example
+        // # Notes a cuboid region from (0,64,0) to (10,74,10) in 'world' as 'spawn_box'.
+        // - note <cuboid[world,0,64,0,10,74,10]> as:spawn_box
         // -->
         TYPE_CUBOID = ObjectFetcher.registerWithObjectFetcher(CuboidTag.class, CuboidTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // cu@
 
@@ -639,6 +652,10 @@ public class CommonRegistries {
         // @description
         // Returns an ellipsoid object constructed from the input value.
         // Refer to <@link objecttype EllipsoidTag>.
+        //
+        // @example
+        // # Notes an ellipsoid centered at (0,64,0) in 'world' with radius 5 as 'safe_dome'.
+        // - note <ellipsoid[0,64,0,world,5,5,5]> as:safe_dome
         // -->
         TYPE_ELLIPSOID = ObjectFetcher.registerWithObjectFetcher(EllipsoidTag.class, EllipsoidTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // ellipsoid@
 
@@ -648,6 +665,10 @@ public class CommonRegistries {
         // @description
         // Returns an enchantment object constructed from the input value.
         // Refer to <@link objecttype EnchantmentTag>.
+        //
+        // @example
+        // # Narrates the maximum vanilla level of the Sharpness enchantment.
+        // - narrate "Max Sharpness level: <enchantment[sharpness].max_level>"
         // -->
         TYPE_ENCHANTMENT = ObjectFetcher.registerWithObjectFetcher(EnchantmentTag.class, EnchantmentTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // enchantment@
 
@@ -657,6 +678,10 @@ public class CommonRegistries {
         // @description
         // Returns an entity object constructed from the input value.
         // Refer to <@link objecttype EntityTag>.
+        //
+        // @example
+        // # Narrate the entity type of an EntityTag constructed from a name.
+        // - narrate <entity[zombie].type>
         // -->
         TYPE_ENTITY = ObjectFetcher.registerWithObjectFetcher(EntityTag.class, EntityTag.tagProcessor).generateBaseTag(); // e@
         TYPE_ENTITY.typeChecker = (inp) -> { // This is adapted 'no other type code' but for e@, p@, and n@
@@ -719,6 +744,10 @@ public class CommonRegistries {
         // @description
         // Returns an inventory object constructed from the input value.
         // Refer to <@link objecttype InventoryTag>.
+        //
+        // @example
+        // # Opens a blank 27-slot generic chest inventory for the player.
+        // - inventory open destination:<inventory[generic[size=27]]>
         // -->
         // non-static due to notes and inventory scripts
         TYPE_INVENTORY = ObjectFetcher.registerWithObjectFetcher(InventoryTag.class, InventoryTag.tagProcessor).setAsNOtherCode().generateBaseTag(); // in@
@@ -729,6 +758,10 @@ public class CommonRegistries {
         // @description
         // Returns an item object constructed from the input value.
         // Refer to <@link objecttype ItemTag>.
+        //
+        // @example
+        // # Gives the player a diamond sword constructed from an ItemTag.
+        // - give <item[diamond_sword]>
         // -->
         // non-static as item scripts can contain tags
         TYPE_ITEM = ObjectFetcher.registerWithObjectFetcher(ItemTag.class, ItemTag.tagProcessor).setAsNOtherCode().generateBaseTag(); // i@
@@ -739,6 +772,10 @@ public class CommonRegistries {
         // @description
         // Returns a location object constructed from the input value.
         // Refer to <@link objecttype LocationTag>.
+        //
+        // @example
+        // # Teleports the player to (0,64,0) in 'world'.
+        // - teleport <player> <location[0,64,0,world]>
         // -->
         TYPE_LOCATION = ObjectFetcher.registerWithObjectFetcher(LocationTag.class, LocationTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // l@
 
@@ -748,6 +785,10 @@ public class CommonRegistries {
         // @description
         // Returns a material object constructed from the input value.
         // Refer to <@link objecttype MaterialTag>.
+        //
+        // @example
+        // # Sets the block below the player to oak stairs.
+        // - modifyblock <player.location.below> <material[oak_stairs]>
         // -->
         TYPE_MATERIAL = ObjectFetcher.registerWithObjectFetcher(MaterialTag.class, MaterialTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // m@
 
@@ -821,6 +862,10 @@ public class CommonRegistries {
         // @description
         // Returns a plugin object constructed from the input value.
         // Refer to <@link objecttype PluginTag>.
+        //
+        // @example
+        // # Narrates the installed version of the Denizen plugin.
+        // - narrate "Denizen version: <plugin[Denizen].version>"
         // -->
         TYPE_PLUGIN = ObjectFetcher.registerWithObjectFetcher(PluginTag.class, PluginTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // pl@
 
@@ -830,6 +875,10 @@ public class CommonRegistries {
         // @description
         // Returns a polygon object constructed from the input value.
         // Refer to <@link objecttype PolygonTag>.
+        //
+        // @example
+        // # Notes a triangular polygon region from Y=0 to Y=100 in 'world' as 'arena_zone'.
+        // - note <polygon[world,0,100,0,0,10,0,10,10]> as:arena_zone
         // -->
         TYPE_POLYGON = ObjectFetcher.registerWithObjectFetcher(PolygonTag.class, PolygonTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // polygon@
 
@@ -839,6 +888,10 @@ public class CommonRegistries {
         // @description
         // Returns a trade object constructed from the input value.
         // Refer to <@link objecttype TradeTag>.
+        //
+        // @example
+        // # Opens a merchant trade window offering one emerald for one diamond.
+        // - opentrades <trade[trade[result=emerald;inputs=diamond]]>
         // -->
         // Non-static due to potential for dynamic items.
         TYPE_TRADE = ObjectFetcher.registerWithObjectFetcher(TradeTag.class, TradeTag.tagProcessor).setAsNOtherCode().generateBaseTag(); // trade@
@@ -849,6 +902,10 @@ public class CommonRegistries {
         // @description
         // Returns a world object constructed from the input value.
         // Refer to <@link objecttype WorldTag>.
+        //
+        // @example
+        // # Narrates the current in-game time of 'world'.
+        // - narrate "World time: <world[world].time>"
         // -->
         // non-static as worlds can be dynamically loaded
         TYPE_WORLD = ObjectFetcher.registerWithObjectFetcher(WorldTag.class, WorldTag.tagProcessor).setAsNOtherCode().generateBaseTag(); // w@

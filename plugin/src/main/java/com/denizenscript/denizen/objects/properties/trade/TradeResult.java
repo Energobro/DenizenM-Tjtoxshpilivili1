@@ -12,6 +12,15 @@ public class TradeResult extends TradeProperty<ItemTag> {
     // @input ItemTag
     // @description
     // Controls what the trade will give the player.
+    //
+    // @tag-example
+    // # Narrate the result item material of a trade.
+    // - narrate "Trade result: <player.target.trades.first.result.material.name>"
+    //
+    // @mechanism-example
+    // # Change the result item of a trade to a netherite ingot.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> result:<item[netherite_ingot]>
     // -->
 
     public static boolean describes(TradeTag recipe) {

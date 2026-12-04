@@ -131,6 +131,10 @@ public class EntityDisabledSlots implements Property {
         // @group properties
         // @description
         // If the entity is an armor stand, returns its disabled slots as a map of slot names to list of actions.
+        //
+        // @example
+        // # Narrates the disabled slots map of an armor stand.
+        // - narrate "Disabled slots: <player.target.disabled_slots_data>"
         // -->
         PropertyParser.registerTag(EntityDisabledSlots.class, MapTag.class, "disabled_slots_data", (attribute, object) -> {
             return object.getDisabledSlotsMap();
@@ -170,6 +174,10 @@ public class EntityDisabledSlots implements Property {
         // To fully disable hand interaction, disable ALL and REMOVE.
         // @tags
         // <EntityTag.disabled_slots_data>
+        //
+        // @example
+        // # Disables placing or removing items on an armor stand's head and chest slots.
+        // - adjust <player.target> disabled_slots:<map[head=<list[place|remove]>;chest=place;feet=all]>
         // -->
         if (mechanism.matches("disabled_slots")) {
             if (!mechanism.hasValue()) {

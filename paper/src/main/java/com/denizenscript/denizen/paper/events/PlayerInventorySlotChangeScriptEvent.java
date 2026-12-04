@@ -38,6 +38,10 @@ public class PlayerInventorySlotChangeScriptEvent extends BukkitScriptEvent impl
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player whenever a diamond is placed into one of their inventory slots.
+    // on player inventory slot changes to:diamond:
+    // - narrate "Slot <context.slot> changed from <context.old_item.material.name> to <context.new_item.material.name>!"
     // -->
 
     public PlayerInventorySlotChangeScriptEvent() {

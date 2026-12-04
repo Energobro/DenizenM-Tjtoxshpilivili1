@@ -19,6 +19,15 @@ public class EntitySheared extends EntityProperty<ElementTag> {
     // @description
     // Controls whether a sheep is sheared, a bogged is harvested, or a snow golem is derped (ie not wearing a pumpkin).
     // To include drops or for harvesting mushroom cows consider <@link mechanism EntityTag.shear>.
+    //
+    // @tag-example
+    // # Checks whether a sheep or snow golem is sheared.
+    // - if <player.target.sheared>:
+    //     - narrate "This entity is sheared."
+    //
+    // @mechanism-example
+    // # Sets a sheep as sheared without dropping wool.
+    // - adjust <player.target> sheared:true
     // -->
 
     public static boolean describes(EntityTag entity) {

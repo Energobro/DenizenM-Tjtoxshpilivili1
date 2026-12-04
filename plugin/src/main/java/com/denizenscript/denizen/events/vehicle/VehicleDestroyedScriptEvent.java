@@ -38,6 +38,12 @@ public class VehicleDestroyedScriptEvent extends BukkitScriptEvent implements Li
     //
     // @NPC when the entity that destroyed the vehicle is an NPC.
     //
+    // @example
+    // # Prevents players from destroying vehicles flagged as protected.
+    // on player destroys vehicle:
+    // - if <context.vehicle.has_flag[protected]>:
+    //     - narrate "You cannot destroy this vehicle!"
+    //     - determine cancelled
     // -->
 
     public VehicleDestroyedScriptEvent() {

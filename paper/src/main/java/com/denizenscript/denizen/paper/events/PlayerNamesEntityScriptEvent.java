@@ -41,6 +41,11 @@ public class PlayerNamesEntityScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player Always.
     //
+    // @example
+    // # Prefix a wolf's new name and keep it persistent when renamed with a name tag.
+    // on player names wolf:
+    // - determine passively "name:[Pet] <context.name>"
+    // - determine persistent:true
     // -->
 
     public PlayerNamesEntityScriptEvent() {

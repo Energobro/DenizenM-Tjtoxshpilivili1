@@ -57,6 +57,10 @@ public class EntityCritical implements Property {
         // @group properties
         // @description
         // If the entity is an arrow or trident, returns whether the arrow/trident is critical.
+        //
+        // @example
+        // # Checks whether an arrow or trident is critical.
+        // - narrate "Critical: <player.target.critical>"
         // -->
         PropertyParser.registerTag(EntityCritical.class, ElementTag.class, "critical", (attribute, object) -> {
             return new ElementTag(object.getAbstractArrow().isCritical());
@@ -74,6 +78,10 @@ public class EntityCritical implements Property {
         // Changes whether an arrow/trident is critical.
         // @tags
         // <EntityTag.critical>
+        //
+        // @example
+        // # Marks an arrow or trident as a critical projectile.
+        // - adjust <player.target> critical:true
         // -->
         if (mechanism.matches("critical") && mechanism.requireBoolean()) {
             getAbstractArrow().setCritical(mechanism.getValue().asBoolean());

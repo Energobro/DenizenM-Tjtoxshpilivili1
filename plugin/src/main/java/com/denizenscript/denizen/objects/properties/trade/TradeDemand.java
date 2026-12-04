@@ -12,6 +12,15 @@ public class TradeDemand extends TradeProperty<ElementTag> {
     // @input ElementTag(Number)
     // @description
     // Controls the demand level of the trade.
+    //
+    // @tag-example
+    // # Narrate the demand level of a trade.
+    // - narrate "Trade demand: <player.target.trades.first.demand>"
+    //
+    // @mechanism-example
+    // # Set a trade's demand level to 5.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> demand:5
     // -->
 
     public static boolean describes(TradeTag recipe) {

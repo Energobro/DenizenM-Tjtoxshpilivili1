@@ -30,6 +30,11 @@ public class VehicleCollidesBlockScriptEvent extends BukkitScriptEvent implement
     // <context.vehicle> returns the EntityTag of the vehicle.
     // <context.location> returns the LocationTag of the block.
     //
+    // @example
+    // # Removes a minecart after it collides with a cactus block.
+    // after minecart collides with cactus:
+    // - if <context.vehicle.is_spawned>:
+    //     - remove <context.vehicle>
     // -->
 
     public VehicleCollidesBlockScriptEvent() {

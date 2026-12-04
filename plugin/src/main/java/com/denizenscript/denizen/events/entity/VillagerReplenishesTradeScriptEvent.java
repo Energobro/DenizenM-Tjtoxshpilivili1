@@ -31,6 +31,11 @@ public class VillagerReplenishesTradeScriptEvent extends BukkitScriptEvent imple
     // @Determine
     // TradeTag to change the trade being replenished.
     // ElementTag(Number) to change the number of bonus uses added.
+    //
+    // @example
+    // # Add two extra bonus uses whenever a villager replenishes a trade.
+    // on villager replenishes trade:
+    // - determine <context.bonus.add[2]>
     // -->
 
     public VillagerReplenishesTradeScriptEvent() {

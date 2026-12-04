@@ -27,6 +27,15 @@ public class EntityUnleashedScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @NPC when the entity being unleashed is an NPC.
     //
+    // @example
+    // # Log when a horse lead snaps from distance.
+    // on horse unleashed because distance:
+    // - debug log "A horse lead snapped at <context.entity.location.simple>."
+    //
+    // @example
+    // # Log whenever any leashed entity is unleashed.
+    // after entity unleashed:
+    // - debug log "A <context.entity.type> was unleashed (reason: <context.reason>)."
     // -->
 
     public EntityUnleashedScriptEvent() {

@@ -14,6 +14,14 @@ public class GlintOverrideAdapter extends DataComponentAdapter.Valued<ElementTag
     // Controls whether an item shows the enchantment glint, regardless of whether it is actually enchanted, see <@link language Item Components>.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Checks whether the player's held item has an enchantment glint override.
+    // - narrate <player.item_in_hand.enchantment_glint_override.if_null[none]>
+    //
+    // @mechanism-example
+    // # Forces an enchantment glint on the player's held item.
+    // - inventory adjust slot:hand enchantment_glint_override:true
     // -->
 
     public GlintOverrideAdapter() {

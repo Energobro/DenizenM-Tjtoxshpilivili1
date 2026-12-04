@@ -57,6 +57,10 @@ public class EntityDarkDuration implements Property {
         // @group attributes
         // @description
         // Returns the duration remaining before a glow squid starts glowing.
+        //
+        // @example
+        // # Narrates how long remains before a glow squid starts glowing again.
+        // - narrate "Dark duration: <player.target.dark_duration>"
         // -->
         PropertyParser.registerTag(EntityDarkDuration.class, DurationTag.class, "dark_duration", (attribute, object) -> {
             return new DurationTag((long) object.getGlowSquid().getDarkTicksRemaining());
@@ -74,6 +78,10 @@ public class EntityDarkDuration implements Property {
         // Sets the duration remaining before a glow squid starts glowing.
         // @tags
         // <EntityTag.dark_duration>
+        //
+        // @example
+        // # Stops a glow squid from glowing for 10 seconds.
+        // - adjust <player.target> dark_duration:10s
         // -->
         if (mechanism.matches("dark_duration") && mechanism.requireObject(DurationTag.class)) {
             getGlowSquid().setDarkTicksRemaining(mechanism.valueAsType(DurationTag.class).getTicksAsInt());

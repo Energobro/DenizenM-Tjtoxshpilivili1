@@ -46,6 +46,10 @@ public class EntityDrinkingPotion implements Property {
         // @Plugin Paper
         // @description
         // Returns the potion item a witch is drinking, or air if none.
+        //
+        // @example
+        // # Narrates the material name of the potion the targeted witch is drinking.
+        // - narrate <player.target.drinking_potion.material.name>
         // -->
         PropertyParser.registerTag(EntityDrinkingPotion.class, ItemTag.class, "drinking_potion", (attribute, object) -> {
             return new ItemTag(object.getWitch().getDrinkingPotion());
@@ -59,6 +63,10 @@ public class EntityDrinkingPotion implements Property {
         // @Plugin Paper
         // @description
         // Returns the duration remaining until a witch is done drinking a potion.
+        //
+        // @example
+        // # Narrates how long until the targeted witch finishes drinking its potion.
+        // - narrate <player.target.potion_drink_duration>
         // -->
         PropertyParser.registerTag(EntityDrinkingPotion.class, DurationTag.class, "potion_drink_duration", (attribute, object) -> {
             return new DurationTag((long) object.getWitch().getPotionUseTimeLeft());
@@ -93,6 +101,10 @@ public class EntityDrinkingPotion implements Property {
         // Sets the potion item a witch is drinking.
         // @tags
         // <EntityTag.drinking_potion>
+        //
+        // @example
+        // # Makes the targeted witch drink a healing potion.
+        // - adjust <player.target> drinking_potion:<item[potion].with[potion_effects=<list_single[<map[base_type=healing]>]>]>
         // -->
         if (mechanism.matches("drinking_potion") && mechanism.requireObject(ItemTag.class)) {
             ItemTag potion = mechanism.valueAsType(ItemTag.class);
@@ -113,6 +125,10 @@ public class EntityDrinkingPotion implements Property {
         // Sets the duration remaining until a witch is done drinking a potion.
         // @tags
         // <EntityTag.potion_drink_duration>
+        //
+        // @example
+        // # Sets the remaining time until the targeted witch finishes drinking its potion to 5 seconds.
+        // - adjust <player.target> potion_drink_duration:5s
         // -->
         if (mechanism.matches("potion_drink_duration") && mechanism.requireObject(DurationTag.class)) {
             getWitch().setPotionUseTimeLeft(mechanism.valueAsType(DurationTag.class).getTicksAsInt());

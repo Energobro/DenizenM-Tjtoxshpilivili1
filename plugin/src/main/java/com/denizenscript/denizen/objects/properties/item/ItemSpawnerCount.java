@@ -54,6 +54,10 @@ public class ItemSpawnerCount implements Property {
         // @group properties
         // @description
         // Returns the spawn count for a spawner block item.
+        //
+        // @example
+        // # Narrates how many mobs the held spawner item spawns per cycle.
+        // - narrate <player.item_in_hand.spawner_count>
         // -->
         if (attribute.startsWith("spawner_count")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -88,6 +92,10 @@ public class ItemSpawnerCount implements Property {
         // Sets the spawn count of a spawner block item.
         // @tags
         // <ItemTag.spawner_count>
+        //
+        // @example
+        // # Gives the player a spawner item that spawns 6 mobs per cycle.
+        // - give <item[spawner].with[spawner_count=6]>
         // -->
         if (mechanism.matches("spawner_count") && mechanism.requireInteger()) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();

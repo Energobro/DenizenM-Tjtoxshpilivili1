@@ -33,6 +33,11 @@ public class GenericGameEventScriptEvent extends BukkitScriptEvent implements Li
     // <context.game_event> returns the name of the Minecraft game event, for example "minecraft:block_change". See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/GameEvent.html>.
     // <context.radius> returns the radius, in blocks, that the event is broadcast to.
     //
+    // @example
+    // # Silences footstep vibrations for entities with the silent_steps flag so sculk sensors ignore them.
+    // on generic game event type:step:
+    // - if <context.entity.exists> && <context.entity.has_flag[silent_steps]>:
+    //     - determine cancelled
     // -->
 
     public GenericGameEventScriptEvent() {

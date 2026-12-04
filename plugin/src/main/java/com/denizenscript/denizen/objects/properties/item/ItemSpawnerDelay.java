@@ -56,6 +56,10 @@ public class ItemSpawnerDelay implements Property {
         // @description
         // Returns the current spawn delay for a spawner block item.
         // This changes over time between <@link tag ItemTag.spawner_minimum_spawn_delay> and <@link tag ItemTag.spawner_maximum_spawn_delay>.
+        //
+        // @example
+        // # Narrates the current spawn delay in ticks of the held spawner item.
+        // - narrate <player.item_in_hand.spawner_spawn_delay>
         // -->
         if (attribute.startsWith("spawner_spawn_delay")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -71,6 +75,10 @@ public class ItemSpawnerDelay implements Property {
         // @group properties
         // @description
         // Returns the minimum spawn delay for a spawner block item.
+        //
+        // @example
+        // # Narrates the minimum spawn delay in ticks of the held spawner item.
+        // - narrate <player.item_in_hand.spawner_minimum_spawn_delay>
         // -->
         if (attribute.startsWith("spawner_minimum_spawn_delay")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -86,6 +94,10 @@ public class ItemSpawnerDelay implements Property {
         // @group properties
         // @description
         // Returns the maximum spawn delay for a spawner block item.
+        //
+        // @example
+        // # Narrates the maximum spawn delay in ticks of the held spawner item.
+        // - narrate <player.item_in_hand.spawner_maximum_spawn_delay>
         // -->
         if (attribute.startsWith("spawner_maximum_spawn_delay")) {
             BlockStateMeta meta = (BlockStateMeta) item.getItemMeta();
@@ -123,6 +135,10 @@ public class ItemSpawnerDelay implements Property {
         // <ItemTag.spawner_spawn_delay>
         // <ItemTag.spawner_minimum_spawn_delay>
         // <ItemTag.spawner_maximum_spawn_delay>
+        //
+        // @example
+        // # Give the player a spawner item with an initial delay of 20 ticks and a range of 100 to 400 ticks.
+        // - give <item[spawner].with[spawner_delay_data=20|100|400]>
         // -->
         if (mechanism.matches("spawner_delay_data")) {
             ListTag list = mechanism.valueAsType(ListTag.class);

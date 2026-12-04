@@ -61,6 +61,10 @@ public class EntityExplosionFire implements Property {
         // @group properties
         // @description
         // If this entity is explosive, returns whether its explosion creates fire.
+        //
+        // @example
+        // # Checks whether an explosive entity's explosion creates fire.
+        // - narrate "Explosion creates fire: <player.target.explosion_fire>"
         // -->
         if (attribute.startsWith("explosion_fire")) {
             return new ElementTag(isIncendiary())
@@ -81,6 +85,10 @@ public class EntityExplosionFire implements Property {
         // If this entity is explosive, sets whether its explosion creates fire.
         // @tags
         // <EntityTag.explosion_fire>
+        //
+        // @example
+        // # Enables fire creation on an explosive entity's explosion.
+        // - adjust <player.target> explosion_fire:true
         // -->
         if (mechanism.matches("explosion_fire") && mechanism.requireBoolean()) {
             ((Explosive) entity.getBukkitEntity()).setIsIncendiary(mechanism.getValue().asBoolean());

@@ -22,6 +22,14 @@ public class MaterialBlockType extends MaterialProperty<ElementTag> {
     // For pointed dripstone, input is BASE, FRUSTUM, MIDDLE, TIP, or TIP_MERGE.
     // For cave vines, input is NORMAL or BERRIES.
     // For scaffolding, input is NORMAL or BOTTOM.
+    //
+    // @tag-example
+    // # Narrate the block type (such as TOP, BOTTOM, or DOUBLE for a slab) of the block the player is standing on.
+    // - narrate "Block type: <player.location.below.material.type>"
+    //
+    // @mechanism-example
+    // # Place a top-half oak slab below the player.
+    // - modifyblock <player.location.below> <material[oak_slab].with[type=top]>
     // -->
 
     public static boolean describes(MaterialTag material) {

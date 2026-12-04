@@ -65,6 +65,11 @@ public class EntitySitting implements Property {
         // @group properties
         // @description
         // If the entity is a wolf, cat, or parrot, returns whether the animal is sitting.
+        //
+        // @example
+        // # Checks whether a tameable animal is currently sitting.
+        // - if <player.target.sitting>:
+        //     - narrate "The pet is sitting."
         // -->
         if (attribute.startsWith("sitting")) {
             return new ElementTag(((Sittable) entity.getBukkitEntity()).isSitting())
@@ -85,6 +90,10 @@ public class EntitySitting implements Property {
         // Changes the sitting state of a wolf, cat, or parrot.
         // @tags
         // <EntityTag.sitting>
+        //
+        // @example
+        // # Makes a tameable animal sit down.
+        // - adjust <player.target> sitting:true
         // -->
         if (mechanism.matches("sitting") && mechanism.requireBoolean()) {
             ((Sittable) entity.getBukkitEntity()).setSitting(mechanism.getValue().asBoolean());

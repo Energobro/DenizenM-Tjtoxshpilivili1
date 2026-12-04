@@ -43,6 +43,11 @@ public class EntityShivering implements Property {
         // @group properties
         // @description
         // Returns whether the strider is shivering.
+        //
+        // @example
+        // # Checks whether a strider is shivering from the cold.
+        // - if <player.target.shivering>:
+        //     - narrate "The strider is shivering."
         // -->
         PropertyParser.registerTag(EntityShivering.class, ElementTag.class, "shivering", (attribute, object) -> {
             return new ElementTag(object.getStrider().isShivering());
@@ -75,6 +80,10 @@ public class EntityShivering implements Property {
         // Sets whether the strider is shivering.
         // @tags
         // <EntityTag.shivering>
+        //
+        // @example
+        // # Forces a strider into the shivering state.
+        // - adjust <player.target> shivering:true
         // -->
         if (mechanism.matches("shivering") && mechanism.requireBoolean()) {
             getStrider().setShivering(mechanism.getValue().asBoolean());

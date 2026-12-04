@@ -26,6 +26,11 @@ public class PlayerLocaleChangeScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player Always.
     //
+    // @example
+    // # Saves the player's client locale when they change their language settings.
+    // after player locale change:
+    // - flag <player> locale:<context.new_locale>
+    // - narrate "Your language is now set to <context.new_locale>."
     // -->
 
     public PlayerLocaleChangeScriptEvent() {

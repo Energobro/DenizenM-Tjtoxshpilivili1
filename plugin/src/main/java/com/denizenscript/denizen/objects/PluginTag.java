@@ -161,6 +161,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ElementTag
         // @description
         // Gets the name of this plugin.
+        //
+        // @example
+        // # Narrates the registered name of the Denizen plugin.
+        // - narrate <plugin[Denizen].name>
         // -->
         tagProcessor.registerTag(ElementTag.class, "name", (attribute, object) -> {
             return new ElementTag(object.plugin.getName());
@@ -171,6 +175,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ElementTag
         // @description
         // Gets the version for the plugin specified.
+        //
+        // @example
+        // # Narrates the version string of the Denizen plugin.
+        // - narrate <plugin[Denizen].version>
         // -->
         tagProcessor.registerTag(ElementTag.class, "version", (attribute, object) -> {
             return new ElementTag(object.plugin.getDescription().getVersion());
@@ -181,6 +189,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ElementTag
         // @description
         // Gets the description for the plugin specified.
+        //
+        // @example
+        // # Narrates the description of the Denizen plugin.
+        // - narrate <plugin[Denizen].description>
         // -->
         tagProcessor.registerTag(ElementTag.class, "description", (attribute, object) -> {
             return new ElementTag(object.plugin.getDescription().getDescription());
@@ -191,6 +203,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ListTag
         // @description
         // Gets the list of authors for the plugin specified.
+        //
+        // @example
+        // # Narrates the authors of the Denizen plugin.
+        // - narrate <plugin[Denizen].authors.comma_separated>
         // -->
         tagProcessor.registerTag(ListTag.class, "authors", (attribute, object) -> {
             return new ListTag(object.plugin.getDescription().getAuthors());
@@ -201,6 +217,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ListTag
         // @description
         // Gets the list of hard dependencies for the plugin specified.
+        //
+        // @example
+        // # Narrates the hard dependencies required by the Denizen plugin.
+        // - narrate <plugin[Denizen].depends.comma_separated>
         // -->
         tagProcessor.registerTag(ListTag.class, "depends", (attribute, object) -> {
             return new ListTag(object.plugin.getDescription().getDepend());
@@ -211,6 +231,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // @returns ListTag
         // @description
         // Gets the list of soft dependencies for the plugin specified.
+        //
+        // @example
+        // # Narrates the soft dependencies of the Denizen plugin.
+        // - narrate <plugin[Denizen].soft_depends.comma_separated>
         // -->
         tagProcessor.registerTag(ListTag.class, "soft_depends", (attribute, object) -> {
             return new ListTag(object.plugin.getDescription().getSoftDepend());
@@ -227,6 +251,10 @@ public class PluginTag implements ObjectTag, FlaggableObject {
         // Not all keys will be present.
         // For example, <plugin[denizen].commands.get[ex]> will return a MapTag with:
         // [description=Executes a Denizen script command.;usage=/ex (-q) <Denizen script command> (arguments);permission=denizen.ex]
+        //
+        // @example
+        // # Narrates the usage text of Denizen's ex command.
+        // - narrate <plugin[Denizen].commands.get[ex].get[usage]>
         // -->
         tagProcessor.registerTag(MapTag.class, "commands", (attribute, object) -> {
             Map<String, Map<String, Object>> commands = object.plugin.getDescription().getCommands();

@@ -48,6 +48,11 @@ public class ItemUnbreakable implements Property {
         // @mechanism ItemTag.unbreakable
         // @description
         // Returns whether an item has the unbreakable flag.
+        //
+        // @example
+        // # Check whether the item the player is holding is unbreakable.
+        // - if <player.item_in_hand.unbreakable>:
+        //     - narrate "This item cannot break."
         // -->
         if (attribute.startsWith("unbreakable")) {
             return new ElementTag(getPropertyString() != null).getObjectAttribute(attribute.fulfill(1));
@@ -75,6 +80,10 @@ public class ItemUnbreakable implements Property {
         // Changes whether an item has the unbreakable item flag.
         // @tags
         // <ItemTag.unbreakable>
+        //
+        // @example
+        // # Make the item in the player's hand unbreakable.
+        // - inventory adjust slot:hand unbreakable:true
         // -->
         if (mechanism.matches("unbreakable") && mechanism.requireBoolean()) {
             ItemMeta meta = item.getItemMeta();

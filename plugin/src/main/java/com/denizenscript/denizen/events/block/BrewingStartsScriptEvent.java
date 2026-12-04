@@ -29,6 +29,11 @@ public class BrewingStartsScriptEvent extends BukkitScriptEvent implements Liste
     // @Determine
     // "BREW_TIME:DurationTag" to set the total time for the potion being brewed.
     //
+    // @example
+    // # Speed up brewing stands by reducing the total brew time by 10 seconds.
+    // on brewing starts:
+    // - if <context.brew_time.is_more_than[10s]>:
+    //     - determine brew_time:<context.brew_time.sub[10s]>
     // -->
 
     public BrewingStartsScriptEvent() {

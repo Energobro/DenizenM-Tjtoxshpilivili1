@@ -24,6 +24,10 @@ public class RaidStopsScriptEvent extends RaidScriptEvent<RaidStopEvent> impleme
     // <context.raid> returns the raid data. See <@link language Raid Event Data>.
     // <context.reason> returns the reason for stopping. See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/raid/RaidStopEvent.Reason.html>.
     //
+    // @example
+    // # Announces when a village raid stops due to timing out.
+    // on raid stops reason:timeout:
+    // - announce "The village raid at <context.raid.get[location].simple> stopped (<context.reason>)."
     // -->
 
     public RaidStopsScriptEvent() {

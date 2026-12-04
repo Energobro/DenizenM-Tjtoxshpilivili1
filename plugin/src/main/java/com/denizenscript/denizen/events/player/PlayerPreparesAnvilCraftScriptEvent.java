@@ -41,6 +41,11 @@ public class PlayerPreparesAnvilCraftScriptEvent extends BukkitScriptEvent imple
     //
     // @Player Always.
     //
+    // @example
+    // # Caps the anvil repair cost at 15 levels when preparing a diamond sword.
+    // on player prepares anvil craft diamond_sword:
+    // - if <context.repair_cost> > 15:
+    //     - determine 15
     // -->
 
     public PlayerPreparesAnvilCraftScriptEvent() {

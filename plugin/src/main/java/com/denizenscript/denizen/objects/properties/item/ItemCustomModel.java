@@ -16,6 +16,14 @@ public class ItemCustomModel extends ItemProperty<ElementTag> {
     // Controls the custom model data ID number of the item.
     // Use with no input to remove the custom model data.
     // See also <@link tag ItemTag.has_custom_model_data>
+    //
+    // @tag-example
+    // # Narrates the custom model data ID of the player's held item.
+    // - narrate <player.item_in_hand.custom_model_data>
+    //
+    // @mechanism-example
+    // # Sets the custom model data ID of the player's held item to 1001.
+    // - inventory adjust slot:hand custom_model_data:1001
     // -->
     public static boolean describes(ItemTag item) {
         return !item.getBukkitMaterial().isAir();
@@ -56,6 +64,11 @@ public class ItemCustomModel extends ItemProperty<ElementTag> {
         // @description
         // Returns whether the item has a custom model data ID number set on it.
         // See also <@link tag ItemTag.custom_model_data>.
+        //
+        // @example
+        // # Check whether the player's held item has a custom model data ID set.
+        // - if <player.item_in_hand.has_custom_model_data>:
+        //     - narrate "Custom model ID: <player.item_in_hand.custom_model_data>"
         // -->
         PropertyParser.registerTag(ItemCustomModel.class, ElementTag.class, "has_custom_model_data", (attribute, prop) -> {
             return new ElementTag(prop.getItemMeta().hasCustomModelData());

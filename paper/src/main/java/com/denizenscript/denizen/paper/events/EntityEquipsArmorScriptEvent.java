@@ -41,6 +41,15 @@ public class EntityEquipsArmorScriptEvent extends BukkitScriptEvent implements L
     //
     // @Player When the entity is a player.
     //
+    // @example
+    // # Notify a player whenever they equip an armor piece.
+    // on player equips armor:
+    // - narrate "You equipped <context.new_item.material.name> in your <context.slot> slot!"
+    //
+    // @example
+    // # Notify a player when they unequip a diamond chestplate.
+    // on player unequips diamond_chestplate:
+    // - narrate "You unequipped your <context.old_item.material.name>."
     // -->
 
     public static final HashMap<String, EquipmentSlot> slotsByName = new HashMap<>();

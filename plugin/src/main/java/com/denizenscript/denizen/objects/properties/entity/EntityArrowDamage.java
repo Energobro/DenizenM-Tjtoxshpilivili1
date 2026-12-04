@@ -14,6 +14,14 @@ public class EntityArrowDamage extends EntityProperty<ElementTag> {
     // @description
     // The amount of damage an arrow/trident will inflict.
     // Note that the actual damage dealt by the arrow/trident may be different depending on the projectile's flight speed.
+    //
+    // @tag-example
+    // # Narrates the base damage of an arrow or trident.
+    // - narrate "Arrow damage: <player.target.damage>"
+    //
+    // @mechanism-example
+    // # Sets an arrow's base damage to 6.5.
+    // - adjust <player.target> damage:6.5
     // -->
 
     public static boolean describes(EntityTag entity) {

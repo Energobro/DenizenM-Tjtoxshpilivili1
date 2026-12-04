@@ -33,6 +33,11 @@ public class NPCOpensScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @NPC Always.
     //
+    // @example
+    // # Prevents NPCs from opening oak doors and logs the door location.
+    // on npc opens oak_door:
+    // - debug log "Blocked NPC <npc.name> from opening oak door at <context.location.simple>."
+    // - determine cancelled
     // -->
 
     public NPCOpensScriptEvent() {

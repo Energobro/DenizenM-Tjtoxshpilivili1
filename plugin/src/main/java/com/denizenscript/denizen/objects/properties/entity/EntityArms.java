@@ -13,6 +13,14 @@ public class EntityArms extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether an armor stand has arms.
+    //
+    // @tag-example
+    // # Checks whether an armor stand has arms.
+    // - narrate "Has arms: <player.target.arms>"
+    //
+    // @mechanism-example
+    // # Enables arms on an armor stand.
+    // - adjust <player.target> arms:true
     // -->
 
     public static boolean describes(EntityTag entity) {

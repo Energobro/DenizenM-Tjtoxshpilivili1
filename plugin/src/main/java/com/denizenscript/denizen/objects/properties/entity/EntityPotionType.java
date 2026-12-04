@@ -17,9 +17,17 @@ public class EntityPotionType extends EntityProperty<ElementTag> {
     // @description
     // Controls an Arrow or Area Effect Cloud's base potion type, if any.
     // See <@link url https://minecraft.wiki/w/Potion#Item_data> for a list of potion types.
-    // See <@link property EntityTag.potion_effects> to control the potion effects applied.
+    // See <@link mechanism EntityTag.potion_effects> to control the potion effects applied.
     // @mechanism
     // Specify no input to remove the base potion type.
+    //
+    // @tag-example
+    // # Narrates an arrow or area effect cloud's base potion type.
+    // - narrate <player.target.potion_type.if_null[none]>
+    //
+    // @mechanism-example
+    // # Sets an arrow or area effect cloud's base potion type to healing.
+    // - adjust <player.target> potion_type:healing
     // -->
 
     public static boolean describes(EntityTag entity) {

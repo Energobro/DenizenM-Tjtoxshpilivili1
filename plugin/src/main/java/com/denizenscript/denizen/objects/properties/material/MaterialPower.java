@@ -44,6 +44,10 @@ public class MaterialPower implements Property {
         // @group properties
         // @description
         // Returns the redstone power level of an analogue-powerable block.
+        //
+        // @example
+        // # Narrate the current redstone power level of the block the player is looking at.
+        // - narrate "Redstone power: <player.cursor_on.material.power>"
         // -->
         PropertyParser.registerStaticTag(MaterialPower.class, ElementTag.class, "power", (attribute, material) -> {
             return new ElementTag(((AnaloguePowerable) material.material.getModernData()).getPower());
@@ -56,6 +60,10 @@ public class MaterialPower implements Property {
         // @group properties
         // @description
         // Returns the maximum redstone power an analogue-powerable block can have.
+        //
+        // @example
+        // # Narrate the maximum redstone power level of redstone wire.
+        // - narrate "Max redstone power: <material[redstone_wire].max_power>"
         // -->
         PropertyParser.registerStaticTag(MaterialPower.class, ElementTag.class, "max_power", (attribute, material) -> {
             return new ElementTag(((AnaloguePowerable) material.material.getModernData()).getMaximumPower());
@@ -84,6 +92,10 @@ public class MaterialPower implements Property {
         // @tags
         // <MaterialTag.power>
         // <MaterialTag.max_power>
+        //
+        // @example
+        // # Place redstone wire powered to level 15 below the player.
+        // - modifyblock <player.location.below> <material[redstone_wire].with[power=15]>
         // -->
         if (mechanism.matches("power") && mechanism.requireInteger()) {
             int power = mechanism.getValue().asInt();

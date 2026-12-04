@@ -16,6 +16,14 @@ public class EntityBackgroundColor extends EntityProperty<ColorTag> {
     // @description
     // A text display entity's background color.
     // Note that this is based on experimental API; while unlikely, breaking changes aren't impossible.
+    //
+    // @tag-example
+    // # Narrates the background color of a text display entity.
+    // - narrate "Background color: <player.target.background_color>"
+    //
+    // @mechanism-example
+    // # Sets a text display entity's background color to semi-transparent black.
+    // - adjust <player.target> background_color:<color[0,0,0,128]>
     // -->
 
     public static boolean describes(EntityTag entity) {

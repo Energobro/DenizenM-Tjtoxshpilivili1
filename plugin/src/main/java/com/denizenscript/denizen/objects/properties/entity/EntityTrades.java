@@ -68,6 +68,10 @@ public class EntityTrades implements Property {
         // @mechanism EntityTag.trades
         // @description
         // Returns a list of the Villager's trade recipes.
+        //
+        // @example
+        // # Narrates how many trades the targeted villager offers.
+        // - narrate "Available trades: <player.target.trades.size>"
         // -->
         if (attribute.startsWith("trades")) {
             return getTradeRecipes().getObjectAttribute(attribute.fulfill(1));
@@ -86,6 +90,10 @@ public class EntityTrades implements Property {
         // Sets the trades that the entity will offer.
         // @tags
         // <EntityTag.trades>
+        //
+        // @example
+        // # Replaces a merchant entity's trades with a diamond-for-emerald offer.
+        // - adjust <player.target> trades:<list_single[<trade[result=diamond;inputs=emerald]>]>
         // -->
         if (mechanism.matches("trades")) {
             ArrayList<MerchantRecipe> recipes = new ArrayList<>();

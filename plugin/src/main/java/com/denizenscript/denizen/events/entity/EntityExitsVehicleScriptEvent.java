@@ -32,6 +32,16 @@ public class EntityExitsVehicleScriptEvent extends BukkitScriptEvent implements 
     //
     // @NPC when the entity that dismounts the vehicle is an NPC.
     //
+    // @example
+    // # Prevent flagged players from dismounting a minecart.
+    // on player exits minecart flagged:ride_locked:
+    // - determine passively cancelled
+    // - actionbar "<&c>Please remain seated until the ride stops!"
+    //
+    // @example
+    // # Notify a player when they dismount any vehicle.
+    // after player exits vehicle:
+    // - actionbar "You dismounted your <context.vehicle.type>."
     // -->
 
     public EntityExitsVehicleScriptEvent() {

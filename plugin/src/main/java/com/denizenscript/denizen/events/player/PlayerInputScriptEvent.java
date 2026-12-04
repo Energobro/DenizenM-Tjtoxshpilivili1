@@ -31,6 +31,11 @@ public class PlayerInputScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player Always.
     //
+    // @example
+    // # Shows an actionbar notice whenever a player holds both jump and sneak inputs together.
+    // on player input:
+    // - if <context.jump> && <context.sneak>:
+    //     - actionbar "Jump + Sneak input detected!"
     // -->
 
     public PlayerInputScriptEvent() {

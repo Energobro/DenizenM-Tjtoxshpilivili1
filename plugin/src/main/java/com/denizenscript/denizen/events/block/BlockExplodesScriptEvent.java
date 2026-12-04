@@ -37,6 +37,11 @@ public class BlockExplodesScriptEvent extends BukkitScriptEvent implements Liste
     // ListTag(LocationTag) to set a new lists of blocks that are to be affected by the explosion.
     // "STRENGTH:<ElementTag(Decimal)>" to change the strength of the explosion.
     //
+    // @example
+    // # Protect chests from exploding red beds and halve the explosion yield.
+    // on red_bed explodes:
+    // - determine passively <context.blocks.filter[material.name.equals[chest].not]>
+    // - determine strength:<context.strength.div[2]>
     // -->
 
     public BlockExplodesScriptEvent() {

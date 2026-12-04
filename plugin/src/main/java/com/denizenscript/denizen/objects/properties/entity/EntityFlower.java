@@ -73,6 +73,10 @@ public class EntityFlower implements Property {
         // @group properties
         // @description
         // Returns the location of a bee's flower (if any).
+        //
+        // @example
+        // # Narrates the location of a bee entity's flower, if any.
+        // - narrate "Bee flower: <player.target.flower.simple.if_null[none]>"
         // -->
         if (attribute.startsWith("flower")) {
             if (getBee().getFlower() == null) {
@@ -97,6 +101,10 @@ public class EntityFlower implements Property {
         // Give no input to unset the bee's flower.
         // @tags
         // <EntityTag.flower>
+        //
+        // @example
+        // # Sets a bee entity's flower location to the block below the player.
+        // - adjust <player.target> flower:<player.location.below>
         // -->
         if (mechanism.matches("flower")) {
             if (mechanism.hasValue() && mechanism.requireObject(LocationTag.class)) {

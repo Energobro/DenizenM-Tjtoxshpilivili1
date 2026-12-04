@@ -49,6 +49,11 @@ public class EntityTrapped implements Property {
         // @description
         // Returns whether the skeleton horse is trapped.
         // A trapped skeleton horse will trigger the skeleton horse trap when the player is within 10 blocks of it.
+        //
+        // @example
+        // # Checks whether the targeted skeleton horse is armed as a trap.
+        // - if <player.target.trapped>:
+        //     - narrate "This skeleton horse is a trap!"
         // -->
         PropertyParser.registerTag(EntityTrapped.class, ElementTag.class, "trapped", (attribute, object) -> {
             return new ElementTag(object.getSkeletonHorse().isTrapped());
@@ -63,6 +68,10 @@ public class EntityTrapped implements Property {
         // A trapped skeleton horse will trigger the skeleton horse trap when the player is within 10 blocks of it.
         // @tags
         // <EntityTag.trapped>
+        //
+        // @example
+        // # Arms a skeleton horse as a skeleton trap.
+        // - adjust <player.target> trapped:true
         // -->
         PropertyParser.registerMechanism(EntityTrapped.class, ElementTag.class, "trapped", (object, mechanism, input) -> {
             if (!mechanism.requireBoolean()) {

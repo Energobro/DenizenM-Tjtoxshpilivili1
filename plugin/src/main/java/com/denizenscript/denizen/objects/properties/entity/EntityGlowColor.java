@@ -16,6 +16,14 @@ public class EntityGlowColor extends EntityProperty<ColorTag> {
     // @description
     // A display entity's glow color override, if any.
     // For the mechanism: provide no input to remove the override.
+    //
+    // @tag-example
+    // # Narrates a display entity's glow color override, if set.
+    // - narrate "Glow color: <player.target.glow_color.if_null[default]>"
+    //
+    // @mechanism-example
+    // # Sets a display entity's glow color override to aqua.
+    // - adjust <player.target> glow_color:<color[aqua]>
     // -->
 
     public static boolean describes(EntityTag entity) {

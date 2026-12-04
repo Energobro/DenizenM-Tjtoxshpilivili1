@@ -511,6 +511,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // <@link mechanism ItemTag.durability>,
         // <@link tag ItemTag.max_durability>, and <@link tag ItemTag.durability>.
         // Note that due to odd design choices in Spigot, this is effectively true for all items, even though the durability value of most items is locked at zero.
+        //
+        // @example
+        // # Checks whether the player's held item supports durability and narrates its durability values.
+        // - if <player.item_in_hand.repairable>:
+        //     - narrate "Durability: <player.item_in_hand.durability>/<player.item_in_hand.max_durability>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "repairable", (attribute, object) -> {
             return new ElementTag(ItemDurability.describes(object));
@@ -547,6 +552,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.book>,
         // <@link tag ItemTag.book_author>, <@link tag ItemTag.book_title>, and <@link tag ItemTag.book_pages>.
+        //
+        // @example
+        // # Checks if the player's held item is a book and narrates its title.
+        // - if <player.item_in_hand.is_book>:
+        //     - narrate "Book title: <player.item_in_hand.book_title.if_null[Untitled]>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_book", (attribute, object) -> {
             return new ElementTag(ItemBook.describes(object));
@@ -560,6 +570,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the item can have a custom color.
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.color>, and <@link tag ItemTag.color>.
+        //
+        // @example
+        // # Checks if the player's held item can be dyed with a custom color and dyes it red.
+        // - if <player.item_in_hand.is_colorable>:
+        //     - inventory adjust slot:hand color:red
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_colorable", (attribute, object) -> {
             return new ElementTag(ItemColor.describes(object));
@@ -577,6 +592,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the item is a firework.
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.firework>, and <@link tag ItemTag.firework>.
+        //
+        // @example
+        // # Checks if the player's held item is a firework rocket or firework star.
+        // - if <player.item_in_hand.is_firework>:
+        //     - narrate "You are holding a firework item!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_firework", (attribute, object) -> {
             return new ElementTag(ItemFirework.describes(object));
@@ -590,6 +610,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the item has an inventory.
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.inventory_contents>, and <@link tag ItemTag.inventory_contents>.
+        //
+        // @example
+        // # Checks if the player's held item has an inventory (such as a shulker box) and narrates how many items are stored inside.
+        // - if <player.item_in_hand.has_inventory>:
+        //     - narrate "Stored items: <player.item_in_hand.inventory_contents.size>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_inventory", (attribute, object) -> {
             return new ElementTag(ItemInventoryContents.describes(object));
@@ -603,6 +628,11 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the item is lockable.
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.lock>, and <@link tag ItemTag.lock>.
+        //
+        // @example
+        // # Checks if the player's held item is a lockable container item and sets a lock password on it.
+        // - if <player.item_in_hand.is_lockable>:
+        //     - inventory adjust slot:hand lock:SecretKey
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_lockable", (attribute, object) -> {
             return new ElementTag(ItemLock.describes(object));
@@ -616,6 +646,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns the MaterialTag that is the basis of the item.
         // EG, a stone with lore and a display name, etc. will return only "m@stone".
+        //
+        // @example
+        // # Narrates the base material name of the item the player is holding.
+        // - narrate "Held material: <player.item_in_hand.material.name>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "material", (attribute, object) -> {
             if (attribute.getAttribute(2).equals("formatted")) {
@@ -640,6 +674,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns the MaterialTag that this item would place as a block, if it is a block-like item.
         // For example, the "redstone" item will return a "redstone_wire" block.
         // Returns null if the item doesn't place as a block.
+        //
+        // @example
+        // # Narrates the block material that a redstone item places (redstone_wire).
+        // - narrate "Places as: <item[redstone].placed_material.name>"
         // -->
         tagProcessor.registerTag(ObjectTag.class, "placed_material", (attribute, object) -> {
             BlockData data = NMSHandler.itemHelper.getPlacedBlock(object.getBukkitMaterial());
@@ -657,6 +695,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns the item converted to a raw JSON object with one layer of escaping for network transmission.
         // EG, via /tellraw.
         // Generally, prefer tags like <@link tag ElementTag.on_hover.type> with type 'show_item'.
+        //
+        // @example
+        // # Logs the raw JSON representation of the player's held item to the server console.
+        // - debug log <player.item_in_hand.json>
         // -->
         tagProcessor.registerTag(ElementTag.class, "json", (attribute, object) -> {
             String json = NMSHandler.itemHelper.getJsonString(object.item);
@@ -670,6 +712,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns the name of the Bukkit item meta type that applies to this item.
         // This is for debugging purposes.
+        //
+        // @example
+        // # Narrates the internal Bukkit item meta class name of the player's held item for debugging.
+        // - narrate "Meta type: <player.item_in_hand.meta_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "meta_type", (attribute, object) -> {
             return new ElementTag(object.getItemMeta().getClass().getName());
@@ -681,6 +727,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // @group conversion
         // @description
         // Returns a YAML text section representing the Bukkit serialization of the item, under subkey "item".
+        //
+        // @example
+        // # Logs the Bukkit YAML serialization of the player's held item to the server console.
+        // - debug log <player.item_in_hand.bukkit_serial>
         // -->
         tagProcessor.registerTag(ElementTag.class, "bukkit_serial", (attribute, object) -> {
             YamlConfiguration config = new YamlConfiguration();
@@ -694,6 +744,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // @group conversion
         // @description
         // Returns a simple reusable item identification for this item, with minimal extra data.
+        //
+        // @example
+        // # Narrates the simplified item identification string of the player's held item.
+        // - narrate "Simple item ID: <player.item_in_hand.simple>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "simple", (attribute, object) -> {
             return new ElementTag(object.identifySimple());
@@ -709,6 +763,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Optionally, specify a recipe type (CRAFTING, FURNACE, COOKING, BLASTING, SHAPED, SHAPELESS, SMOKING, STONECUTTING, BREWING)
         // to limit to just recipes of that type.
         // Brewing recipes are only supported on Paper, and only custom ones are available.
+        //
+        // @example
+        // # Narrates all crafting recipe IDs for a gold nugget.
+        // - narrate "Crafting recipes: <item[gold_nugget].recipe_ids[crafting]>"
         // -->
         tagProcessor.registerTag(ListTag.class, "recipe_ids", (attribute, object) -> {
             String type = attribute.hasParam() ? CoreUtilities.toLowerCase(attribute.getParam()) : null;
@@ -750,6 +808,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns the formatted material name of the item to be used in a sentence.
         // Correctly uses singular and plural forms of item names, among other things.
+        //
+        // @example
+        // # Narrates a readable sentence using the formatted singular or plural name of the player's held item.
+        // - narrate "You are holding <player.item_in_hand.formatted>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "formatted", (attribute, object) -> {
             return new ElementTag(object.formattedName());
@@ -765,6 +827,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Note that this may cause some properties of the item to be lost.
         // @tags
         // <ItemTag.material>
+        //
+        // @example
+        // # Changes the material of the item in the player's main hand to a diamond sword.
+        // - inventory adjust slot:hand material:diamond_sword
         // -->
         tagProcessor.registerMechanism("material", true, MaterialTag.class, (object, mechanism, material) -> {
             object.item.setType(material.getMaterial());
@@ -777,6 +843,10 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns an image of a filled map item's contents.
         // Must specify a player for the map to render for, as if that player is holding the map.
         // Note that this does not include cursors, as their rendering is entirely client-side.
+        //
+        // @example
+        // # Loads the player's held filled map as an image named 'held_map'.
+        // - image id:held_map load image:<player.item_in_hand.map_to_image[<player>]>
         // -->
         tagProcessor.registerTag(ImageTag.class, PlayerTag.class, "map_to_image", (attribute, object, input) -> {
             if (!(object.getItemMeta() instanceof MapMeta mapMeta)) {

@@ -16,6 +16,15 @@ public class ItemSignIsWaxed extends ItemProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a sign item is waxed (cannot be edited once placed).
+    //
+    // @tag-example
+    // # Checks whether the sign item in the player's hand is waxed.
+    // - if <player.item_in_hand.is_waxed>:
+    //     - narrate "This sign item is waxed."
+    //
+    // @mechanism-example
+    // # Gives the player a waxed oak sign item.
+    // - give <item[oak_sign].with[is_waxed=true]>
     // -->
 
     public static boolean describes(ItemTag item) {

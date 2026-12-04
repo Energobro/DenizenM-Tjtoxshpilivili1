@@ -35,20 +35,22 @@ public class VehicleDamagedScriptEvent extends BukkitScriptEvent implements List
     // @Determine
     // ElementTag(Decimal) to set the value of the damage received by the vehicle.
     //
-    // @NPC when the entity that damaged the vehicle is a player.
+    // @Player when the entity that damaged the vehicle is a player.
     //
     // @NPC when the entity that damaged the vehicle is an NPC.
     //
     // @Example
+    // # Announces when any vehicle takes damage.
     // on vehicle damaged:
-    // - announce "A <context.vehicle.entity_type> took a hit!"
+    // - announce "A <context.vehicle.type> took a hit!"
     //
     // @Example
     // # This example disambiguates this event from the "entity damaged" event for specific vehicle entity types.
     // on vehicle damaged type:minecart:
-    // - announce "<context.vehicle.entity_type> took vehicular damage!"
+    // - announce "<context.vehicle.type> took vehicular damage!"
     //
     // @Example
+    // # Announces when a player damages a minecart.
     // on player damages minecart:
     // - announce "<player.name> caused damage to a minecart!"
     // -->

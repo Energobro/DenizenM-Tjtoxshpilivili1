@@ -30,6 +30,11 @@ public class PlayerReceivesCommandsScriptEvent extends BukkitScriptEvent impleme
     //
     // @Player Always.
     //
+    // @example
+    // # Hides server version and plugin commands from non-operator players' tab completion.
+    // on player receives commands:
+    // - if !<player.is_op>:
+    //     - determine <context.commands.exclude[plugins|pl|version|ver]>
     // -->
 
     public PlayerReceivesCommandsScriptEvent() {

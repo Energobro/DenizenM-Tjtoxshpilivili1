@@ -29,6 +29,14 @@ public class EntityColor extends EntityProperty<ElementTag> {
     // @description
     // If the entity can have a color, controls the entity's color.
     // For the available color options, refer to <@link language Entity Color Types>.
+    //
+    // @tag-example
+    // # Narrates an entity's color.
+    // - narrate "Color: <player.target.color>"
+    //
+    // @mechanism-example
+    // # Sets an entity's color to cyan.
+    // - adjust <player.target> color:cyan
     // -->
 
     // TODO once 1.20 is the minimum supported version, can reference the enum directly
@@ -365,6 +373,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
         // @description
         // If the entity can have a color, returns the list of allowed colors.
         // See also <@link language Entity Color Types>.
+        //
+        // @example
+        // # Narrates all allowed color options for an entity.
+        // - narrate "Allowed colors: <player.target.allowed_colors>"
         // -->
         PropertyParser.registerTag(EntityColor.class, ListTag.class, "allowed_colors", (attribute, object) -> {
             return object.getAllowedColors();

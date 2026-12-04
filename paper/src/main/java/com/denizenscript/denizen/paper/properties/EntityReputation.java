@@ -57,6 +57,10 @@ public class EntityReputation implements Property {
         // @description
         // Returns a villager's reputations as a map of player UUIDs to reputation maps.
         // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/1.19/com/destroystokyo/paper/entity/villager/ReputationType.html>.
+        //
+        // @example
+        // # Narrates the targeted villager's reputation map for the current player, if any.
+        // - narrate <player.target.reputation.get[<player.uuid>].if_null[none]>
         // -->
         PropertyParser.registerTag(EntityReputation.class, MapTag.class, "reputation", (attribute, object) -> {
             return object.getReputationMap();
@@ -73,6 +77,10 @@ public class EntityReputation implements Property {
         // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/1.19/com/destroystokyo/paper/entity/villager/ReputationType.html>.
         // @tags
         // <EntityTag.reputation>
+        //
+        // @example
+        // # Sets the targeted villager's reputation with the current player to a high positive value.
+        // - adjust <player.target> reputation:<map.with[<player.uuid>].as[<map[major_positive=50;trading=20]>]>
         // -->
         PropertyParser.registerMechanism(EntityReputation.class, MapTag.class, "reputation", (object, mechanism, input) -> {
             Villager villager = object.getVillager();

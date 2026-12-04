@@ -34,6 +34,11 @@ public class BrewingStandFueledScriptEvent extends BukkitScriptEvent implements 
     // "FUEL_POWER:<ElementTag(Number)>" to set the fuel power level to be added.
     // "CONSUMING:<ElementTag(Boolean)>" to indicate whether the fuel item should be consumed.
     //
+    // @example
+    // # Double the fuel power of blaze powder in brewing stands without consuming the item.
+    // on brewing stand fueled with blaze_powder:
+    // - determine passively fuel_power:<context.fuel_power.mul[2]>
+    // - determine consuming:false
     // -->
 
     public BrewingStandFueledScriptEvent() {

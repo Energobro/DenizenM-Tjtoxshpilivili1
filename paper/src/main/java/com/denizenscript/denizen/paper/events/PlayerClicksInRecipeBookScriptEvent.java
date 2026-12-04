@@ -31,6 +31,11 @@ public class PlayerClicksInRecipeBookScriptEvent extends BukkitScriptEvent imple
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent players from auto-filling the TNT recipe from their recipe book.
+    // on player uses recipe book:
+    // - if <context.recipe> == minecraft:tnt:
+    //     - determine cancelled
     // -->
 
     public PlayerClicksInRecipeBookScriptEvent() {

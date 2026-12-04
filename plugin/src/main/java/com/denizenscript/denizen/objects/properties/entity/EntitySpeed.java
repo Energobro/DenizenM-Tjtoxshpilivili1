@@ -86,6 +86,10 @@ public class EntitySpeed implements Property {
         // @description
         // Returns how fast the entity can move.
         // Compatible with minecarts, boats, and living entities.
+        //
+        // @example
+        // # Narrates the base movement speed of the player.
+        // - narrate "Movement speed: <player.speed>"
         // -->
         if (attribute.startsWith("speed")) {
             return getSpeed().getObjectAttribute(attribute.fulfill(1));
@@ -106,6 +110,10 @@ public class EntitySpeed implements Property {
         // Compatible with minecarts, boats, and living entities.
         // @tags
         // <EntityTag.speed>
+        //
+        // @example
+        // # Sets an entity's movement speed to 0.4.
+        // - adjust <player.target> speed:0.4
         // -->
         if (mechanism.matches("speed") && mechanism.requireDouble()) {
             double value = mechanism.getValue().asDouble();

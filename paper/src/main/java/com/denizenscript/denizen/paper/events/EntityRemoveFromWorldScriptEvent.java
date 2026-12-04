@@ -26,6 +26,10 @@ public class EntityRemoveFromWorldScriptEvent extends BukkitScriptEvent implemen
     // @Context
     // <context.entity> returns the EntityTag that will be removed. Note that this entity will not necessarily be fully spawned at time of firing, so usage will be limited.
     //
+    // @example
+    // # Log whenever an ender dragon is removed from the world.
+    // on ender_dragon removed from world:
+    // - debug log "Ender dragon <context.entity.uuid> was removed from the world."
     // -->
 
     public EntityRemoveFromWorldScriptEvent() {

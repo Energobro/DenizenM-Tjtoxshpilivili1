@@ -32,6 +32,15 @@ public class EntitySwimScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @NPC when the entity is an NPC.
     //
+    // @example
+    // # Grant players Dolphin's Grace briefly when they start swimming.
+    // after player starts swimming:
+    // - cast dolphins_grace duration:5s
+    //
+    // @example
+    // # Notify a player when they stop swimming.
+    // after player stops swimming:
+    // - actionbar "You stopped swimming."
     // -->
 
     public EntitySwimScriptEvent() {

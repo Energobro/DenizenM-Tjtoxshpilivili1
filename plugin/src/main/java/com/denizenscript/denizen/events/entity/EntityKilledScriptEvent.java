@@ -51,6 +51,16 @@ public class EntityKilledScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @NPC when the killer or entity that was killed is an NPC. Cannot be both.
     //
+    // @example
+    // # Save a flagged player from fatal damage by reducing the hit to 0.
+    // on player killed flagged:immortal:
+    // - determine 0
+    //
+    // @example
+    // # Reward a player with an emerald when they kill a zombie.
+    // after player kills zombie:
+    // - give emerald
+    // - actionbar "<&a>You slew a zombie with <context.final_damage.round_to[1]> damage!"
     // -->
 
     public EntityKilledScriptEvent() {

@@ -30,6 +30,11 @@ public class ExperienceOrbMergeScriptEvent extends BukkitScriptEvent implements 
     // <context.target> returns the EntityTag of the orb that will absorb the other experience orb.
     // <context.source> returns the EntityTag of the orb that will be removed and merged into the target.
     //
+    // @example
+    // # Prevent experience orbs from merging if the target orb already holds at least 50 XP.
+    // on experience orbs merge:
+    // - if <context.target.experience> >= 50:
+    //     - determine cancelled
     // -->
 
     public ExperienceOrbMergeScriptEvent() {

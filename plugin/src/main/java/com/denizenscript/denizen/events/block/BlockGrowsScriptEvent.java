@@ -29,6 +29,10 @@ public class BlockGrowsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.location> returns the LocationTag of the block that grew (still at original material state when event fires).
     // <context.material> returns the MaterialTag of the block's newly grown state.
     //
+    // @example
+    // # Play villager particles when wheat finishes growing to max age (7).
+    // on wheat grows to:7:
+    // - playeffect effect:happy_villager at:<context.location.center> quantity:5 offset:0.3,0.3,0.3
     // -->
 
     public BlockGrowsScriptEvent() {

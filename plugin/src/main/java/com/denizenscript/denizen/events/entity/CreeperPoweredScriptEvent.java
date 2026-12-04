@@ -28,6 +28,15 @@ public class CreeperPoweredScriptEvent extends BukkitScriptEvent implements List
     // <context.lightning> returns the EntityTag of the lightning.
     // <context.cause> returns an ElementTag of the cause for the creeper being powered. Refer to <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreeperPowerEvent.PowerCause.html>.
     //
+    // @example
+    // # Prevent creepers from becoming charged when struck by lightning.
+    // on creeper powered because lightning:
+    // - determine cancelled
+    //
+    // @example
+    // # Announce when a creeper becomes charged.
+    // after creeper powered:
+    // - announce "<&b>A creeper became charged at <context.entity.location.simple>!"
     // -->
 
     public CreeperPoweredScriptEvent() {

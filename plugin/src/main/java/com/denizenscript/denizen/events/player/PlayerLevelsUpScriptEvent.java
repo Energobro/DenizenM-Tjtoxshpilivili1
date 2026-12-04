@@ -29,6 +29,11 @@ public class PlayerLevelsUpScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Congratulates a player and awards emeralds when they reach level 30.
+    // after player levels up to 30:
+    // - narrate "You leveled up from <context.old_level> to <context.new_level>!"
+    // - give emerald quantity:5
     // -->
 
     public PlayerLevelsUpScriptEvent() {

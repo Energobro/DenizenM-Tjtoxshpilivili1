@@ -59,6 +59,16 @@ public class EntityTeleportScriptEvent extends BukkitScriptEvent implements List
     //
     // @NPC when the entity being teleported is an NPC.
     //
+    // @example
+    // # Prevent players from teleporting with ender pearls.
+    // on player teleports cause:ender_pearl:
+    // - determine passively cancelled
+    // - narrate "<&c>Ender pearl teleportation is disabled!"
+    //
+    // @example
+    // # Redirect chorus fruit teleports to the world spawn point.
+    // on player teleports cause:chorus_fruit:
+    // - determine destination:<player.world.spawn_location>
     // -->
 
     public EntityTeleportScriptEvent() {

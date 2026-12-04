@@ -43,13 +43,19 @@ public class PlayerPlacesBlockScriptEvent extends BukkitScriptEvent implements L
     // @Player Always.
     //
     // @Example
+    // # Narrates the material name of any block the player places.
     // on player places block:
+    // - narrate "You placed a <context.material.name>!"
     //
     // @Example
+    // # Narrates after the player places a torch using their off-hand.
     // after player places torch using:off_hand:
+    // - narrate "You placed a torch using your off-hand!"
     //
     // @Example
+    // # Prevents players from placing cactus against sand.
     // on player places cactus against:sand:
+    // - determine cancelled
     //
     // @Example
     // # This example process the event only if the player places any block that isn't tnt.

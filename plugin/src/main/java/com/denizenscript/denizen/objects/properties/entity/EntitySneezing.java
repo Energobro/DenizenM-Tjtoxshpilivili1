@@ -13,6 +13,15 @@ public class EntitySneezing extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a panda is sneezing.
+    //
+    // @tag-example
+    // # Checks whether a panda is currently sneezing.
+    // - if <player.target.sneezing>:
+    //     - narrate "The panda is sneezing!"
+    //
+    // @mechanism-example
+    // # Triggers a panda's sneezing state.
+    // - adjust <player.target> sneezing:true
     // -->
 
     public static boolean describes(EntityTag entity) {

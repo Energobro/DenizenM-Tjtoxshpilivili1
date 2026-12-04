@@ -45,6 +45,16 @@ public class EntityPotionEffectScriptEvent extends BukkitScriptEvent implements 
     //
     // @NPC when the entity that has changed is an NPC.
     //
+    // @example
+    // # Block poison effects for players with a poison_immune flag.
+    // on player potion effects added effect:poison flagged:poison_immune:
+    // - determine passively cancelled
+    // - actionbar "<&a>Your immunity blocked the poison!"
+    //
+    // @example
+    // # Notify a player when a beacon grants them a potion effect.
+    // after player potion effects added cause:beacon:
+    // - narrate "<&b>Beacon granted <context.effect_type> (amplifier: <context.new_effect_data.get[amplifier]>)."
     // -->
 
     public EntityPotionEffectScriptEvent() {

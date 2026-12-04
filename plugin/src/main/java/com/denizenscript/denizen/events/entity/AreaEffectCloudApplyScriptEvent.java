@@ -31,6 +31,15 @@ public class AreaEffectCloudApplyScriptEvent extends BukkitScriptEvent implement
     // @Determine
     // "AFFECTED_ENTITIES:<ListTag(EntityTag)>" to determine the entities that will be affected by the area effect cloud. The list should not contain non-living entities.
     //
+    // @example
+    // # Protect players from being affected by area effect clouds.
+    // on area effect cloud applies:
+    // - determine affected_entities:<context.affected_entities.filter[is_player.not]>
+    //
+    // @example
+    // # Cancel all area effect clouds from applying effects.
+    // on area effect cloud applies:
+    // - determine cancelled
     // -->
 
     public AreaEffectCloudApplyScriptEvent() {

@@ -21,8 +21,6 @@ public class PlayerClientOptionsChangeScriptEvent extends BukkitScriptEvent impl
     //
     // @Group Paper
     //
-    // @Player Always.
-    //
     // @Triggers when a player changes their client options.
     //
     // @Context
@@ -45,6 +43,11 @@ public class PlayerClientOptionsChangeScriptEvent extends BukkitScriptEvent impl
     //
     // @Player Always.
     //
+    // @example
+    // # Notify the player when they change their client language.
+    // on player client options change:
+    // - if <context.locale_changed>:
+    //     - narrate "Your client locale is now <context.locale>."
     // -->
 
     public PlayerClientOptionsChangeScriptEvent() {

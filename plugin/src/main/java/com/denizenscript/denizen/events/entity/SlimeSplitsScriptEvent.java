@@ -29,6 +29,11 @@ public class SlimeSplitsScriptEvent extends BukkitScriptEvent implements Listene
     // @Determine
     // ElementTag(Number) to set the number of smaller slimes it will split into.
     //
+    // @example
+    // # Cap the number of smaller slimes created when a slime splits to 2.
+    // on slime splits:
+    // - if <context.count> > 2:
+    //     - determine 2
     // -->
 
     public SlimeSplitsScriptEvent() {

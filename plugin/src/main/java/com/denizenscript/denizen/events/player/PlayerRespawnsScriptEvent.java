@@ -32,6 +32,10 @@ public class PlayerRespawnsScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Sends players who do not have a bed spawn to the main world's spawn location.
+    // on player respawns elsewhere:
+    // - determine <world[world].spawn_location>
     // -->
 
     public PlayerRespawnsScriptEvent() {

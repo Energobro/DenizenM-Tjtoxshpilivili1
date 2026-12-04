@@ -52,6 +52,10 @@ public class EntityCanTick implements Property {
         // @Plugin Paper
         // @description
         // If the entity is an armor stand, returns whether the armor stand can tick.
+        //
+        // @example
+        // # Checks whether the targeted armor stand is allowed to tick.
+        // - narrate <player.target.can_tick>
         // -->
         PropertyParser.registerTag(EntityCanTick.class, ElementTag.class, "can_tick", (attribute, entity) -> {
             return new ElementTag(((ArmorStand) entity.entity.getBukkitEntity()).canTick());
@@ -71,6 +75,10 @@ public class EntityCanTick implements Property {
         // Changes whether an armor stand can tick.
         // @tags
         // <EntityTag.can_tick>
+        //
+        // @example
+        // # Disables ticking on the targeted armor stand.
+        // - adjust <player.target> can_tick:false
         // -->
         if (mechanism.matches("can_tick") && mechanism.requireBoolean()) {
             ((ArmorStand) entity.getBukkitEntity()).setCanTick(mechanism.getValue().asBoolean());

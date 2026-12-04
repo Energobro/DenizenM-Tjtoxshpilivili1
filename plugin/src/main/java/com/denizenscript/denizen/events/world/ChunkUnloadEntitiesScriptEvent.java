@@ -31,6 +31,10 @@ public class ChunkUnloadEntitiesScriptEvent extends BukkitScriptEvent implements
     // <context.chunk> returns the unloading chunk.
     // <context.entities> returns a ListTag of all entities being unloaded.
     //
+    // @example
+    // # Logs when a chunk unloads any entities flagged as active_boss.
+    // after chunk unloads entities entity_type:entity_flagged:active_boss:
+    // - debug log "Chunk <context.chunk.xz> unloaded <context.entities.size> entities."
     // -->
 
     public ChunkUnloadEntitiesScriptEvent() {

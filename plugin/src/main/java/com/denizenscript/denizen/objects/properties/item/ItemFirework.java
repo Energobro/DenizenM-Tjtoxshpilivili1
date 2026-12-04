@@ -125,6 +125,10 @@ public class ItemFirework implements Property {
         // @description
         // Returns the firework's property value as a list, matching the non-MapTag format of the mechanism.
         // Consider instead using <@link tag ItemTag.firework_data>
+        //
+        // @example
+        // # Narrates the raw firework list data on the player's held firework item.
+        // - narrate <player.item_in_hand.firework>
         // -->
         PropertyParser.registerTag(ItemFirework.class, ListTag.class, "firework", (attribute, object) -> {
             return object.getFireworkData();
@@ -137,6 +141,10 @@ public class ItemFirework implements Property {
         // @mechanism ItemTag.firework
         // @description
         // Returns the firework's property value as a ListTag of MapTags, matching the MapTag format of the mechanism.
+        //
+        // @example
+        // # Narrate the structured firework effect maps on the player's held firework item.
+        // - narrate "Firework effects: <player.item_in_hand.firework_data>"
         // -->
         PropertyParser.registerTag(ItemFirework.class, ListTag.class, "firework_data", (attribute, object) -> {
             return object.getFireworkDataMap();
@@ -175,6 +183,10 @@ public class ItemFirework implements Property {
         // @tags
         // <ItemTag.firework>
         // <ItemTag.firework_data>
+        //
+        // @example
+        // # Gives the player a firework rocket with a trailing red-to-yellow star burst effect.
+        // - give <item[firework_rocket].with[firework=<list[<map[type=star;color=red;fade_color=yellow;trail=true;flicker=true]>]>]>
         // -->
         if (mechanism.matches("firework")) {
             ItemMeta meta = item.getItemMeta();

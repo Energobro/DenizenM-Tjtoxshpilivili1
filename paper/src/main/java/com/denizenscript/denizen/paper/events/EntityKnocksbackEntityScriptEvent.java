@@ -45,6 +45,10 @@ public class EntityKnocksbackEntityScriptEvent extends BukkitScriptEvent impleme
     //
     // @NPC when the damager or damaged entity is an NPC. Cannot be both.
     //
+    // @example
+    // # Double the knockback applied when a player knocks back a zombie with a stick.
+    // on player knocks back zombie with:stick:
+    // - determine <context.acceleration.mul[2]>
     // -->
 
     public EntityKnocksbackEntityScriptEvent() {

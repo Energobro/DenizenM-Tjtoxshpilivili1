@@ -34,6 +34,11 @@ public class NPCStuckScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @NPC Always.
     //
+    // @example
+    // # Prevent stuck NPCs from automatically teleporting to their navigation target.
+    // on npc stuck:
+    // - if <context.action> == teleport:
+    //     - determine none
     // -->
 
     public NPCStuckScriptEvent() {

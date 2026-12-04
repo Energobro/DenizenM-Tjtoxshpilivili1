@@ -63,6 +63,11 @@ public class EntityConversionTime implements Property {
         // Returns the duration of time until an entity completes a conversion. See <@link tag EntityTag.is_converting> for examples of conversions.
         // When this value hits 0, the conversion completes.
         // See also <@link tag EntityTag.in_water_duration>
+        //
+        // @example
+        // # Narrates the remaining conversion time if an entity is currently converting.
+        // - if <player.target.is_converting>:
+        //     - narrate "Conversion finishes in <player.target.conversion_duration>."
         // -->
         PropertyParser.registerTag(EntityConversionTime.class, DurationTag.class, "conversion_duration", (attribute, object) -> {
             if (!object.isConverting()) {
@@ -82,6 +87,10 @@ public class EntityConversionTime implements Property {
         // A zombie becoming a drowned (See also <@link tag EntityTag.in_water_duration>),
         // A husk becoming a zombie, or
         // A skeleton becoming a stray.
+        //
+        // @example
+        // # Checks whether an entity is currently undergoing a conversion.
+        // - narrate "Is converting: <player.target.is_converting>"
         // -->
         PropertyParser.registerTag(EntityConversionTime.class, ElementTag.class, "is_converting", (attribute, object) -> {
             return new ElementTag(object.isConverting());
@@ -136,6 +145,10 @@ public class EntityConversionTime implements Property {
         // When this value hits 0, the conversion completes.
         // @tags
         // <EntityTag.conversion_duration>
+        //
+        // @example
+        // # Sets an entity to finish converting in 10 seconds.
+        // - adjust <player.target> conversion_duration:10s
         // -->
         if ((mechanism.matches("conversion_duration") || mechanism.matches("drowned_conversion_duration")) && mechanism.requireObject(DurationTag.class)) {
             if (isZombie()) {

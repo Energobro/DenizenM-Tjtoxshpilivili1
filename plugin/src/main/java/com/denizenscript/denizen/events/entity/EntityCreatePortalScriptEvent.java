@@ -24,7 +24,7 @@ public class EntityCreatePortalScriptEvent extends BukkitScriptEvent implements 
     //
     // @Cancellable true
     //
-    // @Triggers when an entity creates a portal. Generally, prefer <@link event portal created> instead of this.
+    // @Triggers when an entity creates a portal. Generally, prefer <@link event portal created because reason> instead of this.
     //
     // @Context
     // <context.entity> returns the EntityTag that created the portal.
@@ -33,6 +33,12 @@ public class EntityCreatePortalScriptEvent extends BukkitScriptEvent implements 
     //
     // @Player if the entity that created the portal is a player.
     //
+    // @example
+    // # Prevent players from creating nether portals.
+    // on player creates portal:
+    // - if <context.portal_type> == NETHER:
+    //     - determine passively cancelled
+    //     - narrate "<&c>Nether portal creation is disabled!"
     // -->
 
     public EntityCreatePortalScriptEvent() {

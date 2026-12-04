@@ -64,7 +64,7 @@ public class AttachCommand extends AbstractCommand {
     //
     // @Usage
     // Use to attach random NPC to the air 3 blocks above a linked NPC.
-    // - attach <server.list_npcs.random> to:<npc> offset:0,3,0
+    // - attach <server.npcs.random> to:<npc> offset:0,3,0
     // -->
 
     public static void autoExecute(@ArgName("entities") @ArgLinear @ArgSubType(EntityTag.class) List<EntityTag> entities,

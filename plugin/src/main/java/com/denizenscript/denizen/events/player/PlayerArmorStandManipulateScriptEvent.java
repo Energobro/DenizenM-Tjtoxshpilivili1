@@ -41,6 +41,13 @@ public class PlayerArmorStandManipulateScriptEvent extends BukkitScriptEvent imp
     // <context.slot> returns an ElementTag of the armor stand's item slot that was interacted with. Valid equipment slot values can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/EquipmentSlot.html>.
     //
     // @Player Always.
+    //
+    // @example
+    // # Prevent non-operators from changing the helmet slot on an armor stand.
+    // on player changes armor stand item slot:head:
+    // - if !<player.is_op>:
+    //     - narrate "You cannot modify this armor stand's <context.slot.to_lowercase> slot!"
+    //     - determine cancelled
     // -->
 
     public PlayerArmorStandManipulateScriptEvent() {

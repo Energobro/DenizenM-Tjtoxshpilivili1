@@ -26,6 +26,10 @@ public class PlayerTriggersRaidScriptEvent extends RaidScriptEvent<RaidTriggerEv
     //
     // @Player Always.
     //
+    // @example
+    // # Announces the raid level and center coordinates when a player triggers a village raid.
+    // on player triggers raid:
+    // - announce "<player.name> triggered a level <context.raid.get[level]> raid near <context.raid.get[location].simple>!"
     // -->
 
     public PlayerTriggersRaidScriptEvent() {

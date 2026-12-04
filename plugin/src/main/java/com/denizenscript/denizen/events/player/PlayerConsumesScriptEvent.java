@@ -42,6 +42,11 @@ public class PlayerConsumesScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Grants a short speed boost after a player eats a golden apple.
+    // after player consumes golden_apple:
+    // - cast speed duration:10s amplifier:1
+    // - narrate "Consumed <context.item.material.name> from your <context.hand.to_lowercase>!"
     // -->
 
     public PlayerConsumesScriptEvent() {

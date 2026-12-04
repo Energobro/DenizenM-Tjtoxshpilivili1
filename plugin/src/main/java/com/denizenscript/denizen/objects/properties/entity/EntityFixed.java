@@ -61,6 +61,11 @@ public class EntityFixed implements Property {
         // @group attributes
         // @description
         // Returns whether the item frame is fixed. (Meaning, it can't be altered by players or broken by block obstructions).
+        //
+        // @example
+        // # Checks whether an item frame is fixed in place.
+        // - if <player.target.fixed>:
+        //     - narrate "This item frame is fixed."
         // -->
         if (attribute.startsWith("fixed")) {
             return new ElementTag(((ItemFrame) entity.getBukkitEntity()).isFixed())
@@ -81,6 +86,10 @@ public class EntityFixed implements Property {
         // Sets whether this item frame is fixed. (Meaning, it can't be altered by players or broken by block obstructions).
         // @tags
         // <EntityTag.fixed>
+        //
+        // @example
+        // # Fixes an item frame in place so players and block obstructions cannot alter it.
+        // - adjust <player.target> fixed:true
         // -->
         if (mechanism.matches("fixed") && mechanism.requireBoolean()) {
             ((ItemFrame) entity.getBukkitEntity()).setFixed(mechanism.getValue().asBoolean());

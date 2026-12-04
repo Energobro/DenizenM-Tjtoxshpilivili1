@@ -34,6 +34,16 @@ public class ExperienceBottleBreaksScriptEvent extends BukkitScriptEvent impleme
     // "EXPERIENCE:<ElementTag(Number)>" to specify the amount of experience to be created.
     // "EFFECT:<ElementTag(Boolean)>" to specify if the particle effects will be shown.
     //
+    // @example
+    // # Double the experience dropped by thrown experience bottles and hide their splash particles.
+    // on experience bottle breaks:
+    // - determine passively experience:<context.experience.mul[2]>
+    // - determine effect:false
+    //
+    // @example
+    // # Prevent thrown experience bottles from breaking and dropping XP.
+    // on experience bottle breaks:
+    // - determine cancelled
     // -->
 
     public ExperienceBottleBreaksScriptEvent() {

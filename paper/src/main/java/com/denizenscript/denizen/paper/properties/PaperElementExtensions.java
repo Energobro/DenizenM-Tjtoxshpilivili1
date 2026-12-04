@@ -35,6 +35,10 @@ public class PaperElementExtensions {
         // Returns the element with all color encoding stripped.
         // This will remove any/all colors, formats (bold/italic/etc), advanced formats (fonts/clickables/etc), and translate any translatables (&translate, &score, etc).
         // This will automatically translate translatable sections
+        //
+        // @example
+        // # Remove all color and formatting codes from a formatted element.
+        // - narrate <element[Hello World].color[red].bold.strip_color>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "strip_color", (attribute, object) -> {
             return new ElementTag(PlainTextComponentSerializer.plainText().serialize(FormattedTextHelper.parse(object.asString(), NamedTextColor.WHITE)), true);
@@ -48,6 +52,10 @@ public class PaperElementExtensions {
         // @description
         // Converts normal colored text to Minecraft-style "raw JSON" format.
         // Inverts <@link tag ElementTag.from_raw_json>.
+        //
+        // @example
+        // # Convert formatted text into Minecraft raw JSON format.
+        // - narrate <element[Hello World].color[green].to_raw_json>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "to_raw_json", (attribute, object) -> {
             return new ElementTag(PaperModule.componentToJson(FormattedTextHelper.parse(object.asString(), NamedTextColor.WHITE)), true);
@@ -61,6 +69,10 @@ public class PaperElementExtensions {
         // @description
         // Un-hides the element's text from invisible color codes back to normal text.
         // Inverts <@link tag ElementTag.to_raw_json>.
+        //
+        // @example
+        // # Convert a Minecraft raw JSON text component back into Denizen-formatted text.
+        // - narrate <element[Hello World].color[gold].to_raw_json.from_raw_json>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "from_raw_json", (attribute, object) -> {
             return new ElementTag(FormattedTextHelper.stringify(PaperModule.jsonToComponent(object.asString())));
@@ -77,6 +89,10 @@ public class PaperElementExtensions {
         // It is not needed in most normal messages.
         // It will produce incompatibility issues if used in items or other locations where raw JSON matching is required.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Send a formatted message with JSON text optimization enabled.
+        // - narrate <element[Welcome to the server!].color[aqua].optimize_json>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "optimize_json", (attribute, object) -> {
             String opti = FormattedTextHelper.LEGACY_SECTION + "[optimize=true]";
@@ -95,6 +111,7 @@ public class PaperElementExtensions {
         // Adds a hover message to the element, which makes the element display the input ItemTag when the mouse is left over it.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Adds a hover tooltip showing the player's held item.
         // - narrate "You can <element[hover here].custom_color[emphasis].hover_item[<player.item_in_hand>]> to see what you held!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ItemTag.class, "hover_item", (attribute, object, item) -> {
@@ -109,6 +126,10 @@ public class PaperElementExtensions {
         // @description
         // Adds a hover message to the element, which makes the element display the input hover text when the mouse is left over it.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate text that shows a hover tooltip when the player points at it.
+        // - narrate "Move your mouse over <element[this text].color[aqua].on_hover[Extra details here!]> to read more."
         // -->
         ElementTag.tagProcessor.registerTag(ElementTag.class, ObjectTag.class, "on_hover", (attribute, object, hover) -> { // non-static due to hacked sub-tag
             HoverEvent.Action<?> type = HoverEvent.Action.SHOW_TEXT;
@@ -125,6 +146,10 @@ public class PaperElementExtensions {
             // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
             // For show_text, prefer <@link tag ElementTag.on_hover>
             // For show_item, prefer <@link tag ElementTag.hover_item>
+            //
+            // @example
+            // # Narrate text that displays entity information when hovered over.
+            // - narrate "Hover over <element[this entity].on_hover[<player.target>].type[SHOW_ENTITY]> to inspect your target."
             // -->
             if (attribute.startsWith("type", 2)) {
                 attribute.fulfill(1);
@@ -155,6 +180,7 @@ public class PaperElementExtensions {
         // Adds a click command to the element, which makes the element open the given URL when clicked.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Makes text open a URL when clicked.
         // - narrate "You can <element[click here].custom_color[emphasis].on_hover[Click me!].click_url[https://denizenscript.com]> to learn about Denizen!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "click_url", (attribute, object, url) -> {
@@ -171,6 +197,7 @@ public class PaperElementExtensions {
         // This internally uses the command "/denizenclickable chat SOME MESSAGE HERE" (requires players have permission "denizen.clickable")
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Makes text trigger an NPC chat trigger when clicked.
         // - narrate "You can <element[click here].click_chat[hello]> to say hello to an NPC's interact script!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "click_chat", (attribute, object, chat) -> {
@@ -189,8 +216,10 @@ public class PaperElementExtensions {
         // For that, instead prefer <@link tag ElementTag.click_chat>
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Makes text run the /help command when clicked.
         // - narrate "You can <element[click here].on_click[/help]> for help!"
         // @example
+        // # Makes text trigger an NPC interact script chat trigger when clicked.
         // - narrate "You can <element[click here].on_click[/denizenclickable chat hello]> to say hello to an NPC's interact script!"
         // -->
         ElementTag.tagProcessor.registerTag(ElementTag.class, ElementTag.class, "on_click", (attribute, object, command) -> { // non-static due to hacked sub-tag
@@ -209,6 +238,10 @@ public class PaperElementExtensions {
             // For run_command, prefer <@link tag ElementTag.on_click>
             // For chat, prefer <@link tag ElementTag.click_chat>
             // For URLs, prefer <@link tag ElementTag.click_url>
+            //
+            // @example
+            // # Narrate clickable text that copies a value to the player's clipboard.
+            // - narrate "Click <element[here].color[aqua].on_click[play.example.com].type[COPY_TO_CLIPBOARD]> to copy the server address."
             // -->
             if (attribute.startsWith("type", 2)) {
                 type = attribute.getContext(2);
@@ -226,6 +259,10 @@ public class PaperElementExtensions {
         // @description
         // Adds an insertion message to the element, which makes the element insert the input message to chat when shift-clicked.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate text that inserts a string into chat when shift-clicked.
+        // - narrate "Shift-click <element[here].color[yellow].with_insertion[/help]> to insert /help into chat."
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "with_insertion", (attribute, object, insertion) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[insertion="  + FormattedTextHelper.escape(insertion.asString()) + "]"
@@ -241,6 +278,10 @@ public class PaperElementExtensions {
         // Makes a color code (&0123456789abcdef) not reset other formatting details.
         // Use like '<&c.no_reset>' or '<red.no_reset>'.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Change the text color to red without resetting active bold formatting.
+        // - narrate "<bold>Bold text <red.no_reset>still bold in red!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "no_reset", (attribute, object) -> {
             if (object.asString().length() == 2 && object.asString().charAt(0) == FormattedTextHelper.LEGACY_SECTION) {
@@ -258,6 +299,10 @@ public class PaperElementExtensions {
         // Makes a chat format code (&klmno, or &[font=...]) be the end of a format, as opposed to the start.
         // Use like '<&o.end_format>' or '<italic.end_format>'.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # End italic formatting mid-message without resetting the current text color.
+        // - narrate "<gold><italic>Italic gold <italic.end_format>normal gold"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "end_format", (attribute, object) -> {
             if (object.asString().length() == 2 && object.asString().charAt(0) == FormattedTextHelper.LEGACY_SECTION) {
@@ -276,13 +321,15 @@ public class PaperElementExtensions {
         // @group text manipulation
         // @description
         // Makes the input text carry the input shadow color, the way <@link tag ElementTag.color> carries a text color.
-        // Color can be a color name, hex code (with optional alpha), or ColorTag... that is: ".shadow_color[red]", ".shadow_color[#AABB00]", ".shadow_color[#AABB00FF]", and ".shadow_color[co@255,128,0,100]" are all valid.
+        // Color can be a color name, hex code (with optional alpha), or ColorTag... that is: ".shadow_color[red]", ".shadow_color[#AABB00]", ".shadow_color[#AABB00FF]", and ".shadow_color[<color[255,128,0,100]>]" are all valid.
         // When the input doesn't give an alpha, it defaults to 0x64 (~39% opacity).
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a red shadow color using a hex code.
         // - narrate <element[test].shadow_color[#FF0000]>
         // @example
-        // - narrate <element[text].shadow_color[co@255,0,0,100]>
+        // # Apply a semi-transparent red shadow color using a ColorTag.
+        // - narrate <element[text].shadow_color[<color[255,0,0,100]>]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ColorTag.class, "shadow_color", (attribute, object, color) -> {
             return new ElementTag(FormattedTextHelper.shadowColorCode(color) + object.asString() + FormattedTextHelper.LEGACY_SECTION + FormattedTextHelper.SHADOW_RESET, true);
@@ -296,6 +343,10 @@ public class PaperElementExtensions {
         // @description
         // Makes the input text italic. Equivalent to "<&o><ELEMENT_HERE><&o.end_format>"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate a message with italicized text.
+        // - narrate "This word is <element[emphasized].italicize> in chat."
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "italicize", (attribute, object) -> {
             return new ElementTag(LegacyFormatting.ITALIC + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=o]", true);
@@ -309,6 +360,10 @@ public class PaperElementExtensions {
         // @description
         // Makes the input text bold. Equivalent to "<&l><ELEMENT_HERE><&l.end_format>"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate a message with bold text.
+        // - narrate "Pay attention to <element[this warning].bold>!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "bold", (attribute, object) -> {
             return new ElementTag(LegacyFormatting.BOLD + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=l]", true);
@@ -322,6 +377,10 @@ public class PaperElementExtensions {
         // @description
         // Makes the input text underlined. Equivalent to "<&n><ELEMENT_HERE><&n.end_format>"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate a message with underlined text.
+        // - narrate "Please read the <element[server rules].underline> carefully."
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "underline", (attribute, object) -> {
             return new ElementTag(LegacyFormatting.UNDERLINE + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=n]", true);
@@ -335,6 +394,10 @@ public class PaperElementExtensions {
         // @description
         // Makes the input text struck-through. Equivalent to "<&m><ELEMENT_HERE><&m.end_format>"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate a message with struck-through text.
+        // - narrate "Price reduced from <element[100 coins].strikethrough> to 50 coins!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "strikethrough", (attribute, object) -> {
             return new ElementTag(LegacyFormatting.STRIKETHROUGH + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=m]", true);
@@ -348,6 +411,10 @@ public class PaperElementExtensions {
         // @description
         // Makes the input text obfuscated. Equivalent to "<&k><ELEMENT_HERE><&k.end_format>"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate a message with obfuscated text.
+        // - narrate "Secret code: <element[12345].obfuscate>"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "obfuscate", (attribute, object) -> {
             return new ElementTag(LegacyFormatting.OBFUSCATED + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=k]", true);
@@ -363,6 +430,10 @@ public class PaperElementExtensions {
         // If the color name is unrecognized, returns the value of color named 'default'.
         // Default color names are 'base', 'emphasis', 'warning', 'error'.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate text styled with a custom color name from the Denizen config.
+        // - narrate <element[Important notice!].custom_color[warning]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "custom_color", (attribute, object, name) -> {
             String color = CustomColorTagBase.getColor(name.asLowerString(), attribute.context);
@@ -381,6 +452,10 @@ public class PaperElementExtensions {
         // Makes the input text colored by the input color. Equivalent to "<COLOR><ELEMENT_HERE><COLOR.end_format>"
         // Color can be a color name, color code, hex, or ColorTag... that is: ".color[gold]", ".color[6]", and ".color[#AABB00]" are all valid.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate text colored with a hex color code.
+        // - narrate "Welcome to <element[the arena].color[#FFAA00]>!"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "color", (attribute, object, colorElement) -> {
             String colorName = colorElement.asString();
@@ -439,6 +514,10 @@ public class PaperElementExtensions {
         // Makes the input text display with the input font name. Equivalent to "<&font[new-font]><ELEMENT_HERE><&font[new-font].end_format>"
         // The default font is "minecraft:default".
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrate text using Minecraft's enchanting table font.
+        // - narrate <element[Ancient runes].font[minecraft:alt]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, ElementTag.class, "font", (attribute, object, fontName) -> {
             return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[font=" + fontName + "]" + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=font]", true);
@@ -453,6 +532,14 @@ public class PaperElementExtensions {
         // Returns the element with rainbow colors applied.
         // Optionally, specify a color pattern to follow. By default, this is "4c6e2ab319d5".
         // That is, a repeating color of: Red, Orange, Yellow, Green, Cyan, Blue, Purple.
+        //
+        // @example
+        // # Narrate text with default rainbow colors.
+        // - narrate <element[Hello World!].rainbow>
+        //
+        // @example
+        // # Narrate text with a custom rainbow color pattern.
+        // - narrate <element[Fire and Ice].rainbow[c6eb9]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "rainbow", (attribute, object) -> {
             String str = object.asString();
@@ -476,6 +563,10 @@ public class PaperElementExtensions {
         // Returns the element with RGB rainbow colors applied.
         // Optionally, specify a length (how many characters before the colors repeat). If unspecified, will use the input element length.
         // If the element starts with a hex color code, that will be used as the starting color of the rainbow.
+        //
+        // @example
+        // # Narrate text with smooth RGB rainbow colors repeating every 10 characters.
+        // - narrate <element[Smooth RGB Rainbow Text!].hex_rainbow[10]>
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "hex_rainbow", (attribute, object) -> {
             String str = object.asString();
@@ -533,12 +624,16 @@ public class PaperElementExtensions {
         // "style=RGB" tends to produce smooth gradients,
         // "style=HSB" tends to produce bright rainbow-like color patterns.
         // @example
+        // # Apply a white-to-black RGB gradient across text.
         // - narrate "<element[these are the shades of gray].color_gradient[from=white;to=black]>"
         // @example
+        // # Apply a red-to-yellow RGB gradient across text.
         // - narrate "<element[this looks kinda like fire doesn't it].color_gradient[from=#FF0000;to=#FFFF00]>"
         // @example
+        // # Apply a red-to-yellow HSB gradient across text.
         // - narrate "<element[this also looks like fire with a different spread].color_gradient[from=#FF0000;to=#FFFF00;style=hsb]>"
         // @example
+        // # Apply a red-to-blue HSB rainbow gradient across text.
         // - narrate "<element[what a beautiful rainbow this line is].color_gradient[from=#FF0000;to=#0000FF;style=hsb]>"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, MapTag.class, "color_gradient", (attribute, object, inputMap) -> {
@@ -573,9 +668,11 @@ public class PaperElementExtensions {
         // A color that doesn't give an alpha gets 0x64 (~39% opacity), matching <@link tag ElementTag.shadow_color>.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a black-to-white shadow color gradient to text.
         // - narrate "<element[this text fades from a black shadow to a white one].shadow_gradient[from=black;to=white]>"
         // @example
-        // - narrate "<element[and this one's shadow fades out as it goes].shadow_gradient[from=co@255,0,0,200;to=co@255,0,0,20]>"
+        // # Fade a red text shadow from opaque to nearly transparent.
+        // - narrate "<element[and this one's shadow fades out as it goes].shadow_gradient[from=<color[255,0,0,200]>;to=<color[255,0,0,20]>]>"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, MapTag.class, "shadow_gradient", (attribute, object, inputMap) -> {
             ColorTag fromColor = inputMap.getRequiredObjectAs("from", ColorTag.class, attribute);
@@ -614,6 +711,7 @@ public class PaperElementExtensions {
         // A shadow color that doesn't give an alpha gets 0x64 (~39% opacity), matching <@link tag ElementTag.shadow_color>.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // @example
+        // # Apply a red-to-blue text color gradient and a black-to-white shadow gradient simultaneously.
         // - narrate "<element[red to blue text over a black to white shadow].dual_gradient[from=red;to=blue;s_from=black;s_to=white]>"
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, MapTag.class, "dual_gradient", (attribute, object, inputMap) -> {
@@ -670,6 +768,10 @@ public class PaperElementExtensions {
         // @description
         // Returns the element with all MiniMessage tags parsed, see <@link url https://docs.papermc.io/adventure/minimessage/format/> for more information.
         // This may be useful for reading data from external plugins, but should not be used in normal scripts.
+        //
+        // @example
+        // # Parse a MiniMessage-formatted string into Denizen-formatted text.
+        // - narrate "<element[<&lt>green<&gt>Hello <&lt>bold<&gt>World<&lt>/bold<&gt>!].parse_minimessage>"
         // -->
         ElementTag.tagProcessor.registerTag(ElementTag.class, "parse_minimessage", (attribute, object) -> {
             return new ElementTag(FormattedTextHelper.stringify(MiniMessage.miniMessage().deserialize(object.asString())));
@@ -683,6 +785,10 @@ public class PaperElementExtensions {
         // @description
         // Returns the element with all text formatting parsed into MiniMessage format.
         // This may be useful for sending data to external plugins, but should not be used in normal scripts.
+        //
+        // @example
+        // # Convert Denizen-formatted text into MiniMessage format.
+        // - narrate <element[Hello World].color[green].bold.to_minimessage>
         // -->
         ElementTag.tagProcessor.registerTag(ElementTag.class, "to_minimessage", (attribute, object) -> {
             return new ElementTag(PaperAPITools.instance.convertTextToMiniMessage(object.asString(), false));

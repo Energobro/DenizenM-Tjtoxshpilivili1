@@ -34,6 +34,11 @@ public class PlayerReceivesPacketScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @example
+    // # Cancels outgoing particle packets on the network thread for players who disabled particles.
+    // on player receives packet class:*Particle* thread:network:
+    // - if <player.has_flag[hide_particles]>:
+    //     - determine cancelled
     // -->
 
     public PlayerReceivesPacketScriptEvent() {

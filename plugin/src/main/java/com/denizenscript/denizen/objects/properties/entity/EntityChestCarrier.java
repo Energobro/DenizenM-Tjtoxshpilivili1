@@ -13,6 +13,14 @@ public class EntityChestCarrier extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a horse-like entity is carrying a chest.
+    //
+    // @tag-example
+    // # Checks whether a horse-like entity is carrying a chest.
+    // - narrate "Carries chest: <player.target.carries_chest>"
+    //
+    // @mechanism-example
+    // # Equips a donkey or mule with a chest.
+    // - adjust <player.target> carries_chest:true
     // -->
 
     public static boolean describes(EntityTag entity) {

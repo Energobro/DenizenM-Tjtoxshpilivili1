@@ -16,6 +16,14 @@ public class EntityHeight extends EntityProperty<ElementTag> {
     // For a display entity, this is the height of it's culling box. The box will span from the entity's y to the entity's y + the height.
     // The default value for these is 0, which disables culling entirely.
     // For an interaction entity, this is the height of it's bounding box (the area that can be interacted with).
+    //
+    // @tag-example
+    // # Narrates the height of a display or interaction entity.
+    // - narrate "Entity height: <player.target.height>"
+    //
+    // @mechanism-example
+    // # Sets the height of a display or interaction entity to 2.5 blocks.
+    // - adjust <player.target> height:2.5
     // -->
 
     public static boolean describes(EntityTag entity) {

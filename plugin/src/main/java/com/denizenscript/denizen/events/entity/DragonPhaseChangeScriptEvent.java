@@ -34,6 +34,15 @@ public class DragonPhaseChangeScriptEvent extends BukkitScriptEvent implements L
     // @Determine
     // ElementTag to change the dragon's new phase.
     //
+    // @example
+    // # Make the Ender Dragon charge players instead of landing on the portal.
+    // on ender_dragon changes phase to:land_on_portal:
+    // - determine charge_player
+    //
+    // @example
+    // # Announce whenever the Ender Dragon changes combat phase.
+    // after ender_dragon changes phase:
+    // - announce "The Ender Dragon shifted from <context.old_phase> to <context.new_phase>!"
     // -->
 
     public DragonPhaseChangeScriptEvent() {

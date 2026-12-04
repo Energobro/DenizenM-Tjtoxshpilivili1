@@ -16,6 +16,14 @@ public class EntityRightRotation extends EntityProperty<QuaternionTag> {
     // @description
     // A display entity's "right" rotation.
     // Should usually use <@link mechanism EntityTag.left_rotation> instead.
+    //
+    // @tag-example
+    // # Narrates a display entity's right rotation quaternion.
+    // - narrate <player.target.right_rotation.xyzw>
+    //
+    // @mechanism-example
+    // # Sets a display entity's right rotation to 45 degrees around the Y axis.
+    // - adjust <player.target> right_rotation:<location[0,1,0].to_axis_angle_quaternion[<element[45].to_radians>]>
     // -->
 
     public static boolean describes(EntityTag entity) {

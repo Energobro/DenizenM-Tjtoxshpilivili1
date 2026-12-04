@@ -43,6 +43,10 @@ public class InventoryHolder extends ObjectProperty<InventoryTag, ObjectTag> {
         // @group properties
         // @description
         // Returns Denizen's holder ID for this inventory. (player object, location object, etc.)
+        //
+        // @example
+        // # Narrates the Denizen holder object of the inventory the player currently has open.
+        // - narrate "Inventory holder: <player.open_inventory.id_holder>"
         // -->
         PropertyParser.registerTag(InventoryHolder.class, ObjectTag.class, "id_holder", (attribute, prop) -> {
             return prop.object.getIdHolder();
@@ -54,6 +58,10 @@ public class InventoryHolder extends ObjectProperty<InventoryTag, ObjectTag> {
         // @group properties
         // @description
         // Returns the script that this inventory came from (if any).
+        //
+        // @example
+        // # Narrates the script name of the player's open inventory if it was created from an inventory script.
+        // - narrate "Inventory script: <player.open_inventory.script.name.if_null[none]>"
         // -->
         PropertyParser.registerTag(InventoryHolder.class, ScriptTag.class, "script", (attribute, prop) -> {
             ObjectTag holder = prop.object.getIdHolder();

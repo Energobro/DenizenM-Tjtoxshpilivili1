@@ -45,6 +45,10 @@ public class MaterialNote implements Property {
         // @group properties
         // @description
         // Returns the octave of note played from this note block, as 0, 1, or 2.
+        //
+        // @example
+        // # Narrate the octave of the note block the player is looking at.
+        // - narrate "Note octave: <player.cursor_on.material.note_octave>"
         // -->
         PropertyParser.registerStaticTag(MaterialNote.class, ElementTag.class, "note_octave", (attribute, material) -> {
             return new ElementTag(material.getNoteBlock().getNote().getOctave());
@@ -58,6 +62,10 @@ public class MaterialNote implements Property {
         // @description
         // Returns the tone of note played from this note block, as a letter from A to F, sometimes with a # to indicate sharp.
         // Like A or A#.
+        //
+        // @example
+        // # Narrate the musical tone of the note block the player is looking at.
+        // - narrate "Note tone: <player.cursor_on.material.note_tone>"
         // -->
         PropertyParser.registerStaticTag(MaterialNote.class, ElementTag.class, "note_tone", (attribute, material) -> {
             Note note = material.getNoteBlock().getNote();
@@ -71,6 +79,10 @@ public class MaterialNote implements Property {
         // @group properties
         // @description
         // Returns the note played from this note block, as an ID number from 0 to 24.
+        //
+        // @example
+        // # Narrate the note ID (0-24) of the note block the player is looking at.
+        // - narrate "Note ID: <player.cursor_on.material.note>"
         // -->
         PropertyParser.registerStaticTag(MaterialNote.class, ElementTag.class, "note", (attribute, material) -> {
             return new ElementTag(material.getNoteBlock().getNote().getId());
@@ -104,6 +116,10 @@ public class MaterialNote implements Property {
         // <MaterialTag.note>
         // <MaterialTag.note_tone>
         // <MaterialTag.note_octave>
+        //
+        // @example
+        // # Place a note block tuned to note ID 12 below the player.
+        // - modifyblock <player.location.below> <material[note_block].with[note=12]>
         // -->
         if (mechanism.matches("note") && mechanism.requireInteger()) {
             getNoteBlock().setNote(new Note(mechanism.getValue().asInt()));

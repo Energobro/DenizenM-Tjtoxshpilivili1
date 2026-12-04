@@ -31,6 +31,17 @@ public class EntityExplosionPrimesScriptEvent extends BukkitScriptEvent implemen
     // @Determine
     // ElementTag(Decimal) to change the explosion radius.
     // "FIRE:<ElementTag(Boolean)>" to set whether the explosion will produce fire.
+    //
+    // @example
+    // # Make creeper explosions larger and fiery.
+    // on creeper explosion primes:
+    // - determine passively 6.0
+    // - determine fire:true
+    //
+    // @example
+    // # Prevent creepers from igniting their fuse.
+    // on creeper explosion primes:
+    // - determine cancelled
     // -->
 
     public EntityExplosionPrimesScriptEvent() {

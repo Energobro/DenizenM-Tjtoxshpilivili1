@@ -15,6 +15,14 @@ public class EntityShouldBurn extends EntityProperty<ElementTag> {
     // @plugin Paper
     // @description
     // If the entity is a Zombie, Skeleton, Stray, Bogged, or Phantom, controls whether it should burn in daylight.
+    //
+    // @tag-example
+    // # Checks whether the targeted undead mob will burn in daylight.
+    // - narrate <player.target.should_burn>
+    //
+    // @mechanism-example
+    // # Prevents the targeted undead mob from burning in daylight.
+    // - adjust <player.target> should_burn:false
     // -->
 
     public static boolean describes(EntityTag entity) {

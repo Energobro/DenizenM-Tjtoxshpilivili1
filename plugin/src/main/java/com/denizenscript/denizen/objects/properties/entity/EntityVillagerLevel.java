@@ -62,6 +62,10 @@ public class EntityVillagerLevel implements Property {
         // @group properties
         // @description
         // Returns the level of a villager.
+        //
+        // @example
+        // # Narrates the profession level of the targeted villager.
+        // - narrate "Villager level: <player.target.villager_level>"
         // -->
         if (attribute.startsWith("villager_level")) {
             return new ElementTag(((Villager) entity.getBukkitEntity()).getVillagerLevel())
@@ -82,6 +86,10 @@ public class EntityVillagerLevel implements Property {
         // Sets the level of a villager.
         // @tags
         // <EntityTag.villager_level>
+        //
+        // @example
+        // # Sets a villager's profession level to 3 (journeyman).
+        // - adjust <player.target> villager_level:3
         // -->
         if (mechanism.matches("villager_level") && mechanism.requireInteger()) {
             ((Villager) entity.getBukkitEntity()).setVillagerLevel(mechanism.getValue().asInt());

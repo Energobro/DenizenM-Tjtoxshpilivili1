@@ -44,6 +44,10 @@ public class LootGenerateScriptEvent extends BukkitScriptEvent implements Listen
     //
     // @Player when the linked entity is a player.
     //
+    // @example
+    // # Adds a bonus diamond to every newly generated loot chest.
+    // on loot generates for:chest:
+    // - determine loot:<context.items.include[<item[diamond]>]>
     // -->
 
     public LootGenerateScriptEvent() {

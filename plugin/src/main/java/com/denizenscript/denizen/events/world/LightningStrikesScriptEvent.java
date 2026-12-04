@@ -26,6 +26,11 @@ public class LightningStrikesScriptEvent extends BukkitScriptEvent implements Li
     // <context.lightning> returns the EntityTag of the lightning.
     // <context.location> returns the LocationTag where the lightning struck.
     //
+    // @example
+    // # Cancels lightning strikes in locations flagged as lightning_protected.
+    // on lightning strikes location_flagged:lightning_protected:
+    // - debug log "Blocked lightning strike at <context.location.simple>."
+    // - determine cancelled
     // -->
 
     public LightningStrikesScriptEvent() {

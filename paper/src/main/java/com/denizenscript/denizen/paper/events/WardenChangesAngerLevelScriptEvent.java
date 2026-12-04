@@ -40,6 +40,7 @@ public class WardenChangesAngerLevelScriptEvent extends BukkitScriptEvent implem
     // "ANGER:<ElementTag(Number)>" to set the value of the anger level. Value must be between 0 and 150.
     //
     // @Example
+    // # Announce when a warden becomes agitated.
     // on warden changes anger level:
     // - if <context.new_anger> >= 40 && <context.new_anger> < 80:
     //     - announce "Careful, the warden is agitated!"

@@ -17,6 +17,15 @@ public class EntityAngry extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a Wolf or PigZombie is angry, or whether a Vindicator is in "Johnny" mode.
+    //
+    // @tag-example
+    // # Checks whether the wolf, zombified piglin, or vindicator is angry.
+    // - if <player.target.angry>:
+    //     - narrate "That mob is angry!"
+    //
+    // @mechanism-example
+    // # Makes the wolf or zombified piglin angry.
+    // - adjust <player.target> angry:true
     // -->
 
     public static boolean describes(EntityTag entity) {

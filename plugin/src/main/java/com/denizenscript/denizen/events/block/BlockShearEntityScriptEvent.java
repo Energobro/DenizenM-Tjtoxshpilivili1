@@ -28,6 +28,11 @@ public class BlockShearEntityScriptEvent extends BukkitScriptEvent implements Li
     // <context.tool> returns the ItemTag of the item used to shear the entity.
     // <context.entity> returns the EntityTag of the sheared entity.
     //
+    // @example
+    // # Prevent dispensers from automatically shearing sheep.
+    // on dispenser shears sheep:
+    // - debug log "Blocked dispenser at <context.location.simple> from shearing a sheep."
+    // - determine cancelled
     // -->
 
     public BlockShearEntityScriptEvent() {

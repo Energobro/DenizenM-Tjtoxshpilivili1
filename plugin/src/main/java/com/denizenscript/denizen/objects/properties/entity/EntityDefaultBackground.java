@@ -13,6 +13,14 @@ public class EntityDefaultBackground extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Whether a text display entity's background is default (same as the chat window), or custom set (see <@link property EntityTag.background_color>).
+    //
+    // @tag-example
+    // # Checks whether a text display entity uses the default chat-style background.
+    // - narrate "Default background: <player.target.default_background>"
+    //
+    // @mechanism-example
+    // # Enables the default chat-style background on a text display entity.
+    // - adjust <player.target> default_background:true
     // -->
 
     public static boolean describes(EntityTag entity) {

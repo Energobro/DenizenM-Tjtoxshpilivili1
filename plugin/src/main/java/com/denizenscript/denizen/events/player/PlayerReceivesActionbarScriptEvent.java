@@ -28,6 +28,10 @@ public class PlayerReceivesActionbarScriptEvent extends PlayerReceivesMessageScr
     //
     // @Player Always.
     //
+    // @example
+    // # Prefixes incoming actionbar messages on the network thread without waiting for the main thread.
+    // on player receives actionbar thread:network:
+    // - determine "message:[Info] <context.message>"
     // -->
 
     public PlayerReceivesActionbarScriptEvent() {

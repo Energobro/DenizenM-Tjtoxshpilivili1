@@ -33,6 +33,10 @@ public class PlayerClosesInvScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Tells the player how many item stacks remain inside a chest when they close it.
+    // after player closes chest:
+    // - narrate "Closed chest with <context.inventory.list_contents.size> item stacks inside."
     // -->
 
     public PlayerClosesInvScriptEvent() {

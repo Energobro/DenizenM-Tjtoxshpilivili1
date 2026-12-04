@@ -70,6 +70,11 @@ public class EntityHasStung implements Property {
         // @group properties
         // @description
         // Returns whether a bee entity has already used its stinger.
+        //
+        // @example
+        // # Check whether the targeted bee has already used its stinger.
+        // - if <player.target.has_stung>:
+        //     - narrate "This bee has already stung."
         // -->
         if (attribute.startsWith("has_stung")) {
             return new ElementTag(getBee().hasStung())
@@ -90,6 +95,10 @@ public class EntityHasStung implements Property {
         // Changes whether a bee entity has already used its stinger.
         // @tags
         // <EntityTag.has_stung>
+        //
+        // @example
+        // # Marks a bee entity as having already used its stinger.
+        // - adjust <player.target> has_stung:true
         // -->
         if (mechanism.matches("has_stung") && mechanism.requireBoolean()) {
             getBee().setHasStung(mechanism.getValue().asBoolean());

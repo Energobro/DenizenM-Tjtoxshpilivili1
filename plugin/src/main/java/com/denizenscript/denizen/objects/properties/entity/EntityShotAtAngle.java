@@ -56,6 +56,10 @@ public class EntityShotAtAngle implements Property {
         // @group properties
         // @description
         // Returns true if the Firework entity is 'shot at angle', meaning it should render facing the direction it's moving. If false, will be angled straight up.
+        //
+        // @example
+        // # Checks whether a firework entity is angled along its flight direction.
+        // - narrate <player.target.shot_at_angle>
         // -->
         PropertyParser.registerTag(EntityShotAtAngle.class, ElementTag.class, "shot_at_angle", (attribute, object) -> {
             return new ElementTag(object.getFirework().isShotAtAngle());
@@ -73,6 +77,10 @@ public class EntityShotAtAngle implements Property {
         // Set to true if the Firework entity should be 'shot at angle', meaning it should render facing the direction it's moving. If false, will be angled straight up.
         // @tags
         // <EntityTag.shot_at_angle>
+        //
+        // @example
+        // # Sets a firework entity to render angled along its movement direction.
+        // - adjust <player.target> shot_at_angle:true
         // -->
         if (mechanism.matches("shot_at_angle") && mechanism.requireBoolean()) {
             getFirework().setShotAtAngle(mechanism.getValue().asBoolean());

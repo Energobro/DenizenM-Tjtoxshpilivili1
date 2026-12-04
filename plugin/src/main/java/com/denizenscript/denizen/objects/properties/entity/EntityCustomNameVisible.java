@@ -51,6 +51,10 @@ public class EntityCustomNameVisible implements Property {
         // @group attributes
         // @description
         // Returns whether the entity's custom name is visible.
+        //
+        // @example
+        // # Checks whether the custom name of the entity the player is looking at is always visible.
+        // - narrate "Custom name visible: <player.target.custom_name_visible>"
         // -->
         PropertyParser.registerTag(EntityCustomNameVisible.class, ElementTag.class, "custom_name_visible", (attribute, object) -> {
             return new ElementTag(object.entity.getBukkitEntity().isCustomNameVisible());
@@ -68,6 +72,10 @@ public class EntityCustomNameVisible implements Property {
         // Sets whether the entity's custom name is visible.
         // @tags
         // <EntityTag.custom_name_visible>
+        //
+        // @example
+        // # Makes the custom name of the entity the player is looking at always visible.
+        // - adjust <player.target> custom_name_visible:true
         // -->
         if ((mechanism.matches("custom_name_visibility") || mechanism.matches("custom_name_visible"))
                 && mechanism.requireBoolean()) {

@@ -13,6 +13,14 @@ public class EntityCanJoinRaid extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a raider mob (like a pillager), is allowed to join active raids.
+    //
+    // @tag-example
+    // # Checks whether a raider mob can join active raids.
+    // - narrate "Can join raid: <player.target.can_join_raid>"
+    //
+    // @mechanism-example
+    // # Prevents a raider mob from joining active raids.
+    // - adjust <player.target> can_join_raid:false
     // -->
 
     public static boolean describes(EntityTag entity) {

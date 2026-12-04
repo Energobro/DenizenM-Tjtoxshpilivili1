@@ -37,6 +37,15 @@ public class CauldronLevelChangeScriptEvent extends BukkitScriptEvent implements
     // @Determine
     // ElementTag(Number) to set the new level.
     //
+    // @example
+    // # Instantly fill a cauldron to max level when rain raises its water level.
+    // on cauldron level raises cause:natural_fill:
+    // - determine 3
+    //
+    // @example
+    // # Prevent cauldrons from losing water when players fill glass bottles from them.
+    // on cauldron level lowers cause:bottle_fill:
+    // - determine cancelled
     // -->
 
     public CauldronLevelChangeScriptEvent() {

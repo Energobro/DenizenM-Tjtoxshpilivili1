@@ -56,6 +56,10 @@ public class ItemBook implements Property {
         // @group properties
         // @description
         // Returns the author of the book.
+        //
+        // @example
+        // # Narrates the author of the written book held by the player.
+        // - narrate "Author: <player.item_in_hand.book_author.if_null[unknown]>"
         // -->
         PropertyParser.registerTag(ItemBook.class, ElementTag.class, "book_author", (attribute, object) -> {
             BookMeta bookMeta = object.getBookMeta();
@@ -69,6 +73,10 @@ public class ItemBook implements Property {
         // @group properties
         // @description
         // Returns the title of the book.
+        //
+        // @example
+        // # Narrates the title of the written book held by the player.
+        // - narrate "Title: <player.item_in_hand.book_title.if_null[untitled]>"
         // -->
         PropertyParser.registerTag(ItemBook.class, ElementTag.class, "book_title", (attribute, object) -> {
             BookMeta bookMeta = object.getBookMeta();
@@ -82,6 +90,10 @@ public class ItemBook implements Property {
         // @group properties
         // @description
         // Returns the plain-text pages of the book as a ListTag.
+        //
+        // @example
+        // # Narrates how many pages are in the book held by the player.
+        // - narrate "Page count: <player.item_in_hand.book_pages.size>"
         // -->
         PropertyParser.registerTag(ItemBook.class, ListTag.class, "book_pages", (attribute, object) -> {
             return PaperAPITools.instance.getPages(object.getBookMeta());
@@ -94,6 +106,10 @@ public class ItemBook implements Property {
         // @group properties
         // @description
         // Returns a MapTag of data about the book, with keys "pages" (a ListTag), and when available, "author" and "title".
+        //
+        // @example
+        // # Narrates the full book metadata map for the book held by the player.
+        // - narrate <player.item_in_hand.book_map>
         // -->
         PropertyParser.registerTag(ItemBook.class, MapTag.class, "book_map", (attribute, object) -> {
             return object.getBookMap();
@@ -140,6 +156,10 @@ public class ItemBook implements Property {
         // Changes the plain-text pages of a book item.
         // @tags
         // <ItemTag.book_pages>
+        //
+        // @example
+        // # Gives the player a written book with two pages of text.
+        // - give "<item[written_book].with[book_pages=<list[Welcome to the server!|Enjoy your stay.]>]>"
         // -->
         PropertyParser.registerMechanism(ItemBook.class, ListTag.class, "book_pages", (object, mechanism, input) -> {
             BookMeta bookMeta = object.getBookMeta();
@@ -155,6 +175,10 @@ public class ItemBook implements Property {
         // Changes the author of a book item.
         // @tags
         // <ItemTag.book_author>
+        //
+        // @example
+        // # Gives the player a written book authored by them.
+        // - give <item[written_book].with[book_author=<player.name>]>
         // -->
         PropertyParser.registerMechanism(ItemBook.class, ElementTag.class, "book_author", (object, mechanism, input) -> {
             if (!object.isWrittenBook()) {
@@ -174,6 +198,10 @@ public class ItemBook implements Property {
         // Changes the title of a book item.
         // @tags
         // <ItemTag.book_title>
+        //
+        // @example
+        // # Gives the player a written book titled "Server Guide".
+        // - give "<item[written_book].with[book_title=Server Guide]>"
         // -->
         PropertyParser.registerMechanism(ItemBook.class, ElementTag.class, "book_title", (object, mechanism, input) -> {
             if (!object.isWrittenBook()) {
@@ -197,6 +225,14 @@ public class ItemBook implements Property {
         // <ItemTag.book_title>
         // <ItemTag.book_author>
         // <ItemTag.book_pages>
+        //
+        // @example
+        // # Sets the title, author, and pages of the written book in the player's hand.
+        // - definemap book_data:
+        //     title: Server Guide
+        //     author: <player.name>
+        //     pages: <list[Welcome to the server!|Read the rules carefully.]>
+        // - inventory adjust slot:hand book:<[book_data]>
         // -->
         PropertyParser.registerMechanism(ItemBook.class, ObjectTag.class, "book", (object, mechanism, input) -> {
             BookMeta bookMeta = object.getBookMeta();

@@ -39,6 +39,11 @@ public class StructureGrowsScriptEvent extends BukkitScriptEvent implements List
     // <context.blocks> returns a ListTag of all block locations to be modified.
     // <context.new_materials> returns a ListTag of the new block materials, to go with <context.blocks>.
     //
+    // @example
+    // # Notifies the player when they grow a tree or mushroom with bonemeal.
+    // after structure grows from bonemeal:
+    // - if <player.exists>:
+    //     - narrate "You grew a <context.structure.to_lowercase> (<context.blocks.size> blocks) at <context.location.simple>!"
     // -->
 
     public StructureGrowsScriptEvent() {

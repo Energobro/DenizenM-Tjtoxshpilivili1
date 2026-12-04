@@ -25,6 +25,10 @@ public class BukkitListExtensions {
         // Note that this will parse the values within the list to be human-readable as well when possible.
         // EG, a list of "<npc>|<player>|potato" will return "GuardNPC, bob, and potato".
         // The exact formatting rules that will be followed are not guaranteed, other than that it will be a semi-clean human-readable format.
+        //
+        // @example
+        // # Formats a list of objects and text into a human-readable string.
+        // - narrate "You found <list[<item[diamond_sword]>|<item[golden_apple]>|potato].formatted>."
         // -->
         ListTag.tagProcessor.registerTag(ElementTag.class, "formatted", (attribute, list) -> {
             if (list.isEmpty()) {
@@ -92,6 +96,10 @@ public class BukkitListExtensions {
         // @description
         // Converts a list of locations to a PolygonTag.
         // The Y-Min and Y-Max values will be assigned based the range of Y values in the locations given.
+        //
+        // @example
+        // # Converts a list of corner locations into a PolygonTag region.
+        // - narrate <list[<location[0,64,0,world]>|<location[10,64,0,world]>|<location[10,80,10,world]>|<location[0,80,10,world]>].to_polygon>
         // -->
         ListTag.tagProcessor.registerTag(PolygonTag.class, "to_polygon", (attribute, list) -> {
             List<LocationTag> locations = list.filter(LocationTag.class, attribute.context);

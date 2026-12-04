@@ -31,6 +31,11 @@ public class PlayerRiptideScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Player Always.
     //
+    // @example
+    // # Plays splash particles and an actionbar message when a player activates Riptide.
+    // after player activates riptide:
+    // - playeffect effect:splash at:<player.location> quantity:20 offset:0.5
+    // - actionbar "Riptide activated with <context.item.display.if_null[Trident]>!"
     // -->
 
     public PlayerRiptideScriptEvent() {

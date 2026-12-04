@@ -50,7 +50,7 @@ public class HealthTrait extends Trait implements Listener {
     // <@link tag EntityTag.formatted_health>
     // <@link tag EntityTag.health_max>
     // <@link tag EntityTag.health_percentage>
-    // <@link tag NPCTag.has_trait[health]>
+    // <@link tag NPCTag.has_trait> (with 'health')
     //
     // Related Mechanisms
     // <@link mechanism EntityTag.health>
@@ -62,9 +62,9 @@ public class HealthTrait extends Trait implements Listener {
     // <@link command vulnerable>
     //
     // Related Actions
-    // <@link action on damage>
-    // <@link action on damaged>
-    // <@link action on no damage trigger>
+    // <@link action damage>
+    // <@link action damaged>
+    // <@link action no damage trigger>
     //
     // -->
 

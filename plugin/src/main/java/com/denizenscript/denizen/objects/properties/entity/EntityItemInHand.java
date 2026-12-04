@@ -73,6 +73,10 @@ public class EntityItemInHand implements Property {
         // @group inventory
         // @description
         // Returns the item the entity is holding, or air if none.
+        //
+        // @example
+        // # Narrate the material name of the item held in the targeted entity's main hand.
+        // - narrate "Holding: <player.target.item_in_hand.material.name>"
         // -->
         if (attribute.startsWith("item_in_hand")) {
             if (!entity.isSpawnedOrValidForTag()) {
@@ -96,6 +100,10 @@ public class EntityItemInHand implements Property {
         // The entity must be living.
         // @tags
         // <EntityTag.item_in_hand>
+        //
+        // @example
+        // # Gives an entity an iron sword in its main hand.
+        // - adjust <player.target> item_in_hand:<item[iron_sword]>
         // -->
         if (mechanism.matches("item_in_hand")) {
             entity.getLivingEntity().getEquipment().setItemInMainHand(mechanism.valueAsType(ItemTag.class).getItemStack());

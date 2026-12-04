@@ -17,6 +17,14 @@ public class EntityCharged extends EntityProperty<ElementTag> {
     // This is a visual effect, and does not cause the vex to actually charge at anyone.
     // If the entity is a guardian, controls whether the guardian's laser is active.
     // Note that guardians also require a target to use their laser, see <@link command attack>.
+    //
+    // @tag-example
+    // # Checks whether a guardian, vex, or wither skull is charged.
+    // - narrate "Charged: <player.target.charged>"
+    //
+    // @mechanism-example
+    // # Enables a vex's charging effect or a guardian's laser.
+    // - adjust <player.target> charged:true
     // -->
 
     public static boolean describes(EntityTag entity) {

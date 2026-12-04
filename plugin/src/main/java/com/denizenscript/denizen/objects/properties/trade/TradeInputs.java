@@ -18,6 +18,15 @@ public class TradeInputs extends TradeProperty<ListTag> {
     // @description
     // Controls the items required to make a successful trade. Use an empty input to make the trade impossible.
     // NOTE: If more than two items are specified, then only the first two items will be used.
+    //
+    // @tag-example
+    // # Narrate the input item materials required for a trade.
+    // - narrate "Trade inputs: <player.target.trades.first.inputs.parse[material.name]>"
+    //
+    // @mechanism-example
+    // # Set a trade to require both a diamond and a gold ingot.
+    // - define trade <trade[result=diamond;inputs=emerald]>
+    // - adjust <[trade]> inputs:<list[<item[diamond]>|<item[gold_ingot]>]>
     // -->
 
     public static boolean describes(TradeTag recipe) {

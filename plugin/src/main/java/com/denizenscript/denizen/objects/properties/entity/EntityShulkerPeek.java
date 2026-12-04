@@ -66,6 +66,10 @@ public class EntityShulkerPeek implements Property {
         // @group properties
         // @description
         // Returns the peek value of a shulker box (where 0 is fully closed, 100 is fully open).
+        //
+        // @example
+        // # Narrates how far open a shulker's shell is (0 to 100).
+        // - narrate "Shulker peek: <player.target.shulker_peek>%"
         // -->
         if (attribute.startsWith("shulker_peek")) {
             return new ElementTag(getPeek()).getObjectAttribute(attribute.fulfill(1));
@@ -85,6 +89,10 @@ public class EntityShulkerPeek implements Property {
         // Sets the peek value of a shulker box (where 0 is fully closed, 100 is fully open).
         // @tags
         // <EntityTag.shulker_peek>
+        //
+        // @example
+        // # Opens a shulker's shell halfway.
+        // - adjust <player.target> shulker_peek:50
         // -->
         if (mechanism.matches("shulker_peek") && mechanism.requireInteger()) {
             ((Shulker) entity.getBukkitEntity()).setPeek(mechanism.getValue().asFloat() / 100);

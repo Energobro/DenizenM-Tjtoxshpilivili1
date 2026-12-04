@@ -30,6 +30,10 @@ public class PlayerJumpScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Player Always.
     //
+    // @example
+    // # Spawns cloud particles at the spot where a player jumps from.
+    // after player jumps:
+    // - playeffect effect:cloud at:<context.location> quantity:5 offset:0.2
     // -->
 
     public PlayerJumpScriptEvent() {

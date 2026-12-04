@@ -25,6 +25,10 @@ public class ResourcePackStatusScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @example
+    // # Kicks a player if they decline the server's required resource pack.
+    // after resource pack status status:declined:
+    // - kick <player> "reason:You must accept the server resource pack to play."
     // -->
 
     public ResourcePackStatusScriptEvent() {

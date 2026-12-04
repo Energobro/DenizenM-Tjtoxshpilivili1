@@ -340,6 +340,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is affected by gravity.
+        //
+        // @example
+        // # Checks if sand is affected by gravity and notifies the player.
+        // - if <material[sand].has_gravity>:
+        //     - narrate "Sand falls when unsupported!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_gravity", (attribute, object) -> {
             return new ElementTag(object.material.hasGravity());
@@ -350,6 +355,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a placeable block.
+        //
+        // @example
+        // # Checks if the material of the player's held item is a placeable block.
+        // - if <player.item_in_hand.material.is_block>:
+        //     - narrate "You can place this material as a block."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_block", (attribute, object) -> {
             return new ElementTag(object.material.isBlock());
@@ -362,6 +372,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the material is a holdable item.
         // Note that most blocks are valid items as well.
         // This only returns "false" for certain non-holdable "special" blocks, like Fire.
+        //
+        // @example
+        // # Checks if fire is a holdable item material.
+        // - if !<material[fire].is_item>:
+        //     - narrate "Fire cannot be held as an item."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_item", (attribute, object) -> {
             return new ElementTag(object.material.isItem());
@@ -374,6 +389,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns whether the material can be interacted with.
         // Some blocks such as piston heads and stairs are considered interactable.
         // Note that this will return true if at least one state of a material has interaction handling.
+        //
+        // @example
+        // # Checks if an oak door can be interacted with.
+        // - if <material[oak_door].is_interactable>:
+        //     - narrate "Oak doors are interactable."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_interactable", (attribute, object) -> {
             return new ElementTag(object.material.isInteractable());
@@ -384,6 +404,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that can burn away.
+        //
+        // @example
+        // # Checks if oak planks can burn away.
+        // - if <material[oak_planks].is_burnable>:
+        //     - narrate "Oak planks can burn away!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_burnable", (attribute, object) -> {
             return new ElementTag(object.material.isBurnable());
@@ -394,6 +419,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is edible.
+        //
+        // @example
+        // # Checks if the player's held item material is edible.
+        // - if <player.item_in_hand.material.is_edible>:
+        //     - narrate "You can eat this item."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_edible", (attribute, object) -> {
             return new ElementTag(object.material.isEdible());
@@ -404,6 +434,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that can catch fire.
+        //
+        // @example
+        // # Checks if the block below the player can catch fire.
+        // - if <player.location.below.material.is_flammable>:
+        //     - narrate "Watch out, you are standing on a flammable block!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_flammable", (attribute, object) -> {
             return new ElementTag(object.material.isFlammable());
@@ -414,6 +449,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that can be burned in a furnace as fuel.
+        //
+        // @example
+        // # Checks if the player's held item material can be used as furnace fuel.
+        // - if <player.item_in_hand.material.is_fuel>:
+        //     - narrate "This item can burn as fuel in a furnace."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_fuel", (attribute, object) -> {
             return new ElementTag(object.material.isFuel());
@@ -424,6 +464,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns DurationTag
         // @description
         // Returns the duration that a burnable fuel block will burn in a furnace for.
+        //
+        // @example
+        // # Narrates how long coal burns in a furnace in seconds.
+        // - narrate "Coal burns for <material[coal].fuel_burn_time.in_seconds> seconds."
         // -->
         tagProcessor.registerTag(DurationTag.class, "fuel_burn_time", (attribute, object) -> {
             Integer ticks = NMSHandler.itemHelper.burnTime(object.getMaterial());
@@ -438,6 +482,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that completely blocks vision.
+        //
+        // @example
+        // # Checks if stone completely blocks vision.
+        // - if <material[stone].is_occluding>:
+        //     - narrate "Stone is an opaque, vision-blocking block."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_occluding", (attribute, object) -> {
             return new ElementTag(object.material.isOccluding());
@@ -448,6 +497,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a playable music disc.
+        //
+        // @example
+        // # Checks if the player's held item material is a playable music disc.
+        // - if <player.item_in_hand.material.is_record>:
+        //     - narrate "You are holding a music disc!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_record", (attribute, object) -> {
             return new ElementTag(object.material.isRecord());
@@ -458,6 +512,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that is solid (can be built upon).
+        //
+        // @example
+        // # Checks if the block below the player is solid.
+        // - if <player.location.below.material.is_solid>:
+        //     - narrate "You are standing on a solid block."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_solid", (attribute, object) -> {
             return new ElementTag(object.material.isSolid());
@@ -468,6 +527,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the material is a block that does not block any light.
+        //
+        // @example
+        // # Checks if glass does not block light.
+        // - if <material[glass].is_transparent>:
+        //     - narrate "Glass does not block light."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_transparent", (attribute, object) -> {
             return new ElementTag(object.material.isTransparent());
@@ -478,6 +542,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Number)
         // @description
         // Returns the maximum durability of this material.
+        //
+        // @example
+        // # Narrates the maximum durability of a diamond pickaxe.
+        // - narrate "Diamond pickaxe max durability: <material[diamond_pickaxe].max_durability>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "max_durability", (attribute, object) -> {
             return new ElementTag(object.material.getMaxDurability());
@@ -489,6 +557,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @mechanism MaterialTag.block_resistance
         // @description
         // Returns the explosion resistance for all blocks of this material type.
+        //
+        // @example
+        // # Narrates the explosion resistance of obsidian.
+        // - narrate "Obsidian explosion resistance: <material[obsidian].block_resistance>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "block_resistance", (attribute, object) -> {
             if (!object.getMaterial().isBlock()) {
@@ -503,6 +575,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag(Decimal)
         // @description
         // Returns the value representing how hard a material, used as a basis for calculating the time it takes to break.
+        //
+        // @example
+        // # Narrates the mining hardness of deepslate.
+        // - narrate "Deepslate hardness: <material[deepslate].hardness>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "hardness", (attribute, object) -> {
             if (!object.getMaterial().isBlock()) {
@@ -518,6 +594,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @mechanism MaterialTag.max_stack_size
         // @description
         // Returns the maximum amount of this material that can be held in a stack.
+        //
+        // @example
+        // # Narrates the maximum stack size of ender pearls.
+        // - narrate "Ender pearls stack up to <material[ender_pearl].max_stack_size>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "max_stack_size", (attribute, object) -> {
             return new ElementTag(object.material.getMaxStackSize());
@@ -529,6 +609,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns the localized name of the material.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates the client-localized name of the player's held item material.
+        // - narrate "You are holding: <player.item_in_hand.material.translated_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "translated_name", (attribute, object) -> {
             String key = object.material.getKey().getKey();
@@ -542,6 +626,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag
         // @description
         // Returns the name of the material.
+        //
+        // @example
+        // # Narrates the lowercase material name of the block below the player.
+        // - narrate "Block material: <player.location.below.material.name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "name", (attribute, object) -> {
             return new ElementTag(CoreUtilities.toLowerCase(object.material.name()));
@@ -552,6 +640,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ItemTag
         // @description
         // Returns an item of the material. Not all materials can be items.
+        //
+        // @example
+        // # Gives the player one diamond block converted from its material.
+        // - give <material[diamond_block].item>
         // -->
         tagProcessor.registerTag(ItemTag.class, "item", (attribute, object) -> {
             return object.material.isItem() ? new ItemTag(object, 1) : null;
@@ -563,6 +655,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @mechanism MaterialTag.piston_reaction
         // @description
         // Returns the material's piston reaction. (Only for block materials).
+        //
+        // @example
+        // # Narrates the piston reaction behavior of obsidian.
+        // - narrate "Obsidian piston reaction: <material[obsidian].piston_reaction>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "piston_reaction", (attribute, object) -> {
             return new ElementTag(NMSHandler.blockHelper.getPushReaction(object.material));
@@ -577,6 +673,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Input may be: NORMAL (push and pull allowed), DESTROY (break when pushed), BLOCK (prevent a push or pull), IGNORE (don't use this), or PUSH_ONLY (push allowed but not pull)
         // @tags
         // <MaterialTag.piston_reaction>
+        //
+        // @example
+        // # Allows pistons to push and pull obsidian blocks.
+        // - adjust <material[obsidian]> piston_reaction:NORMAL
         // -->
         tagProcessor.registerMechanism("piston_reaction", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireEnum(BlockHelper.PistonPushReaction.class)) {
@@ -595,6 +695,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns the material's strength level. (Only for block materials).
         // This is a representation of how much time mining is needed to break a block.
+        //
+        // @example
+        // # Narrates the mining strength level of stone.
+        // - narrate "Stone block strength: <material[stone].block_strength>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "block_strength", (attribute, object) -> {
             return new ElementTag(NMSHandler.blockHelper.getBlockStrength(object.material));
@@ -618,6 +722,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @mechanism MaterialTag.vanilla_tags
         // @description
         // Returns a list of vanilla tags that apply to this material. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrates all vanilla data tags that apply to oak logs.
+        // - narrate "Oak log vanilla tags: <material[oak_log].vanilla_tags>"
         // -->
         tagProcessor.registerTag(ListTag.class, "vanilla_tags", (attribute, object) -> {
             HashSet<String> tags = VanillaTagHelper.tagsByMaterial.get(object.getMaterial());
@@ -634,6 +742,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns the name of the instrument that would be used by a note block placed above or below (depending on the material type) a block of this material.
         // See list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
         // For the current instrument of a note block material refer to <@link tag MaterialTag.instrument>.
+        //
+        // @example
+        // # Narrates the note block instrument produced when placed on sand.
+        // - narrate "Sand note block instrument: <material[sand].produced_instrument>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "produced_instrument", (attribute, object) -> {
             return new ElementTag(NMSHandler.blockHelper.getInstrumentFor(object.getMaterial()));
@@ -647,6 +759,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // The returned map has the following keys:
         // volume, pitch: a decimal number
         // break_sound, step_sound, place_sound, hit_sound, fall_sound: Bukkit name of the sound effect
+        //
+        // @example
+        // # Narrates the break sound name for amethyst blocks.
+        // - narrate "Break sound: <material[amethyst_block].block_sound_data.get[break_sound]>"
         // -->
         tagProcessor.registerTag(MapTag.class, "block_sound_data", (attribute, object) -> {
             if (!object.hasModernData()) {
@@ -671,6 +787,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // If the material is an item, returns the amount of hunger it restores when eaten.
         // See <@link url https://minecraft.wiki/w/Food> for more information on food mechanics.
+        //
+        // @example
+        // # Narrates how many hunger points cooked beef restores.
+        // - narrate "Steak restores <material[cooked_beef].food_points> hunger points."
         // -->
         tagProcessor.registerTag(ElementTag.class, "food_points", (attribute, object) -> {
             Material itemType = object.getMaterial();
@@ -683,6 +803,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Returns whether the material is enabled in the specified world.
         // If experimental features are disabled in the given world, and the MaterialTag is an item or block that is only enabled by experimental features, this will return false.
+        //
+        // @example
+        // # Checks if oak planks are enabled in the player's current world.
+        // - if <material[oak_planks].is_enabled[<player.world>]>:
+        //     - narrate "Oak planks are enabled in this world."
         // -->
         tagProcessor.registerTag(ElementTag.class, WorldTag.class, "is_enabled", (attribute, object, world) -> {
             return new ElementTag(PaperAPITools.instance.isEnabledByFeature(object.getMaterial(), world.getWorld()));
@@ -749,6 +874,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // The maximum the client will interact with is stacks of 64, however you can set the max up to 127 and the client will render it, but refuse to move stacks properly.
         // @tags
         // <MaterialTag.max_stack_size>
+        //
+        // @example
+        // # Increases the maximum stack size of ender pearls to 64.
+        // - adjust <material[ender_pearl]> max_stack_size:64
         // -->
         if (!mechanism.isProperty && mechanism.matches("max_stack_size") && mechanism.requireInteger()) {
             NMSHandler.itemHelper.setMaxStackSize(material, mechanism.getValue().asInt());
@@ -762,6 +891,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Sets the explosion resistance for all blocks of this material type.
         // @tags
         // <MaterialTag.block_resistance>
+        //
+        // @example
+        // # Increases the explosion resistance of dirt blocks to 50.
+        // - adjust <material[dirt]> block_resistance:50
         // -->
         if (!mechanism.isProperty && mechanism.matches("block_resistance") && mechanism.requireFloat()) {
             if (!NMSHandler.blockHelper.setBlockResistance(material, mechanism.getValue().asFloat())) {
@@ -778,6 +911,10 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // This does not work for specifically obsidian (as it is a hardcoded special case in the Minecraft internals).
         // @tags
         // <MaterialTag.block_strength>
+        //
+        // @example
+        // # Increases the mining strength of stone blocks to 10.
+        // - adjust <material[stone]> block_strength:10
         // -->
         if (!mechanism.isProperty && mechanism.matches("block_strength") && mechanism.requireFloat()) {
             if (!material.isBlock()) {

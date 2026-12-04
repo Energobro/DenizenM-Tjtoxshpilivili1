@@ -1289,6 +1289,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns the type of the entity.
+        //
+        // @example
+        // # Narrates the entity type of the entity the player is looking at.
+        // - narrate "You are looking at a <player.target.type>."
         // -->
         tagProcessor.registerTag(ElementTag.class, "type", (attribute, object) -> {
             return new ElementTag(object.getEntityType().getLowercaseName(), true);
@@ -1300,6 +1304,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the localized name of the entity.
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
+        //
+        // @example
+        // # Narrates the client-localized name of the targeted entity.
+        // - narrate "You are looking at: <player.target.translated_name>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "translated_name", (attribute, object) -> {
             String key = object.getBukkitEntityType().getKey().getKey();
@@ -1311,6 +1319,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ListTag
         // @description
         // Returns a list of vanilla tags that apply to this entity type. See also <@link url https://minecraft.wiki/w/Tag>.
+        //
+        // @example
+        // # Narrates the vanilla entity tags that apply to the entity.
+        // - narrate <player.target.vanilla_tags>
         // -->
         tagProcessor.registerTag(ListTag.class, "vanilla_tags", (attribute, object) -> {
             HashSet<String> tags = VanillaTagHelper.tagsByEntity.get(object.getBukkitEntityType());
@@ -1326,6 +1338,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity is spawned.
+        //
+        // @example
+        // # Checks whether the targeted entity is currently spawned in the world.
+        // - if <player.target.is_spawned>:
+        //     - narrate "The targeted entity is spawned."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_spawned", (attribute, object) -> {
             return new ElementTag(object.isSpawned());
@@ -1337,6 +1354,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns the entity's temporary server entity ID.
+        //
+        // @example
+        // # Narrates the temporary server entity ID of the targeted entity.
+        // - narrate "Entity ID: <player.target.eid>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "eid", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().getEntityId());
@@ -1349,6 +1370,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the permanent unique ID of the entity.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the permanent unique ID of the targeted entity.
+        // - narrate "Entity UUID: <player.target.uuid>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "uuid", (attribute, object) -> {
             return new ElementTag(object.getUUID().toString(), true);
@@ -1360,6 +1385,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns the entity script that spawned this entity, if any.
+        //
+        // @example
+        // # Checks whether the targeted entity was spawned by an entity script and narrates its script name.
+        // - if <player.target.script.exists>:
+        //     - narrate "Entity script: <player.target.script.name>"
         // -->
         tagProcessor.registerTag(ScriptTag.class, "script", (attribute, object) -> {
             if (object.entityScript == null) {
@@ -1380,6 +1410,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the name of the entity.
         // This can be a player name, an NPC name, a custom_name, or the entity type.
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the name of the targeted entity.
+        // - narrate "Target name: <player.target.name>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "name", (attribute, object) -> {
             return new ElementTag(object.getName(), true);
@@ -1393,6 +1427,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the entity's monster type, if it is a monster.
         // This is sometimes called 'mob type' or 'entity category', but it is only applicable to enemy monsters - this is used for enchanted damage bonuses, see <@link tag EnchantmentTag.damage_bonus>.
         // This can be any of undead/water/illager/arthropod, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityCategory.html>.
+        //
+        // @example
+        // # Narrates the monster category of the targeted entity (such as undead or arthropod).
+        // - narrate "Monster type: <player.target.monster_type.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "monster_type", (attribute, object) -> {
             EntityCategory category = object.getLivingEntity().getCategory();
@@ -1412,6 +1450,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group inventory
         // @description
         // If the entity is a horse or pig, returns the saddle as a ItemTag, or air if none.
+        //
+        // @example
+        // # Narrates the saddle item currently equipped on the targeted horse or pig.
+        // - narrate "Equipped saddle: <player.target.saddle.material.name>"
         // -->
         registerSpawnedOnlyTag(ItemTag.class, "saddle", (attribute, object) -> {
             if (object.getLivingEntity() instanceof AbstractHorse) {
@@ -1447,6 +1489,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group inventory
         // @description
         // If the entity is a pig or horse, returns whether it has a saddle equipped.
+        //
+        // @example
+        // # Checks whether the targeted horse or pig has a saddle equipped.
+        // - if <player.target.has_saddle>:
+        //     - narrate "This mount has a saddle equipped."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "has_saddle", (attribute, object) -> {
             if (object.getLivingEntity() instanceof AbstractHorse) {
@@ -1463,6 +1510,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @description
         // Returns whether the villager entity is trading.
+        //
+        // @example
+        // # Checks whether the targeted villager is currently trading with a player.
+        // - if <player.target.is_trading>:
+        //     - narrate "That villager is currently trading."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_trading", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof Merchant) {
@@ -1476,6 +1528,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns PlayerTag
         // @description
         // Returns the player who is trading with the villager entity, or null if it is not trading.
+        //
+        // @example
+        // # Narrates the name of the player currently trading with the targeted villager.
+        // - if <player.target.is_trading>:
+        //     - narrate "Trading with: <player.target.trading_with.name>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "trading_with", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof Merchant && ((Merchant) object.getBukkitEntity()).getTrader() != null) {
@@ -1498,6 +1555,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The map contains "entity" as the EntityTag of the item frame.
         // The map also contains "map" as the ID of the targeted map.
         // Returns null if the entity is not looking at an item_frame holding a filled_map.
+        //
+        // @example
+        // # Checks whether the player is looking at a framed map and narrates the traced coordinates.
+        // - if <player.trace_framed_map.exists>:
+        //     - narrate "Map coordinates: <player.trace_framed_map.get[x]>, <player.trace_framed_map.get[y]>"
         // -->
         registerSpawnedOnlyTag(MapTag.class, "trace_framed_map", (attribute, object) -> {
             return NMSHandler.entityHelper.mapTrace(object.getLivingEntity());
@@ -1526,6 +1588,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns whether the entity can see the specified other entity (has an uninterrupted line-of-sight).
+        //
+        // @example
+        // # Checks whether the player has an unobstructed line of sight to the linked NPC.
+        // - if <player.can_see[<npc>]>:
+        //     - narrate "You can see <npc.name>."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "can_see", (attribute, object) -> {
             if (object.isLivingEntity() && attribute.hasParam()) {
@@ -1543,6 +1610,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns the location of the entity's eyes.
+        //
+        // @example
+        // # Narrates the coordinates of the player's eye location.
+        // - narrate "Eye location: <player.eye_location.simple>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "eye_location", (attribute, object) -> {
             return new LocationTag(object.getEyeLocation());
@@ -1554,6 +1625,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns the height of the entity's eyes above its location.
+        //
+        // @example
+        // # Narrates the height of the player's eyes above their feet.
+        // - narrate "Eye height: <player.eye_height>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "eye_height", (attribute, object) -> {
             if (object.isLivingEntity()) {
@@ -1572,6 +1647,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Note that this will return null if there is no solid block in range.
         // This only uses solid blocks, ie it ignores passable blocks like tall-grass. Use <@link tag EntityTag.cursor_on> to include passable blocks.
         // Equivalent to <EntityTag.eye_location.ray_trace[return=block]>
+        //
+        // @example
+        // # Narrates the location of the solid block the player is looking at within 50 blocks.
+        // - narrate "Solid block: <player.cursor_on_solid[50].simple.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "cursor_on_solid", (attribute, object) -> {
             double range = attribute.getDoubleParam();
@@ -1596,6 +1675,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Note that this will return null if there is no block in range.
         // This uses all blocks, ie it includes passable blocks like tall-grass and water. Use <@link tag EntityTag.cursor_on_solid> to exclude passable blocks.
         // Equivalent to <EntityTag.eye_location.ray_trace[return=block;fluids=true;nonsolids=true]>
+        //
+        // @example
+        // # Narrates the location of the block the player is looking at within 50 blocks, including fluids and passable blocks.
+        // - narrate "Looking at block: <player.cursor_on[50].simple.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "cursor_on", (attribute, object) -> {
             double range = attribute.getDoubleParam();
@@ -1618,6 +1701,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // For living entities, this is at the center of their feet.
         // For eye location, use <@link tag EntityTag.eye_location>
         // Works with offline players.
+        //
+        // @example
+        // # Narrates the current block coordinates of the targeted entity.
+        // - narrate "Target location: <player.target.location.simple>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "location", (attribute, object) -> {
             return object.doLocationTag(attribute);
@@ -1629,6 +1716,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns the location of the block the entity is standing on top of (if on the ground, returns null if in the air).
+        //
+        // @example
+        // # Narrates the material of the block the player is currently standing on.
+        // - narrate "Standing on: <player.standing_on.material.name.if_null[air]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "standing_on", (attribute, object) -> {
             if (!object.getBukkitEntity().isOnGround()) {
@@ -1644,6 +1735,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns a living entity's body yaw (separate from head yaw).
+        //
+        // @example
+        // # Narrates the current body yaw angle of the player.
+        // - narrate "Body yaw: <player.body_yaw.round_to[1]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "body_yaw", (attribute, object) -> {
             return new ElementTag(NMSHandler.entityHelper.getBaseYaw(object.getLivingEntity()));
@@ -1657,6 +1752,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the movement velocity of the entity.
         // Note: Does not accurately calculate player clientside movement velocity.
+        //
+        // @example
+        // # Narrates the current movement velocity vector of the targeted entity.
+        // - narrate "Target velocity: <player.target.velocity.xyz>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "velocity", (attribute, object) -> {
             return new LocationTag(object.getBukkitEntity().getVelocity().toLocation(object.getBukkitEntity().getWorld()));
@@ -1668,6 +1767,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group location
         // @description
         // Returns the world the entity is in. Works with offline players.
+        //
+        // @example
+        // # Narrates the name of the world the targeted entity is in.
+        // - narrate "Target world: <player.target.world.name>"
         // -->
         registerSpawnedOnlyTag(WorldTag.class, "world", (attribute, object) -> {
             return new WorldTag(object.getBukkitEntity().getWorld());
@@ -1684,6 +1787,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity can pick up items.
+        //
+        // @example
+        // # Checks whether the targeted entity is allowed to pick up items from the ground.
+        // - if <player.target.can_pickup_items>:
+        //     - narrate "This entity can pick up items."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "can_pickup_items", (attribute, object) -> {
             if (object.isLivingEntity()) {
@@ -1699,6 +1807,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the material of a fallingblock-type entity.
+        //
+        // @example
+        // # Narrates the block material of a falling block entity.
+        // - narrate <player.target.fallingblock_material.name>
         // -->
         registerSpawnedOnlyTag(MaterialTag.class, "fallingblock_material", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FallingBlock)) {
@@ -1714,6 +1826,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns how far the entity has fallen.
+        //
+        // @example
+        // # Narrates how many blocks the player has fallen so far.
+        // - narrate "Fall distance: <player.fall_distance.round_to[1]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "fall_distance", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().getFallDistance());
@@ -1726,6 +1842,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the duration for which the entity will remain on fire
+        //
+        // @example
+        // # Narrates the remaining burn duration of the entity.
+        // - narrate <player.target.fire_time>
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "fire_time", (attribute, object) -> {
             return new DurationTag(object.getBukkitEntity().getFireTicks() / 20);
@@ -1737,6 +1857,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity is currently ablaze or not.
+        //
+        // @example
+        // # Checks whether the player is currently on fire.
+        // - if <player.on_fire>:
+        //     - narrate "You are on fire!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "on_fire", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().getFireTicks() > 0);
@@ -1749,6 +1874,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the leash holder of entity.
+        //
+        // @example
+        // # Narrates the name of the entity holding the leash on the targeted mob.
+        // - if <player.target.is_leashed>:
+        //     - narrate "Leashed by: <player.target.leash_holder.name>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "leash_holder", (attribute, object) -> {
             if (object.isLivingEntity() && object.getLivingEntity().isLeashed()) {
@@ -1764,6 +1894,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns a list of the entity's passengers, if any.
+        //
+        // @example
+        // # Narrates how many passengers are currently riding the targeted entity.
+        // - narrate "Passenger count: <player.target.passengers.size>"
         // -->
         registerSpawnedOnlyTag(ListTag.class, "passengers", (attribute, object) -> {
             ArrayList<EntityTag> passengers = new ArrayList<>();
@@ -1780,6 +1914,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the entity's passenger, if any.
+        //
+        // @example
+        // # Narrates the name of the passenger riding the targeted entity.
+        // - if <player.target.has_passenger>:
+        //     - narrate "Passenger: <player.target.passenger.name>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "passenger", (attribute, object) -> {
             if (!object.getBukkitEntity().isEmpty()) {
@@ -1796,6 +1935,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @synonyms EntityTag.arrow_firer,EntityTag.fishhook_shooter,EntityTag.snowball_thrower
         // @description
         // Returns the projectile's shooter or TNT's priming source, if any.
+        //
+        // @example
+        // # Narrates the name of the projectile's shooter.
+        // - narrate <player.target.shooter.name>
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "shooter", (attribute, object) -> {
             EntityTag shooter = object.getShooter();
@@ -1814,6 +1957,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Only applies to player-typed entities.
         // NOTE: The returned entity will not be spawned within the world,
         // so most operations are invalid unless the entity is first spawned in.
+        //
+        // @example
+        // # Checks whether the player has an entity perched on their left shoulder and narrates its type.
+        // - if <player.left_shoulder.exists>:
+        //     - narrate "Left shoulder entity: <player.left_shoulder.type>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "left_shoulder", (attribute, object) -> {
             if (!(object.getLivingEntity() instanceof HumanEntity)) {
@@ -1835,6 +1983,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Only applies to player-typed entities.
         // NOTE: The returned entity will not be spawned within the world,
         // so most operations are invalid unless the entity is first spawned in.
+        //
+        // @example
+        // # Checks whether the player has an entity perched on their right shoulder and narrates its type.
+        // - if <player.right_shoulder.exists>:
+        //     - narrate "Right shoulder entity: <player.right_shoulder.type>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "right_shoulder", (attribute, object) -> {
             if (!(object.getLivingEntity() instanceof HumanEntity)) {
@@ -1853,6 +2006,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // If the entity is in a vehicle, returns the vehicle as a EntityTag.
+        //
+        // @example
+        // # Narrates the type of vehicle the player is currently riding.
+        // - if <player.is_inside_vehicle>:
+        //     - narrate "Riding a <player.vehicle.type>."
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "vehicle", (attribute, object) -> {
             if (object.getBukkitEntity().isInsideVehicle()) {
@@ -1868,6 +2026,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the animal entity is capable of mating with another of its kind.
+        //
+        // @example
+        // # Checks whether the targeted animal is capable of breeding.
+        // - if <player.target.can_breed>:
+        //     - narrate "This animal can breed."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "can_breed", (attribute, object) -> {
             if (!(object.getLivingEntity() instanceof Breedable)) {
@@ -1883,6 +2046,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the animal entity is trying to mate with another of its kind.
+        //
+        // @example
+        // # Checks whether the targeted animal is currently in love mode trying to breed.
+        // - if <player.target.breeding.if_null[false]>:
+        //     - narrate "This animal is currently breeding."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "breeding", (attribute, object) -> {
             if (!(object.getLivingEntity() instanceof Animals)) {
@@ -1898,6 +2066,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity has a passenger.
+        //
+        // @example
+        // # Checks whether the targeted entity currently has a passenger.
+        // - if <player.target.has_passenger>:
+        //     - narrate "That entity already has a passenger."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "has_passenger", (attribute, object) -> {
             return new ElementTag(!object.getBukkitEntity().isEmpty());
@@ -1909,6 +2082,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity does not have a passenger.
+        //
+        // @example
+        // # Checks whether the targeted entity has no passengers.
+        // - if <player.target.is_empty>:
+        //     - narrate "That seat is empty."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_empty", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().isEmpty());
@@ -1920,6 +2098,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity is inside a vehicle.
+        //
+        // @example
+        // # Checks whether the player is currently riding a vehicle.
+        // - if <player.is_inside_vehicle>:
+        //     - narrate "You are currently in a vehicle."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_inside_vehicle", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().isInsideVehicle());
@@ -1931,6 +2114,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the entity is leashed.
+        //
+        // @example
+        // # Checks whether the targeted mob is currently attached to a leash.
+        // - if <player.target.is_leashed>:
+        //     - narrate "This mob is on a leash."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_leashed", (attribute, object) -> {
             return new ElementTag(object.isLivingEntity() && object.getLivingEntity().isLeashed());
@@ -1943,6 +2131,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity is supported by a block.
         // This can be inaccurate for players.
+        //
+        // @example
+        // # Checks whether the targeted entity is currently standing on the ground.
+        // - if <player.target.is_on_ground>:
+        //     - narrate "The target is on the ground."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_on_ground", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().isOnGround());
@@ -1957,6 +2150,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns whether the mob-entity will not be removed completely when far away from players.
         // This is Bukkit's "getRemoveWhenFarAway" which is Mojang's "isPersistenceRequired".
         // In many cases, <@link tag EntityTag.force_no_persist> may be preferred.
+        //
+        // @example
+        // # Checks whether the targeted mob will persist when far away from players.
+        // - if <player.target.is_persistent>:
+        //     - narrate "This mob will not despawn when far away."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_persistent", (attribute, object) -> {
             return new ElementTag(object.isLivingEntity() && !object.getLivingEntity().getRemoveWhenFarAway());
@@ -1971,6 +2169,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns 'true' if the entity is forced to not save to file when chunks unload.
         // Returns 'false' if not forced to not-save (ie is allowed to save). May return 'false' even for entities that don't save for other reasons.
         // This is a custom value added in Bukkit to block saving, which is not the same as Mojang's similar option under <@link tag EntityTag.is_persistent>.
+        //
+        // @example
+        // # Checks whether the targeted entity is prevented from saving when chunks unload.
+        // - if <player.target.force_no_persist>:
+        //     - narrate "This entity will not be saved on chunk unload."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "force_no_persist", (attribute, object) -> {
             return new ElementTag(!object.getBukkitEntity().isPersistent());
@@ -1984,6 +2187,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity is collidable.
         // Returns the persistent collidable value for NPCs.
+        //
+        // @example
+        // # Checks whether the targeted entity can be collided with by other entities.
+        // - if <player.target.is_collidable>:
+        //     - narrate "This entity is collidable."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_collidable", (attribute, object) -> {
             if (object.isCitizensNPC()) {
@@ -1999,6 +2207,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether a living entity is currently sleeping.
         // If the entity is not a fox, player, or villager, this will always return 'false'.
+        //
+        // @example
+        // # Checks whether the targeted villager, fox, or player is currently sleeping.
+        // - if <player.target.is_sleeping>:
+        //     - narrate "The target is currently sleeping."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_sleeping", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof LivingEntity livingEntity) {
@@ -2013,6 +2226,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the player that last killed the entity.
+        //
+        // @example
+        // # Narrate the name of the player who last killed the targeted entity.
+        // - narrate "Last killer: <player.target.killer.name.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(PlayerTag.class, "killer", (attribute, object) -> {
             return getPlayerFrom(object.getLivingEntity().getKiller());
@@ -2025,6 +2242,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @group attributes
             // @description
             // Returns the amount of the last damage taken by the entity.
+            //
+            // @example
+            // # Narrate the amount of damage the player last took.
+            // - narrate "Last damage amount: <player.last_damage.amount>"
             // -->
             if (attribute.startsWith("amount", 2)) {
                 attribute.fulfill(1);
@@ -2036,6 +2257,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @group attributes
             // @description
             // Returns the cause of the last damage taken by the entity.
+            //
+            // @example
+            // # Narrate the cause of the last damage the player took.
+            // - narrate "Last damage cause: <player.last_damage.cause.if_null[none]>"
             // -->
             if (attribute.startsWith("cause", 2)) {
                 attribute.fulfill(1);
@@ -2051,6 +2276,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @group attributes
             // @description
             // Returns the duration of the last damage taken by the entity.
+            //
+            // @example
+            // # Narrates the remaining invulnerability duration from the player's last damage.
+            // - narrate <player.last_damage.duration>
             // -->
             if (attribute.startsWith("duration", 2)) {
                 attribute.fulfill(1);
@@ -2063,6 +2292,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @group attributes
             // @description
             // Returns the maximum duration of the last damage taken by the entity.
+            //
+            // @example
+            // # Narrates the maximum invulnerability duration after taking damage for the player.
+            // - narrate <player.last_damage.max_duration>
             // -->
             if (attribute.startsWith("max_duration", 2)) {
                 attribute.fulfill(1);
@@ -2077,6 +2310,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.absorption_health
         // @description
         // Returns the living entity's absorption health.
+        //
+        // @example
+        // # Narrate the player's current absorption health.
+        // - narrate "Absorption health: <player.absorption_health>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "absorption_health", (attribute, object) -> {
             return new ElementTag(object.getLivingEntity().getAbsorptionAmount());
@@ -2089,6 +2326,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the maximum duration of oxygen the entity can have.
         // Works with offline players.
+        //
+        // @example
+        // # Narrate the maximum oxygen duration the player can hold underwater.
+        // - narrate "Max oxygen: <player.max_oxygen>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "max_oxygen", (attribute, object) -> {
             return new DurationTag((long) object.getLivingEntity().getMaximumAir());
@@ -2102,6 +2343,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the duration of oxygen the entity has left.
         // Works with offline players.
+        //
+        // @example
+        // # Narrate how much oxygen duration the player has remaining underwater.
+        // - narrate "Remaining oxygen: <player.oxygen>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "oxygen", (attribute, object) -> {
             return new DurationTag((long) object.getLivingEntity().getRemainingAir());
@@ -2119,6 +2364,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the target entity of the creature or shulker_bullet, if any.
         // This is the entity that a hostile mob is currently trying to attack.
+        //
+        // @example
+        // # Narrate the name of the entity that the entity is currently attacking.
+        // - narrate "Target: <player.target.target.name.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "target", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof Creature) {
@@ -2142,6 +2391,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the entity this entity is looking at, using precise ray trace logic.
         // Optionally, specify a maximum range to find the entity from (defaults to 200).
+        //
+        // @example
+        // # Narrate the name of the entity the player is precisely looking at within 50 blocks.
+        // - narrate "Precise target: <player.precise_target[50].name.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "precise_target", (attribute, object) -> {
             int range = attribute.getIntParam();
@@ -2156,6 +2409,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns the entity this entity is looking at, using precise ray trace logic.
             // Optionally, specify a maximum range to find the entity from (defaults to 200).
             // Specify an entity type matcher to only count matches as possible ray trace hits (types not listed will be ignored).
+            //
+            // @example
+            // # Narrate the name of the zombie or skeleton the player is precisely looking at within 50 blocks.
+            // - narrate "Target monster: <player.precise_target[50].type[zombie|skeleton].name.if_null[none]>"
             // -->
             if (attribute.startsWith("type", 2) && attribute.hasContext(2)) {
                 attribute.fulfill(1);
@@ -2178,6 +2435,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the location this entity is looking at, using precise ray trace (against entities) logic.
         // Optionally, specify a maximum range to find the target from (defaults to 200).
+        //
+        // @example
+        // # Narrate the block coordinates where the player's line of sight hits an entity within 50 blocks.
+        // - narrate "Hit position: <player.precise_target_position[50].simple.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "precise_target_position", (attribute, object) -> {
             int range = attribute.getIntParam();
@@ -2192,6 +2453,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns the location this entity is looking at, using precise ray trace (against entities) logic.
             // Optionally, specify a maximum range to find the target from (defaults to 200).
             // Specify an entity type matcher to only count matches as possible ray trace hits (types not listed will be ignored).
+            //
+            // @example
+            // # Narrate the block coordinates where the player's line of sight hits a zombie within 50 blocks.
+            // - narrate "Zombie hit position: <player.precise_target_position[50].type[zombie].simple.if_null[none]>"
             // -->
             if (attribute.startsWith("type", 2) && attribute.hasContext(2)) {
                 attribute.fulfill(1);
@@ -2215,6 +2480,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns how long the entity has lived.
+        //
+        // @example
+        // # Narrate how long the entity has been alive.
+        // - narrate "Time lived: <player.target.time_lived>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "time_lived", (attribute, object) -> {
             return new DurationTag((long) object.getBukkitEntity().getTicksLived());
@@ -2227,6 +2496,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns how long before the item-type entity can be picked up by a player.
+        //
+        // @example
+        // # Narrate how long before the dropped item entity can be picked up.
+        // - narrate "Pickup delay: <player.target.pickup_delay>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "pickup_delay", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof Item)) {
@@ -2241,6 +2514,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether the arrow/trident entity is in a block.
+        //
+        // @example
+        // # Narrate whether the arrow or trident entity is stuck in a block.
+        // - narrate "In block: <player.target.is_in_block>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_in_block", (attribute, object) -> {
             return object.getBukkitEntity() instanceof AbstractArrow abstractArrow ? new ElementTag(abstractArrow.isInBlock()) : null;
@@ -2252,6 +2529,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the location of the block that the arrow/trident or hanging entity is attached to.
+        //
+        // @example
+        // # Narrate the block location that the entity is attached to.
+        // - narrate "Attached block: <player.target.attached_block.simple.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "attached_block", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof AbstractArrow abstractArrow) {
@@ -2274,6 +2555,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether this entity is gliding.
+        //
+        // @example
+        // # Check whether the player is currently gliding with an elytra.
+        // - if <player.gliding>:
+        //     - narrate "You are gliding!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "gliding", (attribute, object) -> {
             return new ElementTag(object.getLivingEntity().isGliding());
@@ -2286,6 +2572,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether this entity is swimming.
+        //
+        // @example
+        // # Check whether the player is currently swimming.
+        // - if <player.swimming>:
+        //     - narrate "You are swimming!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "swimming", (attribute, object) -> {
             return new ElementTag(object.getLivingEntity().isSwimming());
@@ -2299,6 +2590,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the name of the entity's current visual pose.
         // See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Pose.html>
+        //
+        // @example
+        // # Narrate the player's current visual pose.
+        // - narrate "Visual pose: <player.visual_pose>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "visual_pose", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().getPose());
@@ -2311,6 +2606,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns whether this entity is glowing.
+        //
+        // @example
+        // # Check whether the player is currently glowing.
+        // - if <player.glowing>:
+        //     - narrate "You are glowing!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "glowing", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().isGlowing());
@@ -2327,6 +2627,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity type is a living-type entity (eg a cow or a player or anything else that lives, as specifically opposed to non-living entities like paintings, etc).
         // Not to be confused with the idea of being alive - see <@link tag EntityTag.is_spawned>.
+        //
+        // @example
+        // # Check whether the targeted entity is a living entity type.
+        // - if <player.target.is_living.if_null[false]>:
+        //     - narrate "You are looking at a living entity."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_living", (attribute, object) -> {
             return new ElementTag(object.isLivingEntityType());
@@ -2338,6 +2643,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity type is a hostile monster.
+        //
+        // @example
+        // # Check whether the targeted entity is a hostile monster.
+        // - if <player.target.is_monster.if_null[false]>:
+        //     - narrate "Watch out, that is a hostile monster!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_monster", (attribute, object) -> {
             return new ElementTag(object.isMonsterType());
@@ -2349,6 +2659,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity type is an enemy. See <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Enemy.html>
+        //
+        // @example
+        // # Check whether the targeted entity is an enemy mob.
+        // - if <player.target.is_enemy.if_null[false]>:
+        //     - narrate "That entity is an enemy!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_enemy", (attribute, object) -> {
             return new ElementTag(object.isEnemyType());
@@ -2360,6 +2675,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity type is a mob (Not a player or NPC).
+        //
+        // @example
+        // # Check whether the targeted entity is a mob.
+        // - if <player.target.is_mob.if_null[false]>:
+        //     - narrate "You are looking at a mob."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_mob", (attribute, object) -> {
             return new ElementTag(object.isMobType());
@@ -2371,6 +2691,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity is a Citizens NPC.
+        //
+        // @example
+        // # Check whether the targeted entity is a Citizens NPC.
+        // - if <player.target.is_npc.if_null[false]>:
+        //     - narrate "You are looking at an NPC."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_npc", (attribute, object) -> {
             return new ElementTag(object.isCitizensNPC());
@@ -2383,6 +2708,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity is a player.
         // Works with offline players.
+        //
+        // @example
+        // # Check whether the targeted entity is a player.
+        // - if <player.target.is_player.if_null[false]>:
+        //     - narrate "You are looking at another player."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_player", (attribute, object) -> {
             return new ElementTag(object.isPlayer());
@@ -2394,6 +2724,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group data
         // @description
         // Returns whether the entity type is a projectile.
+        //
+        // @example
+        // # Narrate whether an arrow entity type is a projectile.
+        // - narrate "Arrow is projectile: <entity[arrow].is_projectile>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_projectile", (attribute, object) -> {
             if (object.getBukkitEntity() == null && object.entity_type != null) {
@@ -2415,6 +2749,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // If this returns true, it will enable access to:
         // <@link mechanism EntityTag.tame>, <@link mechanism EntityTag.owner>,
         // <@link tag EntityTag.is_tamed>, and <@link tag EntityTag.owner>
+        //
+        // @example
+        // # Check whether the targeted entity can be tamed.
+        // - if <player.target.tameable.if_null[false]>:
+        //     - narrate "This entity can be tamed!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "tameable", (attribute, object) -> {
             return new ElementTag(EntityTame.describes(object));
@@ -2430,6 +2769,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <@link mechanism EntityTag.age>, <@link mechanism EntityTag.age_lock>,
         // <@link tag EntityTag.is_baby>, <@link tag EntityTag.age>,
         // and <@link tag EntityTag.is_age_locked>
+        //
+        // @example
+        // # Check whether the targeted entity is ageable.
+        // - if <player.target.ageable.if_null[false]>:
+        //     - narrate "This entity is ageable."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "ageable", (attribute, object) -> {
             return new ElementTag(EntityAge.describes(object));
@@ -2442,6 +2786,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity can be colored.
         // If this returns true, it will enable access to <@link property EntityTag.color>.
+        //
+        // @example
+        // # Check whether the targeted entity has a color property.
+        // - if <player.target.colorable.if_null[false]>:
+        //     - narrate "This entity can be colored."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "colorable", (attribute, object) -> {
             return new ElementTag(EntityColor.describes(object));
@@ -2454,6 +2803,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group properties
         // @description
         // Returns the experience value of this experience orb entity.
+        //
+        // @example
+        // # Narrate the experience value of an experience orb entity.
+        // - narrate "Experience value: <player.target.experience>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "experience", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof ExperienceOrb)) {
@@ -2469,6 +2822,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group properties
         // @description
         // Returns the number of ticks until the explosion of the primed TNT.
+        //
+        // @example
+        // # Narrate how many ticks remain until the primed TNT explodes.
+        // - narrate "Fuse ticks: <player.target.fuse_ticks>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "fuse_ticks", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof TNTPrimed)) {
@@ -2485,6 +2842,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the phase an EnderDragon is currently in.
         // Valid phases: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EnderDragon.Phase.html>
+        //
+        // @example
+        // # Narrate the current combat phase of an ender dragon entity.
+        // - narrate "Dragon phase: <player.target.dragon_phase>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "dragon_phase", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof EnderDragon)) {
@@ -2501,6 +2862,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the amount of damage the entity will do based on its held item.
         // Optionally, specify a target entity to test how much damage will be done to that specific target (modified based on enchantments and that entity's armor/status/etc).
         // Note that the result will not always be completely exact, as it doesn't take into account some specific factors (eg sweeping vs single-hit, etc).
+        //
+        // @example
+        // # Narrate how much damage the player's held weapon would deal to the targeted entity.
+        // - if <player.target.exists>:
+        //     - narrate "Estimated damage: <player.weapon_damage[<player.target>]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "weapon_damage", (attribute, object) -> {
             Entity target = null;
@@ -2518,6 +2884,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the skin layers currently visible on a player-type entity or a mannequin.
         // Output is a list of values from the set of:
         // CAPE, HAT, JACKET, LEFT_PANTS, LEFT_SLEEVE, RIGHT_PANTS, or RIGHT_SLEEVE.
+        //
+        // @example
+        // # Narrate the currently visible skin layers on the player.
+        // - narrate "Visible skin layers: <player.skin_layers>"
         // -->
         registerSpawnedOnlyTag(ListTag.class, "skin_layers", (attribute, object) -> {
             if (!object.hasSkinLayers()) {
@@ -2541,6 +2911,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity is currently disguised, either globally (if no context input given), or to the specified player.
         // Relates to <@link command disguise>.
+        //
+        // @example
+        // # Narrate whether the entity is currently disguised to the player.
+        // - narrate "Disguised: <player.target.is_disguised[<player>]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_disguised", (attribute, object) -> {
             Map<UUID, DisguiseCommand.TrackedDisguise> map = DisguiseCommand.disguises.get(object.getUUID());
@@ -2567,6 +2941,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the entity type the entity is disguised as, either globally (if no context input given), or to the specified player.
         // Relates to <@link command disguise>.
+        //
+        // @example
+        // # Narrate the entity type the entity is disguised as for the player.
+        // - narrate "Disguised as: <player.target.disguised_type[<player>].type.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityTag.class, "disguised_type", (attribute, object) -> {
             Map<UUID, DisguiseCommand.TrackedDisguise> map = DisguiseCommand.disguises.get(object.getUUID());
@@ -2601,6 +2979,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the fake entity used to disguise the entity in other's views, either globally (if no context input given), or to the specified player.
         // Relates to <@link command disguise>.
+        //
+        // @example
+        // # Narrate the fake disguise entity type shown to the player.
+        // - narrate "Fake disguise entity: <player.target.disguise_to_others[<player>].type.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityTag.class, "disguise_to_others", (attribute, object) -> {
             Map<UUID, DisguiseCommand.TrackedDisguise> map = DisguiseCommand.disguises.get(object.getUUID());
@@ -2637,6 +3019,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group properties
         // @description
         // Returns the entity's full description, including all properties.
+        //
+        // @example
+        // # Narrate the full property description of the targeted entity.
+        // - narrate "Entity description: <player.target.describe.if_null[none]>"
         // -->
         tagProcessor.registerTag(EntityTag.class, "describe", (attribute, object) -> {
             return object.describe(attribute.context);
@@ -2649,6 +3035,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the entity has any armor equipment item that matches the given item matcher, using the system behind <@link language Advanced Object Matching>.
         // For example, has_equipped[diamond_*] will return true if the entity is wearing at least one piece of diamond armor.
+        //
+        // @example
+        // # Check whether the player is wearing any piece of diamond armor.
+        // - if <player.has_equipped[diamond_*]>:
+        //     - narrate "You are wearing diamond armor!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "has_equipped", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2672,6 +3063,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.loot_table_id
         // @description
         // Returns an element indicating the minecraft key for the loot-table for the entity (if any).
+        //
+        // @example
+        // # Narrate the loot table key of the entity.
+        // - narrate "Loot table: <player.target.loot_table_id.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "loot_table_id", (attribute, object) -> {
             if (object.getBukkitEntity() instanceof Lootable lootable) {
@@ -2688,6 +3083,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag
         // @description
         // Returns the current state of the fish hook, as any of: UNHOOKED, HOOKED_ENTITY, BOBBING (unhooked means the fishing hook is in the air or on ground).
+        //
+        // @example
+        // # Narrate the current state of the player's cast fishing hook.
+        // - narrate "Fish hook state: <player.fish_hook.fish_hook_state.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "fish_hook_state", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2703,6 +3102,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.fish_hook_lure_time
         // @description
         // Returns the remaining time before this fish hook will lure a fish.
+        //
+        // @example
+        // # Narrate how much time remains before the player's fishing hook lures a fish.
+        // - narrate "Lure time remaining: <player.fish_hook.fish_hook_lure_time.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "fish_hook_lure_time", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2718,6 +3121,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.fish_hook_min_lure_time
         // @description
         // Returns the minimum possible time before this fish hook can lure a fish.
+        //
+        // @example
+        // # Narrate the minimum wait duration before the player's fishing hook can lure a fish.
+        // - narrate "Min lure time: <player.fish_hook.fish_hook_min_lure_time.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "fish_hook_min_lure_time", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2733,6 +3140,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.fish_hook_max_lure_time
         // @description
         // Returns the maximum possible time before this fish hook will lure a fish.
+        //
+        // @example
+        // # Narrate the maximum wait duration before the player's fishing hook can lure a fish.
+        // - narrate "Max lure time: <player.fish_hook.fish_hook_max_lure_time.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "fish_hook_max_lure_time", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2748,6 +3159,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.fish_hook_hooked_entity
         // @description
         // Returns the entity this fish hook is attached to.
+        //
+        // @example
+        // # Narrate the name of the entity currently hooked by the player's fishing hook.
+        // - narrate "Hooked entity: <player.fish_hook.fish_hook_hooked_entity.name.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityTag.class, "fish_hook_hooked_entity", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2765,6 +3180,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether this fish hook should respect the lure enchantment.
         // Every level of lure enchantment reduces lure time by 5 seconds.
+        //
+        // @example
+        // # Check whether the player's fishing hook applies the Lure enchantment bonus.
+        // - if <player.fish_hook.fish_hook_apply_lure.if_null[false]>:
+        //     - narrate "Your fishing hook benefits from Lure."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "fish_hook_apply_lure", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2780,6 +3200,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether this fish hook is in open water. Fish hooks in open water can catch treasure.
         // See <@link url https://minecraft.wiki/w/Fishing> for more info.
+        //
+        // @example
+        // # Check whether the player's fishing hook is in open water and eligible for treasure.
+        // - if <player.fish_hook.fish_hook_in_open_water.if_null[false]>:
+        //     - narrate "Your fishing hook is in open water!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "fish_hook_in_open_water", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof FishHook fishHook)) {
@@ -2795,6 +3220,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the entities attached to this entity by <@link command attach>.
         // Optionally, specify a player. If specified, will return entities attached visible to that player. If not specified, returns entities globally attached.
+        //
+        // @example
+        // # Narrate how many entities are attached to the targeted entity for the player.
+        // - narrate "Attached entities: <player.target.attached_entities[<player>].size.if_null[0]>"
         // -->
         registerSpawnedOnlyTag(ListTag.class, "attached_entities", (attribute, object) -> {
             PlayerTag player = attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : null;
@@ -2817,6 +3246,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the entity that this entity was attached to by <@link command attach>.
         // Optionally, specify a player. If specified, will return entity attachment visible to that player. If not specified, returns any entity global attachment.
+        //
+        // @example
+        // # Narrate the name of the entity this entity is attached to.
+        // - narrate "Attached to: <player.target.attached_to.name.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(EntityTag.class, "attached_to", (attribute, object) -> {
             PlayerTag player = attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : null;
@@ -2837,6 +3270,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the offset of an attachment for this entity to another that was attached by <@link command attach>.
         // Optionally, specify a player. If specified, will return entity attachment visible to that player. If not specified, returns any entity global attachment.
+        //
+        // @example
+        // # Narrate the attachment offset of this entity.
+        // - narrate "Offset: <player.target.attached_offset.simple.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(LocationTag.class, "attached_offset", (attribute, object) -> {
             PlayerTag player = attribute.hasParam() ? attribute.paramAsType(PlayerTag.class) : null;
@@ -2857,6 +3294,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism EntityTag.attack_cooldown
         // @description
         // Returns the amount of time that passed since the start of the attack cooldown.
+        //
+        // @example
+        // # Narrate how much time has elapsed since the player's attack cooldown started.
+        // - narrate "Cooldown elapsed: <player.attack_cooldown_duration>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "attack_cooldown_duration", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof Player player)) {
@@ -2875,6 +3316,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // to its original place after the cooldown has ended.
         // NOTE: This is slightly inaccurate and may not necessarily match with the actual attack
         // cooldown progress.
+        //
+        // @example
+        // # Narrate the player's maximum attack cooldown duration.
+        // - narrate "Max attack cooldown: <player.attack_cooldown_max_duration>"
         // -->
         registerSpawnedOnlyTag(DurationTag.class, "attack_cooldown_max_duration", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof Player player)) {
@@ -2892,6 +3337,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the progress of the attack cooldown. 0 means that the attack cooldown has just
         // started, while 100 means that the attack cooldown has finished.
         // NOTE: This may not match exactly with the clientside attack cooldown indicator.
+        //
+        // @example
+        // # Displays the player's current attack cooldown progress as a percentage.
+        // - narrate "Attack charge: <player.attack_cooldown_percent.round>%"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "attack_cooldown_percent", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof Player player)) {
@@ -2907,6 +3356,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns whether the player's hand is currently raised. Valid for players and player-type NPCs.
         // A player's hand is raised when they are blocking with a shield, aiming a crossbow, looking through a spyglass, etc.
+        //
+        // @example
+        // # Checks whether the player currently has their hand raised, such as blocking with a shield.
+        // - if <player.is_hand_raised>:
+        //     - narrate "Your hand is currently raised!"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "is_hand_raised", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof HumanEntity humanEntity)) {
@@ -2925,8 +3379,13 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns an interaction entity's last attack interaction, if any.
             // The returned map contains:
             // - 'player' (PlayerTag): the player who interacted
-            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
+            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time hourly|minutely|secondly>), and may become inaccurate if the interaction entity changes worlds.
             // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
+            //
+            // @example
+            // # Displays who last left-clicked the targeted interaction entity.
+            // - if <player.target.type.if_null[none]> == interaction:
+            //     - narrate "Last attacked by: <player.target.last_attack.get[player].name.if_null[nobody]>"
             // -->
             registerSpawnedOnlyTag(MapTag.class, "last_attack", (attribute, object) -> {
                 if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
@@ -2943,8 +3402,13 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns an interaction entity's last right click interaction, if any.
             // The returned map contains:
             // - 'player' (PlayerTag): the player who interacted
-            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
+            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time hourly|minutely|secondly>), and may become inaccurate if the interaction entity changes worlds.
             // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
+            //
+            // @example
+            // # Displays who last right-clicked the targeted interaction entity.
+            // - if <player.target.type.if_null[none]> == interaction:
+            //     - narrate "Last interacted by: <player.target.last_interaction.get[player].name.if_null[nobody]>"
             // -->
             registerSpawnedOnlyTag(MapTag.class, "last_interaction", (attribute, object) -> {
                 if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
@@ -2961,8 +3425,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns a warden's anger level at its current target, or its highest anger level.
             // @example
             // # Use to heal a warden if its highest anger level is above 80.
-            // - if <[warden].highest_anger> > 80:
-            //   - heal <[warden]>
+            // - if <player.target.highest_anger> > 80:
+            //     - heal <player.target>
             // -->
             tagProcessor.registerTag(ElementTag.class, "highest_anger", (attribute, object) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -2979,8 +3443,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns a warden's anger level at a specific entity.
             // @example
             // # Use to tell the linked player if a warden's anger at them is above 100.
-            // - if <[warden].anger_at[<player>]> > 100:
-            //   - narrate "The warden is angry!"
+            // - if <player.target.anger_at[<player>]> > 100:
+            //     - narrate "The warden is angry!"
             // -->
             tagProcessor.registerTag(ElementTag.class, EntityTag.class, "anger_at", (attribute, object, param) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3001,7 +3465,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns a warden's current anger level, which will be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Warden.AngerLevel.html>.
             // @example
             // # Use to get a warden's anger level and narrate it.
-            // - narrate "The warden is <[warden].anger_level.to_lowercase>!"
+            // - narrate "The warden is <player.target.anger_level.to_lowercase>!"
             // -->
             tagProcessor.registerTag(ElementTag.class, "anger_level", (attribute, object) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3017,7 +3481,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns the entity a warden is the most angry at, if any.
             // @example
             // # Use to kill the entity a warden is the most angry at.
-            // - kill <[warden].angry_at>
+            // - kill <player.target.angry_at>
             // -->
             tagProcessor.registerTag(EntityFormObject.class, "angry_at", (attribute, object) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3036,8 +3500,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @tags
             // <EntityTag.anger_at[<entity>]>
             // @example
-            // # Use to clear a warden's anger towards a specific entity.
-            // - adjust <[warden]> clear_anger:<[entity]>
+            // # Use to clear a warden's anger towards the linked player.
+            // - adjust <player.target> clear_anger:<player>
             // -->
             tagProcessor.registerMechanism("clear_anger", false, EntityTag.class, (object, mechanism, input) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3066,8 +3530,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @tags
             // <EntityTag.anger_at[<entity>]>
             // @example
-            // # Use to set a warden's anger at a specific entity to 20.
-            // - adjust <[warden]> anger_at:[entity=<[entity]>;anger=20]
+            // # Use to set a warden's anger at the linked player to 20.
+            // - adjust <player.target> anger_at:<map[entity=<player>;anger=20]>
             // -->
             tagProcessor.registerMechanism("anger_at", false, MapTag.class, (object, mechanism, input) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3106,8 +3570,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @tags
             // <EntityTag.anger_at[<entity>]>
             // @example
-            // # Use to increase a warden's anger at a specific entity by 20.
-            // - adjust <[warden]> increase_anger:[entity=<[entity]>;anger=20]
+            // # Use to increase a warden's anger at the linked player by 20.
+            // - adjust <player.target> increase_anger:<map[entity=<player>;anger=20]>
             // -->
             tagProcessor.registerMechanism("increase_anger", false, MapTag.class, (object, mechanism, input) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3140,7 +3604,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Makes a warden sense a disturbance at the input location.
             // @example
             // # Use to make a warden sense a disturbance at the linked player's location.
-            // - adjust <[warden]> sense_disturbance:<player.location>
+            // - adjust <player.target> sense_disturbance:<player.location>
             // -->
             registerSpawnedOnlyMechanism("sense_disturbance", false, LocationTag.class, (object, mechanism, input) -> {
                 if (!(object.getBukkitEntity() instanceof Warden warden)) {
@@ -3161,6 +3625,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This sorta-works with players, with significant side effects that will need to be compensated for.
         // @tags
         // <EntityTag.uuid>
+        //
+        // @example
+        // # Assign the entity a newly generated random UUID.
+        // - adjust <player.target> alter_uuid:<util.random_uuid>
         // -->
         registerSpawnedOnlyMechanism("alter_uuid", false, ElementTag.class, (object, mechanism, new_id) -> {
             try {
@@ -3181,6 +3649,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Note that not all entities support all poses, some are only supported by specific entity types.
         // @tags
         // <EntityTag.visual_pose>
+        //
+        // @example
+        // # Forces the player's visual pose to swimming.
+        // - adjust <player> visual_pose:SWIMMING
         // -->
         registerSpawnedOnlyMechanism("visual_pose", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireEnum(Pose.class)) {
@@ -3197,6 +3669,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity may wake up immediately after setting this to true. If this is not desired, disable <@link mechanism EntityTag.has_ai>.
         // @tags
         // <EntityTag.is_sleeping>
+        //
+        // @example
+        // # Put a fox entity to sleep.
+        // - adjust <player.target> is_sleeping:true
         // -->
         tagProcessor.registerMechanism("is_sleeping", false, ElementTag.class, (object, mechanism, input) -> {
             if (!mechanism.requireBoolean()) {
@@ -3215,6 +3691,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // If the entity is a firework, creeper, or wind charge, detonates it.
+        //
+        // @example
+        // # Immediately detonate a creeper, firework, or wind charge entity.
+        // - adjust <player.target> detonate
         // -->
         tagProcessor.registerMechanism("detonate", false, (object, mechanism) -> {
             Entity entity = object.getBukkitEntity();
@@ -3241,6 +3721,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @description
             // Forces an entity to start using one of its hands.
             // Input is either HAND or OFF_HAND, defaults to HAND.
+            //
+            // @example
+            // # Forces the player to start using the item in their off-hand.
+            // - adjust <player> start_using_hand:OFF_HAND
             // -->
             tagProcessor.registerMechanism("start_using_hand", false, (object, mechanism) -> {
                 if (!object.isLivingEntity()) {
@@ -3261,6 +3745,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @input None
             // @description
             // Forces an entity to stop using either hand.
+            //
+            // @example
+            // # Forces the player to stop using whichever hand item they are currently using.
+            // - adjust <player> stop_using_hand
             // -->
             tagProcessor.registerMechanism("stop_using_hand", false, (object, mechanism) -> {
                 if (!object.isLivingEntity()) {
@@ -3303,6 +3791,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Modifies an entity's internal entity data as a map of data name to value.
             // You should almost always prefer using the appropriate mechanism/property instead of this, other than very specific special cases.
             // See <@link language Internal Entity Data> for more information on the input.
+            //
+            // @example
+            // # Modify an entity's internal data to silence it and disable gravity.
+            // - adjust <player.target> internal_data:<map[silent=true;no_gravity=true]>
             // -->
             tagProcessor.registerMechanism("internal_data", false, MapTag.class, (object, mechanism, input) -> {
                 NMSHandler.entityHelper.modifyInternalEntityData(object.getBukkitEntity(), input);
@@ -3314,6 +3806,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @description
             // Returns the Chiseled Bookshelf slot that the entity is looking at, if any.
             // See also <@link tag LocationTag.slot>
+            //
+            // @example
+            // # Displays which Chiseled Bookshelf slot the player is currently looking at.
+            // - narrate "Looking at bookshelf slot: <player.bookshelf_slot.if_null[none]>"
             // -->
             registerSpawnedOnlyTag(ElementTag.class, "bookshelf_slot", (attribute, object) -> {
                 RayTraceResult result = object.getLivingEntity().rayTraceBlocks(4.5);
@@ -3333,6 +3829,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @description
             // Returns the entity's entire raw NBT data as a MapTag.
             // See <@link language Raw NBT Encoding> for more information.
+            //
+            // @example
+            // # Narrate the top-level raw NBT keys of the entity.
+            // - narrate "NBT keys: <player.target.all_raw_nbt.keys>"
             // -->
             tagProcessor.registerTag(MapTag.class, "all_raw_nbt", (attribute, object) -> {
                 CompoundBinaryTag tag = NMSHandler.entityHelper.getRawNBT(object.getBukkitEntity());
@@ -3349,6 +3849,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // This doesn't override all the entity's data, only the values specified in the input map are set.
             // @tags
             // <EntityTag.all_raw_nbt>
+            //
+            // @example
+            // # Set an entity's Silent NBT tag using raw NBT encoding.
+            // - adjust <player.target> raw_nbt:<map[Silent=byte:1]>
             // -->
             tagProcessor.registerMechanism("raw_nbt", false, MapTag.class, (object, mechanism, input) -> {
                 CompoundBinaryTag tag = (CompoundBinaryTag) ItemRawNBT.convertObjectToNbt(input, mechanism.context, "(entity).");
@@ -3475,6 +3979,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the projectile's shooter or TNT's priming source.
         // @tags
         // <EntityTag.shooter>
+        //
+        // @example
+        // # Set the player as the projectile's shooter.
+        // - adjust <player.target> shooter:<player>
         // -->
         if (mechanism.matches("shooter")) {
             setShooter(mechanism.valueAsType(EntityTag.class));
@@ -3489,6 +3997,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity must be living.
         // @tags
         // <EntityTag.can_pickup_items>
+        //
+        // @example
+        // # Allow the entity to pick up dropped items.
+        // - adjust <player.target> can_pickup_items:true
         // -->
         if (mechanism.matches("can_pickup_items") && mechanism.requireBoolean()) {
             getLivingEntity().setCanPickupItems(mechanism.getValue().asBoolean());
@@ -3502,6 +4014,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the fall distance.
         // @tags
         // <EntityTag.fall_distance>
+        //
+        // @example
+        // # Resets the player's fall distance to prevent fall damage.
+        // - adjust <player> fall_distance:0
         // -->
         if (mechanism.matches("fall_distance") && mechanism.requireFloat()) {
             entity.setFallDistance(mechanism.getValue().asFloat());
@@ -3513,6 +4029,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Boolean)
         // @description
         // Sets whether the falling block will drop an item if broken.
+        //
+        // @example
+        // # Prevent a falling block entity from dropping an item when broken.
+        // - adjust <player.target> fallingblock_drop_item:false
         // -->
         if (mechanism.matches("fallingblock_drop_item") && mechanism.requireBoolean()
                 && entity instanceof FallingBlock) {
@@ -3525,6 +4045,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Boolean)
         // @description
         // Sets whether the falling block will hurt entities when it lands.
+        //
+        // @example
+        // # Make a falling block entity hurt entities when it lands.
+        // - adjust <player.target> fallingblock_hurt_entities:true
         // -->
         if (mechanism.matches("fallingblock_hurt_entities") && mechanism.requireBoolean()
                 && entity instanceof FallingBlock) {
@@ -3539,6 +4063,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the entity's current fire time (time before the entity stops being on fire).
         // @tags
         // <EntityTag.fire_time>
+        //
+        // @example
+        // # Sets the player's target on fire for 5 seconds.
+        // - adjust <player.target> fire_time:5s
         // -->
         if (mechanism.matches("fire_time") && mechanism.requireObject(DurationTag.class)) {
             entity.setFireTicks(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -3554,6 +4082,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.is_leashed>
         // <EntityTag.leash_holder>
+        //
+        // @example
+        // # Leash the entity to the player.
+        // - adjust <player.target> leash_holder:<player>
         // -->
         if (mechanism.matches("leash_holder") && mechanism.requireObject(EntityTag.class)) {
             getLivingEntity().setLeashHolder(mechanism.valueAsType(EntityTag.class).getBukkitEntity());
@@ -3568,6 +4100,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity must be living and 'ageable'.
         // @tags
         // <EntityTag.can_breed>
+        //
+        // @example
+        // # Enable the entity's ability to breed.
+        // - adjust <player.target> can_breed:true
         // -->
         if (mechanism.matches("can_breed") && mechanism.requireBoolean()) {
             ((Ageable) getLivingEntity()).setBreed(true);
@@ -3582,6 +4118,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity must be living and an animal.
         // @tags
         // <EntityTag.breeding>
+        //
+        // @example
+        // # Put the animal entity into love mode so it tries to breed.
+        // - adjust <player.target> breed:true
         // -->
         if (mechanism.matches("breed") && mechanism.requireBoolean()) {
             ((Animals) getLivingEntity()).setLoveModeTicks(mechanism.getValue().asBoolean() ? 600 : 0);
@@ -3596,6 +4136,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.passengers>
         // <EntityTag.is_empty>
+        //
+        // @example
+        // # Set the passengers riding the vehicle entity.
+        // - adjust <player.target> passengers:<list[<player>]>
         // -->
         if (mechanism.matches("passengers")) {
             entity.eject();
@@ -3621,6 +4165,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.passenger>
         // <EntityTag.is_empty>
+        //
+        // @example
+        // # Mount the player onto the vehicle entity as its passenger.
+        // - adjust <player.target> passenger:<player>
         // -->
         if (mechanism.matches("passenger") && mechanism.requireObject(EntityTag.class)) {
             EntityTag ent = mechanism.valueAsType(EntityTag.class);
@@ -3644,6 +4192,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // For falling_block usage, see also <@link mechanism EntityTag.auto_expire>
         // @tags
         // <EntityTag.time_lived>
+        //
+        // @example
+        // # Set the entity's time lived to prevent natural despawning.
+        // - adjust <player.target> time_lived:-2147483648t
         // -->
         if (mechanism.matches("time_lived") && mechanism.requireObject(DurationTag.class)) {
             NMSHandler.entityHelper.setTicksLived(entity, mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -3657,6 +4209,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the living entity's absorption health.
         // @tags
         // <EntityTag.absorption_health>
+        //
+        // @example
+        // # Grants the player 4 absorption health (2 golden hearts).
+        // - adjust <player> absorption_health:4
         // -->
         if (mechanism.matches("absorption_health") && mechanism.requireFloat()) {
             getLivingEntity().setAbsorptionAmount(mechanism.getValue().asDouble());
@@ -3672,6 +4228,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.oxygen>
         // <EntityTag.max_oxygen>
+        //
+        // @example
+        // # Restores the player's remaining underwater oxygen to 15 seconds.
+        // - adjust <player> oxygen:15s
         // -->
         if (mechanism.matches("oxygen") && mechanism.requireObject(DurationTag.class)) {
             getLivingEntity().setRemainingAir(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -3686,6 +4246,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity must be living.
         // @tags
         // <EntityTag.has_effect[<effect>]>
+        //
+        // @example
+        // # Removes all active potion effects from the player.
+        // - adjust <player> remove_effects
         // -->
         if (mechanism.matches("remove_effects")) {
             for (PotionEffect potionEffect : this.getLivingEntity().getActivePotionEffects()) {
@@ -3702,6 +4266,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Only applies to player-typed entities.
         // @tags
         // <EntityTag.left_shoulder>
+        //
+        // @example
+        // # Releases the entity currently perched on the player's left shoulder.
+        // - adjust <player> release_left_shoulder
         // -->
         if (mechanism.matches("release_left_shoulder") && getLivingEntity() instanceof HumanEntity) {
             Entity bukkitEnt = ((HumanEntity) getLivingEntity()).getShoulderEntityLeft();
@@ -3724,6 +4292,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Only applies to player-typed entities.
         // @tags
         // <EntityTag.right_shoulder>
+        //
+        // @example
+        // # Releases the entity currently perched on the player's right shoulder.
+        // - adjust <player> release_right_shoulder
         // -->
         if (mechanism.matches("release_right_shoulder") && getLivingEntity() instanceof HumanEntity) {
             Entity bukkitEnt = ((HumanEntity) getLivingEntity()).getShoulderEntityRight();
@@ -3749,6 +4321,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Also note the client will currently only render parrot entities.
         // @tags
         // <EntityTag.left_shoulder>
+        //
+        // @example
+        // # Place a parrot entity onto the player's left shoulder.
+        // - adjust <player> left_shoulder:<player.target>
         // -->
         if (mechanism.matches("left_shoulder") && getLivingEntity() instanceof HumanEntity) {
             if (mechanism.hasValue()) {
@@ -3773,6 +4349,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Also note the client will currently only render parrot entities.
         // @tags
         // <EntityTag.right_shoulder>
+        //
+        // @example
+        // # Place a parrot entity onto the player's right shoulder.
+        // - adjust <player> right_shoulder:<player.target>
         // -->
         if (mechanism.matches("right_shoulder") && getLivingEntity() instanceof HumanEntity) {
             if (mechanism.hasValue()) {
@@ -3796,6 +4376,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // The entity must be a mob-type entity.
         // @tags
         // <EntityTag.is_persistent>
+        //
+        // @example
+        // # Prevent the mob entity from despawning when far away from players.
+        // - adjust <player.target> persistent:true
         // -->
         if (mechanism.matches("persistent") && mechanism.requireBoolean()) {
             getLivingEntity().setRemoveWhenFarAway(!mechanism.getValue().asBoolean());
@@ -3811,6 +4395,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This is a custom value added in Bukkit to block saving, which is not the same as Mojang's similar option under <@link mechanism EntityTag.persistent>.
         // @tags
         // <EntityTag.force_no_persist>
+        //
+        // @example
+        // # Prevent the entity from saving to file when its chunk unloads.
+        // - adjust <player.target> force_no_persist:true
         // -->
         if (mechanism.matches("force_no_persist") && mechanism.requireBoolean()) {
             getBukkitEntity().setPersistent(!mechanism.getValue().asBoolean());
@@ -3832,6 +4420,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // NOTE: For players, to fully remove collision you need to use <@link command team> and set "option:collision_rule status:never"
         // @tags
         // <EntityTag.is_collidable>
+        //
+        // @example
+        // # Disable entity collision for the entity.
+        // - adjust <player.target> collidable:false
         // -->
         if (mechanism.matches("collidable") && mechanism.requireBoolean()) {
             if (isCitizensNPC()) {
@@ -3851,6 +4443,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.last_damage.duration>
         // <EntityTag.last_damage.max_duration>
+        //
+        // @example
+        // # Grants the player 3 seconds of damage invulnerability.
+        // - adjust <player> no_damage_duration:3s
         // -->
         if (mechanism.matches("no_damage_duration") && mechanism.requireObject(DurationTag.class)) {
             getLivingEntity().setNoDamageTicks(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -3865,6 +4461,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @tags
         // <EntityTag.last_damage.duration>
         // <EntityTag.last_damage.max_duration>
+        //
+        // @example
+        // # Reduces the targeted mob's maximum invulnerability window between hits to 5 ticks.
+        // - adjust <player.target> max_no_damage_duration:5t
         // -->
         if (mechanism.matches("max_no_damage_duration") && mechanism.requireObject(DurationTag.class)) {
             getLivingEntity().setMaximumNoDamageTicks(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
@@ -3878,6 +4478,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the entity's movement velocity vector.
         // @tags
         // <EntityTag.velocity>
+        //
+        // @example
+        // # Launches the player upward by setting their velocity vector.
+        // - adjust <player> velocity:<location[0,1.2,0]>
         // -->
         if (mechanism.matches("velocity") && mechanism.requireObject(LocationTag.class)) {
             setVelocity(mechanism.valueAsType(LocationTag.class).toVector());
@@ -3889,6 +4493,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input LocationTag
         // @description
         // Forces an entity to move in the direction of the velocity vector specified.
+        //
+        // @example
+        // # Forces the player's target to move along a velocity vector.
+        // - adjust <player.target> move:<location[1,0,0]>
         // -->
         if (mechanism.matches("move") && mechanism.requireObject(LocationTag.class)) {
             NMSHandler.entityHelper.move(getBukkitEntity(), mechanism.valueAsType(LocationTag.class).toVector());
@@ -3901,6 +4509,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Causes an entity to broadcast a fake movement packet in the direction of the velocity vector specified.
         // The vector value must be in the range [-8,8] on each of X, Y, and Z.
+        //
+        // @example
+        // # Broadcasts a fake movement packet shifting the targeted entity slightly along the X axis.
+        // - adjust <player.target> fake_move:<location[2,0,0]>
         // -->
         if (mechanism.matches("fake_move") && mechanism.requireObject(LocationTag.class)) {
             NMSHandler.entityHelper.fakeMove(getBukkitEntity(), mechanism.valueAsType(LocationTag.class).toVector());
@@ -3912,6 +4524,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input LocationTag
         // @description
         // Causes an entity to broadcast a fake teleport packet to the location specified.
+        //
+        // @example
+        // # Broadcasts a fake teleport packet moving the targeted entity 5 blocks above its current location for clients.
+        // - adjust <player.target> fake_teleport:<player.target.location.above[5]>
         // -->
         if (mechanism.matches("fake_teleport") && mechanism.requireObject(LocationTag.class)) {
             NMSHandler.entityHelper.fakeTeleport(getBukkitEntity(), mechanism.valueAsType(LocationTag.class));
@@ -3923,6 +4539,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Causes an entity to broadcast a fake teleport packet to its own location, forcibly resetting its location for all players that can see it.
+        //
+        // @example
+        // # Resets the targeted entity's client-side location to its true server location for all viewers.
+        // - adjust <player.target> reset_client_location
         // -->
         if (mechanism.matches("reset_client_location")) {
             NMSHandler.entityHelper.clientResetLoc(getBukkitEntity());
@@ -3934,6 +4554,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Causes an entity to broadcast any pending entity update packets to all players that can see it.
+        //
+        // @example
+        // # Broadcasts any pending entity update packets for the targeted entity to nearby players.
+        // - adjust <player.target> send_update_packets
         // -->
         if (mechanism.matches("send_update_packets")) {
             NMSHandler.entityHelper.sendAllUpdatePackets(getBukkitEntity());
@@ -3945,6 +4569,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input LocationTag
         // @description
         // Makes a player-type entity interact with a block.
+        //
+        // @example
+        // # Forces the player to interact with the block they are looking at.
+        // - adjust <player> interact_with:<player.cursor_on>
         // -->
         if (mechanism.matches("interact_with") && mechanism.requireObject(LocationTag.class)) {
             Player player = getPlayer();
@@ -3969,6 +4597,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the pickup delay of this Item Entity.
         // @tags
         // <EntityTag.pickup_delay>
+        //
+        // @example
+        // # Set a dropped item entity's pickup delay to 10 seconds.
+        // - adjust <player.target> pickup_delay:10s
         // -->
         if ((mechanism.matches("pickup_delay") || mechanism.matches("pickupdelay")) &&
                 getBukkitEntity() instanceof Item && mechanism.requireObject(DurationTag.class)) {
@@ -3983,6 +4615,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether this entity is gliding.
         // @tags
         // <EntityTag.gliding>
+        //
+        // @example
+        // # Forces the player to start gliding as if using an elytra.
+        // - adjust <player> gliding:true
         // -->
         if (mechanism.matches("gliding") && mechanism.requireBoolean()) {
             getLivingEntity().setGliding(mechanism.getValue().asBoolean());
@@ -3996,6 +4632,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether this entity is glowing.
         // @tags
         // <EntityTag.glowing>
+        //
+        // @example
+        // # Makes the entity the player is looking at glow.
+        // - adjust <player.target> glowing:true
         // -->
         if (mechanism.matches("glowing") && mechanism.requireBoolean()) {
             getBukkitEntity().setGlowing(mechanism.getValue().asBoolean());
@@ -4012,6 +4652,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets an EnderDragon's combat phase.
         // @tags
         // <EntityTag.dragon_phase>
+        //
+        // @example
+        // # Set an ender dragon's combat phase to hover in place.
+        // - adjust <player.target> dragon_phase:hover
         // -->
         if (mechanism.matches("dragon_phase")) {
             EnderDragon ed = (EnderDragon) getLivingEntity();
@@ -4026,6 +4670,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the experience value of this experience orb entity.
         // @tags
         // <EntityTag.experience>
+        //
+        // @example
+        // # Set an experience orb entity's value to 50 experience points.
+        // - adjust <player.target> experience:50
         // -->
         if (mechanism.matches("experience") && getBukkitEntity() instanceof ExperienceOrb && mechanism.requireInteger()) {
             ((ExperienceOrb) getBukkitEntity()).setExperience(mechanism.getValue().asInt());
@@ -4039,6 +4687,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the number of ticks until the TNT blows up after being primed.
         // @tags
         // <EntityTag.fuse_ticks>
+        //
+        // @example
+        // # Set a primed TNT entity's fuse to 40 ticks (2 seconds).
+        // - adjust <player.target> fuse_ticks:40
         // -->
         if (mechanism.matches("fuse_ticks") && getBukkitEntity() instanceof TNTPrimed && mechanism.requireInteger()) {
             ((TNTPrimed) getBukkitEntity()).setFuseTicks(mechanism.getValue().asInt());
@@ -4053,6 +4705,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // See also <@link mechanism EntityTag.hide_from_players>.
         // To show to only one player, see <@link mechanism PlayerTag.show_entity>.
         // Works with offline players.
+        //
+        // @example
+        // # Makes the player visible to all players again after being hidden.
+        // - adjust <player> show_to_players
         // -->
         if (mechanism.matches("show_to_players")) {
             HideEntitiesHelper.unhideEntity(null, getBukkitEntity());
@@ -4067,6 +4723,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // See also <@link mechanism EntityTag.show_to_players>.
         // To hide for only one player, see <@link mechanism PlayerTag.hide_entity>.
         // Works with offline players.
+        //
+        // @example
+        // # Hides the player from all other players by default.
+        // - adjust <player> hide_from_players
         // -->
         if (mechanism.matches("hide_from_players")) {
             HideEntitiesHelper.hideEntity(null, getBukkitEntity());
@@ -4082,6 +4742,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // CAPE, HAT, JACKET, LEFT_PANTS, LEFT_SLEEVE, RIGHT_PANTS, RIGHT_SLEEVE, or "ALL"
         // @tags
         // <EntityTag.skin_layers>
+        //
+        // @example
+        // # Shows only the hat and cape skin layers on the player.
+        // - adjust <player> skin_layers:hat|cape
         // -->
         if (mechanism.matches("skin_layers")) {
             if (!hasSkinLayers()) {
@@ -4109,6 +4773,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Makes the player-like entity have the same skin as the player looking at it.
         // For NPCs, this will add the Mirror trait.
+        //
+        // @example
+        // # Makes the linked NPC mirror the skin of whichever player looks at it.
+        // - adjust <npc> mirror_player:true
         // -->
         if (mechanism.matches("mirror_player") && mechanism.requireBoolean()) {
             if (isNPC()) {
@@ -4138,6 +4806,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets whether the entity is swimming.
         // @tags
         // <EntityTag.swimming>
+        //
+        // @example
+        // # Forces the player into the swimming pose.
+        // - adjust <player> swimming:true
         // -->
         if (mechanism.matches("swimming") && mechanism.requireBoolean()) {
             getLivingEntity().setSwimming(mechanism.getValue().asBoolean());
@@ -4149,6 +4821,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // If the entity is a creeper, ignites it.
+        //
+        // @example
+        // # Ignite a creeper entity.
+        // - adjust <player.target> ignite
         // -->
         if (mechanism.matches("ignite")) {
             if (getBukkitEntity() instanceof Creeper) {
@@ -4166,6 +4842,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Sets the raw head angle of a living entity.
         // This will not rotate the body at all. Most users should prefer <@link command look>.
+        //
+        // @example
+        // # Sets the raw head yaw angle of the entity the player is looking at to 90 degrees.
+        // - adjust <player.target> head_angle:90.0
         // -->
         if (mechanism.matches("head_angle") && mechanism.requireFloat()) {
             NMSHandler.entityHelper.setHeadAngle(getLivingEntity(), mechanism.getValue().asFloat());
@@ -4192,6 +4872,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Boolean)
         // @description
         // Sets whether the polar bear entity should stand up.
+        //
+        // @example
+        // # Make a polar bear entity stand up on its hind legs.
+        // - adjust <player.target> polar_bear_standing:true
         // -->
         if (mechanism.matches("polar_bear_standing") && mechanism.requireBoolean()) {
             EntityAnimation entityAnimation = NMSHandler.animationHelper.getEntityAnimation(mechanism.getValue().asBoolean() ? "POLAR_BEAR_START_STANDING" : "POLAR_BEAR_STOP_STANDING");
@@ -4204,6 +4888,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Boolean)
         // @description
         // Sets whether the ghast entity should show the attacking face.
+        //
+        // @example
+        // # Make a ghast entity show its attacking face.
+        // - adjust <player.target> ghast_attacking:true
         // -->
         if (mechanism.matches("ghast_attacking") && mechanism.requireBoolean()) {
             NMSHandler.entityHelper.setGhastAttacking((Ghast) getBukkitEntity(), mechanism.getValue().asBoolean());
@@ -4215,6 +4903,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Boolean)
         // @description
         // Sets whether the enderman entity should be screaming angrily.
+        //
+        // @example
+        // # Set an enderman entity to its angry screaming state.
+        // - adjust <player.target> enderman_angry:true
         // -->
         if (mechanism.matches("enderman_angry") && mechanism.requireBoolean()) {
             NMSHandler.entityHelper.setEndermanAngry((Enderman) getBukkitEntity(), mechanism.getValue().asBoolean());
@@ -4228,6 +4920,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Causes this hostile-mob entity to immediately melee-attack the specified target entity once.
         // Works for Hostile Mobs, and Players.
         // Does not work with passive mobs, non-living entities, etc.
+        //
+        // @example
+        // # Cause the entity to immediately melee-attack the player once.
+        // - adjust <player.target> melee_attack:<player>
         // -->
         if (mechanism.matches("melee_attack") && mechanism.requireObject(EntityTag.class)) {
             getLivingEntity().attack(mechanism.valueAsType(EntityTag.class).getBukkitEntity());
@@ -4241,6 +4937,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Tells this mob entity that it was last hurt by the specified entity.
         // Passive mobs will panic and run away when this is set.
         // Angerable mobs will get angry.
+        //
+        // @example
+        // # Mark the player as the entity's last attacker.
+        // - adjust <player.target> last_hurt_by:<player>
         // -->
         if (mechanism.matches("last_hurt_by") && mechanism.requireObject(EntityTag.class)) {
             NMSHandler.entityHelper.setLastHurtBy(getLivingEntity(), mechanism.valueAsType(EntityTag.class).getLivingEntity());
@@ -4253,6 +4953,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Sets the time until this fish hook is next nibbled. If this value is set zero, biting will be processed instead.
         // if this value is set above zero, when it runs out, a nibble (failed bite) will occur.
+        //
+        // @example
+        // # Sets the time until the player's cast fishing hook is next nibbled to 2 seconds.
+        // - adjust <player.fish_hook> fish_hook_nibble_time:2s
         // -->
         if (mechanism.matches("fish_hook_nibble_time") && mechanism.requireObject(DurationTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4269,6 +4973,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Sets the time until this fish hook is next bit. If this value and also nibble_time are set zero, luring will happen instead.
         // if this value is set above zero, when it runs out, a bite will occur (and a player can reel to catch it, or fail and have nibble set).
+        //
+        // @example
+        // # Sets the time until the player's cast fishing hook gets a bite to 3 seconds.
+        // - adjust <player.fish_hook> fish_hook_bite_time:3s
         // -->
         if (mechanism.matches("fish_hook_bite_time") && mechanism.requireObject(DurationTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4287,6 +4995,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // if this value is set above zero, when it runs out, particles will spawn and bite_time will be set to a random amount.
         // @tags
         // <EntityTag.fish_hook_lure_time>
+        //
+        // @example
+        // # Sets the time until the player's cast fishing hook lures a fish to 5 seconds.
+        // - adjust <player.fish_hook> fish_hook_lure_time:5s
         // -->
         if (mechanism.matches("fish_hook_lure_time") && mechanism.requireObject(DurationTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4302,6 +5014,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input None
         // @description
         // Pulls the entity this fish hook is attached to towards the caster.
+        //
+        // @example
+        // # Pulls the entity attached to the player's fishing hook towards the player.
+        // - adjust <player.fish_hook> fish_hook_pull
         // -->
         if (mechanism.matches("fish_hook_pull")) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4320,6 +5036,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Every level of lure enchantment reduces lure time by 5 seconds.
         // @tags
         // <EntityTag.fish_hook_apply_lure>
+        //
+        // @example
+        // # Disables the lure enchantment's speed bonus on the player's cast fishing hook.
+        // - adjust <player.fish_hook> fish_hook_apply_lure:false
         // -->
         if (mechanism.matches("fish_hook_apply_lure") && mechanism.requireBoolean()) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4337,6 +5057,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the entity this fish hook is attached to.
         // @tags
         // <EntityTag.fish_hook_hooked_entity>
+        //
+        // @example
+        // # Attaches the player's cast fishing hook to the entity the player is looking at.
+        // - adjust <player.fish_hook> fish_hook_hooked_entity:<player.target>
         // -->
         if (mechanism.matches("fish_hook_hooked_entity") && mechanism.requireObject(EntityTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4354,6 +5078,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the minimum possible time before this fish hook can lure a fish.
         // @tags
         // <EntityTag.fish_hook_min_lure_time>
+        //
+        // @example
+        // # Sets the minimum wait time before the player's cast fishing hook can lure a fish to 2 seconds.
+        // - adjust <player.fish_hook> fish_hook_min_lure_time:2s
         // -->
         if (mechanism.matches("fish_hook_min_lure_time") && mechanism.requireObject(DurationTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4371,6 +5099,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the maximum possible time before this fish hook will lure a fish.
         // @tags
         // <EntityTag.fish_hook_max_lure_time>
+        //
+        // @example
+        // # Sets the maximum wait time before the player's cast fishing hook lures a fish to 10 seconds.
+        // - adjust <player.fish_hook> fish_hook_max_lure_time:10s
         // -->
         if (mechanism.matches("fish_hook_max_lure_time") && mechanism.requireObject(DurationTag.class)) {
             if (!(getBukkitEntity() instanceof FishHook)) {
@@ -4390,6 +5122,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <EntityTag.attack_cooldown_duration>
         // <EntityTag.attack_cooldown_max_duration>
         // <EntityTag.attack_cooldown_percent>
+        //
+        // @example
+        // # Restarts the player's attack cooldown from zero.
+        // - adjust <player> redo_attack_cooldown
         // -->
         if (mechanism.matches("redo_attack_cooldown")) {
             if (!(getLivingEntity() instanceof Player)) {
@@ -4411,6 +5147,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <EntityTag.attack_cooldown_duration>
         // <EntityTag.attack_cooldown_max_duration>
         // <EntityTag.attack_cooldown_percent>
+        //
+        // @example
+        // # Immediately finishes the player's current attack cooldown.
+        // - adjust <player> reset_attack_cooldown
         // -->
         if (mechanism.matches("reset_attack_cooldown")) {
             if (!(getLivingEntity() instanceof Player)) {
@@ -4432,6 +5172,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <EntityTag.attack_cooldown_duration>
         // <EntityTag.attack_cooldown_max_duration>
         // <EntityTag.attack_cooldown_percent>
+        //
+        // @example
+        // # Sets the player's attack cooldown progress to 50%.
+        // - adjust <player> attack_cooldown_percent:0.5
         // -->
         if (mechanism.matches("attack_cooldown_percent") && mechanism.requireFloat()) {
             if (!(getLivingEntity() instanceof Player)) {
@@ -4459,6 +5203,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <EntityTag.attack_cooldown_duration>
         // <EntityTag.attack_cooldown_max_duration>
         // <EntityTag.attack_cooldown_percent>
+        //
+        // @example
+        // # Sets the elapsed time since the player's last attack to 10 ticks.
+        // - adjust <player> attack_cooldown:10t
         // -->
         if (mechanism.matches("attack_cooldown") && mechanism.requireObject(DurationTag.class)) {
             if (!(getLivingEntity() instanceof Player)) {
@@ -4476,6 +5224,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets the block type of a falling_block entity (only valid while spawning).
         // @tags
         // <EntityTag.fallingblock_material>
+        //
+        // @example
+        // # Create a falling block entity with the appearance of a diamond block.
+        // - define falling <entity[falling_block].with[fallingblock_type=diamond_block]>
         // -->
         if (mechanism.matches("fallingblock_type") && mechanism.requireObject(MaterialTag.class)) {
             if (!(getBukkitEntity() instanceof FallingBlock)) {
@@ -4491,6 +5243,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag(Number)
         // @description
         // Sets the range (in blocks) that an entity can be seen at. This is equivalent to the "entity-tracking-range" value in "Spigot.yml".
+        //
+        // @example
+        // # Sets the client visibility tracking range of the entity the player is looking at to 128 blocks.
+        // - adjust <player.target> tracking_range:128
         // -->
         if (mechanism.matches("tracking_range") && mechanism.requireInteger()) {
             NMSHandler.entityHelper.setTrackingRange(getBukkitEntity(), mechanism.getValue().asInt());
@@ -4504,6 +5260,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Makes it look like this entity (usually a player) has picked up another entity (item, arrow, or XP orb).
         // This technically also works with any entity type.
         // Note that the original entity doesn't actually get picked up, it's still there, just invisible now.
+        //
+        // @example
+        // # Play the item pickup animation for the player without actually collecting the entity.
+        // - adjust <player> fake_pickup:<player.target>
         // -->
         if (mechanism.matches("fake_pickup") && mechanism.requireObject(EntityTag.class)) {
             Entity ent = mechanism.valueAsType(EntityTag.class).getBukkitEntity();

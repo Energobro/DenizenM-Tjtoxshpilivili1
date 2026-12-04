@@ -13,6 +13,15 @@ public class EntityTextShadowed extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Whether a text display entity's text has a shadow.
+    //
+    // @tag-example
+    // # Checks whether a text display entity renders its text with a shadow.
+    // - if <player.target.text_shadowed>:
+    //     - narrate "The display text has a shadow."
+    //
+    // @mechanism-example
+    // # Enables a text shadow on a text display entity.
+    // - adjust <player.target> text_shadowed:true
     // -->
 
     public static boolean describes(EntityTag entity) {

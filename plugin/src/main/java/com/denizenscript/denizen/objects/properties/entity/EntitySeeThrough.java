@@ -13,6 +13,15 @@ public class EntitySeeThrough extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Whether a text display entity can be seen through blocks.
+    //
+    // @tag-example
+    // # Checks whether a text display entity can be seen through blocks.
+    // - if <player.target.see_through>:
+    //     - narrate "Visible through blocks."
+    //
+    // @mechanism-example
+    // # Makes a text display entity visible through solid blocks.
+    // - adjust <player.target> see_through:true
     // -->
 
     public static boolean describes(EntityTag entity) {

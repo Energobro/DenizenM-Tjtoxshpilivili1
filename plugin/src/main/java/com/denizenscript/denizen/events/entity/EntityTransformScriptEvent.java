@@ -33,6 +33,15 @@ public class EntityTransformScriptEvent extends BukkitScriptEvent implements Lis
     // <context.new_entities> returns a list of new entities that were transformed into.
     // <context.cause> returns the reason for transformation, from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityTransformEvent.TransformReason.html>.
     //
+    // @example
+    // # Prevent villagers from turning into zombie villagers when infected.
+    // on villager transforms into zombie_villager because:infection:
+    // - determine cancelled
+    //
+    // @example
+    // # Announce when a pig is transformed by lightning.
+    // after pig transforms because:lightning:
+    // - announce "Lightning struck a pig at <context.entity.location.simple> and created <context.new_entities.size> entity(s)!"
     // -->
 
     public EntityTransformScriptEvent() {

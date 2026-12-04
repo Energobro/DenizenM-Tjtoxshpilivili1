@@ -57,6 +57,10 @@ public class EntityPatrolTarget implements Property {
         // @group properties
         // @description
         // If the entity is raider mob (like a pillager), returns whether the entity is allowed to join active raids.
+        //
+        // @example
+        // # Narrates the block location a raider entity is patrolling toward.
+        // - narrate "Patrol target: <player.target.patrol_target.simple.if_null[none]>"
         // -->
         PropertyParser.registerTag(EntityPatrolTarget.class, LocationTag.class, "patrol_target", (attribute, object) -> {
             Block target = ((Raider) object.entity.getBukkitEntity()).getPatrolTarget();
@@ -78,6 +82,10 @@ public class EntityPatrolTarget implements Property {
         // If the entity is raider mob (like a pillager), changes whether the entity is allowed to join active raids.
         // @tags
         // <EntityTag.patrol_target>
+        //
+        // @example
+        // # Sets a raider entity's patrol target to the player's location.
+        // - adjust <player.target> patrol_target:<player.location>
         // -->
         if (mechanism.matches("patrol_target")) {
             if (mechanism.hasValue() && mechanism.requireObject(LocationTag.class)) {

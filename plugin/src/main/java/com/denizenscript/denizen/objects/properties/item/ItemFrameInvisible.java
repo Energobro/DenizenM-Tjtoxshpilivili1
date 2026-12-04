@@ -62,6 +62,11 @@ public class ItemFrameInvisible implements Property {
         // @mechanism ItemTag.invisible
         // @description
         // Returns whether an Item_Frame item will be invisible when placed.
+        //
+        // @example
+        // # Check whether the held item frame will be invisible when placed.
+        // - if <player.item_in_hand.invisible>:
+        //     - narrate "This item frame will be invisible when placed."
         // -->
         if (attribute.startsWith("invisible")) {
             return new ElementTag(isInvisible()).getObjectAttribute(attribute.fulfill(1));
@@ -92,6 +97,10 @@ public class ItemFrameInvisible implements Property {
         // Changes whether an Item_Frame item will be invisible when placed.
         // @tags
         // <ItemTag.invisible>
+        //
+        // @example
+        // # Gives the player an item frame that is invisible when placed.
+        // - give <item[item_frame].with[invisible=true]>
         // -->
         if (mechanism.matches("invisible") && mechanism.requireBoolean()) {
             CompoundBinaryTag entityNbt = NMSHandler.itemHelper.getEntityData(item.getItemStack());

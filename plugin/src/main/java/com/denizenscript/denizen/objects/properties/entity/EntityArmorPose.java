@@ -83,6 +83,10 @@ public class EntityArmorPose implements Property {
         // Returns a map of all poses and angles for the armor stand.
         // For example, head=4.5,3,4.5;body=5.4,3.2,1
         // Angles are in radians!
+        //
+        // @example
+        // # Narrates the pose map of an armor stand.
+        // - narrate "Armor stand poses: <player.target.armor_pose_map>"
         // -->
         PropertyParser.registerTag(EntityArmorPose.class, MapTag.class, "armor_pose_map", (attribute, entity) -> {
             return entity.getPoseMap();
@@ -143,6 +147,10 @@ public class EntityArmorPose implements Property {
         // Here's a website to help you figure out the correct values: <@link url https://b-universe.github.io/Minecraft-ArmorStand/>.
         // @tags
         // <EntityTag.armor_pose_map>
+        //
+        // @example
+        // # Sets the head and right arm pose angles of an armor stand in radians.
+        // - adjust <player.target> armor_pose:<map[head=0.5,0,0;right_arm=-1.2,0,0]>
         // -->
         if (mechanism.matches("armor_pose")) {
             ArmorStand armorStand = (ArmorStand) entity.getBukkitEntity();

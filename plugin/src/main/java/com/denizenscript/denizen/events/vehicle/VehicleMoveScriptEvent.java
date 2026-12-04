@@ -30,6 +30,11 @@ public class VehicleMoveScriptEvent extends BukkitScriptEvent implements Listene
     // <context.from> returns the location of where the vehicle was.
     // <context.to> returns the location of where the vehicle is.
     //
+    // @example
+    // # Stops a minecart when it enters a block location flagged as stop_track.
+    // after minecart moves location_flagged:stop_track:
+    // - if <context.vehicle.is_spawned> && <context.from.simple> != <context.to.simple>:
+    //     - adjust <context.vehicle> velocity:0,0,0
     // -->
 
     public VehicleMoveScriptEvent() {

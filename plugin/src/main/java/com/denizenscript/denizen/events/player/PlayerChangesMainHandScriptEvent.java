@@ -26,6 +26,10 @@ public class PlayerChangesMainHandScriptEvent extends BukkitScriptEvent implemen
     //
     // @Player Always.
     //
+    // @example
+    // # Notifies the player when they switch their dominant hand in client settings.
+    // after player changes main hand:
+    // - narrate "Main hand changed from <context.old_hand.to_lowercase> to <context.new_hand.to_lowercase>."
     // -->
 
     public PlayerChangesMainHandScriptEvent() {

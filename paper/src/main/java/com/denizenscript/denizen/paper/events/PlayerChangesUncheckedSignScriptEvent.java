@@ -43,6 +43,11 @@ public class PlayerChangesUncheckedSignScriptEvent extends BukkitScriptEvent imp
     //
     // @Player Always.
     //
+    // @example
+    // # Cancel unchecked sign edits when the target block is no longer a sign.
+    // on player changes unchecked sign:
+    // - if !<context.old.exists>:
+    //     - determine cancelled
     // -->
 
     public PlayerChangesUncheckedSignScriptEvent() {

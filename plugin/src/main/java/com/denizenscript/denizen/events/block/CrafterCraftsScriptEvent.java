@@ -31,6 +31,15 @@ public class CrafterCraftsScriptEvent extends BukkitScriptEvent implements Liste
     // @Determine
     // "ITEM:<ItemTag>" to set the item being crafted. Determinations still consume ingredients.
     //
+    // @example
+    // # Prevent crafters from automatically crafting TNT.
+    // on crafter crafts tnt:
+    // - determine cancelled
+    //
+    // @example
+    // # Upgrade crafted iron swords into diamond swords in crafters.
+    // on crafter crafts iron_sword:
+    // - determine item:<item[diamond_sword]>
     // -->
 
     public CrafterCraftsScriptEvent() {

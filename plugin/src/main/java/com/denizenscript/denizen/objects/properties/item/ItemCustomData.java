@@ -25,6 +25,10 @@ public class ItemCustomData extends ItemProperty<MapTag> {
     // # Use to check if an item has custom data from another plugin.
     // - if <[item].custom_data.get[external_plugin_data].if_null[null]> == external_custom_item:
     //   - narrate "You are using an item from an external plugin!"
+    //
+    // @mechanism-example
+    // # Sets custom NBT data on the item in the player's hand.
+    // - inventory adjust slot:hand custom_data:<map[external_plugin_data=string:external_custom_item;tier=int:3]>
     // -->
 
     // Custom data added by Denizen

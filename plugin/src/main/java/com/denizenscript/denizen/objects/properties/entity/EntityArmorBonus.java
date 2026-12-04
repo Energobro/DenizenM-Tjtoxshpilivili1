@@ -59,6 +59,10 @@ public class EntityArmorBonus implements Property {
         // @group attributes
         // @description
         // Returns the entity's base armor bonus.
+        //
+        // @example
+        // # Narrates the player's current base armor bonus.
+        // - narrate "Armor bonus: <player.armor_bonus>"
         // -->
         PropertyParser.registerTag(EntityArmorBonus.class, ElementTag.class, "armor_bonus", (attribute, object) -> {
             return new ElementTag(object.getAttribute().getValue());
@@ -76,6 +80,10 @@ public class EntityArmorBonus implements Property {
         // Sets the entity's base armor bonus.
         // @tags
         // <EntityTag.armor_bonus>
+        //
+        // @example
+        // # Sets an entity's base armor bonus to 10.
+        // - adjust <player.target> armor_bonus:10
         // -->
         if (mechanism.matches("armor_bonus") && mechanism.requireDouble()) {
             getAttribute().setBaseValue(mechanism.getValue().asDouble());

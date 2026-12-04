@@ -42,6 +42,11 @@ public class EntityLoadCrossbowScriptEvent extends BukkitScriptEvent implements 
     //
     // @NPC when the entity is an NPC.
     //
+    // @example
+    // # Allow players to load crossbows without consuming ammo.
+    // on player loads crossbow:
+    // - narrate "Loaded crossbow in your <context.hand.to_lowercase> without consuming ammo!"
+    // - determine keep_item
     // -->
 
     public EntityLoadCrossbowScriptEvent() {

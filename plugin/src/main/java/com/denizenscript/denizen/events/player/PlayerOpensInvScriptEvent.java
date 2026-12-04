@@ -31,6 +31,11 @@ public class PlayerOpensInvScriptEvent extends BukkitScriptEvent implements List
     //
     // @Player Always.
     //
+    // @example
+    // # Plays a chime sound and reports the slot count when a player opens a chest.
+    // after player opens chest:
+    // - playsound <player> sound:entity_experience_orb_pickup
+    // - actionbar "Opened chest with <context.inventory.size> slots."
     // -->
 
     public PlayerOpensInvScriptEvent() {

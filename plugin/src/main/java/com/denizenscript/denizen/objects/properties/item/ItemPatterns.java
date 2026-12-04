@@ -118,6 +118,10 @@ public class ItemPatterns implements Property {
         // Lists a banner's patterns in the form "COLOR/PATTERN|COLOR/PATTERN" etc.
         // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
         // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        //
+        // @example
+        // # Narrates the patterns on the banner or shield in the player's hand.
+        // - narrate <player.item_in_hand.patterns>
         // -->
         if (attribute.startsWith("patterns")) {
             return listPatterns().getObjectAttribute(attribute.fulfill(1));
@@ -155,6 +159,10 @@ public class ItemPatterns implements Property {
         // @tags
         // <ItemTag.patterns>
         // <server.pattern_types>
+        //
+        // @example
+        // # Gives the player a white banner with a red creeper emblem and a black border.
+        // - give <item[white_banner].with[patterns=RED/CREEPER|BLACK/BORDER]>
         // -->
         if (mechanism.matches("patterns")) {
             List<Pattern> patterns = new ArrayList<>();

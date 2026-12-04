@@ -38,6 +38,15 @@ public class PlayerQuitsScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Player Always.
     //
+    // @example
+    // # Customizes the server quit message when a player disconnects.
+    // on player quits:
+    // - determine "<player.name> left the server."
+    //
+    // @example
+    // # Hides the quit message when a player is kicked from the server.
+    // on player quits cause:kicked:
+    // - determine none
     // -->
 
     public PlayerQuitsScriptEvent() {

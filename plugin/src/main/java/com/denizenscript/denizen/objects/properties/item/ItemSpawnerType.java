@@ -19,6 +19,14 @@ public class ItemSpawnerType extends ItemProperty<EntityTag> {
     // The entity type a spawner item will spawn, if any.
     // For the mechanism: provide no input to unset the type.
     // Note that the type can only be unset on 1.20 and above.
+    //
+    // @tag-example
+    // # Narrate the entity type that the held spawner item spawns.
+    // - narrate "Spawner entity: <player.item_in_hand.spawner_type.type.if_null[none]>"
+    //
+    // @mechanism-example
+    // # Give the player a zombie spawner item.
+    // - give <item[spawner].with[spawner_type=zombie]>
     // -->
 
     public static boolean describes(ItemTag item) {

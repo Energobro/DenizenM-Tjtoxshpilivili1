@@ -25,6 +25,11 @@ public class PlayerDeepSleepScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Player Always.
     //
+    // @example
+    // # Prevent players from skipping the night by entering deep sleep.
+    // on player deep sleeps:
+    // - narrate "You cannot skip the night right now!"
+    // - determine cancelled
     // -->
 
     public PlayerDeepSleepScriptEvent() {

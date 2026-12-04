@@ -14,6 +14,15 @@ public class EntityAgeLocked extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether the entity is locked into its current age.
+    //
+    // @tag-example
+    // # Checks whether the entity is locked at its current age.
+    // - if <player.target.age_locked>:
+    //     - narrate "This entity will not grow up."
+    //
+    // @mechanism-example
+    // # Locks the entity into its current age so it will not grow up.
+    // - adjust <player.target> age_locked:true
     // -->
 
     public static boolean describes(EntityTag entity) {

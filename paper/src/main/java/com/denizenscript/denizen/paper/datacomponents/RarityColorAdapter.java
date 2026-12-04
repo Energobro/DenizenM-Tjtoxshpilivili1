@@ -16,6 +16,14 @@ public class RarityColorAdapter extends DataComponentAdapter.Valued<ColorTag, It
     // Returns the ColorTag associated with the item's current rarity.
     // @mechanism
     // Provide no input to reset the item to its default value.
+    //
+    // @tag-example
+    // # Narrates the color associated with the rarity of the player's held item.
+    // - narrate <player.item_in_hand.rarity_color>
+    //
+    // @mechanism-example
+    // # Sets the rarity of the player's held item to EPIC using its RGB rarity color.
+    // - inventory adjust slot:hand rarity_color:<color[255,85,255]>
     // -->
 
     public RarityColorAdapter() {

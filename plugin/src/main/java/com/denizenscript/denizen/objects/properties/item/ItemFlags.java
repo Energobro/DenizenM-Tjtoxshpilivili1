@@ -58,6 +58,10 @@ public class ItemFlags implements Property {
         // @description
         // Returns a copy of the item with the specified flag data action applied to it.
         // For example: <[item].with_flag[myflagname]>, or <[item].with_flag[myflag:myvalue]>, or <[item].with_flag[mycounter:+:<[amount]>]>
+        //
+        // @example
+        // # Give the player a diamond sword tagged with a custom rarity flag.
+        // - give <item[diamond_sword].with_flag[rarity:legendary]>
         // -->
         if (attribute.startsWith("with_flag")) {
             ItemTag item = new ItemTag(this.item.getItemStack().clone());
@@ -73,6 +77,10 @@ public class ItemFlags implements Property {
             // @description
             // Returns a copy of the item with the specified flag data action (and the specified expiration duration) applied to it.
             // For example: <[item].with_flag[myflagname].duration[5m]>
+            //
+            // @example
+            // # Give the player a golden apple with a temporary boost flag that expires in 5 minutes.
+            // - give <item[golden_apple].with_flag[temp_boost:true].duration[5m]>
             // -->
             if (attribute.startsWith("duration", 2)) {
                 provider.expiration = new TimeTag(TimeTag.now().millis() + attribute.getContextObject(2).asType(DurationTag.class, attribute.context).getMillis());
@@ -128,6 +136,10 @@ public class ItemFlags implements Property {
         // <FlaggableObject.has_flag[<flag_name>]>
         // <FlaggableObject.flag_expiration[<flag_name>]>
         // <FlaggableObject.list_flags>
+        //
+        // @example
+        // # Set a soulbound flag on the item in the player's hand.
+        // - inventory adjust slot:hand flag:soulbound:true
         // -->
         if (mechanism.matches("flag")) {
             FlagCommand.FlagActionProvider provider = new FlagCommand.FlagActionProvider();

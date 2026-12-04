@@ -44,6 +44,11 @@ public class MaterialSnowable implements Property {
         // @group properties
         // @description
         // Returns whether this material is covered in snow or not.
+        //
+        // @example
+        // # Check whether the grass block below the player is covered in snow.
+        // - if <player.location.below.material.snowy>:
+        //     - narrate "You are standing on a snowy block."
         // -->
         PropertyParser.registerStaticTag(MaterialSnowable.class, ElementTag.class, "snowy", (attribute, material) -> {
             return new ElementTag(material.isSnowy());
@@ -79,6 +84,10 @@ public class MaterialSnowable implements Property {
         // Sets this material to be covered in snow, or not.
         // @tags
         // <MaterialTag.snowy>
+        //
+        // @example
+        // # Place a snowy grass block below the player.
+        // - modifyblock <player.location.below> <material[grass_block].with[snowy=true]>
         // -->
         if (mechanism.matches("snowy") && mechanism.requireBoolean()) {
             getSnowable().setSnowy(mechanism.getValue().asBoolean());

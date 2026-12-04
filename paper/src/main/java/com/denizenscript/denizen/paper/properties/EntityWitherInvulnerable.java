@@ -44,6 +44,10 @@ public class EntityWitherInvulnerable implements Property {
         // @Plugin Paper
         // @description
         // Returns the duration remaining until the wither becomes vulnerable.
+        //
+        // @example
+        // # Narrates how long the targeted wither will remain invulnerable.
+        // - narrate <player.target.invulnerable_duration>
         // -->
         PropertyParser.registerTag(EntityWitherInvulnerable.class, DurationTag.class, "invulnerable_duration", (attribute, object) -> {
             return new DurationTag((long) object.getWither().getInvulnerableTicks());
@@ -81,6 +85,10 @@ public class EntityWitherInvulnerable implements Property {
         // Sets the duration remaining until the wither becomes vulnerable.
         // @tags
         // <EntityTag.invulnerable_duration>
+        //
+        // @example
+        // # Sets the targeted wither to remain invulnerable for 10 seconds.
+        // - adjust <player.target> invulnerable_duration:10s
         // -->
         if (mechanism.matches("invulnerable_duration") && mechanism.requireObject(DurationTag.class)) {
             getWither().setInvulnerableTicks(mechanism.valueAsType(DurationTag.class).getTicksAsInt());

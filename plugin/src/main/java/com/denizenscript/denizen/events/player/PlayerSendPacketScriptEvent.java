@@ -34,6 +34,10 @@ public class PlayerSendPacketScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @example
+    // # Logs matching incoming packet class names on the network thread for debugging.
+    // on player sends packet class:*Swing* thread:network:
+    // - debug log "<player.name> sent packet: <context.class>"
     // -->
 
     public PlayerSendPacketScriptEvent() {

@@ -29,6 +29,15 @@ public class EntityInteractScriptEvent extends BukkitScriptEvent implements List
     // <context.location> returns a LocationTag of the block being interacted with.
     // <context.entity> returns a EntityTag of the entity doing the interaction.
     //
+    // @example
+    // # Prevent mobs from trampling farmland.
+    // on entity interacts with farmland:
+    // - determine cancelled
+    //
+    // @example
+    // # Announce when an arrow triggers an oak button.
+    // after arrow interacts with oak_button:
+    // - announce "Bullseye! An arrow hit the button at <context.location.simple>!"
     // -->
 
     public EntityInteractScriptEvent() {

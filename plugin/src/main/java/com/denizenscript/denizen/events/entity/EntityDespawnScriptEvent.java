@@ -29,6 +29,11 @@ public class EntityDespawnScriptEvent extends BukkitScriptEvent {
     //
     // @NPC when the entity that despawned is an NPC.
     //
+    // @example
+    // # Log when a flagged boss entity despawns because its chunk unloaded.
+    // on entity despawns cause:chunk_unload:
+    // - if <context.entity.has_flag[boss]>:
+    //     - debug log "Boss <context.entity.type> despawned due to <context.cause>."
     // -->
 
     public EntityDespawnScriptEvent() {

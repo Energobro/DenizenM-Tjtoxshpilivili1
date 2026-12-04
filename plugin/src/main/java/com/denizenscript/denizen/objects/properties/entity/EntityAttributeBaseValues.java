@@ -78,6 +78,11 @@ public class EntityAttributeBaseValues implements Property {
         // Returns whether the entity has the named attribute.
         // Valid attribute names are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html>
         // See also <@link language attribute modifiers>.
+        //
+        // @example
+        // # Checks whether the player has the max_health attribute.
+        // - if <player.has_attribute[max_health]>:
+        //     - narrate "You have the max_health attribute."
         // -->
         PropertyParser.registerTag(EntityAttributeBaseValues.class, ElementTag.class, "has_attribute", (attribute, object) -> {
             if (!(attribute.hasParam() && Utilities.matchesEnumlike(attribute.getParamElement(), Attribute.class))) {
@@ -98,6 +103,10 @@ public class EntityAttributeBaseValues implements Property {
         // See also <@link tag EntityTag.has_attribute>.
         // Valid attribute names are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html>
         // See also <@link language attribute modifiers>.
+        //
+        // @example
+        // # Narrates the player's current calculated movement speed attribute value.
+        // - narrate "Movement speed: <player.attribute_value[movement_speed]>"
         // -->
         PropertyParser.registerTag(EntityAttributeBaseValues.class, ElementTag.class, "attribute_value", (attribute, object) -> {
             if (!(attribute.hasParam() && Utilities.matchesEnumlike(attribute.getParamElement(), Attribute.class))) {
@@ -123,6 +132,10 @@ public class EntityAttributeBaseValues implements Property {
         // See also <@link tag EntityTag.has_attribute>.
         // Valid attribute names are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html>
         // See also <@link language attribute modifiers>.
+        //
+        // @example
+        // # Narrates the player's base max health attribute value.
+        // - narrate "Base max health: <player.attribute_base_value[max_health]>"
         // -->
         PropertyParser.registerTag(EntityAttributeBaseValues.class, ElementTag.class, "attribute_base_value", (attribute, object) -> {
             if (!(attribute.hasParam() && Utilities.matchesEnumlike(attribute.getParamElement(), Attribute.class))) {
@@ -148,6 +161,10 @@ public class EntityAttributeBaseValues implements Property {
         // See also <@link tag EntityTag.has_attribute>.
         // Valid attribute names are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html>
         // See also <@link language attribute modifiers>.
+        //
+        // @example
+        // # Narrates the default max health attribute value for the player.
+        // - narrate "Default max health: <player.attribute_default_value[max_health]>"
         // -->
         PropertyParser.registerTag(EntityAttributeBaseValues.class, ElementTag.class, "attribute_default_value", (attribute, object) -> {
             if (!(attribute.hasParam() && Utilities.matchesEnumlike(attribute.getParamElement(), Attribute.class))) {
@@ -181,6 +198,10 @@ public class EntityAttributeBaseValues implements Property {
         // <EntityTag.attribute_default_value>
         // <EntityTag.attribute_base_value>
         // <EntityTag.attribute_value>
+        //
+        // @example
+        // # Sets an entity's base max health and movement speed attributes.
+        // - adjust <player.target> attribute_base_values:<map[max_health=40;movement_speed=0.35]>
         // -->
         if (mechanism.matches("attribute_base_values") && mechanism.requireObject(MapTag.class)) {
             MapTag input = mechanism.valueAsType(MapTag.class);

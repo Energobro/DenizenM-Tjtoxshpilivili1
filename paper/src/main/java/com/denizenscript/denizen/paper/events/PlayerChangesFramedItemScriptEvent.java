@@ -39,6 +39,17 @@ public class PlayerChangesFramedItemScriptEvent extends BukkitScriptEvent implem
     // "ITEM:<ItemTag>" to change the item held by the item frame. If there is an item already in the frame, it will be replaced. To remove the item, set it to air.
     //
     // @Player Always.
+    //
+    // @example
+    // # Prevent players from removing a diamond sword from an item frame.
+    // on player changes framed diamond_sword action:remove:
+    // - narrate "You cannot remove this <context.item.material.name> from the item frame!"
+    // - determine cancelled
+    //
+    // @example
+    // # Replace any item placed into a glow item frame with a diamond.
+    // on player changes framed item frame:glow_item_frame action:place:
+    // - determine item:<item[diamond]>
     // -->
 
     public PlayerChangesFramedItemScriptEvent() {

@@ -66,6 +66,10 @@ public class EntityExplosionRadius implements Property {
         // @group properties
         // @description
         // If this entity can explode, returns its explosion radius.
+        //
+        // @example
+        // # Narrates the explosion radius of the targeted entity.
+        // - narrate "Explosion radius: <player.target.explosion_radius>"
         // -->
         if (attribute.startsWith("explosion_radius")) {
             return new ElementTag(getExplosionRadius())
@@ -86,6 +90,10 @@ public class EntityExplosionRadius implements Property {
         // If this entity can explode, sets its explosion radius.
         // @tags
         // <EntityTag.explosion_radius>
+        //
+        // @example
+        // # Sets an explosive entity's explosion radius to 6 blocks.
+        // - adjust <player.target> explosion_radius:6
         // -->
         if (mechanism.matches("explosion_radius") && mechanism.requireFloat()) {
             if (entity.getBukkitEntity() instanceof Creeper) {

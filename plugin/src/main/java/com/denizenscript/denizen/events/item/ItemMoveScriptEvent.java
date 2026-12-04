@@ -31,6 +31,10 @@ public class ItemMoveScriptEvent extends BukkitScriptEvent implements Listener {
     // @Determine
     // ItemTag to set a different item to be moved.
     //
+    // @example
+    // # Prevents hoppers from pulling diamonds out of chests.
+    // on diamond moves from chest to hopper:
+    // - determine cancelled
     // -->
 
     public ItemMoveScriptEvent() {

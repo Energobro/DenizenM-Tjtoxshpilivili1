@@ -13,6 +13,15 @@ public class EntityOnBack extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @description
     // Controls whether a panda is on its back.
+    //
+    // @tag-example
+    // # Checks whether a panda entity is lying on its back.
+    // - if <player.target.on_back>:
+    //     - narrate "The panda is lying on its back."
+    //
+    // @mechanism-example
+    // # Makes a panda entity lie on its back.
+    // - adjust <player.target> on_back:true
     // -->
 
     public static boolean describes(EntityTag entity) {

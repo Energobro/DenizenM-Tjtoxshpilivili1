@@ -16,6 +16,14 @@ public class EntityScale extends EntityProperty<LocationTag> {
     // @description
     // A display entity's scale, represented as a <@link objecttype LocationTag> vector.
     // Can be interpolated, see <@link language Display entity interpolation>.
+    //
+    // @tag-example
+    // # Narrates a display entity's current scale vector.
+    // - narrate <player.target.scale.xyz>
+    //
+    // @mechanism-example
+    // # Scales a display entity to twice its default size on all axes.
+    // - adjust <player.target> scale:<location[2,2,2]>
     // -->
 
     public static boolean describes(EntityTag entity) {

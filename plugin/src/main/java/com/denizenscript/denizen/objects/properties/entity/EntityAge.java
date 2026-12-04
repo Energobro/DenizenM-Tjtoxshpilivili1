@@ -24,6 +24,14 @@ public class EntityAge extends EntityProperty<ElementTag> {
     // A newly spawned baby is -24000, a standard adult is 0, an adult that just bred is 6000.
     // For the mechanism, inputs can be 'baby', 'adult', or a valid age number.
     // Also available: <@link mechanism EntityTag.age_locked> and <@link tag EntityTag.is_baby>
+    //
+    // @tag-example
+    // # Narrates the current age value of the entity.
+    // - narrate "Entity age: <player.target.age>"
+    //
+    // @mechanism-example
+    // # Sets the entity's age to baby.
+    // - adjust <player.target> age:baby
     // -->
 
     public static boolean describes(EntityTag entity) {
@@ -95,6 +103,11 @@ public class EntityAge extends EntityProperty<ElementTag> {
         // @group properties
         // @description
         // If the entity is ageable, returns whether the entity is a baby.
+        //
+        // @example
+        // # Checks whether the entity the player is looking at is a baby.
+        // - if <player.target.is_baby>:
+        //     - narrate "That mob is a baby!"
         // -->
         PropertyParser.registerTag(EntityAge.class, ElementTag.class, "is_baby", (attribute, prop) -> {
             return new ElementTag(!prop.as(Ageable.class).isAdult());
