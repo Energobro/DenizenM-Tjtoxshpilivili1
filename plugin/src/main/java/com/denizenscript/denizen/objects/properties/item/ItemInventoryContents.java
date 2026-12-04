@@ -39,7 +39,10 @@ public class ItemInventoryContents extends ItemProperty<ListTag> {
     }
 
     public InventoryTag getItemInventory() {
-        InventoryHolder holder = (InventoryHolder) as(BlockStateMeta.class).getBlockState();
+        if (!(getItemMeta() instanceof BlockStateMeta blockStateMeta)) {
+            return null;
+        }
+        InventoryHolder holder = (InventoryHolder) blockStateMeta.getBlockState();
         Inventory inv = getInventoryFor(holder);
         return InventoryTag.mirrorBukkitInventory(inv);
     }

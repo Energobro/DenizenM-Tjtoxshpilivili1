@@ -160,6 +160,9 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
     public ListTag getShell() {
         ListTag output = new ListTag();
         double yScale = size.getY();
+        if (size.getX() <= 0 || yScale <= 0 || size.getZ() <= 0) {
+            return output;
+        }
         int maxY = (int) Math.floor(yScale);
         output.addObject(new LocationTag(center.getBlockX(), center.getBlockY() - maxY, center.getBlockZ(), center.getWorldName()));
         if (maxY != 0) {
@@ -174,9 +177,12 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
             double minZ = size.getZ() * minSubWidth - 1;
             double maxX = size.getX() * maxSubWidth;
             double maxZ = size.getZ() * maxSubWidth;
+            if (maxX <= 0 || maxZ <= 0) {
+                continue;
+            }
             for (int x = 0; x < maxX; x++) {
                 for (int z = 0; z < maxZ; z++) {
-                    double scaleTestMin = (x * x) / (minX * minX) + (z * z) / (minZ * minZ);
+                    double scaleTestMin = (minX <= 0 || minZ <= 0) ? 1.0 : (x * x) / (minX * minX) + (z * z) / (minZ * minZ);
                     double scaleTestMax = (x * x) / (maxX * maxX) + (z * z) / (maxZ * maxZ);
                     if (scaleTestMin >= 1.0 && scaleTestMax <= 1.0) {
                         output.addObject(new LocationTag(center.getBlockX() + x, center.getBlockY() + y, center.getBlockZ() + z, center.getWorldName()));
@@ -202,6 +208,9 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
         // location, which a shared location can't afford to have happen off the main thread.
         String worldName = test instanceof LocationTag locTag ? locTag.getWorldName() : test.getWorld() == null ? null : test.getWorld().getName();
         if (worldName == null || !worldName.equals(center.getWorldName())) {
+            return false;
+        }
+        if (size.getX() <= 0 || size.getY() <= 0 || size.getZ() <= 0) {
             return false;
         }
         double xbase = test.getX() - center.getX();

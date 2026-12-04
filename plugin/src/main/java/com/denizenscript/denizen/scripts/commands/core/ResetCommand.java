@@ -108,7 +108,7 @@ public class ResetCommand extends AbstractCommand {
                 switch (type) {
                     case PLAYER_COOLDOWN:
                         CooldownCommand.setCooldown(resettable, new DurationTag(0), script.getName(), false);
-                        return;
+                        break;
                 }
             }
         }

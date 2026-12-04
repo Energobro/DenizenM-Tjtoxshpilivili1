@@ -252,7 +252,8 @@ public class ItemEnchantments implements Property {
             if (val.startsWith("map@") || val.startsWith("[") || (val.contains("=") && !val.contains(","))) {
                 MapTag map = mechanism.valueAsType(MapTag.class);
                 for (Map.Entry<StringHolder, ObjectTag> enchantments : map.entrySet()) {
-                    Enchantment ench = EnchantmentTag.valueOf(enchantments.getKey().low, mechanism.context).enchantment;
+                    EnchantmentTag enchTag = EnchantmentTag.valueOf(enchantments.getKey().low, mechanism.context);
+                    Enchantment ench = enchTag == null ? null : enchTag.enchantment;
                     int level = enchantments.getValue().asElement().asInt();
                     if (ench != null) {
                         if (item.getBukkitMaterial() == Material.ENCHANTED_BOOK) {

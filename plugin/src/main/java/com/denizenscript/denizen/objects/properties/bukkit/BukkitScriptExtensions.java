@@ -85,7 +85,10 @@ public class BukkitScriptExtensions {
         // Returns the name of the default step of an interact script.
         // -->
         ScriptTag.tagProcessor.registerStaticTag(ElementTag.class, "default_step", (attribute, script) -> {
-            String step = ((InteractScriptContainer) script.getContainer()).getDefaultStepName();
+            if (!(script.getContainer() instanceof InteractScriptContainer interact)) {
+                return null;
+            }
+            String step = interact.getDefaultStepName();
             return new ElementTag(step);
         });
     }
