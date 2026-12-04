@@ -27,11 +27,12 @@ public record EntityMetadataCommandHelper(Predicate<Entity> getter, BiConsumer<E
         NetworkInterceptHelper.enable();
         boolean wasEntityAdded = !packetOverrides.containsKey(target.getUUID());
         Map<UUID, Boolean> playerMap = packetOverrides.computeIfAbsent(target.getUUID(), k -> new HashMap<>());
+        Entity bukkitTarget = target.getBukkitEntity();
         for (PlayerTag player : players) {
             boolean state = stateSupplier.test(player);
             Boolean oldState = playerMap.put(player.getUUID(), state);
-            if ((wasEntityAdded || oldState == null || oldState != state) && player.isOnline()) {
-                NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(player.getPlayerEntity(), target.getBukkitEntity());
+            if ((wasEntityAdded || oldState == null || oldState != state) && player.isOnline() && bukkitTarget != null) {
+                NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(player.getPlayerEntity(), bukkitTarget);
             }
         }
     }
@@ -95,7 +96,7 @@ public record EntityMetadataCommandHelper(Predicate<Entity> getter, BiConsumer<E
                 for (EntityTag target : targets) {
                     Map<UUID, Boolean> playerMap = packetOverrides.get(target.getUUID());
                     if (playerMap == null) {
-                        return;
+                        continue;
                     }
                     Set<UUID> playersToUpdate = new HashSet<>();
                     if (forPlayers == null) {
@@ -113,15 +114,22 @@ public record EntityMetadataCommandHelper(Predicate<Entity> getter, BiConsumer<E
                         }
                     }
                     if (playersToUpdate.isEmpty()) {
-                        return;
+                        continue;
                     }
-                    for (Player player : NMSHandler.entityHelper.getPlayersThatSee(target.getBukkitEntity())) {
+                    Entity bukkitTarget = target.getBukkitEntity();
+                    if (bukkitTarget == null) {
+                        continue;
+                    }
+                    for (Player player : NMSHandler.entityHelper.getPlayersThatSee(bukkitTarget)) {
                         if (playersToUpdate.contains(player.getUniqueId())) {
-                            NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(player, target.getBukkitEntity());
+                            NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(player, bukkitTarget);
                         }
                     }
                     if (playersToUpdate.contains(target.getUUID())) {
-                        NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(target.as(Player.class), target.getBukkitEntity());
+                        Player self = target.as(Player.class);
+                        if (self != null && self.isOnline()) {
+                            NMSHandler.packetHelper.sendEntityMetadataFlagsUpdate(self, bukkitTarget);
+                        }
                     }
                 }
             }

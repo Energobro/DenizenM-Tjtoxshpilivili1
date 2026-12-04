@@ -101,6 +101,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
     /////////////
 
     public BiomeTag(Biome biome) {
+        if (biome == null) {
+            return;
+        }
         this.biome = NMSHandler.instance.getBiomeNMS(Bukkit.getWorlds().get(0), ((Keyed) biome).getKey());
     }
 
@@ -132,7 +135,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
 
     @Override
     public String identify() {
-        return "b@" + biome.world.getName() + "," + Utilities.namespacedKeyToString(biome.getKey());
+        if (biome == null) {
+            return "b@null";
+        }
+        return "b@" + (biome.world == null ? "null" : biome.world.getName()) + "," + Utilities.namespacedKeyToString(biome.getKey());
     }
 
     @Override
@@ -155,6 +161,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
 
     @Override
     public AbstractFlagTracker getFlagTracker() {
+        if (biome == null) {
+            return null;
+        }
         return new RedirectionFlagTracker(DenizenCore.serverFlagMap, "__biomes." + Utilities.namespacedKeyToString(biome.getKey()).replace(".", "&dot"));
     }
 
@@ -194,8 +203,12 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // # Narrates which sound loops in lush caves.
         // - narrate "Lush caves loop: <biome[lush_caves].attribute[ambient_sounds].get[loop].if_null[nothing]>"
         // -->
-        tagProcessor.registerTag(ObjectTag.class, ElementTag.class, "attribute", (attribute, object, input) ->
-                object.getBiome().getAttribute(object.getBiome(), input.asString()));
+        tagProcessor.registerTag(ObjectTag.class, ElementTag.class, "attribute", (attribute, object, input) -> {
+            if (object.biome == null) {
+                return null;
+            }
+            return object.biome.getAttribute(object.biome, input.asString());
+        });
 
         // <--[tag]
         // @attribute <BiomeTag.downfall_type>
@@ -212,6 +225,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // -->
         tagProcessor.registerTag(ElementTag.class, "downfall_type", (attribute, object) -> {
             BukkitImplDeprecations.biomeGlobalDownfallType.warn(attribute.context);
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.getDownfallType());
         });
 
@@ -225,6 +241,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "You are currently in a <biome[plains].name> biome!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "name", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(Utilities.namespacedKeyToString(object.biome.getKey()), true);
         });
 
@@ -239,6 +258,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "Humidity in a plains biome is <biome[plains].humidity>! So humid!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "humidity", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.getHumidity());
         });
 
@@ -253,6 +275,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "Stay warm! In a plains biome, the base temperature is <biome[plains].base_temperature>!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "base_temperature", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.getBaseTemperature());
         }, "temperature");
 
@@ -269,6 +294,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate <player.location.biome.spawnable_entities[MONSTERS].formatted>
         // -->
         tagProcessor.registerTag(ListTag.class, "spawnable_entities", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             List<EntityType> entityTypes;
             if (attribute.startsWith("ambient", 2)) {
                 BukkitImplDeprecations.biomeSpawnableTag.warn(attribute.context);
@@ -317,6 +345,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "Foliage color: <player.location.biome.foliage_color.hex>"
         // -->
         tagProcessor.registerTag(ColorTag.class, "foliage_color", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return ColorTag.fromRGB(object.biome.getFoliageColor());
         });
 
@@ -333,6 +364,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         //     - give water_bucket
         // -->
         tagProcessor.registerTag(ElementTag.class, LocationTag.class, "temperature_at", (attribute, object, param) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.getTemperatureAt(param));
         });
 
@@ -348,6 +382,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "The downfall type at your location is: <player.location.biome.downfall_at[<player.location>]>!"
         // -->
         tagProcessor.registerTag(ElementTag.class, LocationTag.class, "downfall_at", (attribute, object, param) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.getDownfallTypeAt(param));
         });
 
@@ -365,6 +402,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         //     - narrate "It will be dry."
         // -->
         tagProcessor.registerTag(ElementTag.class, "has_downfall", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return new ElementTag(object.biome.hasDownfall());
         });
 
@@ -379,6 +419,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "You are currently seeing fog that looks like <&color[<player.location.biome.fog_color>]>this!"
         // -->
         tagProcessor.registerTag(ColorTag.class, "fog_color", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return ColorTag.fromRGB(object.biome.getFogColor());
         });
 
@@ -393,6 +436,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "If you are underwater, everything looks like <&color[<player.location.biome.water_fog_color>]>this!"
         // -->
         tagProcessor.registerTag(ColorTag.class, "water_fog_color", (attribute, object) -> {
+            if (object.biome == null) {
+                return null;
+            }
             return ColorTag.fromRGB(object.biome.getWaterFogColor());
         });
 
@@ -436,9 +482,13 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // # Fills the plains biome with drifting white ash.
         // - adjust <biome[plains]> attribute:<map[ambient_particles=<map[WHITE_ASH=0.12]>]>
         // -->
-        tagProcessor.registerMechanism("attribute", false, MapTag.class, (object, attribute, input) -> {
+        tagProcessor.registerMechanism("attribute", false, MapTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust attribute of an invalid/null biome!");
+                return;
+            }
             for (Map.Entry<StringHolder, ObjectTag> entry : input.entrySet()) {
-                object.getBiome().setAttribute(object.getBiome(), entry.getKey().str, entry.getValue());
+                object.biome.setAttribute(object.biome, entry.getKey().str, entry.getValue());
             }
         });
 
@@ -456,6 +506,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> fog_color:red
         // -->
         tagProcessor.registerMechanism("fog_color", false, ColorTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust fog_color of an invalid/null biome!");
+                return;
+            }
             object.biome.setFogColor(input.asRGB());
         });
 
@@ -473,6 +527,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> water_fog_color:fuchsia
         // -->
         tagProcessor.registerMechanism("water_fog_color", false, ColorTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust water_fog_color of an invalid/null biome!");
+                return;
+            }
             object.biome.setWaterFogColor(input.asRGB());
         });
 
@@ -490,6 +548,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> has_downfall:false
         // -->
         tagProcessor.registerMechanism("has_downfall", false, ElementTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust has_downfall of an invalid/null biome!");
+                return;
+            }
             if (mechanism.requireBoolean()) {
                 object.biome.setHasDownfall(input.asBoolean());
             }
@@ -511,6 +573,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> foliage_color:#F48D8D
         // -->
         tagProcessor.registerMechanism("foliage_color", false, ColorTag.class, (object, mechanism, color) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust foliage_color of an invalid/null biome!");
+                return;
+            }
             object.biome.setFoliageColor(color.asRGB());
         });
 
@@ -530,6 +596,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> humidity:0.5
         // -->
         tagProcessor.registerMechanism("humidity", false, ElementTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust humidity of an invalid/null biome!");
+                return;
+            }
             if (mechanism.requireFloat()) {
                 object.biome.setHumidity(input.asFloat());
             }
@@ -551,6 +621,10 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <biome[plains]> temperature:0.5
         // -->
         tagProcessor.registerMechanism("base_temperature", false, ElementTag.class, (object, mechanism, input) -> {
+            if (object.biome == null) {
+                mechanism.echoError("Cannot adjust base_temperature of an invalid/null biome!");
+                return;
+            }
             if (mechanism.requireFloat()) {
                 object.biome.setBaseTemperature(input.asFloat());
             }

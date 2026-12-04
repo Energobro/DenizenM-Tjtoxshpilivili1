@@ -47,7 +47,12 @@ public class EntityBodyStingers extends EntityProperty<ElementTag> {
     @Override
     public void setPropertyValue(ElementTag param, Mechanism mechanism) {
         if (mechanism.requireInteger()) {
-            getLivingEntity().setBeeStingersInBody(param.asInt());
+            int count = param.asInt();
+            if (count < 0) {
+                mechanism.echoError("Invalid body_stingers '" + count + "': must be 0 or greater.");
+                return;
+            }
+            getLivingEntity().setBeeStingersInBody(count);
         }
     }
 

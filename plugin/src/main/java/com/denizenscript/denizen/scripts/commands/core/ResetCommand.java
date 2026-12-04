@@ -72,8 +72,14 @@ public class ResetCommand extends AbstractCommand {
                 arg.reportUnhandled();
             }
         }
-        if (!scriptEntry.getObject("type").equals(Type.GLOBAL_COOLDOWN)) {
+        if (!scriptEntry.hasObject("type")) {
+            throw new InvalidArgumentsException("Must specify a reset type (cooldown or global_cooldown)!");
+        }
+        if (scriptEntry.getObject("type") != Type.GLOBAL_COOLDOWN) {
             scriptEntry.defaultObject("players", Utilities.getEntryPlayer(scriptEntry));
+            if (!scriptEntry.hasObject("players")) {
+                throw new InvalidArgumentsException("Must specify player(s) or have a linked player!");
+            }
         }
         if (!scriptEntry.hasObject("script")) {
             throw new InvalidArgumentsException("Must specify a script!");
@@ -104,11 +110,11 @@ public class ResetCommand extends AbstractCommand {
         // Now deal with the rest
         for (String object : players) {
             PlayerTag resettable = PlayerTag.valueOf(object, scriptEntry.context);
-            if (resettable.isValid()) {
+            if (resettable != null && resettable.isValid()) {
                 switch (type) {
                     case PLAYER_COOLDOWN:
                         CooldownCommand.setCooldown(resettable, new DurationTag(0), script.getName(), false);
-                        return;
+                        break;
                 }
             }
         }

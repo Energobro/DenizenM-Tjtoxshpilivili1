@@ -337,11 +337,15 @@ public class TextFormattingTags {
             }
             else if (colorName.startsWith("co@") || colorName.lastIndexOf(',') > colorName.indexOf(',')) {
                 ColorTag color = ColorTag.valueOf(colorName, attribute.context);
-                if (color == null && TagManager.isStaticParsing) {
-                    return null;
+                if (color == null) {
+                    if (TagManager.isStaticParsing) {
+                        return null;
+                    }
                 }
-                String hex = Integer.toHexString(color.asRGB());
-                colorOut = FormattedTextHelper.stringifyRGBSpigot(hex);
+                else {
+                    String hex = Integer.toHexString(color.asRGB());
+                    colorOut = FormattedTextHelper.stringifyRGBSpigot(hex);
+                }
             }
             if (colorOut == null) {
                 NamedTextColor color = NamedTextColor.NAMES.value(CoreUtilities.toLowerCase(colorName));

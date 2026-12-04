@@ -114,7 +114,12 @@ public class PotionSplashScriptEvent extends BukkitScriptEvent implements Listen
                             continue;
                         }
                         if (intensity.isDouble()) {
-                            event.setIntensity(entity.getLivingEntity(), intensity.asDouble());
+                            LivingEntity living = entity.getLivingEntity();
+                            if (living == null) {
+                                Debug.echoError("Cannot set potion intensity for non-living entity: " + entity);
+                                continue;
+                            }
+                            event.setIntensity(living, intensity.asDouble());
                         }
                     }
                     else {

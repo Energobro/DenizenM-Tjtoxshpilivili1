@@ -2208,6 +2208,10 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                 return null;
             }
             else if (slots.size() == 1 && !attribute.getParamObject().shouldBeType(ListTag.class)) {
+                int invSize = object.getInventory().getSize();
+                if (invSize <= 0) {
+                    return null;
+                }
                 int slot = SlotHelper.nameToIndexFor(attribute.getParam(), object.getInventory().getHolder());
                 if (slot == -1) {
                     attribute.echoError("Invalid slot index '" + attribute.getParam() + "'.");
@@ -2216,12 +2220,16 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                 if (slot < 0) {
                     slot = 0;
                 }
-                else if (slot > object.getInventory().getSize() - 1) {
-                    slot = object.getInventory().getSize() - 1;
+                else if (slot > invSize - 1) {
+                    slot = invSize - 1;
                 }
                 return new ItemTag(object.getInventory().getItem(slot));
             }
             else {
+                int invSize = object.getInventory().getSize();
+                if (invSize <= 0) {
+                    return null;
+                }
                 ListTag result = new ListTag();
                 for (String slotText : slots) {
                     int slot = SlotHelper.nameToIndexFor(slotText, object.getInventory().getHolder());
@@ -2232,8 +2240,8 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                     if (slot < 0) {
                         slot = 0;
                     }
-                    else if (slot > object.getInventory().getSize() - 1) {
-                        slot = object.getInventory().getSize() - 1;
+                    else if (slot > invSize - 1) {
+                        slot = invSize - 1;
                     }
                     result.addObject(new ItemTag(object.getInventory().getItem(slot)));
                 }

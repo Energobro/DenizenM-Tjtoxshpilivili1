@@ -74,11 +74,19 @@ public class PlayerSwapsItemsScriptEvent extends BukkitScriptEvent implements Li
             String determination = determinationObj.toString();
             String lower = CoreUtilities.toLowerCase(determination);
             if (lower.startsWith("main:")) {
-                event.setMainHandItem(ItemTag.valueOf(determination.substring("main:".length()), path.container).getItemStack());
+                ItemTag item = ItemTag.valueOf(determination.substring("main:".length()), path.container);
+                if (item == null) {
+                    return false;
+                }
+                event.setMainHandItem(item.getItemStack());
                 return true;
             }
             else if (lower.startsWith("offhand:")) {
-                event.setOffHandItem(ItemTag.valueOf(determination.substring("offhand:".length()), path.container).getItemStack());
+                ItemTag item = ItemTag.valueOf(determination.substring("offhand:".length()), path.container);
+                if (item == null) {
+                    return false;
+                }
+                event.setOffHandItem(item.getItemStack());
                 return true;
             }
         }

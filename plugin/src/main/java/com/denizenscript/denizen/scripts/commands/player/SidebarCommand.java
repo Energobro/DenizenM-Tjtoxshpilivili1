@@ -278,23 +278,39 @@ public class SidebarCommand extends AbstractCommand {
                     // One lock for the whole read-edit-set-send sequence, per sidebar - see Sidebar.updateLock for why it has to sit out here.
                     synchronized (sidebar.updateLock) {
                         List<Sidebar.SidebarLine> current = sidebar.getLines();
+                        ListTag playerValue = value;
+                        ListTag playerScores = scores;
+                        ElementTag playerStart = start;
+                        ElementTag playerIncrement = increment;
                         if (per_player) {
                             TagContext context = new BukkitTagContext(player, Utilities.getEntryNPC(scriptEntry),
                                     scriptEntry, scriptEntry.shouldDebug(), scriptEntry.getScript());
-                            value = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
+                            if (perValue != null) {
+                                playerValue = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
+                            }
                             if (perScores != null) {
-                                scores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
+                                playerScores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
+                            }
+                            if (perStart != null) {
+                                playerStart = new ElementTag(TagManager.tag(perStart, context));
+                            }
+                            if (perIncrement != null) {
+                                playerIncrement = new ElementTag(TagManager.tag(perIncrement, context));
                             }
                         }
+                        if (playerValue == null) {
+                            Debug.echoError("Missing 'values' parameter.");
+                            continue;
+                        }
                         try {
-                            int index = start != null ? start.asInt() : (current.size() > 0 ? current.get(current.size() - 1).score : value.size());
-                            int incr = increment != null ? increment.asInt() : -1;
-                            for (int i = 0; i < value.size(); i++, index += incr) {
-                                int score = (scores != null && i < scores.size()) ? Integer.parseInt(scores.get(i)) : index;
+                            int index = playerStart != null ? playerStart.asInt() : (current.size() > 0 ? current.get(current.size() - 1).score : playerValue.size());
+                            int incr = playerIncrement != null ? playerIncrement.asInt() : -1;
+                            for (int i = 0; i < playerValue.size(); i++, index += incr) {
+                                int score = (playerScores != null && i < playerScores.size()) ? Integer.parseInt(playerScores.get(i)) : index;
                                 while (hasScoreAlready(current, score)) {
                                     score += (incr == 0 ? 1 : incr);
                                 }
-                                current.add(new Sidebar.SidebarLine(value.get(i), score));
+                                current.add(new Sidebar.SidebarLine(playerValue.get(i), score));
                             }
                         }
                         catch (Exception e) {
@@ -319,20 +335,22 @@ public class SidebarCommand extends AbstractCommand {
                     // One lock for the whole read-edit-set-send sequence, per sidebar - see Sidebar.updateLock for why it has to sit out here.
                     synchronized (sidebar.updateLock) {
                         List<Sidebar.SidebarLine> current = sidebar.getLines();
+                        ListTag playerValue = value;
+                        ListTag playerScores = scores;
                         if (per_player) {
                             TagContext context = new BukkitTagContext(player, Utilities.getEntryNPC(scriptEntry),
                                     scriptEntry, scriptEntry.shouldDebug(), scriptEntry.getScript());
                             if (perValue != null) {
-                                value = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
+                                playerValue = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
                             }
                             if (perScores != null) {
-                                scores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
+                                playerScores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
                             }
                         }
                         boolean removedAny = false;
-                        if (scores != null) {
+                        if (playerScores != null) {
                             try {
-                                for (String scoreString : scores) {
+                                for (String scoreString : playerScores) {
                                     int score = Integer.parseInt(scoreString);
                                     for (int i = 0; i < current.size(); i++) {
                                         if (current.get(i).score == score) {
@@ -349,8 +367,8 @@ public class SidebarCommand extends AbstractCommand {
                             sidebar.sendUpdate();
                             removedAny = true;
                         }
-                        if (value != null) {
-                            for (String line : value) {
+                        if (playerValue != null) {
+                            for (String line : playerValue) {
                                 for (int i = 0; i < current.size(); i++) {
                                     if (current.get(i).text.equalsIgnoreCase(line)) {
                                         current.remove(i--);
@@ -378,7 +396,7 @@ public class SidebarCommand extends AbstractCommand {
                         Debug.echoError("Missing or invalid 'scores' parameter.");
                         return;
                     }
-                    if ((value == null || value.size() != scores.size()) && perValue == null) {
+                    if ((value == null || (scores != null && value.size() != scores.size())) && perValue == null) {
                         Debug.echoError("Missing or invalid 'values' parameter.");
                         return;
                     }
@@ -389,33 +407,39 @@ public class SidebarCommand extends AbstractCommand {
                     // One lock for the whole read-edit-set-send sequence, per sidebar - see Sidebar.updateLock for why it has to sit out here.
                     synchronized (sidebar.updateLock) {
                         List<Sidebar.SidebarLine> current = sidebar.getLines();
+                        ListTag playerValue = value;
+                        ListTag playerScores = scores;
                         if (per_player) {
                             TagContext context = new BukkitTagContext(player, Utilities.getEntryNPC(scriptEntry),
                                     scriptEntry, scriptEntry.shouldDebug(), scriptEntry.getScript());
                             if (perValue != null) {
-                                value = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
+                                playerValue = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
                             }
                             if (perScores != null) {
-                                scores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
+                                playerScores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
                             }
                         }
+                        if (playerValue == null || playerScores == null || playerValue.size() != playerScores.size()) {
+                            Debug.echoError("Missing or mismatched 'values' and 'scores' parameters.");
+                            continue;
+                        }
                         try {
-                            for (int i = 0; i < value.size(); i++) {
-                                if (!ArgumentHelper.matchesInteger(scores.get(i))) {
-                                    Debug.echoError("Sidebar command scores input contains not-a-valid-number: " + scores.get(i));
-                                    return;
+                            for (int i = 0; i < playerValue.size(); i++) {
+                                if (!ArgumentHelper.matchesInteger(playerScores.get(i))) {
+                                    Debug.echoError("Sidebar command scores input contains not-a-valid-number: " + playerScores.get(i));
+                                    continue;
                                 }
-                                int score = Integer.parseInt(scores.get(i));
+                                int score = Integer.parseInt(playerScores.get(i));
                                 if (hasScoreAlready(current, score)) {
                                     for (Sidebar.SidebarLine line : current) {
                                         if (line.score == score) {
-                                            line.text = value.get(i);
+                                            line.text = playerValue.get(i);
                                             break;
                                         }
                                     }
                                 }
                                 else {
-                                    current.add(new Sidebar.SidebarLine(value.get(i), score));
+                                    current.add(new Sidebar.SidebarLine(playerValue.get(i), score));
                                 }
                             }
                         }
@@ -441,32 +465,37 @@ public class SidebarCommand extends AbstractCommand {
                     // One lock for the whole read-edit-set-send sequence, per sidebar - see Sidebar.updateLock for why it has to sit out here.
                     synchronized (sidebar.updateLock) {
                         List<Sidebar.SidebarLine> current = new ArrayList<>();
+                        ListTag playerValue = value;
+                        ListTag playerScores = scores;
+                        ElementTag playerStart = start;
+                        ElementTag playerIncrement = increment;
+                        ElementTag playerTitle = title;
                         if (per_player) {
                             TagContext context = new BukkitTagContext(player, Utilities.getEntryNPC(scriptEntry),
                                     scriptEntry, scriptEntry.shouldDebug(), scriptEntry.getScript());
                             if (perValue != null) {
-                                value = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
+                                playerValue = ListTag.getListFor(TagManager.tagObject(perValue, context), context);
                             }
                             if (perScores != null) {
-                                scores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
+                                playerScores = ListTag.getListFor(TagManager.tagObject(perScores, context), context);
                             }
                             if (perStart != null) {
-                                start = new ElementTag(TagManager.tag(perStart, context));
+                                playerStart = new ElementTag(TagManager.tag(perStart, context));
                             }
                             if (perIncrement != null) {
-                                increment = new ElementTag(TagManager.tag(perIncrement, context));
+                                playerIncrement = new ElementTag(TagManager.tag(perIncrement, context));
                             }
                             if (perTitle != null) {
-                                title = new ElementTag(TagManager.tag(perTitle, context));
+                                playerTitle = new ElementTag(TagManager.tag(perTitle, context));
                             }
                         }
-                        if (value != null) {
+                        if (playerValue != null) {
                             try {
-                                int index = start != null ? start.asInt() : value.size();
-                                int incr = increment != null ? increment.asInt() : -1;
-                                for (int i = 0; i < value.size(); i++, index += incr) {
-                                    int score = (scores != null && i < scores.size()) ? Integer.parseInt(scores.get(i)) : index;
-                                    current.add(new Sidebar.SidebarLine(value.get(i), score));
+                                int index = playerStart != null ? playerStart.asInt() : playerValue.size();
+                                int incr = playerIncrement != null ? playerIncrement.asInt() : -1;
+                                for (int i = 0; i < playerValue.size(); i++, index += incr) {
+                                    int score = (playerScores != null && i < playerScores.size()) ? Integer.parseInt(playerScores.get(i)) : index;
+                                    current.add(new Sidebar.SidebarLine(playerValue.get(i), score));
                                 }
                             }
                             catch (Exception e) {
@@ -475,8 +504,8 @@ public class SidebarCommand extends AbstractCommand {
                             }
                             sidebar.setLines(current);
                         }
-                        if (title != null) {
-                            sidebar.setTitle(title.asString());
+                        if (playerTitle != null) {
+                            sidebar.setTitle(playerTitle.asString());
                         }
                         sidebar.sendUpdate();
                     }

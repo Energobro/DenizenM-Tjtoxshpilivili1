@@ -16,6 +16,7 @@ public class EntityBoatType extends EntityProperty<ElementTag> {
     // @object EntityTag
     // @name boat_type
     // @input ElementTag
+    // @deprecated use 'EntityTag.color' on 1.19+, or separate boat entity types on 1.21+.
     // @description
     // Controls the wood type of the boat.
     // Valid wood types can be found here: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeSpecies.html>

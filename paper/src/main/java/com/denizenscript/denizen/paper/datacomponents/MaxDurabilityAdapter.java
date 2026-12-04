@@ -37,6 +37,14 @@ public class MaxDurabilityAdapter extends DataComponentAdapter.Valued<ElementTag
 
     @Override
     public Integer fromDenizen(ElementTag value, Mechanism mechanism) {
-        return mechanism.requireInteger() ? value.asInt() : null;
+        if (!mechanism.requireInteger()) {
+            return null;
+        }
+        int maxDurability = value.asInt();
+        if (maxDurability < 1) {
+            mechanism.echoError("Invalid max_durability '" + maxDurability + "': must be at least 1.");
+            return null;
+        }
+        return maxDurability;
     }
 }

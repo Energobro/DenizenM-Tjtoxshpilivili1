@@ -173,11 +173,15 @@ public class NarrateCommand extends AbstractCommand {
         // TODO: as of signed chat, this has no effect. Either add proper signed chat support or deprecate.
         UUID fromId = null;
         if (from != null) {
-            if (from.asString().startsWith("p@")) {
-                fromId = UUID.fromString(from.asString().substring("p@".length()));
+            String fromStr = from.asString();
+            if (fromStr.startsWith("p@")) {
+                fromStr = fromStr.substring("p@".length());
             }
-            else {
-                fromId = UUID.fromString(from.asString());
+            try {
+                fromId = UUID.fromString(fromStr);
+            }
+            catch (IllegalArgumentException ex) {
+                Debug.echoError(scriptEntry, "Invalid 'from' UUID '" + from + "': " + ex.getMessage());
             }
         }
         if (targets == null) {

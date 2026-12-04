@@ -104,23 +104,40 @@ public class ItemEnchantedScriptEvent extends BukkitScriptEvent implements Liste
             String lower = CoreUtilities.toLowerCase(determination);
             if (lower.startsWith("result:")) {
                 String itemText = determination.substring("result:".length());
-                item = ItemTag.valueOf(itemText, path.container);
+                ItemTag newItem = ItemTag.valueOf(itemText, path.container);
+                if (newItem == null) {
+                    return false;
+                }
+                item = newItem;
                 event.getItem().setItemMeta(item.getItemMeta());
                 return true;
             }
             else if (lower.startsWith("enchants:")) {
-                event.getEnchantsToAdd().clear();
                 String itemText = determination.substring("enchants:".length());
                 if (itemText.startsWith("map@")) {
                     TagContext context = getTagContext(path);
                     MapTag map = MapTag.valueOf(itemText, context);
+                    if (map == null) {
+                        return false;
+                    }
+                    event.getEnchantsToAdd().clear();
                     for (Map.Entry<StringHolder, ObjectTag> enchantments : map.entrySet()) {
-                        event.getEnchantsToAdd().put(EnchantmentTag.valueOf(enchantments.getKey().low, context).enchantment, enchantments.getValue().asElement().asInt());
+                        EnchantmentTag ench = EnchantmentTag.valueOf(enchantments.getKey().low, context);
+                        ElementTag levelEl = enchantments.getValue().asElement();
+                        if (ench != null && levelEl.isInt()) {
+                            event.getEnchantsToAdd().put(ench.enchantment, levelEl.asInt());
+                        }
                     }
                 }
                 else {
                     ItemTag enchantsRes = ItemTag.valueOf(itemText, path.container);
-                    event.getEnchantsToAdd().putAll(enchantsRes.getItemMeta().getEnchants());
+                    if (enchantsRes == null) {
+                        return false;
+                    }
+                    event.getEnchantsToAdd().clear();
+                    if (enchantsRes.getItemMeta() != null) {
+                        event.getEnchantsToAdd().putAll(enchantsRes.getItemMeta().getEnchants());
+                    }
                 }
                 return true;
             }

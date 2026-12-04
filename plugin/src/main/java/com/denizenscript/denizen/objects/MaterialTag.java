@@ -810,6 +810,9 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         //     - narrate "Oak planks are enabled in this world."
         // -->
         tagProcessor.registerTag(ElementTag.class, WorldTag.class, "is_enabled", (attribute, object, world) -> {
+            if (world.getWorld() == null) {
+                return null;
+            }
             return new ElementTag(PaperAPITools.instance.isEnabledByFeature(object.getMaterial(), world.getWorld()));
         });
     }
@@ -919,6 +922,7 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         if (!mechanism.isProperty && mechanism.matches("block_strength") && mechanism.requireFloat()) {
             if (!material.isBlock()) {
                 Debug.echoError("'block_strength' mechanism is only valid for block types.");
+                return;
             }
             NMSHandler.blockHelper.setBlockStrength(material, mechanism.getValue().asFloat());
         }

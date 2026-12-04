@@ -112,11 +112,22 @@ public class PlayerHearsSoundScriptEvent extends BukkitScriptEvent implements Li
     public ObjectTag getContext(String name) {
         switch (name) {
             case "sound_key": return new ElementTag(soundName);
-            case "sound_name": return isCustom ? null : Utilities.enumLikeToLegacyElement(Registry.SOUNDS.get(Utilities.parseNamespacedKey(soundName)));
+            case "sound_name": {
+                if (isCustom || soundName == null) {
+                    return null;
+                }
+                try {
+                    org.bukkit.Sound sound = Registry.SOUNDS.get(Utilities.parseNamespacedKey(soundName));
+                    return sound == null ? null : Utilities.enumLikeToLegacyElement(sound);
+                }
+                catch (IllegalArgumentException ex) {
+                    return null;
+                }
+            }
             case "category": return new ElementTag(category);
             case "is_custom": return new ElementTag(isCustom);
             case "source_entity": return entity == null ? null : new EntityTag(entity);
-            case "location": return new LocationTag(location);
+            case "location": return location == null ? null : new LocationTag(location);
             case "volume": return new ElementTag(volume);
             case "pitch": return new ElementTag(pitch);
         }
@@ -136,18 +147,25 @@ public class PlayerHearsSoundScriptEvent extends BukkitScriptEvent implements Li
                 return false;
             }
         }
+        if (!Bukkit.isPrimaryThread()) {
+            PlayerHearsSoundScriptEvent copy = (PlayerHearsSoundScriptEvent) clone();
+            copy.fill(player, soundName, category, isCustom, entity, location, volume, pitch);
+            return copy.fire().cancelled;
+        }
         fill(player, soundName, category, isCustom, entity, location, volume, pitch);
         ScriptEvent fired = fire();
         return fired.cancelled;
     }
 
     public void fill(Player player, String soundName, String category, boolean isCustom, Entity entity, Location location, float volume, float pitch) {
+        this.cancelled = false;
+        this.perFireContext = null;
         this.player = player;
         this.soundName = soundName;
         this.category = category;
         this.isCustom = isCustom;
         this.entity = entity;
-        this.location = location == null ? entity.getLocation() : location;
+        this.location = location == null ? (entity == null ? null : entity.getLocation()) : location;
         this.volume = volume;
         this.pitch = pitch;
     }

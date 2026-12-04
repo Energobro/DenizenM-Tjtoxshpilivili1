@@ -1,6 +1,7 @@
 package com.denizenscript.denizen.events.player;
 
 import com.denizenscript.denizen.nms.NMSHandler;
+import com.denizenscript.denizen.nms.abstracts.BiomeNMS;
 import com.denizenscript.denizen.objects.BiomeTag;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.Utilities;
@@ -78,7 +79,7 @@ public class BiomeEnterExitScriptEvent extends BukkitScriptEvent implements List
             return false;
         }
         BiomeTag biome = direction.equals("enters") ? new_biome : (direction.equals("exits") ? old_biome : null);
-        if (biome == null) {
+        if (biome == null || biome.getBiome() == null) {
             return false;
         }
         String biomeKey = Utilities.namespacedKeyToString(biome.getBiome().getKey());
@@ -121,8 +122,13 @@ public class BiomeEnterExitScriptEvent extends BukkitScriptEvent implements List
         }
         from = new LocationTag(event.getFrom());
         to = new LocationTag(event.getTo());
-        old_biome = new BiomeTag(NMSHandler.instance.getBiomeAt(from.getBlock()));
-        new_biome = new BiomeTag(NMSHandler.instance.getBiomeAt(to.getBlock()));
+        BiomeNMS oldBiomeNMS = NMSHandler.instance.getBiomeAt(from.getBlock());
+        BiomeNMS newBiomeNMS = NMSHandler.instance.getBiomeAt(to.getBlock());
+        if (oldBiomeNMS == null || newBiomeNMS == null) {
+            return;
+        }
+        old_biome = new BiomeTag(oldBiomeNMS);
+        new_biome = new BiomeTag(newBiomeNMS);
         if (old_biome.identify().equals(new_biome.identify())) {
             return;
         }

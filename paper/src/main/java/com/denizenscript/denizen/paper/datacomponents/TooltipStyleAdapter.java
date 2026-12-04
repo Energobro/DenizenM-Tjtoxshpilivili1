@@ -38,6 +38,12 @@ public class TooltipStyleAdapter extends DataComponentAdapter.Valued<ElementTag,
 
     @Override
     public Key fromDenizen(ElementTag value, Mechanism mechanism) {
-        return Utilities.parseNamespacedKey(value.asString());
+        try {
+            return Utilities.parseNamespacedKey(value.asString());
+        }
+        catch (IllegalArgumentException ex) {
+            mechanism.echoError("Invalid tooltip_style namespaced key '" + value + "': " + ex.getMessage());
+            return null;
+        }
     }
 }

@@ -221,6 +221,7 @@ public class ItemMap implements Property {
                 }
                 catch (NumberFormatException ex) {
                     mechanism.echoError("Invalid input to 'full_render' - found comma separated list of 4 values, but not all values are integers: " + ex.getMessage());
+                    return;
                 }
             }
             boolean worked = NMSHandler.itemHelper.renderEntireMap(getMapId(), xMin, zMin, xMax, zMax);

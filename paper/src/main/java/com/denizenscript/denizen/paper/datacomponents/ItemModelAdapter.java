@@ -39,6 +39,12 @@ public class ItemModelAdapter extends DataComponentAdapter.Valued<ElementTag, Ke
 
     @Override
     public Key fromDenizen(ElementTag value, Mechanism mechanism) {
-        return Utilities.parseNamespacedKey(value.asString());
+        try {
+            return Utilities.parseNamespacedKey(value.asString());
+        }
+        catch (IllegalArgumentException ex) {
+            mechanism.echoError("Invalid item_model namespaced key '" + value + "': " + ex.getMessage());
+            return null;
+        }
     }
 }

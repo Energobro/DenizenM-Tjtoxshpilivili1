@@ -121,12 +121,12 @@ public class HealCommand extends AbstractCommand {
         else {
             double amount = amountelement.asDouble();
             for (EntityTag entity : entities) {
-                if (entity.getLivingEntity().getHealth() + amount < entity.getLivingEntity().getMaxHealth()) {
-                    entity.getLivingEntity().setHealth(entity.getLivingEntity().getHealth() + amount);
+                if (!entity.isLivingEntity()) {
+                    continue;
                 }
-                else {
-                    entity.getLivingEntity().setHealth(entity.getLivingEntity().getMaxHealth());
-                }
+                org.bukkit.entity.LivingEntity living = entity.getLivingEntity();
+                double newHealth = Math.max(0, Math.min(living.getMaxHealth(), living.getHealth() + amount));
+                living.setHealth(newHealth);
             }
         }
     }

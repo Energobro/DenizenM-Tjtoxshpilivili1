@@ -227,8 +227,30 @@ public class EntityHealth implements Property {
         if (mechanism.matches("health_data")) {
             if (entity.isLivingEntity()) {
                 List<String> values = CoreUtilities.split(mechanism.getValue().asString(), '/');
-                entity.getLivingEntity().setMaxHealth(Double.parseDouble(values.get(1)));
-                entity.getLivingEntity().setHealth(Double.parseDouble(values.get(0)));
+                if (values.size() < 2) {
+                    mechanism.echoError("Invalid health_data input '" + mechanism.getValue() + "': expected health/max_health.");
+                    return;
+                }
+                try {
+                    double health = Double.parseDouble(values.get(0));
+                    double maxHealth = Double.parseDouble(values.get(1));
+                    if (!Double.isFinite(maxHealth) || maxHealth <= 0) {
+                        mechanism.echoError("Invalid health_data max_health '" + values.get(1) + "': must be a finite positive number.");
+                        return;
+                    }
+                    if (!Double.isFinite(health) || health < 0 || health > maxHealth) {
+                        mechanism.echoError("Invalid health_data health '" + values.get(0) + "': must be between 0 and max_health (" + maxHealth + ").");
+                        return;
+                    }
+                    entity.getLivingEntity().setMaxHealth(maxHealth);
+                    entity.getLivingEntity().setHealth(health);
+                }
+                catch (NumberFormatException ex) {
+                    mechanism.echoError("Invalid health_data input '" + mechanism.getValue() + "': values must be numbers.");
+                }
+                catch (IllegalArgumentException ex) {
+                    mechanism.echoError("Invalid health_data input '" + mechanism.getValue() + "': " + ex.getMessage());
+                }
             }
             else {
                 mechanism.echoError("Entity is not alive!");

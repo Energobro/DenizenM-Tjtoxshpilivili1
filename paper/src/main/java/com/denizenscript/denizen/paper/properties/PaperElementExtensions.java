@@ -474,7 +474,10 @@ public class PaperElementExtensions {
             }
             else if (colorName.startsWith("co@")) {
                 ColorTag color = ColorTag.valueOf(colorName, attribute.context);
-                if (color == null && TagManager.isStaticParsing) {
+                if (color == null) {
+                    if (!TagManager.isStaticParsing) {
+                        attribute.echoError("Color '" + colorName + "' doesn't exist (for ElementTag.color[...]).");
+                    }
                     return null;
                 }
                 StringBuilder hex = new StringBuilder(Integer.toHexString(color.asRGB()));
@@ -547,6 +550,9 @@ public class PaperElementExtensions {
             if (attribute.hasParam()) {
                 pattern = attribute.getParam();
             }
+            if (pattern.isEmpty()) {
+                return new ElementTag(str, true);
+            }
             StringBuilder output = new StringBuilder(str.length() * 3);
             for (int i = 0; i < str.length(); i++) {
                 output.append(FormattedTextHelper.LEGACY_SECTION).append(pattern.charAt(i % pattern.length())).append(str.charAt(i));
@@ -576,9 +582,13 @@ public class PaperElementExtensions {
                 for (int i = 0; i < 6; i++) {
                     colors[i] = str.charAt(3 + (i * 2));
                 }
-                int rgb = Integer.parseInt(new String(colors), 16);
-                HSB = ColorTag.fromRGB(rgb).toHSB();
-                str = str.substring(14);
+                try {
+                    int rgb = Integer.parseInt(new String(colors), 16);
+                    HSB = ColorTag.fromRGB(rgb).toHSB();
+                    str = str.substring(14);
+                }
+                catch (NumberFormatException ignored) {
+                }
             }
             float hue = HSB[0] / 255f;
             int length = PlainTextComponentSerializer.plainText().serialize(FormattedTextHelper.parse(str, NamedTextColor.WHITE)).length();
@@ -586,7 +596,12 @@ public class PaperElementExtensions {
                 return new ElementTag("", true);
             }
             if (attribute.hasParam()) {
-                length = attribute.getIntParam();
+                int paramLength = attribute.getIntParam();
+                if (paramLength <= 0) {
+                    attribute.echoError("Invalid hex_rainbow length '" + paramLength + "': must be positive.");
+                    return null;
+                }
+                length = paramLength;
             }
             float increment = 1.0f / length;
             String addedFormat = "";

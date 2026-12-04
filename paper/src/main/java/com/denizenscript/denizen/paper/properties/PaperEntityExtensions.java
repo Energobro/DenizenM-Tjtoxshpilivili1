@@ -33,7 +33,7 @@ public class PaperEntityExtensions {
         // # Narrate the spawn reason of the entity the player is looking at.
         // - narrate <player.target.spawn_reason>
         // -->
-        EntityTag.tagProcessor.registerTag(ElementTag.class, "spawn_reason", (attribute, entity) -> {
+        EntityTag.registerSpawnedOnlyTag(ElementTag.class, "spawn_reason", (attribute, entity) -> {
             return new ElementTag(entity.getBukkitEntity().getEntitySpawnReason());
         });
 
@@ -50,7 +50,7 @@ public class PaperEntityExtensions {
         // # Narrate the spawn reason of an experience orb entity.
         // - narrate "XP spawn reason: <player.target.xp_spawn_reason>"
         // -->
-        EntityTag.tagProcessor.registerTag(ElementTag.class, "xp_spawn_reason", (attribute, entity) -> {
+        EntityTag.registerSpawnedOnlyTag(ElementTag.class, "xp_spawn_reason", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
                 attribute.echoError("Entity " + entity + " is not an experience orb.");
                 return null;
@@ -92,7 +92,7 @@ public class PaperEntityExtensions {
         // # Narrate the name of the entity that triggered an experience orb to spawn.
         // - narrate "Triggered by: <player.target.xp_trigger.name>"
         // -->
-        EntityTag.tagProcessor.registerTag(EntityFormObject.class, "xp_trigger", (attribute, entity) -> {
+        EntityTag.registerSpawnedOnlyTag(EntityFormObject.class, "xp_trigger", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
                 attribute.echoError("Entity " + entity + " is not an experience orb.");
                 return null;
@@ -149,7 +149,7 @@ public class PaperEntityExtensions {
         // # Narrate the initial spawn location of the entity the player is looking at.
         // - narrate "Spawned at: <player.target.spawn_location.simple>"
         // -->
-        EntityTag.tagProcessor.registerTag(LocationTag.class, "spawn_location", (attribute, entity) -> {
+        EntityTag.registerSpawnedOnlyTag(LocationTag.class, "spawn_location", (attribute, entity) -> {
             Location loc = entity.getBukkitEntity().getOrigin();
             return loc != null ? new LocationTag(loc) : null;
         });
@@ -167,7 +167,7 @@ public class PaperEntityExtensions {
         // - if <player.target.from_spawner>:
         //     - narrate "This entity came from a mob spawner!"
         // -->
-        EntityTag.tagProcessor.registerTag(ElementTag.class, "from_spawner", (attribute, entity) -> {
+        EntityTag.registerSpawnedOnlyTag(ElementTag.class, "from_spawner", (attribute, entity) -> {
             return new ElementTag(entity.getBukkitEntity().fromMobSpawner());
         });
 
@@ -186,7 +186,12 @@ public class PaperEntityExtensions {
         // -->
         EntityTag.registerSpawnedOnlyMechanism("goat_ram", false, EntityTag.class, (object, mechanism, input) -> {
             if (object.getBukkitEntity() instanceof Goat goat) {
-                goat.ram(input.getLivingEntity());
+                org.bukkit.entity.LivingEntity target = input.getLivingEntity();
+                if (target == null) {
+                    mechanism.echoError("Invalid target entity specified: must be a living entity.");
+                    return;
+                }
+                goat.ram(target);
             }
         });
 
@@ -206,6 +211,12 @@ public class PaperEntityExtensions {
         //     - narrate "That entity would collide at your location!"
         // -->
         EntityTag.tagProcessor.registerTag(ElementTag.class, LocationTag.class, "collides_at", (attribute, entity, location) -> {
+            if (!entity.isSpawnedOrValidForTag()) {
+                if (!attribute.hasAlternative()) {
+                    attribute.echoError("Entity is not spawned, but tag 'collides_at' requires the entity be spawned, for entity: " + entity.debuggable());
+                }
+                return null;
+            }
             return new ElementTag(entity.getBukkitEntity().collidesAt(location));
         });
 
@@ -236,7 +247,12 @@ public class PaperEntityExtensions {
                 mechanism.echoError("Must specify a valid amount to damage this item for.");
                 return;
             }
-            object.getLivingEntity().damageItemStack(slot.asEnum(EquipmentSlot.class), amount.asInt());
+            org.bukkit.entity.LivingEntity living = object.getLivingEntity();
+            if (living == null) {
+                mechanism.echoError("Cannot adjust 'damage_item': entity is not a living entity.");
+                return;
+            }
+            living.damageItemStack(slot.asEnum(EquipmentSlot.class), amount.asInt());
         });
 
         // <--[mechanism]

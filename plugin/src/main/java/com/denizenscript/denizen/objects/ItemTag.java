@@ -718,7 +718,8 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "Meta type: <player.item_in_hand.meta_type>"
         // -->
         tagProcessor.registerTag(ElementTag.class, "meta_type", (attribute, object) -> {
-            return new ElementTag(object.getItemMeta().getClass().getName());
+            ItemMeta meta = object.getItemMeta();
+            return meta == null ? null : new ElementTag(meta.getClass().getName());
         });
 
         // <--[tag]
@@ -947,7 +948,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
             }
             else if (matcherLow.startsWith("item_enchanted:")) {
                 String enchMatcherStr = matcher.substring("item_enchanted:".length());
-                if (getBukkitMaterial().isAir() || !getItemMeta().hasEnchants()) {
+                if (getBukkitMaterial().isAir() || getItemMeta() == null || !getItemMeta().hasEnchants()) {
                     return false;
                 }
                 ScriptEvent.MatchHelper enchMatcher = ScriptEvent.createMatcher(enchMatcherStr);

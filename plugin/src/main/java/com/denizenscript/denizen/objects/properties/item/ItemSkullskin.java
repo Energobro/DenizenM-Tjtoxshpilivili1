@@ -168,6 +168,9 @@ public class ItemSkullskin implements Property {
         // -->
         if (mechanism.matches("skull_skin")) {
             ListTag list = mechanism.valueAsType(ListTag.class);
+            if (list.isEmpty()) {
+                return;
+            }
             String idString = list.get(0);
             String texture = null;
             if (list.size() == 1 && idString.length() > 64) {
@@ -186,7 +189,14 @@ public class ItemSkullskin implements Property {
             }
             else {
                 if (CoreUtilities.contains(idString, '-')) {
-                    UUID uuid = UUID.fromString(idString);
+                    UUID uuid;
+                    try {
+                        uuid = UUID.fromString(idString);
+                    }
+                    catch (IllegalArgumentException ex) {
+                        mechanism.echoError("Invalid UUID '" + idString + "' for skull_skin.");
+                        return;
+                    }
                     String name = null;
                     if (list.size() > 2) {
                         name = list.get(2);

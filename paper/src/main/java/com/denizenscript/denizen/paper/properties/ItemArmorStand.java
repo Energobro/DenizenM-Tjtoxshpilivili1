@@ -105,6 +105,9 @@ public class ItemArmorStand implements Property {
         if (mechanism.matches("armor_stand_data") && mechanism.requireObject(MapTag.class)) {
             MapTag map = mechanism.valueAsType(MapTag.class);
             ArmorStandMeta meta = (ArmorStandMeta) item.getItemMeta();
+            if (meta == null) {
+                return;
+            }
             ElementTag base_plate = map.getElement("base_plate");
             ElementTag visible = map.getElement("visible");
             ElementTag marker = map.getElement("marker");

@@ -10,6 +10,7 @@ import com.denizenscript.denizencore.flags.AbstractFlagTracker;
 import com.denizenscript.denizencore.flags.FlaggableObject;
 import com.denizenscript.denizencore.objects.*;
 import com.denizenscript.denizen.nms.NMSHandler;
+import com.denizenscript.denizen.nms.abstracts.BiomeNMS;
 import com.denizenscript.denizencore.objects.core.DurationTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.core.ListTag;
@@ -962,7 +963,14 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // - adjust <player.location.chunk> refresh_chunk
         // -->
         if (mechanism.matches("set_all_biomes") && mechanism.requireObject(BiomeTag.class)) {
-            NMSHandler.chunkHelper.setAllBiomes(getChunk(), mechanism.valueAsType(BiomeTag.class).getBiome());
+            BiomeTag parsedBiome = mechanism.valueAsType(BiomeTag.class);
+            BiomeNMS biome = parsedBiome == null ? null : parsedBiome.getBiome();
+            if (biome == null) {
+                mechanism.echoError("Cannot set_all_biomes to an invalid/null biome!");
+            }
+            else {
+                NMSHandler.chunkHelper.setAllBiomes(getChunk(), biome);
+            }
         }
 
         tagProcessor.processMechanism(this, mechanism);

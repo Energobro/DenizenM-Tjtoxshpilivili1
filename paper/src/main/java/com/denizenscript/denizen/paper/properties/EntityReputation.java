@@ -106,6 +106,10 @@ public class EntityReputation implements Property {
                         mechanism.echoError("Invalid reputation type specified: " + reputationEntry.getKey().str);
                         continue;
                     }
+                    if (!reputationEntry.getValue().asElement().isInt()) {
+                        mechanism.echoError("Invalid reputation value specified: " + reputationEntry.getValue());
+                        continue;
+                    }
                     reputation.setReputation(reputationType, reputationEntry.getValue().asElement().asInt());
                 }
                 villager.setReputation(uuid, reputation);

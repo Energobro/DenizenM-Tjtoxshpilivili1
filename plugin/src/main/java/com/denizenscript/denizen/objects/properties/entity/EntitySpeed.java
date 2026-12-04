@@ -58,7 +58,8 @@ public class EntitySpeed implements Property {
 
     public ElementTag getSpeed() {
         if (entity.isLivingEntity()) {
-            return new ElementTag(entity.getLivingEntity().getAttribute(EntityHelper.ATTRIBUTE_MOVEMENT_SPEED).getBaseValue());
+            var attr = entity.getLivingEntity().getAttribute(EntityHelper.ATTRIBUTE_MOVEMENT_SPEED);
+            return attr == null ? new ElementTag(0.0) : new ElementTag(attr.getBaseValue());
         }
         else {
             if (entity.getBukkitEntity() instanceof Boat) {
@@ -118,7 +119,10 @@ public class EntitySpeed implements Property {
         if (mechanism.matches("speed") && mechanism.requireDouble()) {
             double value = mechanism.getValue().asDouble();
             if (entity.isLivingEntity()) {
-                entity.getLivingEntity().getAttribute(EntityHelper.ATTRIBUTE_MOVEMENT_SPEED).setBaseValue(value);
+                var attr = entity.getLivingEntity().getAttribute(EntityHelper.ATTRIBUTE_MOVEMENT_SPEED);
+                if (attr != null) {
+                    attr.setBaseValue(value);
+                }
             }
             else {
                 if (entity.getBukkitEntity() instanceof Boat) {

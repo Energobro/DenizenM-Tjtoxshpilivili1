@@ -90,6 +90,12 @@ public class CooldownCommand extends AbstractCommand {
         if (!scriptEntry.hasObject("duration")) {
             throw new InvalidArgumentsException("Requires a valid duration!");
         }
+        if (!scriptEntry.hasObject("script")) {
+            throw new InvalidArgumentsException("Must specify a valid script!");
+        }
+        if (scriptEntry.getObject("type") == Type.PLAYER && Utilities.getEntryPlayer(scriptEntry) == null) {
+            throw new InvalidArgumentsException("Must have a valid player link for non-global cooldown!");
+        }
     }
 
     @Override

@@ -35,6 +35,14 @@ public class MaxStackSizeAdapter extends DataComponentAdapter.Valued<ElementTag,
 
     @Override
     public Integer fromDenizen(ElementTag value, Mechanism mechanism) {
-        return mechanism.requireInteger() ? value.asInt() : null;
+        if (!mechanism.requireInteger()) {
+            return null;
+        }
+        int stackSize = value.asInt();
+        if (stackSize < 1 || stackSize > 99) {
+            mechanism.echoError("Invalid max_stack_size '" + stackSize + "': must be between 1 and 99.");
+            return null;
+        }
+        return stackSize;
     }
 }

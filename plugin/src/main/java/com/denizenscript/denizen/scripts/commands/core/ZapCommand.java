@@ -86,7 +86,8 @@ public class ZapCommand extends AbstractCommand implements Listener {
             if (!scriptEntry.hasObject("script")
                     && !scriptEntry.hasObject("step")
                     && arg.hasPrefix()
-                    && arg.getPrefix().matchesArgumentType(ScriptTag.class)) {
+                    && arg.getPrefix().matchesArgumentType(ScriptTag.class)
+                    && arg.getPrefix().asType(ScriptTag.class).getContainer() instanceof InteractScriptContainer) {
                 BukkitImplDeprecations.zapPrefix.warn(scriptEntry);
                 scriptEntry.addObject("script", arg.getPrefix().asType(ScriptTag.class));
                 scriptEntry.addObject("step", arg.asElement());
@@ -129,12 +130,14 @@ public class ZapCommand extends AbstractCommand implements Listener {
             }
             if (!scriptEntry.hasObject("script")) {
                 NPCTag npc = Utilities.getEntryNPC(scriptEntry);
-                if (npc != null && npc.getCitizen().hasTrait(AssignmentTrait.class)) {
-                    AssignmentTrait trait = npc.getCitizen().getOrAddTrait(AssignmentTrait.class);
-                    for (AssignmentScriptContainer container : trait.containerCache) {
-                        if (container != null && container.getInteract() != null) {
-                            scriptEntry.addObject("script", new ScriptTag(container.getInteract()));
-                            break;
+                if (npc != null && npc.isValid()) {
+                    AssignmentTrait trait = npc.getCitizen().getTraitNullable(AssignmentTrait.class);
+                    if (trait != null) {
+                        for (AssignmentScriptContainer container : trait.containerCache) {
+                            if (container != null && container.getInteract() != null) {
+                                scriptEntry.addObject("script", new ScriptTag(container.getInteract()));
+                                break;
+                            }
                         }
                     }
                 }

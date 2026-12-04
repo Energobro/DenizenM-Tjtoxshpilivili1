@@ -76,23 +76,34 @@ public class PlayerPreparesEnchantScriptEvent extends BukkitScriptEvent implemen
             String determineLow = CoreUtilities.toLowerCase(determinationObj.toString());
             if (determineLow.startsWith("offers:")) {
                 ListTag offers = ListTag.valueOf(determineLow.substring("offers:".length()), getTagContext(path));
-                if (offers.size() != event.getOffers().length) {
+                if (offers == null || offers.size() != event.getOffers().length) {
                     Debug.echoError("Offer list size incorrect.");
                     return false;
                 }
                 for (int i = 0; i < offers.size(); i++) {
                     MapTag map = MapTag.getMapFor(offers.getObject(i), getTagContext(path));
-                    if (map.isEmpty()) {
+                    if (map == null || map.isEmpty()) {
                         event.getOffers()[i] = null;
                         continue;
                     }
-                    event.getOffers()[i].setCost(map.getElement("cost").asInt());
+                    ElementTag costEl = map.getElement("cost");
+                    ElementTag levelEl = map.getElement("level");
                     EnchantmentTag enchantment = map.getObjectAs("enchantment_type", EnchantmentTag.class, getTagContext(path));
                     if (enchantment == null) {
                         enchantment = map.getObjectAs("enchantment", EnchantmentTag.class, getTagContext(path));
                     }
-                    event.getOffers()[i].setEnchantment(enchantment.enchantment);
-                    event.getOffers()[i].setEnchantmentLevel(map.getElement("level").asInt());
+                    if (costEl == null || !costEl.isInt() || levelEl == null || !levelEl.isInt() || enchantment == null) {
+                        Debug.echoError("Invalid offer map at index " + (i + 1) + ".");
+                        return false;
+                    }
+                    if (event.getOffers()[i] == null) {
+                        event.getOffers()[i] = new EnchantmentOffer(enchantment.enchantment, levelEl.asInt(), costEl.asInt());
+                    }
+                    else {
+                        event.getOffers()[i].setCost(costEl.asInt());
+                        event.getOffers()[i].setEnchantment(enchantment.enchantment);
+                        event.getOffers()[i].setEnchantmentLevel(levelEl.asInt());
+                    }
                 }
                 return true;
             }

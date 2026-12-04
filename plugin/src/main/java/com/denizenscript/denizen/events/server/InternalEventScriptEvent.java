@@ -123,6 +123,7 @@ public class InternalEventScriptEvent extends BukkitScriptEvent implements Liste
             }
             registeredHandlers = null;
         }
+        super.destroy();
     }
 
     @Override

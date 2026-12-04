@@ -85,6 +85,9 @@ public class EntityEquipment implements Property {
         PropertyParser.registerTag(EntityEquipment.class, MapTag.class, "equipment_map", (attribute, object) -> {
             MapTag output = new MapTag();
             org.bukkit.inventory.EntityEquipment equip = object.entity.getLivingEntity().getEquipment();
+            if (equip == null) {
+                return output;
+            }
             InventoryTag.addToMapIfNonAir(output, "boots", equip.getBoots());
             InventoryTag.addToMapIfNonAir(output, "leggings", equip.getLeggings());
             InventoryTag.addToMapIfNonAir(output, "chestplate", equip.getChestplate());
@@ -116,6 +119,9 @@ public class EntityEquipment implements Property {
         // -->
         if (mechanism.matches("equipment") && mechanism.hasValue()) {
             org.bukkit.inventory.EntityEquipment equip = entity.getLivingEntity().getEquipment();
+            if (equip == null && !entity.isCitizensNPC()) {
+                return;
+            }
             if (mechanism.value.canBeType(MapTag.class)) {
                 MapTag map = mechanism.valueAsType(MapTag.class);
                 ItemTag boots = map.getObjectAs("boots", ItemTag.class, mechanism.context);
@@ -175,9 +181,14 @@ public class EntityEquipment implements Property {
                 ListTag list = mechanism.valueAsType(ListTag.class);
                 ItemStack[] stacks = new ItemStack[list.size()];
                 for (int i = 0; i < list.size(); i++) {
-                    stacks[i] = ItemTag.valueOf(list.get(i), mechanism.context).getItemStack();
+                    ItemTag item = ItemTag.valueOf(list.get(i), mechanism.context);
+                    if (item != null) {
+                        stacks[i] = item.getItemStack();
+                    }
                 }
-                equip.setArmorContents(stacks);
+                if (equip != null) {
+                    equip.setArmorContents(stacks);
+                }
             }
         }
     }

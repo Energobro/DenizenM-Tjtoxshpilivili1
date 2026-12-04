@@ -350,7 +350,7 @@ public class BukkitElementExtensions {
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "parse_color", (attribute, object) -> {
             char prefix = '&';
-            if (attribute.hasParam()) {
+            if (attribute.hasParam() && !attribute.getParam().isEmpty()) {
                 prefix = attribute.getParam().charAt(0);
             }
             String parsed = ChatColor.translateAlternateColorCodes(prefix, object.asString());

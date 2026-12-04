@@ -130,11 +130,16 @@ public class CastCommand extends AbstractCommand {
             potion = new PotionEffect(effectType, ticks, amplifier.asInt(), !noAmbient, !hideParticles, !noIcon);
         }
         for (EntityTag entity : entities) {
-            if ((remove || !noClear) && entity.getLivingEntity().hasPotionEffect(effectType)) {
-                entity.getLivingEntity().removePotionEffect(effectType);
+            org.bukkit.entity.LivingEntity living = entity.getLivingEntity();
+            if (living == null) {
+                Debug.echoError(entity + " is not a living entity!");
+                continue;
+            }
+            if ((remove || !noClear) && living.hasPotionEffect(effectType)) {
+                living.removePotionEffect(effectType);
             }
             if (!remove) {
-                if (!entity.getLivingEntity().addPotionEffect(potion)) {
+                if (!living.addPotionEffect(potion)) {
                     Debug.echoError("Bukkit was unable to apply '" + effectType.getName() + "' to '" + entity + "'.");
                 }
             }

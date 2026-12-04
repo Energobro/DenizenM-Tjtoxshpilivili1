@@ -46,7 +46,7 @@ public class FoodAdapter extends DataComponentAdapter.Valued<MapTag, FoodPropert
     @Override
     public FoodProperties fromDenizen(MapTag value, Mechanism mechanism) {
         FoodProperties.Builder builder = FoodProperties.food();
-        setIfValid(builder::nutrition, value, "nutrition", ElementTag.class, ElementTag::isInt, ElementTag::asInt, "number", mechanism);
+        setIfValid(builder::nutrition, value, "nutrition", ElementTag.class, el -> el.isInt() && el.asInt() >= 0, ElementTag::asInt, "non-negative number", mechanism);
         setIfValid(builder::saturation, value, "saturation", ElementTag.class, ElementTag::isFloat, ElementTag::asFloat, "decimal number", mechanism);
         setIfValid(builder::canAlwaysEat, value, "can_always_eat", ElementTag.class, ElementTag::isBoolean, ElementTag::asBoolean, "boolean", mechanism);
         return builder.build();

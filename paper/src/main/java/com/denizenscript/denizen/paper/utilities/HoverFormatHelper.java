@@ -65,7 +65,12 @@ public class HoverFormatHelper {
                 }
                 ElementTag rawName = entityHoverData.getElement("name");
                 Component name = rawName != null ? FormattedTextHelper.parse(rawName.asString(), NamedTextColor.WHITE) : null;
-                content = HoverEvent.showEntity(Key.key(type.asString()), uuid, name);
+                try {
+                    content = HoverEvent.showEntity(Key.key(type.asString()), uuid, name);
+                }
+                catch (RuntimeException ex) {
+                    return true;
+                }
             }
         }
         else {

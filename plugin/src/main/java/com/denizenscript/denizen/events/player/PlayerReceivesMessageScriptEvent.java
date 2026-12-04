@@ -95,6 +95,7 @@ public class PlayerReceivesMessageScriptEvent extends BukkitScriptEvent {
     @Override
     public void destroy() {
         loaded = false;
+        super.destroy();
     }
 
     @Override

@@ -4115,10 +4115,20 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             if (!mechanism.getValue().asString().isEmpty()) {
                 String[] split = mechanism.getValue().asString().split("\\|", 3);
                 if (split.length > 0 && new ElementTag(split[0]).matchesType(EntityTag.class)) {
+                    EntityTag targetEntity = new ElementTag(split[0]).asType(EntityTag.class, mechanism.context);
+                    if (targetEntity == null || !targetEntity.isLivingEntity()) {
+                        mechanism.echoError("'" + split[0] + "' is not a valid living spawned entity!");
+                        return;
+                    }
                     String slot = split.length > 1 ? split[1].toUpperCase() : null;
                     if (split.length > 1 && (new ElementTag(slot).matchesEnum(EquipmentSlot.class)
                             || slot.equals("MAIN_HAND") || slot.equals("BOOTS"))) {
                         if (split.length > 2 && new ElementTag(split[2]).matchesType(ItemTag.class)) {
+                            ItemTag item = new ElementTag(split[2]).asType(ItemTag.class, mechanism.context);
+                            if (item == null) {
+                                mechanism.echoError("'" + split[2] + "' is not a valid ItemTag!");
+                                return;
+                            }
                             if (slot.equals("MAIN_HAND")) {
                                 slot = "HAND";
                             }
@@ -4126,9 +4136,9 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                                 slot = "FEET";
                             }
                             NMSHandler.packetHelper.showEquipment(object.getPlayerEntity(),
-                                    new ElementTag(split[0]).asType(EntityTag.class, mechanism.context).getLivingEntity(),
+                                    targetEntity.getLivingEntity(),
                                     EquipmentSlot.valueOf(slot),
-                                    new ElementTag(split[2]).asType(ItemTag.class, mechanism.context).getItemStack());
+                                    item.getItemStack());
                         }
                         else if (split.length > 2) {
                             mechanism.echoError("'" + split[2] + "' is not a valid ItemTag!");
@@ -4139,7 +4149,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                     }
                     else {
                         NMSHandler.packetHelper.resetEquipment(object.getPlayerEntity(),
-                                new ElementTag(split[0]).asType(EntityTag.class, mechanism.context).getLivingEntity());
+                                targetEntity.getLivingEntity());
                     }
                 }
                 else {
@@ -4451,7 +4461,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                 }
             }
             else {
-                object.getPlayerEntity().setPlayerListHeaderFooter(null, null);
+                object.getPlayerEntity().setPlayerListHeaderFooter((String) null, (String) null);
             }
         });
 
@@ -4746,7 +4756,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             if (!mechanism.hasValue()) {
                 HideParticles.hidden.remove(object.getUUID());
             }
-            else {
+            else if (mechanism.requireEnum(Particle.class)) {
                 NetworkInterceptHelper.enable();
                 Set<Particle> particles = HideParticles.hidden.computeIfAbsent(object.getUUID(), k -> ConcurrentHashMap.newKeySet());
                 Particle particle = Particle.valueOf(mechanism.getValue().asString().toUpperCase());

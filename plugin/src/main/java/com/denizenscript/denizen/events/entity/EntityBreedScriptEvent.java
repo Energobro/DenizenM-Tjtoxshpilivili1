@@ -93,12 +93,20 @@ public class EntityBreedScriptEvent extends BukkitScriptEvent implements Listene
     public void cancellationChanged() {
         // Prevent entities from continuing to breed with each other
         if (cancelled && entity.getBukkitEntity() instanceof Animals) {
-            ((Animals) father.getLivingEntity()).setLoveModeTicks(0);
-            ((Animals) mother.getLivingEntity()).setLoveModeTicks(0);
+            if (father.getLivingEntity() instanceof Animals fatherAnimal) {
+                fatherAnimal.setLoveModeTicks(0);
+            }
+            if (mother.getLivingEntity() instanceof Animals motherAnimal) {
+                motherAnimal.setLoveModeTicks(0);
+            }
         }
         else if (cancelled && entity.getBukkitEntity() instanceof Villager) {
-            ((Villager) father.getLivingEntity()).getInventory().clear();
-            ((Villager) mother.getLivingEntity()).getInventory().clear();
+            if (father.getLivingEntity() instanceof Villager fatherVillager) {
+                fatherVillager.getInventory().clear();
+            }
+            if (mother.getLivingEntity() instanceof Villager motherVillager) {
+                motherVillager.getInventory().clear();
+            }
         }
         super.cancellationChanged();
     }

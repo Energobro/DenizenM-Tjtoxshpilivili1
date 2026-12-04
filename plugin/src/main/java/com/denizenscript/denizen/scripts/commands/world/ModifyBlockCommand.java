@@ -319,6 +319,7 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                                 nLoc = getLocAt(location_list, index, scriptEntry);
                             }
                             if (isLocationBad(scriptEntry, nLoc)) {
+                                postComplete(loc, was_static);
                                 scriptEntry.setFinished(true);
                                 cancel();
                                 return;
@@ -358,28 +359,32 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
             }
             boolean was_static = preSetup(loc);
             int index = 0;
-            if (locations != null) {
-                for (LocationTag obj : locations) {
-                    if (isLocationBad(scriptEntry, obj)) {
-                        scriptEntry.setFinished(true);
-                        return;
+            try {
+                if (locations != null) {
+                    for (LocationTag obj : locations) {
+                        if (isLocationBad(scriptEntry, obj)) {
+                            scriptEntry.setFinished(true);
+                            return;
+                        }
+                        handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
+                        index++;
                     }
-                    handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
-                    index++;
+                }
+                else {
+                    for (int i = 0; i < location_list.size(); i++) {
+                        LocationTag obj = getLocAt(location_list, i, scriptEntry);
+                        if (isLocationBad(scriptEntry, obj)) {
+                            scriptEntry.setFinished(true);
+                            return;
+                        }
+                        handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
+                        index++;
+                    }
                 }
             }
-            else {
-                for (int i = 0; i < location_list.size(); i++) {
-                    LocationTag obj = getLocAt(location_list, i, scriptEntry);
-                    if (isLocationBad(scriptEntry, obj)) {
-                        scriptEntry.setFinished(true);
-                        return;
-                    }
-                    handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
-                    index++;
-                }
+            finally {
+                postComplete(loc, was_static);
             }
-            postComplete(loc, was_static);
             scriptEntry.setFinished(true);
         }
     }

@@ -1,6 +1,7 @@
 package com.denizenscript.denizen.events;
 
 import com.denizenscript.denizen.Denizen;
+import com.denizenscript.denizen.nms.abstracts.BiomeNMS;
 import com.denizenscript.denizen.npc.traits.AssignmentTrait;
 import com.denizenscript.denizen.objects.*;
 import com.denizenscript.denizen.scripts.containers.core.EntityScriptHelper;
@@ -898,7 +899,8 @@ public abstract class BukkitScriptEvent extends ScriptEvent {
             }
             else if (lower.startsWith("biome:")) {
                 String biome = inputText.substring("biome:".length());
-                return runGenericCheck(biome, Utilities.namespacedKeyToString(new LocationTag(location).getBiome().getKey()));
+                BiomeNMS biomeNMS = new LocationTag(location).getBiome();
+                return biomeNMS != null && runGenericCheck(biome, Utilities.namespacedKeyToString(biomeNMS.getKey()));
             }
         }
         if (lower.equals("cuboid")) {

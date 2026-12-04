@@ -1508,8 +1508,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         //     - narrate "This mount has a saddle equipped."
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "has_saddle", (attribute, object) -> {
-            if (object.getLivingEntity() instanceof AbstractHorse) {
-                return new ElementTag(((AbstractHorse) object.getLivingEntity()).getInventory().getSaddle().getType() == Material.SADDLE);
+            if (object.getLivingEntity() instanceof AbstractHorse horse) {
+                ItemStack saddle = horse.getInventory().getSaddle();
+                return new ElementTag(saddle != null && saddle.getType() == Material.SADDLE);
             }
             else if (object.getLivingEntity() instanceof Steerable) {
                 return new ElementTag(((Steerable) object.getLivingEntity()).hasSaddle());
@@ -1753,6 +1754,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // - narrate "Body yaw: <player.body_yaw.round_to[1]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "body_yaw", (attribute, object) -> {
+            if (!object.isLivingEntity()) {
+                return null;
+            }
             return new ElementTag(NMSHandler.entityHelper.getBaseYaw(object.getLivingEntity()));
         });
 
@@ -3824,8 +3828,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // - narrate "Looking at bookshelf slot: <player.bookshelf_slot.if_null[none]>"
             // -->
             registerSpawnedOnlyTag(ElementTag.class, "bookshelf_slot", (attribute, object) -> {
+                if (!object.isLivingEntity()) {
+                    return null;
+                }
                 RayTraceResult result = object.getLivingEntity().rayTraceBlocks(4.5);
-                if (result == null || result.getHitBlock().getType() != Material.CHISELED_BOOKSHELF) {
+                if (result == null || result.getHitBlock() == null || result.getHitBlock().getType() != Material.CHISELED_BOOKSHELF) {
                     attribute.echoError("'EntityTag.bookshelf_slot' requires the entity to look at a Chiseled Bookshelf block.");
                     return null;
                 }
@@ -4670,8 +4677,13 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // - adjust <player.target> dragon_phase:hover
         // -->
         if (mechanism.matches("dragon_phase")) {
-            EnderDragon ed = (EnderDragon) getLivingEntity();
-            ed.setPhase(EnderDragon.Phase.valueOf(mechanism.getValue().asString().toUpperCase()));
+            if (!(getLivingEntity() instanceof EnderDragon ed)) {
+                mechanism.echoError("Entity '" + debuggable() + "' is not an EnderDragon.");
+                return;
+            }
+            if (mechanism.requireEnum(EnderDragon.Phase.class)) {
+                ed.setPhase(EnderDragon.Phase.valueOf(mechanism.getValue().asString().toUpperCase()));
+            }
         }
 
         // <--[mechanism]
@@ -4771,7 +4783,11 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                     flags = 0xFF;
                 }
                 else {
-                    PlayerHelper.SkinLayer layer = PlayerHelper.SkinLayer.valueOf(upper);
+                    PlayerHelper.SkinLayer layer = ElementTag.asEnum(PlayerHelper.SkinLayer.class, upper);
+                    if (layer == null) {
+                        mechanism.echoError("Invalid skin layer '" + str + "'.");
+                        return;
+                    }
                     flags |= layer.flag;
                 }
             }

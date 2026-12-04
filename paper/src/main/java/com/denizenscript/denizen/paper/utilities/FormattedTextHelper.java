@@ -840,25 +840,30 @@ public class FormattedTextHelper {
                         }
                         else if (innardType.equals("head")) {
                             String[] parts = innardBase.get(1).split(",", 3);
-                            try {
-                                String value = unescape(parts[1]);
-                                PlayerHeadObjectContents.Builder builder = ObjectContents.playerHead();
-                                switch (parts[0]) {
-                                    case "uuid" -> builder.id(UUID.fromString(value));
-                                    case "texture" -> builder.texture(Key.key(value));
-                                    case "skin_blob" -> {
-                                        String[] blob = value.split("\u0001", 2);
-                                        String signature = (blob.length > 1 && !blob[1].isEmpty()) ? blob[1] : null;
-                                        builder.profileProperty(PlayerHeadObjectContents.property("textures", blob[0], signature));
-                                    }
-                                    default -> builder.name(value);
-                                }
-                                builder.hat(Boolean.parseBoolean(parts[2]));
-                                Component headComp = Component.object(objBuilder -> objBuilder.contents(builder.build()));
-                                lastText.append(headComp);
-                            }
-                            catch (Exception ex) {
+                            if (parts.length < 3) {
                                 Debug.echoError("Failed to parse head tag: " + innardBase.get(1));
+                            }
+                            else {
+                                try {
+                                    String value = unescape(parts[1]);
+                                    PlayerHeadObjectContents.Builder builder = ObjectContents.playerHead();
+                                    switch (parts[0]) {
+                                        case "uuid" -> builder.id(UUID.fromString(value));
+                                        case "texture" -> builder.texture(Key.key(value));
+                                        case "skin_blob" -> {
+                                            String[] blob = value.contains("\u0001") ? value.split("\u0001", 2) : value.split(" ", 2);
+                                            String signature = (blob.length > 1 && !blob[1].isEmpty()) ? blob[1] : null;
+                                            builder.profileProperty(PlayerHeadObjectContents.property("textures", blob[0], signature));
+                                        }
+                                        default -> builder.name(value);
+                                    }
+                                    builder.hat(Boolean.parseBoolean(parts[2]));
+                                    Component headComp = Component.object(objBuilder -> objBuilder.contents(builder.build()));
+                                    lastText.append(headComp);
+                                }
+                                catch (Exception ex) {
+                                    Debug.echoError("Failed to parse head tag: " + innardBase.get(1));
+                                }
                             }
                         }
                         else if (innardType.equals("sprite")) {
@@ -898,7 +903,17 @@ public class FormattedTextHelper {
                                 case "OPEN_URL" -> ClickEvent.openUrl(clickValue);
                                 case "OPEN_FILE" -> ClickEvent.openFile(clickValue);
                                 case "COPY_TO_CLIPBOARD" -> ClickEvent.copyToClipboard(clickValue);
-                                case "CHANGE_PAGE" -> ClickEvent.changePage(clickValue);
+                                case "CHANGE_PAGE" -> {
+                                    try {
+                                        yield ClickEvent.changePage(Integer.parseInt(clickValue));
+                                    }
+                                    catch (NumberFormatException ex) {
+                                        if (CoreConfiguration.debugVerbose) {
+                                            Debug.echoError("Invalid CHANGE_PAGE number: '" + clickValue + "'.");
+                                        }
+                                        yield ClickEvent.suggestCommand(clickValue);
+                                    }
+                                }
                                 default -> ClickEvent.suggestCommand(clickValue);
                             };
 

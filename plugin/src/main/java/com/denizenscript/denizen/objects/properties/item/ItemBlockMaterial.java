@@ -101,6 +101,10 @@ public class ItemBlockMaterial implements Property {
         if (mechanism.matches("block_material") && mechanism.requireObject(MaterialTag.class)) {
             BlockDataMeta meta = (BlockDataMeta) item.getItemMeta();
             MaterialTag mat = mechanism.valueAsType(MaterialTag.class);
+            if (!mat.hasModernData()) {
+                mechanism.echoError("Invalid block_material '" + mat.identify() + "': must be a block material.");
+                return;
+            }
             meta.setBlockData(mat.getModernData());
             item.setItemMeta(meta);
         }

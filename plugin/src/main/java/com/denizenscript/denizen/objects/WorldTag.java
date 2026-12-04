@@ -1960,6 +1960,10 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
 
     @Override
     public void adjust(Mechanism mechanism) {
+        if (getWorld() == null) {
+            mechanism.echoError("World '" + world_name + "' is unloaded, cannot adjust.");
+            return;
+        }
         tagProcessor.processMechanism(this, mechanism);
     }
 

@@ -37,7 +37,11 @@ public class EntityArmorBonus implements Property {
 
     @Override
     public String getPropertyString() {
-        double value = getAttribute().getValue();
+        AttributeInstance attr = getAttribute();
+        if (attr == null) {
+            return null;
+        }
+        double value = attr.getValue();
         return value > 0 ? String.valueOf(value) : null;
     }
 
@@ -65,7 +69,8 @@ public class EntityArmorBonus implements Property {
         // - narrate "Armor bonus: <player.armor_bonus>"
         // -->
         PropertyParser.registerTag(EntityArmorBonus.class, ElementTag.class, "armor_bonus", (attribute, object) -> {
-            return new ElementTag(object.getAttribute().getValue());
+            AttributeInstance attr = object.getAttribute();
+            return attr == null ? null : new ElementTag(attr.getValue());
         });
     }
 
@@ -86,7 +91,10 @@ public class EntityArmorBonus implements Property {
         // - adjust <player.target> armor_bonus:10
         // -->
         if (mechanism.matches("armor_bonus") && mechanism.requireDouble()) {
-            getAttribute().setBaseValue(mechanism.getValue().asDouble());
+            AttributeInstance attr = getAttribute();
+            if (attr != null) {
+                attr.setBaseValue(mechanism.getValue().asDouble());
+            }
         }
 
     }

@@ -101,6 +101,9 @@ public class SpawnCommand extends AbstractCommand {
         for (EntityTag entity : entities) {
             Location loc = location.clone();
             if (spread != null) {
+                if (!spread.isInt() || spread.asInt() <= 0) {
+                    throw new InvalidArgumentsRuntimeException("Invalid spread '" + spread + "': must be a positive integer.");
+                }
                 loc.add(CoreUtilities.getRandom().nextInt(spread.asInt() * 2) - spread.asInt(),
                         0,
                         CoreUtilities.getRandom().nextInt(spread.asInt() * 2) - spread.asInt());
@@ -115,7 +118,7 @@ public class SpawnCommand extends AbstractCommand {
                 if (persistent && entity.isLivingEntity()) {
                     entity.getLivingEntity().setRemoveWhenFarAway(false);
                 }
-                if (target != null) {
+                if (target != null && target.isLivingEntity()) {
                     entity.target(target.getLivingEntity());
                 }
             }

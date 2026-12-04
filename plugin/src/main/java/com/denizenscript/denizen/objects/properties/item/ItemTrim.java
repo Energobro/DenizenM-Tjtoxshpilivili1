@@ -83,8 +83,38 @@ public class ItemTrim extends ItemProperty<MapTag> {
                 mechanism.echoError("The armor piece must have a pattern already if you want to omit it!");
                 return;
             }
-            TrimMaterial material = mat == null ? currentTrim.getMaterial() : Registry.TRIM_MATERIAL.get(Utilities.parseNamespacedKey(mat.asString()));
-            TrimPattern pattern = pat == null ? currentTrim.getPattern() : Registry.TRIM_PATTERN.get(Utilities.parseNamespacedKey(pat.asString()));
+            TrimMaterial material;
+            if (mat == null) {
+                material = currentTrim.getMaterial();
+            }
+            else {
+                try {
+                    material = Registry.TRIM_MATERIAL.get(Utilities.parseNamespacedKey(mat.asString()));
+                }
+                catch (IllegalArgumentException ex) {
+                    material = null;
+                }
+            }
+            if (material == null) {
+                mechanism.echoError("Invalid trim material '" + mat + "'.");
+                return;
+            }
+            TrimPattern pattern;
+            if (pat == null) {
+                pattern = currentTrim.getPattern();
+            }
+            else {
+                try {
+                    pattern = Registry.TRIM_PATTERN.get(Utilities.parseNamespacedKey(pat.asString()));
+                }
+                catch (IllegalArgumentException ex) {
+                    pattern = null;
+                }
+            }
+            if (pattern == null) {
+                mechanism.echoError("Invalid trim pattern '" + pat + "'.");
+                return;
+            }
             newTrim = new ArmorTrim(material, pattern);
         }
         meta.setTrim(newTrim);
