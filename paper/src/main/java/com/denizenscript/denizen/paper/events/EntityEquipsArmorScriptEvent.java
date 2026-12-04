@@ -125,6 +125,7 @@ public class EntityEquipsArmorScriptEvent extends BukkitScriptEvent implements L
             case "entity" -> entity;
             case "new_item" -> newItem;
             case "old_item" -> oldItem;
+            case "is_swap" -> new ElementTag(oldItem.getMaterial().getMaterial() != Material.AIR && newItem.getMaterial().getMaterial() != Material.AIR);
             case "slot" -> new ElementTag(namesBySlot.get(slot));
             default -> super.getContext(name);
         };

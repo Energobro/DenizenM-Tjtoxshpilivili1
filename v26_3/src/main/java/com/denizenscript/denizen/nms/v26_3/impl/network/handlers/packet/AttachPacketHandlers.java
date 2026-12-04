@@ -5,7 +5,6 @@ import com.denizenscript.denizen.nms.v26_3.Handler;
 import com.denizenscript.denizen.nms.v26_3.impl.network.handlers.DenizenNetworkManagerImpl;
 import com.denizenscript.denizen.utilities.entity.EntityAttachmentHelper;
 import com.denizenscript.denizencore.utilities.CoreConfiguration;
-import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.*;
@@ -18,7 +17,6 @@ import org.bukkit.craftbukkit.util.CraftVector;
 import org.bukkit.util.Vector;
 
 import java.lang.invoke.MethodHandle;
-import java.lang.reflect.Field;
 import java.util.Set;
 import net.minecraft.network.protocol.game.VecDelta;
 import net.minecraft.network.protocol.game.VecDeltaCodec;
@@ -26,15 +24,14 @@ import net.minecraft.network.protocol.game.VecDeltaCodec;
 public class AttachPacketHandlers {
 
     public static void registerHandlers() {
-        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.Pos.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.Rot.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.PosRot.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundRotateHeadPacket.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundSetEntityMotionPacket.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundTeleportEntityPacket.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundRemoveEntitiesPacket.class, AttachPacketHandlers::processAttachToForPacket);
     }
-
-    public static Field YAW_PACKENT = ReflectionHelper.getFields(ClientboundMoveEntityPacket.class).get("yRot", byte.class);
-    public static Field PITCH_PACKENT = ReflectionHelper.getFields(ClientboundMoveEntityPacket.class).get("xRot", byte.class);
 
     public static Vector VECTOR_ZERO = new Vector(0, 0, 0);
 
@@ -130,7 +127,7 @@ public class AttachPacketHandlers {
                                 newDelta = VecDelta.ZERO;
                             }
                             pNew = isRotate
-                                    ? new ClientboundMoveEntityPacket.PosRot(newId, newDelta, EntityAttachmentHelper.compressAngle(yaw), EntityAttachmentHelper.compressAngle(pitch), e.onGround())
+                                    ? new ClientboundMoveEntityPacket.PosRot(newId, newDelta, EntityAttachmentHelper.compressAngle(newYaw), EntityAttachmentHelper.compressAngle(pitch), e.onGround())
                                     : new ClientboundMoveEntityPacket.Pos(newId, newDelta, e.onGround());
                             if (NMSHandler.debugPackets) {
                                 DenizenNetworkManagerImpl.doPacketOutput("Attach Move Packet: " + pNew.getClass().getCanonicalName() + " for " + att.attached.getUUID() + " sent to " + networkManager.player.getScoreboardName() + " with original yaw " + yaw + " adapted to " + newYaw);

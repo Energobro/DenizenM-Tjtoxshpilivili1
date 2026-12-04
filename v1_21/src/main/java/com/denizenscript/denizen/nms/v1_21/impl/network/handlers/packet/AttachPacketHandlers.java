@@ -23,7 +23,9 @@ import java.util.Set;
 public class AttachPacketHandlers {
 
     public static void registerHandlers() {
-        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.Pos.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.Rot.class, AttachPacketHandlers::processAttachToForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundMoveEntityPacket.PosRot.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundRotateHeadPacket.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundSetEntityMotionPacket.class, AttachPacketHandlers::processAttachToForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundTeleportEntityPacket.class, AttachPacketHandlers::processAttachToForPacket);
@@ -117,7 +119,7 @@ public class AttachPacketHandlers {
                             POS_Y_PACKENT.setShort(pNew, (short) Mth.clamp(offY, Short.MIN_VALUE, Short.MAX_VALUE));
                             POS_Z_PACKENT.setShort(pNew, (short) Mth.clamp(offZ, Short.MIN_VALUE, Short.MAX_VALUE));
                             if (isRotate) {
-                                YAW_PACKENT.setByte(pNew, EntityAttachmentHelper.compressAngle(yaw));
+                                YAW_PACKENT.setByte(pNew, EntityAttachmentHelper.compressAngle(newYaw));
                                 PITCH_PACKENT.setByte(pNew, EntityAttachmentHelper.compressAngle(pitch));
                             }
                             if (NMSHandler.debugPackets) {

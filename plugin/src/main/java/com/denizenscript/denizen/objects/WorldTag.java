@@ -35,6 +35,7 @@ import org.bukkit.event.world.TimeSkipEvent;
 import org.bukkit.util.BoundingBox;
 
 import java.io.File;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -1534,19 +1535,48 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
             World world = object.getWorld();
             long worldTime = world.getFullTime();
             long nextDay = worldTime + 24000L;
-            TimeSkipEvent event = new TimeSkipEvent(world, TimeSkipEvent.SkipReason.NIGHT_SKIP, nextDay - nextDay % 24000L - worldTime);
+            long skipAmount = nextDay - nextDay % 24000L - worldTime;
+            TimeSkipEvent event;
+            try {
+                event = TIME_SKIP_EVENT_CONSTRUCTOR.newInstance(world, TIME_SKIP_NIGHT_REASON, skipAmount);
+            }
+            catch (Throwable ex) {
+                Debug.echoError(ex);
+                return;
+            }
             Bukkit.getPluginManager().callEvent(event);
-            if (!event.isCancelled()) {
-                NMSHandler.worldHelper.setDayTime(world, worldTime + event.getSkipAmount());
+            if (event.isCancelled()) {
+                return;
             }
-            if (!event.isCancelled()) {
-                NMSHandler.worldHelper.wakeUpAllPlayers(world);
-            }
+            NMSHandler.worldHelper.setDayTime(world, worldTime + event.getSkipAmount());
+            NMSHandler.worldHelper.wakeUpAllPlayers(world);
             // minor change: prior to 1.18, hasStorm/isRaining was not checked
             if (object.getGameRuleOrDefault(GameRuleReflect.WEATHER_CYCLE_GAMERULE) && world.hasStorm()) {
                 NMSHandler.worldHelper.clearWeather(world);
             }
         });
+    }
+
+    private static final Constructor<TimeSkipEvent> TIME_SKIP_EVENT_CONSTRUCTOR;
+    private static final Object TIME_SKIP_NIGHT_REASON;
+
+    static {
+        Constructor<TimeSkipEvent> foundCtor = null;
+        Object foundReason = null;
+        for (Constructor<?> ctor : TimeSkipEvent.class.getConstructors()) {
+            Class<?>[] params = ctor.getParameterTypes();
+            if (params.length == 3 && params[0] == World.class && params[1].isEnum() && params[2] == long.class) {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                Object reason = Enum.valueOf((Class<? extends Enum>) params[1], "NIGHT_SKIP");
+                @SuppressWarnings("unchecked")
+                Constructor<TimeSkipEvent> typedCtor = (Constructor<TimeSkipEvent>) ctor;
+                foundCtor = typedCtor;
+                foundReason = reason;
+                break;
+            }
+        }
+        TIME_SKIP_EVENT_CONSTRUCTOR = foundCtor;
+        TIME_SKIP_NIGHT_REASON = foundReason;
     }
 
     public static ObjectTagProcessor<WorldTag> tagProcessor = new ObjectTagProcessor<>();

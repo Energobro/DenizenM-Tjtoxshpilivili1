@@ -146,7 +146,6 @@ public class PlayerHelperImpl extends PlayerHelper {
             }
         }
 
-        @Override
         public void sendToTrackingPlayersFilteredAndSelf(Packet<? super ClientGamePacketListener> packet, Predicate<ServerPlayer> predicate) {
             sendToTrackingPlayersFiltered(packet, predicate);
         }
@@ -500,7 +499,7 @@ public class PlayerHelperImpl extends PlayerHelper {
         if (!nmsPlayer.getCooldowns().cooldowns.isEmpty()) {
             int tickCount = nmsPlayer.getCooldowns().tickCount;
             for (Map.Entry<Identifier, ItemCooldowns.CooldownInstance> entry : nmsPlayer.getCooldowns().cooldowns.entrySet()) {
-                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), entry.getValue().endTime - tickCount));
+                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), Math.max(0, entry.getValue().endTime() - tickCount)));
             }
         }
         nmsPlayer.connection.send(new ClientboundSetExperiencePacket(nmsPlayer.experienceProgress, nmsPlayer.totalExperience, nmsPlayer.experienceLevel));

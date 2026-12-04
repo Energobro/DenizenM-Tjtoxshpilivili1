@@ -232,7 +232,7 @@ public class PacketHelperImpl implements PacketHelper {
         try {
             if (entity.getType() == EntityType.PLAYER) {
                 if (listMode) {
-                    send(player, new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME, ((CraftPlayer) player).getHandle()));
+                    send(player, new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME, ((CraftPlayer) entity).getHandle()));
                 }
                 else {
                     // For player entities, force a respawn packet and let the dynamic intercept correct the details

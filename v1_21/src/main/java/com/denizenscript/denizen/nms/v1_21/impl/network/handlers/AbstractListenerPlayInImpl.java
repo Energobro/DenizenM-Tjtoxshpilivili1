@@ -30,7 +30,6 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.phys.Vec3;
-import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_21_R7.entity.CraftPlayer;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
@@ -80,11 +79,6 @@ public class AbstractListenerPlayInImpl extends ServerGamePacketListenerImpl {
     }
 
     @Override
-    public void kickPlayer(Component reason) {
-        oldListener.kickPlayer(reason);
-    }
-
-    @Override
     public void teleport(double d0, double d1, double d2, float f, float f1) {
         oldListener.teleport(d0, d1, d2, f, f1);
     }
@@ -102,11 +96,6 @@ public class AbstractListenerPlayInImpl extends ServerGamePacketListenerImpl {
     @Override
     public boolean teleport(PositionMoveRotation positionmoverotation, Set<Relative> set, PlayerTeleportEvent.TeleportCause cause) {
         return oldListener.teleport(positionmoverotation, set, cause);
-    }
-
-    @Override
-    public void teleport(Location dest) {
-        oldListener.teleport(dest);
     }
 
     @Override
