@@ -847,7 +847,7 @@ public class FormattedTextHelper {
                                     case "uuid" -> builder.id(UUID.fromString(value));
                                     case "texture" -> builder.texture(Key.key(value));
                                     case "skin_blob" -> {
-                                        String[] blob = value.split("\u0001", 2);
+                                        String[] blob = value.contains("\u0001") ? value.split("\u0001", 2) : value.split(" ", 2);
                                         String signature = (blob.length > 1 && !blob[1].isEmpty()) ? blob[1] : null;
                                         builder.profileProperty(PlayerHeadObjectContents.property("textures", blob[0], signature));
                                     }
@@ -898,11 +898,21 @@ public class FormattedTextHelper {
                                 case "OPEN_URL" -> ClickEvent.openUrl(clickValue);
                                 case "OPEN_FILE" -> ClickEvent.openFile(clickValue);
                                 case "COPY_TO_CLIPBOARD" -> ClickEvent.copyToClipboard(clickValue);
-                                case "CHANGE_PAGE" -> ClickEvent.changePage(clickValue);
+                                case "CHANGE_PAGE" -> {
+                                    try {
+                                        yield ClickEvent.changePage(Integer.parseInt(clickValue));
+                                    }
+                                    catch (NumberFormatException ex) {
+                                        Debug.echoError("Invalid CHANGE_PAGE number: '" + clickValue + "'.");
+                                        yield null;
+                                    }
+                                }
                                 default -> ClickEvent.suggestCommand(clickValue);
                             };
 
-                            clickableText.clickEvent(clickEvent);
+                            if (clickEvent != null) {
+                                clickableText.clickEvent(clickEvent);
+                            }
                             clickableText.append(parseInternal(str.substring(endBracket + 1, endIndex), baseColor, false, optimize));
                             lastText.append(clickableText);
                             endBracket = endIndex + "&[/click".length();

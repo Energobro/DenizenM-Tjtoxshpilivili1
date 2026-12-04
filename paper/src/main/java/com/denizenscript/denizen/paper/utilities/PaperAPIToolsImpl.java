@@ -205,9 +205,22 @@ public class PaperAPIToolsImpl extends PaperAPITools {
                 teleportFlags.add(new ElementTag(relativeTeleportFlag.name()).asEnum(TeleportFlag.Relative.class));
             }
         }
-        entity.teleportAsync(loc, cause, teleportFlags.toArray(new TeleportFlag[0])).thenAccept(success -> {
+        entity.teleportAsync(loc, cause, teleportFlags.toArray(new TeleportFlag[0])).whenComplete((success, ex) -> {
             DenizenCore.runOnMainThread(() -> {
-                if (!success && entity.isValid()) {
+                if (ex != null) {
+                    if (scriptEntry != null) {
+                        Debug.echoError(scriptEntry, ex);
+                    }
+                    else {
+                        Debug.echoError(ex);
+                    }
+                    if (callback != null) {
+                        callback.accept(false);
+                    }
+                    return;
+                }
+                boolean succeeded = Boolean.TRUE.equals(success);
+                if (!succeeded && entity.isValid()) {
                     String message = "Async teleport of '" + new EntityTag(entity).getDenizenObject().identify() + "' to " + loc + " was refused - likely cancelled by another plugin, or the destination is unreachable.";
                     if (scriptEntry != null) {
                         Debug.echoError(scriptEntry, message);
@@ -217,7 +230,7 @@ public class PaperAPIToolsImpl extends PaperAPITools {
                     }
                 }
                 if (callback != null) {
-                    callback.accept(success);
+                    callback.accept(succeeded);
                 }
             });
         });

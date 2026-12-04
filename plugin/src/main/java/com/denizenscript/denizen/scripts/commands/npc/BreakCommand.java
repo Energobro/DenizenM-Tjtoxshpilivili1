@@ -128,6 +128,11 @@ public class BreakCommand extends AbstractCommand implements Holdable {
             Debug.report(scriptEntry, getName(), location, npc, radius);
         }
         final ScriptEntry se = scriptEntry;
+        if (!npc.isSpawned() || npc.getLivingEntity() == null) {
+            Debug.echoError(scriptEntry, "NPC " + npc.identify() + " is not spawned or is not a living entity!");
+            se.setFinished(true);
+            return;
+        }
         BlockBreaker.BlockBreakerConfiguration config = new BlockBreaker.BlockBreakerConfiguration();
         config.item(npc.getLivingEntity().getEquipment().getItemInMainHand());
         config.radius(radius.asDouble());

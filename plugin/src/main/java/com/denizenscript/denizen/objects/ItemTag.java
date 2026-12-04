@@ -672,7 +672,8 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // This is for debugging purposes.
         // -->
         tagProcessor.registerTag(ElementTag.class, "meta_type", (attribute, object) -> {
-            return new ElementTag(object.getItemMeta().getClass().getName());
+            ItemMeta meta = object.getItemMeta();
+            return meta == null ? null : new ElementTag(meta.getClass().getName());
         });
 
         // <--[tag]

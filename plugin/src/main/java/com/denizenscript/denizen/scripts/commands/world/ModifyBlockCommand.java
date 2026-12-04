@@ -288,7 +288,6 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
             scriptEntry.setFinished(true);
             return;
         }
-        no_physics = !doPhysics;
         if (delayed.asBoolean()) {
             final long maxDelay = maxDelayMs.asLong();
             new BukkitRunnable() {
@@ -309,27 +308,32 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                             cancel();
                             return;
                         }
+                        no_physics = !doPhysics;
                         boolean was_static = preSetup(loc);
-                        while ((locations != null && locations.size() > index) || (location_list != null && location_list.size() > index)) {
-                            LocationTag nLoc;
-                            if (locations != null) {
-                                nLoc = locations.get(index);
-                            }
-                            else {
-                                nLoc = getLocAt(location_list, index, scriptEntry);
-                            }
-                            if (isLocationBad(scriptEntry, nLoc)) {
-                                scriptEntry.setFinished(true);
-                                cancel();
-                                return;
-                            }
-                            handleLocation(nLoc, index, materialList, doPhysics, natural, radius, height, depth, percs, sourcePlayer, scriptEntry);
-                            index++;
-                            if (CoreUtilities.monotonicMillis() - start > maxDelay) {
-                                break;
+                        try {
+                            while ((locations != null && locations.size() > index) || (location_list != null && location_list.size() > index)) {
+                                LocationTag nLoc;
+                                if (locations != null) {
+                                    nLoc = locations.get(index);
+                                }
+                                else {
+                                    nLoc = getLocAt(location_list, index, scriptEntry);
+                                }
+                                if (isLocationBad(scriptEntry, nLoc)) {
+                                    scriptEntry.setFinished(true);
+                                    cancel();
+                                    return;
+                                }
+                                handleLocation(nLoc, index, materialList, doPhysics, natural, radius, height, depth, percs, sourcePlayer, scriptEntry);
+                                index++;
+                                if (CoreUtilities.monotonicMillis() - start > maxDelay) {
+                                    break;
+                                }
                             }
                         }
-                        postComplete(loc, was_static);
+                        finally {
+                            postComplete(loc, was_static);
+                        }
                         if ((locations != null && locations.size() == index) || (location_list != null && location_list.size() == index)) {
                             if (script != null) {
                                 ScriptUtilities.createAndStartQueue(script.getContainer(), null, scriptEntry.entryData, null, null, null, null, null, scriptEntry);
@@ -340,6 +344,8 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                     }
                     catch (Throwable ex) {
                         Debug.echoError(ex);
+                        scriptEntry.setFinished(true);
+                        cancel();
                     }
                 }
             }.runTaskTimer(Denizen.getInstance(), 1, 1);
@@ -356,30 +362,35 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                 scriptEntry.setFinished(true);
                 return;
             }
+            no_physics = !doPhysics;
             boolean was_static = preSetup(loc);
             int index = 0;
-            if (locations != null) {
-                for (LocationTag obj : locations) {
-                    if (isLocationBad(scriptEntry, obj)) {
-                        scriptEntry.setFinished(true);
-                        return;
+            try {
+                if (locations != null) {
+                    for (LocationTag obj : locations) {
+                        if (isLocationBad(scriptEntry, obj)) {
+                            scriptEntry.setFinished(true);
+                            return;
+                        }
+                        handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
+                        index++;
                     }
-                    handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
-                    index++;
+                }
+                else {
+                    for (int i = 0; i < location_list.size(); i++) {
+                        LocationTag obj = getLocAt(location_list, i, scriptEntry);
+                        if (isLocationBad(scriptEntry, obj)) {
+                            scriptEntry.setFinished(true);
+                            return;
+                        }
+                        handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
+                        index++;
+                    }
                 }
             }
-            else {
-                for (int i = 0; i < location_list.size(); i++) {
-                    LocationTag obj = getLocAt(location_list, i, scriptEntry);
-                    if (isLocationBad(scriptEntry, obj)) {
-                        scriptEntry.setFinished(true);
-                        return;
-                    }
-                    handleLocation(obj, index, materialList, doPhysics, natural, radius, height, depth, percentages, sourcePlayer, scriptEntry);
-                    index++;
-                }
+            finally {
+                postComplete(loc, was_static);
             }
-            postComplete(loc, was_static);
             scriptEntry.setFinished(true);
         }
     }
