@@ -92,6 +92,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
         EntityType type = getType();
         if (type == EntityType.HORSE && mechanism.requireObject(ListTag.class)) {
             ListTag list = mechanism.valueAsType(ListTag.class);
+            if (list.isEmpty()) {
+                mechanism.echoError("Invalid horse color input: list cannot be empty.");
+                return;
+            }
             Horse horse = as(Horse.class);
             ElementTag horseColor = new ElementTag(list.get(0));
             if (horseColor.matchesEnum(Horse.Color.class)) {
@@ -136,6 +140,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
         }
         else if (type == EntityType.TROPICAL_FISH && mechanism.requireObject(ListTag.class)) {
             ListTag list = mechanism.valueAsType(ListTag.class);
+            if (list.isEmpty()) {
+                mechanism.echoError("Invalid tropical fish color input: list cannot be empty.");
+                return;
+            }
             TropicalFish fish = as(TropicalFish.class);
             ElementTag pattern = list.getObject(0).asElement();
             if (pattern.matchesEnum(TropicalFish.Pattern.class)) {
@@ -169,6 +177,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
         else if (type == EntityType.CAT && mechanism.requireObject(ListTag.class)) {
             Cat cat = as(Cat.class);
             ListTag list = mechanism.valueAsType(ListTag.class);
+            if (list.isEmpty()) {
+                mechanism.echoError("Invalid cat color input: list cannot be empty.");
+                return;
+            }
             ElementTag input = list.getObject(0).asElement();
             Cat.Type catType = Utilities.elementToEnumlike(input, Cat.Type.class);
             if (catType != null) {
@@ -190,6 +202,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
         else if (type == EntityType.PANDA && mechanism.requireObject(ListTag.class)) {
             Panda panda = as(Panda.class);
             ListTag list = mechanism.valueAsType(ListTag.class);
+            if (list.isEmpty()) {
+                mechanism.echoError("Invalid panda color input: list cannot be empty.");
+                return;
+            }
             ElementTag mainGene = list.getObject(0).asElement();
             if (mainGene.matchesEnum(Panda.Gene.class)) {
                 panda.setMainGene(mainGene.asEnum(Panda.Gene.class));
@@ -244,7 +260,10 @@ public class EntityColor extends EntityProperty<ElementTag> {
                 Horse horse = as(Horse.class);
                 yield horse.getColor().name() + "|" + horse.getStyle().name();
             }
-            case SHEEP -> as(Sheep.class).getColor().name();
+            case SHEEP -> {
+                DyeColor sheepColor = as(Sheep.class).getColor();
+                yield sheepColor == null ? null : sheepColor.name();
+            }
             case WOLF -> as(Wolf.class).getCollarColor().name();
             case OCELOT -> {
                 if (includeDeprecated) {
@@ -273,8 +292,8 @@ public class EntityColor extends EntityProperty<ElementTag> {
                 yield panda.getMainGene().name() + "|" + panda.getHiddenGene().name();
             }
             // TODO This technically has registries on all supported versions
-            case VILLAGER -> String.valueOf(as(Villager.class).getVillagerType());
-            case ZOMBIE_VILLAGER -> String.valueOf(as(ZombieVillager.class).getVillagerType());
+            case VILLAGER -> Utilities.enumlikeToElement(as(Villager.class).getVillagerType()).asString();
+            case ZOMBIE_VILLAGER -> Utilities.enumlikeToElement(as(ZombieVillager.class).getVillagerType()).asString();
             case ARROW -> {
                 try {
                     yield BukkitColorExtensions.fromColor(as(Arrow.class).getColor()).identify();

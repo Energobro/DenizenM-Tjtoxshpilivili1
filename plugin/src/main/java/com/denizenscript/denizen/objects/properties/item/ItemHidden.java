@@ -13,8 +13,16 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class ItemHidden implements Property {
 
-    // TODO once 1.20 is the minimum supported version, can directly reference the enum
-    public static final ItemFlag HIDE_ITEM_DATA_FLAG = ItemFlag.valueOf("HIDE_POTION_EFFECTS");
+    private static ItemFlag resolveHideItemDataFlag() {
+        try {
+            return ItemFlag.valueOf("HIDE_ADDITIONAL_TOOLTIP");
+        }
+        catch (IllegalArgumentException ex) {
+            return ItemFlag.valueOf("HIDE_POTION_EFFECTS");
+        }
+    }
+
+    public static final ItemFlag HIDE_ITEM_DATA_FLAG = resolveHideItemDataFlag();
 
     public static boolean describes(ObjectTag item) {
         // All items can have hides
@@ -45,6 +53,9 @@ public class ItemHidden implements Property {
     @Deprecated
     public ListTag flags() {
         ListTag output = new ListTag();
+        if (item.getItemMeta() == null) {
+            return output;
+        }
         for (ItemFlag flag : item.getItemMeta().getItemFlags()) {
             output.add(flag.name());
         }
@@ -144,6 +155,9 @@ public class ItemHidden implements Property {
                 BukkitImplDeprecations.itemFlagsProperty.warn(mechanism.context);
             }
             ItemMeta meta = item.getItemMeta();
+            if (meta == null) {
+                return;
+            }
             meta.removeItemFlags(ItemFlag.values());
             ListTag new_hides = mechanism.valueAsType(ListTag.class);
             for (String str : new_hides) {
@@ -154,11 +168,16 @@ public class ItemHidden implements Property {
                 if (str.equals("HIDE_ALL")) {
                     meta.addItemFlags(ItemFlag.values());
                 }
-                else if (str.equals("HIDE_ITEM_DATA")) {
+                else if (str.equals("HIDE_ITEM_DATA") || str.equals("HIDE_POTION_EFFECTS") || str.equals("HIDE_ADDITIONAL_TOOLTIP")) {
                     meta.addItemFlags(HIDE_ITEM_DATA_FLAG);
                 }
                 else {
-                    meta.addItemFlags(ItemFlag.valueOf(str));
+                    try {
+                        meta.addItemFlags(ItemFlag.valueOf(str));
+                    }
+                    catch (IllegalArgumentException ex) {
+                        mechanism.echoError("Invalid hide type '" + str + "'.");
+                    }
                 }
             }
             item.setItemMeta(meta);

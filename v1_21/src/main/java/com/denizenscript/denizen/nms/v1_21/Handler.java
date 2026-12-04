@@ -131,22 +131,65 @@ public class Handler extends NMSHandler {
 
     private final ProfileEditor profileEditor = new ProfileEditorImpl();
 
+    private static final Field ASYNC_CATCHER_ENABLED = ReflectionHelper.getFields(AsyncCatcher.class).getNoCheck("enabled");
+
+    private final Object asyncCatcherLock = new Object();
+
+    private int asyncCatcherDisableDepth = 0;
+
     private boolean wasAsyncCatcherEnabled;
 
     @Override
     public void disableAsyncCatcher() {
-        wasAsyncCatcherEnabled = AsyncCatcher.enabled;
-        AsyncCatcher.enabled = false;
+        if (ASYNC_CATCHER_ENABLED == null) {
+            return;
+        }
+        synchronized (asyncCatcherLock) {
+            try {
+                if (asyncCatcherDisableDepth == 0) {
+                    wasAsyncCatcherEnabled = ASYNC_CATCHER_ENABLED.getBoolean(null);
+                    ASYNC_CATCHER_ENABLED.setBoolean(null, false);
+                }
+                asyncCatcherDisableDepth++;
+            }
+            catch (IllegalAccessException e) {
+                Debug.echoError(e);
+            }
+        }
     }
 
     @Override
     public void undisableAsyncCatcher() {
-        AsyncCatcher.enabled = wasAsyncCatcherEnabled;
+        if (ASYNC_CATCHER_ENABLED == null) {
+            return;
+        }
+        synchronized (asyncCatcherLock) {
+            if (asyncCatcherDisableDepth <= 0) {
+                return;
+            }
+            asyncCatcherDisableDepth--;
+            if (asyncCatcherDisableDepth == 0) {
+                try {
+                    ASYNC_CATCHER_ENABLED.setBoolean(null, wasAsyncCatcherEnabled);
+                }
+                catch (IllegalAccessException e) {
+                    Debug.echoError(e);
+                }
+            }
+        }
     }
 
     @Override
     public boolean isExactServerVersionMatch() {
-        return Denizen.supportsPaper ? SharedConstants.getCurrentVersion().id().equals("1.21.11") : CraftMagicNumbers.INSTANCE.getMappingsVersion().equals("e3cd927e07e6ff434793a0474c51b2b9");
+        if (Denizen.supportsPaper) {
+            return SharedConstants.getCurrentVersion().id().equals("1.21.11");
+        }
+        try {
+            return "e3cd927e07e6ff434793a0474c51b2b9".equals(ReflectionHelper.getMethodHandle(CraftMagicNumbers.class, "getMappingsVersion").invoke(CraftMagicNumbers.INSTANCE));
+        }
+        catch (Throwable e) {
+            return false;
+        }
     }
 
     @Override

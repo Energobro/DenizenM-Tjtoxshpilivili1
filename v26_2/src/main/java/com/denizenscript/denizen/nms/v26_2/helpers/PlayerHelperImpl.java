@@ -145,7 +145,7 @@ public class PlayerHelperImpl extends PlayerHelper {
             }
         }
 
-        @Override
+        // Spigot adds sendToTrackingPlayersFilteredAndSelf; Paper's Synchronizer omits it, so omit @Override to compile on both.
         public void sendToTrackingPlayersFilteredAndSelf(Packet<? super ClientGamePacketListener> packet, Predicate<ServerPlayer> predicate) {
             sendToTrackingPlayersFiltered(packet, predicate);
         }
@@ -475,38 +475,53 @@ public class PlayerHelperImpl extends PlayerHelper {
         IntList climbableBlocks = tags.get(BlockTags.CLIMBABLE.location());
         climbableBlocks.clear();
         for (Material material : materials) {
-            climbableBlocks.add(BuiltInRegistries.BLOCK.getId(CraftMagicNumbers.getBlock(material)));
+            net.minecraft.world.level.block.Block nmsBlock = CraftMagicNumbers.getBlock(material);
+            if (nmsBlock != null) {
+                climbableBlocks.add(BuiltInRegistries.BLOCK.getId(nmsBlock));
+            }
         }
         PacketHelperImpl.send(player, new ClientboundUpdateTagsPacket(packetInput));
     }
 
     private static final Field ITEM_COOLDOWNS_MAP_FIELD;
     private static final Field ITEM_COOLDOWNS_TICKCOUNT_FIELD;
+    private static final Field ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD;
     static {
         try {
             ITEM_COOLDOWNS_MAP_FIELD = ItemCooldowns.class.getDeclaredField("cooldowns");
             ITEM_COOLDOWNS_MAP_FIELD.setAccessible(true);
             ITEM_COOLDOWNS_TICKCOUNT_FIELD = ItemCooldowns.class.getDeclaredField("tickCount");
             ITEM_COOLDOWNS_TICKCOUNT_FIELD.setAccessible(true);
+            ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD = Class.forName("net.minecraft.world.item.ItemCooldowns$CooldownInstance").getDeclaredField("endTime");
+            ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD.setAccessible(true);
         }
-        catch (NoSuchFieldException ex) {
+        catch (NoSuchFieldException | ClassNotFoundException ex) {
             throw new ExceptionInInitializerError(ex);
         }
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<Identifier, ItemCooldowns.CooldownInstance> getCooldownsMap(ItemCooldowns cd) {
+    private static Map<Identifier, ?> getCooldownsMap(ItemCooldowns cd) {
         try {
-            return (Map<Identifier, ItemCooldowns.CooldownInstance>) ITEM_COOLDOWNS_MAP_FIELD.get(cd);
+            return (Map<Identifier, ?>) ITEM_COOLDOWNS_MAP_FIELD.get(cd);
         }
         catch (IllegalAccessException ex) {
             throw new RuntimeException(ex);
         }
     }
 
-    private static int getCooldownsTickCount(ItemCooldowns cd) {
+    private static int getCooldownTickCount(ItemCooldowns cd) {
         try {
-            return (int) ITEM_COOLDOWNS_TICKCOUNT_FIELD.get(cd);
+            return ITEM_COOLDOWNS_TICKCOUNT_FIELD.getInt(cd);
+        }
+        catch (IllegalAccessException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+    private static int getCooldownEndTime(Object instance) {
+        try {
+            return ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD.getInt(instance);
         }
         catch (IllegalAccessException ex) {
             throw new RuntimeException(ex);
@@ -530,11 +545,12 @@ public class PlayerHelperImpl extends PlayerHelper {
             nmsPlayer.connection.send(new ClientboundSetEntityLinkPacket(nmsEntity, nmsPlayer));
         }
 
-        Map<Identifier, ItemCooldowns.CooldownInstance> cooldownsMap = getCooldownsMap(nmsPlayer.getCooldowns());
+        Map<Identifier, ?> cooldownsMap = getCooldownsMap(nmsPlayer.getCooldowns());
         if (!cooldownsMap.isEmpty()) {
-            int tickCount = getCooldownsTickCount(nmsPlayer.getCooldowns());
-            for (Map.Entry<Identifier, ItemCooldowns.CooldownInstance> entry : cooldownsMap.entrySet()) {
-                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), entry.getValue().endTime() - tickCount));
+            int tickCount = getCooldownTickCount(nmsPlayer.getCooldowns());
+            for (Map.Entry<Identifier, ?> entry : cooldownsMap.entrySet()) {
+                int remaining = Math.max(0, getCooldownEndTime(entry.getValue()) - tickCount);
+                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), remaining));
             }
         }
 

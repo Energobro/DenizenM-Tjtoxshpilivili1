@@ -28,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
+import net.minecraft.util.CryptException;
 import net.minecraft.util.debugchart.LocalSampleLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -37,8 +38,9 @@ import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import javax.annotation.Nullable;
-import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
 import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
 import java.net.SocketAddress;
 import java.util.*;
@@ -481,9 +483,19 @@ public class DenizenNetworkManagerImpl extends Connection {
         oldManager.configurePacketHandler(channelpipeline);
     }
 
-    @Override
-    public void setEncryptionKey(Cipher cipher, Cipher cipher1) {
-        oldManager.setEncryptionKey(cipher, cipher1);
+    public void setEncryptionKey(SecretKey secretKey) throws CryptException {
+        if (Connection_setEncryptionKey == null) {
+            return;
+        }
+        try {
+            Connection_setEncryptionKey.invoke(oldManager, secretKey);
+        }
+        catch (CryptException ex) {
+            throw ex;
+        }
+        catch (Throwable ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
 
@@ -545,6 +557,17 @@ public class DenizenNetworkManagerImpl extends Connection {
     public static final Field Connection_packetListener = ReflectionHelper.getFields(Connection.class).get("packetListener", PacketListener.class);
     private static final Field ServerGamePacketListener_ConnectionField = ReflectionHelper.getFields(ServerCommonPacketListenerImpl.class).get("connection");
     private static final MethodHandle ServerGamePacketListener_ConnectionSetter = ReflectionHelper.getFinalSetter(ServerCommonPacketListenerImpl.class, "connection");
+    private static final MethodHandle Connection_setEncryptionKey;
+
+    static {
+        MethodHandle handle = null;
+        try {
+            handle = MethodHandles.lookup().unreflect(Connection.class.getMethod("setEncryptionKey", SecretKey.class));
+        }
+        catch (NoSuchMethodException | IllegalAccessException ignored) {
+        }
+        Connection_setEncryptionKey = handle;
+    }
 
     private static PacketFlow getProtocolDirection(Connection networkManager) {
         PacketFlow direction = null;

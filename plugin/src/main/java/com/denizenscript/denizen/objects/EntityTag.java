@@ -1433,11 +1433,23 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // - narrate "Monster type: <player.target.monster_type.if_null[none]>"
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "monster_type", (attribute, object) -> {
-            EntityCategory category = object.getLivingEntity().getCategory();
-            if (category == EntityCategory.NONE) {
+            if (!object.isLivingEntity()) {
                 return null;
             }
-            return new ElementTag(category);
+            EntityType type = object.getBukkitEntityType();
+            if (Tag.ENTITY_TYPES_UNDEAD.isTagged(type)) {
+                return new ElementTag(EntityCategory.UNDEAD);
+            }
+            else if (Tag.ENTITY_TYPES_ARTHROPOD.isTagged(type)) {
+                return new ElementTag(EntityCategory.ARTHROPOD);
+            }
+            else if (Tag.ENTITY_TYPES_ILLAGER.isTagged(type)) {
+                return new ElementTag(EntityCategory.ILLAGER);
+            }
+            else if (Tag.ENTITY_TYPES_AQUATIC.isTagged(type)) {
+                return new ElementTag(EntityCategory.WATER);
+            }
+            return null;
         });
 
         /////////////////////

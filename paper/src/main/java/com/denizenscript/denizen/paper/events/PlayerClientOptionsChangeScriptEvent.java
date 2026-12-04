@@ -82,7 +82,7 @@ public class PlayerClientOptionsChangeScriptEvent extends BukkitScriptEvent impl
             }
             case "view_distance" -> new ElementTag(event.getViewDistance());
             case "server_listings_changed" -> new ElementTag(event.hasAllowServerListingsChanged());
-            case "chat_colors_enabled" -> new ElementTag(event.hasChatColorsEnabled());
+            case "chat_colors", "chat_colors_enabled" -> new ElementTag(event.hasChatColorsEnabled());
             case "chat_colors_changed" -> new ElementTag(event.hasChatColorsEnabledChanged());
             case "chat_visibility_changed" -> new ElementTag(event.hasChatVisibilityChanged());
             case "locale_changed" -> new ElementTag(event.hasLocaleChanged());

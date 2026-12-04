@@ -230,8 +230,8 @@ public class PacketHelperImpl implements PacketHelper {
     public void sendRename(Player player, Entity entity, String name, boolean listMode) {
         try {
             if (entity.getType() == EntityType.PLAYER) {
-                if (listMode) {
-                    send(player, new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME, ((CraftPlayer) player).getHandle()));
+                if (listMode && entity instanceof CraftPlayer craftTarget) {
+                    send(player, new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME, craftTarget.getHandle()));
                 }
                 else {
                     // For player entities, force a respawn packet and let the dynamic intercept correct the details

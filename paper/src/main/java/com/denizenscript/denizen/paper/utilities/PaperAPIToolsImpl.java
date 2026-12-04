@@ -277,12 +277,14 @@ public class PaperAPIToolsImpl extends PaperAPITools {
 
     @Override
     public String getBrewingRecipeInputMatcher(NamespacedKey recipeId) {
-        return potionMixes.get(recipeId).inputMatcher();
+        BrewingRecipeMatchers matchers = potionMixes.get(recipeId);
+        return matchers != null ? matchers.inputMatcher() : null;
     }
 
     @Override
     public String getBrewingRecipeIngredientMatcher(NamespacedKey recipeId) {
-        return potionMixes.get(recipeId).ingredientMatcher();
+        BrewingRecipeMatchers matchers = potionMixes.get(recipeId);
+        return matchers != null ? matchers.ingredientMatcher() : null;
     }
 
     @Override
@@ -316,8 +318,11 @@ public class PaperAPIToolsImpl extends PaperAPITools {
             }
             DenizenCore.runOnMainThread(() -> {
                 PlayerProfile playerProfile = player.getPlayerProfile();
-                playerProfile.setProperty(getProfileProperty(skinProfile, "textures"));
-                player.setPlayerProfile(playerProfile);
+                ProfileProperty textures = getProfileProperty(skinProfile, "textures");
+                if (textures != null) {
+                    playerProfile.setProperty(textures);
+                    player.setPlayerProfile(playerProfile);
+                }
                 if (isOwnName) {
                     modifiedTextures.remove(player.getUniqueId());
                 }
@@ -335,7 +340,7 @@ public class PaperAPIToolsImpl extends PaperAPITools {
         ProfileProperty currentTextures = getProfileProperty(playerProfile, "textures");
         String value = split.get(0);
         String signature = split.size() > 1 ? split.get(1) : null;
-        if (!value.equals(currentTextures.getValue()) && (signature == null || !signature.equals(currentTextures.getSignature()))) {
+        if (currentTextures == null || (!value.equals(currentTextures.getValue()) && (signature == null || !signature.equals(currentTextures.getSignature())))) {
             modifiedTextures.add(player.getUniqueId());
         }
         playerProfile.setProperty(new ProfileProperty("textures", value, signature));
@@ -577,6 +582,6 @@ public class PaperAPIToolsImpl extends PaperAPITools {
         // Paper has no Material.isEnabledByFeature - the world holds the feature flags and is asked instead.
         // A material that isn't an item (fire, water, piston heads, ...) only has a block form to ask about, so pick whichever it has.
         FeatureDependant dependant = material.isItem() ? material.asItemType() : material.asBlockType();
-        return world.isEnabled(dependant);
+        return dependant != null && world.isEnabled(dependant);
     }
 }

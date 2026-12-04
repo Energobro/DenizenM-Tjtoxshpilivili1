@@ -87,7 +87,7 @@ public class UnknownCommandScriptEvent extends BukkitScriptEvent implements List
             case "source_type" -> new ElementTag(sourceType, true);
             case "command_block_location" -> sourceType.equals("command_block") ? new LocationTag(((BlockCommandSender) event.getSender()).getBlock().getLocation()) : null;
             case "command_minecart" -> sourceType.equals("command_minecart") ? new EntityTag((CommandMinecart) event.getSender()) : null;
-            case "message" -> new ElementTag(FormattedTextHelper.stringify(event.message()), true);
+            case "message" -> event.message() != null ? new ElementTag(FormattedTextHelper.stringify(event.message()), true) : null;
             default -> super.getContext(name);
         };
     }

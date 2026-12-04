@@ -49,8 +49,8 @@ public class FakeBlockHelper {
 
     public static Field CHUNKDATA_BLOCK_ENTITIES = ReflectionHelper.getFields(ClientboundLevelChunkPacketData.class).getFirstOfType(List.class);
     public static MethodHandle CHUNKDATA_CONSTRUCTOR = ReflectionHelper.getConstructor(ClientboundLevelChunkPacketData.class, Map.class, byte[].class, List.class);
-    public static MethodHandle CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR = ReflectionHelper.getConstructor(ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0], byte.class, short.class, BlockEntityType.class, Optional.class);
-    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0];
+    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = Arrays.stream(ClientboundLevelChunkPacketData.class.getDeclaredClasses()).filter(c -> c.getSimpleName().equals("BlockEntityInfo")).findFirst().orElse(ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0]);
+    public static MethodHandle CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR = ReflectionHelper.getConstructor(CHUNKDATA_BLOCKENTITYINFO_CLASS, byte.class, short.class, BlockEntityType.class, Optional.class);
     public static Field CHUNKDATA_BLOCKENTITYINFO_PACKEDXZ = ReflectionHelper.getFields(CHUNKDATA_BLOCKENTITYINFO_CLASS).get("packedXZ");
     public static Field CHUNKDATA_BLOCKENTITYINFO_Y = ReflectionHelper.getFields(CHUNKDATA_BLOCKENTITYINFO_CLASS).get("y");
     public static Constructor<?> PALETTEDCONTAINER_CTOR = Arrays.stream(PalettedContainer.class.getConstructors()).filter(c -> c.getParameterCount() == 2).findFirst().get();
@@ -71,8 +71,8 @@ public class FakeBlockHelper {
         return false;
     }
 
-    public static Method PAPER_CHUNK_SET_READY;
-    public static boolean tryPaperPatch = true;
+    public static volatile Method PAPER_CHUNK_SET_READY;
+    public static volatile boolean tryPaperPatch = true;
 
     public static void copyPacketPaperPatch(ClientboundLevelChunkWithLightPacket newPacket) {
         if (!Denizen.supportsPaper || !tryPaperPatch) {
@@ -105,15 +105,20 @@ public class FakeBlockHelper {
             for (int i = 0; i < blockEntities.size(); i++) {
                 Object blockEnt = blockEntities.get(i);
                 byte xz = CHUNKDATA_BLOCKENTITYINFO_PACKEDXZ.getByte(blockEnt);
-                int y = CHUNKDATA_BLOCKENTITYINFO_Y.getInt(blockEnt);
+                short y = CHUNKDATA_BLOCKENTITYINFO_Y.getShort(blockEnt);
                 int x = (chunkX << 4) + ((xz >> 4) & 15);
                 int z = (chunkZ << 4) + (xz & 15);
                 for (FakeBlock block : blocks) {
                     LocationTag loc = block.location;
                     if (loc.getBlockX() == x && loc.getBlockY() == y && loc.getBlockZ() == z && block.material != null) {
                         BlockEntity newBlockEnt = createNewBlockEntity(block.material.getMaterial());
-                        Object newData = CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR.invoke(xz, y, newBlockEnt.getType(), Optional.ofNullable(newBlockEnt).map(blockEntity -> blockEntity.getUpdateTag(CraftRegistry.getMinecraftRegistry())));
-                        blockEntities.set(i, newData);
+                        if (newBlockEnt == null) {
+                            blockEntities.remove(i--);
+                        }
+                        else {
+                            Object newData = CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR.invoke(xz, y, newBlockEnt.getType(), Optional.ofNullable(newBlockEnt.getUpdateTag(CraftRegistry.getMinecraftRegistry())));
+                            blockEntities.set(i, newData);
+                        }
                         break;
                     }
                 }
@@ -150,6 +155,12 @@ public class FakeBlockHelper {
                             else if (newState.isAir() && !oldState.isAir()) {
                                 blockCount--;
                             }
+                            if (oldState.getFluidState().isEmpty() && !newState.getFluidState().isEmpty()) {
+                                fluidCount++;
+                            }
+                            else if (newState.getFluidState().isEmpty() && !oldState.getFluidState().isEmpty()) {
+                                fluidCount--;
+                            }
                             states.set(blockX, blockY, blockZ, newState);
                         }
                     }
@@ -159,7 +170,7 @@ public class FakeBlockHelper {
                 states.write(outputSerial);
                 biomes.write(outputSerial);
             }
-            byte[] outputBytes = outputSerial.array();
+            byte[] outputBytes = Arrays.copyOf(outputSerial.array(), outputSerial.writerIndex());
             ClientboundLevelChunkPacketData modifiedChunkData = (ClientboundLevelChunkPacketData) CHUNKDATA_CONSTRUCTOR.invokeExact(originalPacket.chunkData().getHeightmaps(), outputBytes, blockEntities);
             ClientboundLevelChunkWithLightPacket duplicateCorePacket = new ClientboundLevelChunkWithLightPacket(chunkX, chunkZ, modifiedChunkData, originalPacket.lightData());
             copyPacketPaperPatch(duplicateCorePacket);

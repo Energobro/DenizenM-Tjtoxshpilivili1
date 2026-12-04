@@ -122,7 +122,9 @@ public class ItemHelperImpl extends ItemHelper {
 
     public void setMaxStackSize(Material material, int size) {
         try {
-            ReflectionHelper.getFinalSetter(Material.class, "maxStack").invoke(material, size);
+            if (ReflectionHelper.getFields(Material.class).getNoCheck("maxStack") != null) {
+                ReflectionHelper.getFinalSetter(Material.class, "maxStack").invoke(material, size);
+            }
             Holder.Reference<Item> nmsItemHolder = BuiltInRegistries.ITEM.get(CraftNamespacedKey.toMinecraft(material.getKey())).orElseThrow();
             nmsItemHolder.bindComponents(DataComponentMap.composite(nmsItemHolder.components(), DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, size).build()));
         }
@@ -235,9 +237,17 @@ public class ItemHelperImpl extends ItemHelper {
         if (!material.isFuel()) {
             return null;
         }
+        net.minecraft.world.item.Item nmsItem = CraftItemType.bukkitToMinecraft(material);
+        net.minecraft.world.item.component.CookingFuel fuel = nmsItem != null ? nmsItem.components().get(DataComponents.COOKING_FUEL) : null;
+        if (fuel == null) {
+            return null;
+        }
+        if (Bukkit.getWorlds().isEmpty()) {
+            return null;
+        }
         ServerLevel level = ((CraftWorld) Bukkit.getWorlds().getFirst()).getHandle();
         LootContext lootContext = new LootContext.Builder(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)).create(Optional.empty());
-        return CraftItemType.bukkitToMinecraft(material).components().get(DataComponents.COOKING_FUEL).burnTime().get(lootContext, 0);
+        return fuel.burnTime().get(lootContext, 0);
     }
 
     @Override
@@ -260,7 +270,7 @@ public class ItemHelperImpl extends ItemHelper {
     // TODO: Recipe registration should be moved to the API
     public static Ingredient itemArrayToRecipe(ItemStack[] items, boolean exact) {
         if (!exact) {
-            return Ingredient.of(Arrays.stream(items).map(item -> CraftMagicNumbers.getItem(item.getType())));
+            return Ingredient.of(Arrays.stream(items).map(item -> CraftMagicNumbers.getItem(item.getType())).filter(Objects::nonNull));
         }
         return Ingredient.ofStacks(Arrays.stream(items).map(CraftItemStack::asNMSCopy).toList());
     }
@@ -303,7 +313,7 @@ public class ItemHelperImpl extends ItemHelper {
     @Override
     public void registerSmithingRecipe(String keyName, ItemStack result, ItemStack[] baseItem, boolean baseExact, ItemStack[] upgradeItem, boolean upgradeExact, ItemStack[] templateItem, boolean templateExact) {
         ResourceKey<Recipe<?>> key = createRecipeKey(keyName);
-        Ingredient templateItemRecipe = templateItem.length == 0 ? null : itemArrayToRecipe(templateItem, templateExact);
+        Ingredient templateItemRecipe = templateItem == null || templateItem.length == 0 ? null : itemArrayToRecipe(templateItem, templateExact);
         Ingredient baseItemRecipe = itemArrayToRecipe(baseItem, baseExact);
         Ingredient upgradeItemRecipe = itemArrayToRecipe(upgradeItem, upgradeExact);
         SmithingTransformRecipe recipe = new SmithingTransformRecipe(BASE_RECIPE_INFO, Optional.ofNullable(templateItemRecipe), baseItemRecipe, Optional.of(upgradeItemRecipe), asNMSTemplate(result));
@@ -504,7 +514,7 @@ public class ItemHelperImpl extends ItemHelper {
         if (excludeHandled) {
             patch = patch.forget(componentType -> {
                 Identifier componentId = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(componentType);
-                return ItemComponentsPatch.propertyHandledComponents.contains(componentId.toString());
+                return componentId != null && ItemComponentsPatch.propertyHandledComponents.contains(componentId.toString());
             });
         }
         if (patch.isEmpty()) {
@@ -619,7 +629,7 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public String getDisplayName(ItemTag item) {
-        if (!item.getItemMeta().hasDisplayName()) {
+        if (item.getItemMeta() == null || !item.getItemMeta().hasDisplayName()) {
             return null;
         }
         net.minecraft.world.item.ItemStack nmsItemStack = CraftItemStack.asNMSCopy(item.getItemStack());
@@ -629,11 +639,14 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public List<String> getLore(ItemTag item) {
-        if (!item.getItemMeta().hasLore()) {
+        if (item.getItemMeta() == null || !item.getItemMeta().hasLore()) {
             return null;
         }
         net.minecraft.world.item.ItemStack nmsItemStack = CraftItemStack.asNMSCopy(item.getItemStack());
         ItemLore nmsLore = nmsItemStack.get(DataComponents.LORE);
+        if (nmsLore == null) {
+            return null;
+        }
         List<String> outList = new ArrayList<>(nmsLore.lines().size());
         for (Component nmsLoreLine : nmsLore.lines()) {
             outList.add(Handler.stringifyNMSComponent(nmsLoreLine));
@@ -825,6 +838,11 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public int getFoodPoints(Material itemType) {
-        return CraftMagicNumbers.getItem(itemType).components().get(DataComponents.FOOD).nutrition();
+        Item item = CraftMagicNumbers.getItem(itemType);
+        if (item == null) {
+            return 0;
+        }
+        var food = item.components().get(DataComponents.FOOD);
+        return food != null ? food.nutrition() : 0;
     }
 }

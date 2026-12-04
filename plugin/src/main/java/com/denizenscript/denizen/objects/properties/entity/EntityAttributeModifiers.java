@@ -92,8 +92,16 @@ public class EntityAttributeModifiers implements Property {
     }
 
     public static AttributeModifier modiferForMap(Attribute attr, MapTag map, TagContext context) {
+        if (map == null) {
+            Debug.echoError("Attribute modifier must be a MapTag.");
+            return null;
+        }
         ElementTag amount = map.getElement("amount");
         ElementTag operation = map.getElement("operation");
+        if (amount == null || operation == null) {
+            Debug.echoError("Attribute modifier map must contain 'amount' and 'operation' keys.");
+            return null;
+        }
         double amountValue;
         AttributeModifier.Operation operationValue = operation.asEnum(AttributeModifier.Operation.class);
         if (operationValue == null) {
@@ -129,7 +137,15 @@ public class EntityAttributeModifiers implements Property {
             }
             group = slot.getGroup();
         }
-        return new AttributeModifier(Utilities.parseNamespacedKey(key.asString()), amountValue, operationValue, group);
+        NamespacedKey parsedKey;
+        try {
+            parsedKey = Utilities.parseNamespacedKey(key.asString());
+        }
+        catch (IllegalArgumentException ex) {
+            Debug.echoError("Invalid attribute modifier key '" + key + "'.");
+            return null;
+        }
+        return new AttributeModifier(parsedKey, amountValue, operationValue, group);
     }
 
     @Deprecated(forRemoval = true)
@@ -331,7 +347,10 @@ public class EntityAttributeModifiers implements Property {
                 MapTag input = mechanism.valueAsType(MapTag.class);
                 Attributable ent = getAttributable();
                 for (Map.Entry<StringHolder, ObjectTag> subValue : input.entrySet()) {
-                    Attribute attr = Attribute.valueOf(subValue.getKey().str.toUpperCase());
+                    Attribute attr = Utilities.elementToRequiredEnumLike(new ElementTag(subValue.getKey().str), Attribute.class, mechanism);
+                    if (attr == null) {
+                        continue;
+                    }
                     AttributeInstance instance = ent.getAttribute(attr);
                     if (instance == null) {
                         mechanism.echoError("Attribute " + attr.name() + " is not applicable to entity of type " + entity.getBukkitEntityType().name());
@@ -341,7 +360,10 @@ public class EntityAttributeModifiers implements Property {
                         instance.removeModifier(modifier);
                     }
                     for (ObjectTag listValue : CoreUtilities.objectToList(subValue.getValue(), mechanism.context)) {
-                        instance.addModifier(modiferForMap(attr, listValue.asType(MapTag.class, mechanism.context), mechanism.context));
+                        AttributeModifier modifier = modiferForMap(attr, listValue.asType(MapTag.class, mechanism.context), mechanism.context);
+                        if (modifier != null) {
+                            instance.addModifier(modifier);
+                        }
                     }
                 }
             }
@@ -379,7 +401,10 @@ public class EntityAttributeModifiers implements Property {
                 MapTag input = mechanism.valueAsType(MapTag.class);
                 Attributable ent = getAttributable();
                 for (Map.Entry<StringHolder, ObjectTag> subValue : input.entrySet()) {
-                    Attribute attr = Attribute.valueOf(subValue.getKey().str.toUpperCase());
+                    Attribute attr = Utilities.elementToRequiredEnumLike(new ElementTag(subValue.getKey().str), Attribute.class, mechanism);
+                    if (attr == null) {
+                        continue;
+                    }
                     AttributeInstance instance = ent.getAttribute(attr);
                     if (instance == null) {
                         mechanism.echoError("Attribute " + attr.name() + " is not applicable to entity of type " + entity.getBukkitEntityType().name());
@@ -387,6 +412,9 @@ public class EntityAttributeModifiers implements Property {
                     }
                     for (ObjectTag listValue : CoreUtilities.objectToList(subValue.getValue(), mechanism.context)) {
                         AttributeModifier modifier = modiferForMap(attr, listValue.asType(MapTag.class, mechanism.context), mechanism.context);
+                        if (modifier == null) {
+                            continue;
+                        }
                         try {
                             instance.addModifier(modifier);
                         }
@@ -431,9 +459,9 @@ public class EntityAttributeModifiers implements Property {
             ArrayList<String> inputList = new ArrayList<>(mechanism.valueAsType(ListTag.class));
             Attributable ent = getAttributable();
             for (String toRemove : new ArrayList<>(inputList)) {
-                if (Utilities.matchesEnumlike(new ElementTag(toRemove), Attribute.class)) {
+                Attribute attr = Utilities.elementToEnumlike(new ElementTag(toRemove), Attribute.class, false);
+                if (attr != null) {
                     inputList.remove(toRemove);
-                    Attribute attr = Attribute.valueOf(toRemove.toUpperCase());
                     AttributeInstance instance = ent.getAttribute(attr);
                     if (instance == null) {
                         mechanism.echoError("Attribute " + attr.name() + " is not applicable to entity of type " + entity.getBukkitEntityType().name());
@@ -449,7 +477,13 @@ public class EntityAttributeModifiers implements Property {
                 NamespacedKey key = null;
                 boolean is1_21 = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21);
                 if (is1_21) {
-                    key = Utilities.parseNamespacedKey(toRemove);
+                    try {
+                        key = Utilities.parseNamespacedKey(toRemove);
+                    }
+                    catch (IllegalArgumentException ex) {
+                        mechanism.echoError("Invalid attribute modifier key '" + toRemove + "'.");
+                        continue;
+                    }
                 }
                 else {
                     id = UUID.fromString(toRemove);

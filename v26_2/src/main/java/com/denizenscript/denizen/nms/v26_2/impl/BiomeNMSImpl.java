@@ -665,7 +665,10 @@ public class BiomeNMSImpl extends BiomeNMS {
     @Override
     public void setTo(Block block) {
         if (((CraftWorld) block.getWorld()).getHandle() != this.world) {
-            NMSHandler.instance.getBiomeNMS(block.getWorld(), getKey()).setTo(block);
+            BiomeNMS other = NMSHandler.instance.getBiomeNMS(block.getWorld(), getKey());
+            if (other != null) {
+                other.setTo(block);
+            }
             return;
         }
         // Based on CraftWorld source

@@ -74,14 +74,23 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
 
     @Override
     public void setPropertyValue(MapTag param, Mechanism mechanism) {
+        ItemMeta meta = getItemMeta();
+        if (meta == null) {
+            return;
+        }
         Multimap<org.bukkit.attribute.Attribute, AttributeModifier> metaMap = LinkedHashMultimap.create();
         for (Map.Entry<StringHolder, ObjectTag> mapEntry : param.entrySet()) {
-            org.bukkit.attribute.Attribute attr = org.bukkit.attribute.Attribute.valueOf(mapEntry.getKey().str.toUpperCase());
+            org.bukkit.attribute.Attribute attr = Utilities.elementToRequiredEnumLike(new ElementTag(mapEntry.getKey().str), org.bukkit.attribute.Attribute.class, mechanism);
+            if (attr == null) {
+                continue;
+            }
             for (ObjectTag listValue : CoreUtilities.objectToList(mapEntry.getValue(), mechanism.context)) {
-                metaMap.put(attr, EntityAttributeModifiers.modiferForMap(attr, (MapTag) listValue, mechanism.context));
+                AttributeModifier modifier = EntityAttributeModifiers.modiferForMap(attr, listValue.asType(MapTag.class, mechanism.context), mechanism.context);
+                if (modifier != null) {
+                    metaMap.put(attr, modifier);
+                }
             }
         }
-        ItemMeta meta = getItemMeta();
         meta.setAttributeModifiers(metaMap);
         setItemMeta(meta);
     }
@@ -161,10 +170,32 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // -->
         PropertyParser.registerMechanism(ItemAttributeModifiers.class, MapTag.class, "add_attribute_modifiers", (prop, mechanism, param) -> {
             ItemMeta meta = prop.getItemMeta();
+            if (meta == null) {
+                return;
+            }
             for (Map.Entry<StringHolder, ObjectTag> subValue : param.entrySet()) {
-                org.bukkit.attribute.Attribute attr = org.bukkit.attribute.Attribute.valueOf(subValue.getKey().str.toUpperCase());
+                org.bukkit.attribute.Attribute attr = Utilities.elementToRequiredEnumLike(new ElementTag(subValue.getKey().str), org.bukkit.attribute.Attribute.class, mechanism);
+                if (attr == null) {
+                    continue;
+                }
                 for (ObjectTag listValue : CoreUtilities.objectToList(subValue.getValue(), mechanism.context)) {
-                    meta.addAttributeModifier(attr, EntityAttributeModifiers.modiferForMap(attr, (MapTag) listValue, mechanism.context));
+                    AttributeModifier modifier = EntityAttributeModifiers.modiferForMap(attr, listValue.asType(MapTag.class, mechanism.context), mechanism.context);
+                    if (modifier != null) {
+                        try {
+                            meta.addAttributeModifier(attr, modifier);
+                        }
+                        catch (IllegalArgumentException ex) {
+                            if (!"Modifier is already applied on this attribute!".equals(ex.getMessage())) {
+                                mechanism.echoError("Cannot add attribute modifier: " + ex.getMessage());
+                            }
+                            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
+                                mechanism.echoError("Cannot add attribute with key '" + modifier.getKey() + "' as the item already has a modifier with the same key.");
+                            }
+                            else {
+                                mechanism.echoError("Cannot add attribute with ID '" + modifier.getUniqueId() + "' as the item already has a modifier with the same ID.");
+                            }
+                        }
+                    }
                 }
             }
             prop.setItemMeta(meta);
@@ -186,26 +217,39 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // -->
         PropertyParser.registerMechanism(ItemAttributeModifiers.class, ListTag.class, "remove_attribute_modifiers", (prop, mechanism, param) -> {
             ItemMeta meta = prop.getItemMeta();
+            if (meta == null) {
+                return;
+            }
             ArrayList<String> inputList = new ArrayList<>(param);
             for (String toRemove : new ArrayList<>(inputList)) {
-                if (Utilities.matchesEnumlike(new ElementTag(toRemove), org.bukkit.attribute.Attribute.class)) {
+                org.bukkit.attribute.Attribute attr = Utilities.elementToEnumlike(new ElementTag(toRemove), org.bukkit.attribute.Attribute.class, false);
+                if (attr != null) {
                     inputList.remove(toRemove);
-                    org.bukkit.attribute.Attribute attr = org.bukkit.attribute.Attribute.valueOf(toRemove.toUpperCase());
                     meta.removeAttributeModifier(attr);
                 }
+            }
+            Multimap<org.bukkit.attribute.Attribute, AttributeModifier> metaMap = meta.getAttributeModifiers();
+            if (metaMap == null || metaMap.isEmpty()) {
+                prop.setItemMeta(meta);
+                return;
             }
             for (String toRemove : inputList) {
                 UUID id = null;
                 NamespacedKey key = null;
                 boolean is1_21 = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21);
                 if (is1_21) {
-                    key = Utilities.parseNamespacedKey(toRemove);
+                    try {
+                        key = Utilities.parseNamespacedKey(toRemove);
+                    }
+                    catch (IllegalArgumentException ex) {
+                        mechanism.echoError("Invalid attribute modifier key '" + toRemove + "'.");
+                        continue;
+                    }
                 }
                 else {
                     id = UUID.fromString(toRemove);
                 }
-                Multimap<org.bukkit.attribute.Attribute, AttributeModifier> metaMap = meta.getAttributeModifiers();
-                for (org.bukkit.attribute.Attribute attribute : metaMap.keys()) {
+                for (org.bukkit.attribute.Attribute attribute : metaMap.keySet()) {
                     for (AttributeModifier modifer : metaMap.get(attribute)) {
                         if (is1_21 ? modifer.getKey().equals(key) : modifer.getUniqueId().equals(id)) {
                             meta.removeAttributeModifier(attribute, modifer);

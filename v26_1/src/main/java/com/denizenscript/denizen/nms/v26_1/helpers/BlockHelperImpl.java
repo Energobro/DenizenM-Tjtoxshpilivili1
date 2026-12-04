@@ -176,11 +176,15 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public void setNbtData(Block block, CompoundBinaryTag ctag) {
+        BlockEntity nmsBlockEntity = getBlockEntity(block);
+        if (nmsBlockEntity == null) {
+            return;
+        }
         CompoundTag nmsData = NBTAdapter.toNMS(ctag);
         nmsData.putInt("x", block.getX());
         nmsData.putInt("y", block.getY());
         nmsData.putInt("z", block.getZ());
-        Handler.useValueInput(nmsData, getBlockEntity(block)::loadWithComponents);
+        Handler.useValueInput(nmsData, nmsBlockEntity::loadWithComponents);
     }
 
     @Override
@@ -213,8 +217,12 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public void setPushReaction(Material mat, PistonPushReaction reaction) {
+        net.minecraft.world.level.block.state.BlockState state = getMaterialBlockState(mat);
+        if (state == null) {
+            return;
+        }
         try {
-            MATERIAL_PUSH_REACTION_SETTER.invoke(getMaterialBlockState(mat), PushReaction.values()[reaction.ordinal()]);
+            MATERIAL_PUSH_REACTION_SETTER.invoke(state, PushReaction.values()[reaction.ordinal()]);
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
@@ -223,13 +231,18 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public float getBlockStrength(Material mat) {
-        return getMaterialBlockState(mat).destroySpeed;
+        net.minecraft.world.level.block.state.BlockState state = getMaterialBlockState(mat);
+        return state != null ? state.destroySpeed : 0;
     }
 
     @Override
     public void setBlockStrength(Material mat, float strength) {
+        net.minecraft.world.level.block.state.BlockState state = getMaterialBlockState(mat);
+        if (state == null) {
+            return;
+        }
         try {
-            BLOCK_STRENGTH_SETTER.invoke(getMaterialBlockState(mat), strength);
+            BLOCK_STRENGTH_SETTER.invoke(state, strength);
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
@@ -253,7 +266,8 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public Instrument getInstrumentFor(Material mat) {
-        return Instrument.values()[getMaterialBlockState(mat).instrument().ordinal()];
+        net.minecraft.world.level.block.state.BlockState state = getMaterialBlockState(mat);
+        return state != null ? Instrument.values()[state.instrument().ordinal()] : null;
     }
 
     @Override

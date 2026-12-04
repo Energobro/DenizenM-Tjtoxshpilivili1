@@ -105,7 +105,9 @@ public class ItemHelperImpl extends ItemHelper {
 
     public void setMaxStackSize(Material material, int size) {
         try {
-            ReflectionHelper.getFinalSetter(Material.class, "maxStack").invoke(material, size);
+            if (ReflectionHelper.getFields(Material.class).getNoCheck("maxStack") != null) {
+                ReflectionHelper.getFinalSetter(Material.class, "maxStack").invoke(material, size);
+            }
             Item nmsItem = BuiltInRegistries.ITEM.getValue(CraftNamespacedKey.toMinecraft(material.getKey()));
             DataComponentMap currentComponents = nmsItem.components();
             Item_components.set(nmsItem, DataComponentMap.composite(currentComponents, DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, size).build()));
@@ -172,7 +174,14 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public Integer burnTime(Material material) {
-        return MinecraftServer.getServer().fuelValues().burnDuration(new net.minecraft.world.item.ItemStack(CraftMagicNumbers.getItem(material)));
+        if (!material.isFuel()) {
+            return null;
+        }
+        Item nmsItem = CraftMagicNumbers.getItem(material);
+        if (nmsItem == null) {
+            return null;
+        }
+        return MinecraftServer.getServer().fuelValues().burnDuration(new net.minecraft.world.item.ItemStack(nmsItem));
     }
 
     @Override
@@ -195,7 +204,7 @@ public class ItemHelperImpl extends ItemHelper {
     // TODO: Recipe registration should be moved to the API
     public static Ingredient itemArrayToRecipe(ItemStack[] items, boolean exact) {
         if (!exact) {
-            return Ingredient.of(Arrays.stream(items).map(item -> CraftMagicNumbers.getItem(item.getType())));
+            return Ingredient.of(Arrays.stream(items).map(item -> CraftMagicNumbers.getItem(item.getType())).filter(Objects::nonNull));
         }
         return Ingredient.ofStacks(Arrays.stream(items).map(CraftItemStack::asNMSCopy).toList());
     }
@@ -238,7 +247,7 @@ public class ItemHelperImpl extends ItemHelper {
     @Override
     public void registerSmithingRecipe(String keyName, ItemStack result, ItemStack[] baseItem, boolean baseExact, ItemStack[] upgradeItem, boolean upgradeExact, ItemStack[] templateItem, boolean templateExact) {
         ResourceKey<Recipe<?>> key = createRecipeKey(keyName);
-        Ingredient templateItemRecipe = itemArrayToRecipe(templateItem, templateExact);
+        Ingredient templateItemRecipe = templateItem == null || templateItem.length == 0 ? null : itemArrayToRecipe(templateItem, templateExact);
         Ingredient baseItemRecipe = itemArrayToRecipe(baseItem, baseExact);
         Ingredient upgradeItemRecipe = itemArrayToRecipe(upgradeItem, upgradeExact);
         net.minecraft.world.item.ItemStack nmsCopy = CraftItemStack.asNMSCopy(result);
@@ -764,6 +773,11 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public int getFoodPoints(Material itemType) {
-        return CraftMagicNumbers.getItem(itemType).components().get(DataComponents.FOOD).nutrition();
+        Item item = CraftMagicNumbers.getItem(itemType);
+        if (item == null) {
+            return 0;
+        }
+        var food = item.components().get(DataComponents.FOOD);
+        return food != null ? food.nutrition() : 0;
     }
 }
