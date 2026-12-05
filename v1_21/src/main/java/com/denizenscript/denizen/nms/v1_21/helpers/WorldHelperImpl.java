@@ -14,6 +14,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.PrimaryLevelData;
+import net.minecraft.world.level.storage.ServerLevelData;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_21_R7.CraftWorld;
@@ -83,7 +84,7 @@ public class WorldHelperImpl implements WorldHelper {
 
     @Override
     public void setGameTime(World world, long time) {
-        ((PrimaryLevelData) ((CraftWorld) world).getHandle().levelData).setGameTime(time);
+        ((ServerLevelData) ((CraftWorld) world).getHandle().levelData).setGameTime(time);
     }
 
     // net.minecraft.server.level.ServerLevel#wakeUpAllPlayers()

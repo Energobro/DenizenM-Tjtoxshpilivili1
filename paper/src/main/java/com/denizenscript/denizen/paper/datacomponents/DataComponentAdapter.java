@@ -3,7 +3,6 @@ package com.denizenscript.denizen.paper.datacomponents;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.properties.item.ItemComponentsPatch;
 import com.denizenscript.denizen.objects.properties.item.ItemProperty;
-import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -11,6 +10,7 @@ import com.denizenscript.denizencore.objects.core.MapTag;
 import com.denizenscript.denizencore.objects.properties.PropertyParser;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import io.papermc.paper.datacomponent.DataComponentType;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.inventory.ItemStack;
 
@@ -55,7 +55,8 @@ public abstract class DataComponentAdapter<D extends ObjectTag, C extends DataCo
 
     public static DataComponentType getComponentType(String name) {
         String nameLower = CoreUtilities.toLowerCase(name);
-        DataComponentType componentType = Registry.DATA_COMPONENT_TYPE.get(Utilities.parseNamespacedKey(nameLower));
+        NamespacedKey key = NamespacedKey.fromString(nameLower);
+        DataComponentType componentType = key != null ? Registry.DATA_COMPONENT_TYPE.get(key) : null;
         if (componentType == null) {
             componentType = COMPONENTS_BY_PROPERTY.get(nameLower);
         }

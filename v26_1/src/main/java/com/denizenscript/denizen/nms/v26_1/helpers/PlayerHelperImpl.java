@@ -145,7 +145,6 @@ public class PlayerHelperImpl extends PlayerHelper {
             }
         }
 
-        @Override
         public void sendToTrackingPlayersFilteredAndSelf(Packet<? super ClientGamePacketListener> packet, Predicate<ServerPlayer> predicate) {
             sendToTrackingPlayersFiltered(packet, predicate);
         }
@@ -480,6 +479,51 @@ public class PlayerHelperImpl extends PlayerHelper {
         PacketHelperImpl.send(player, new ClientboundUpdateTagsPacket(packetInput));
     }
 
+    private static final Field ITEM_COOLDOWNS_MAP_FIELD;
+    private static final Field ITEM_COOLDOWNS_TICKCOUNT_FIELD;
+    private static final Field ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD;
+    static {
+        try {
+            ITEM_COOLDOWNS_MAP_FIELD = ItemCooldowns.class.getDeclaredField("cooldowns");
+            ITEM_COOLDOWNS_MAP_FIELD.setAccessible(true);
+            ITEM_COOLDOWNS_TICKCOUNT_FIELD = ItemCooldowns.class.getDeclaredField("tickCount");
+            ITEM_COOLDOWNS_TICKCOUNT_FIELD.setAccessible(true);
+            ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD = Class.forName(ItemCooldowns.class.getName() + "$CooldownInstance").getDeclaredField("endTime");
+            ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD.setAccessible(true);
+        }
+        catch (NoSuchFieldException | ClassNotFoundException ex) {
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<Identifier, ?> getCooldownsMap(ItemCooldowns cd) {
+        try {
+            return (Map<Identifier, ?>) ITEM_COOLDOWNS_MAP_FIELD.get(cd);
+        }
+        catch (IllegalAccessException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+    private static int getCooldownTickCount(ItemCooldowns cd) {
+        try {
+            return ITEM_COOLDOWNS_TICKCOUNT_FIELD.getInt(cd);
+        }
+        catch (IllegalAccessException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+    private static int getCooldownEndTime(Object instance) {
+        try {
+            return ITEM_COOLDOWNS_INSTANCE_ENDTIME_FIELD.getInt(instance);
+        }
+        catch (IllegalAccessException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
     @Override
     public void refreshPlayer(Player player) {
         ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
@@ -496,10 +540,12 @@ public class PlayerHelperImpl extends PlayerHelper {
         for (net.minecraft.world.entity.Entity nmsEntity : nmsWorld.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, boundingBox, nmsEntity -> nmsEntity instanceof Leashable nmsLeashable && nmsPlayer.equals(nmsLeashable.getLeashHolder()))) {
             nmsPlayer.connection.send(new ClientboundSetEntityLinkPacket(nmsEntity, nmsPlayer));
         }
-        if (!nmsPlayer.getCooldowns().cooldowns.isEmpty()) {
-            int tickCount = nmsPlayer.getCooldowns().tickCount;
-            for (Map.Entry<Identifier, ItemCooldowns.CooldownInstance> entry : nmsPlayer.getCooldowns().cooldowns.entrySet()) {
-                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), entry.getValue().endTime - tickCount));
+        Map<Identifier, ?> cooldownsMap = getCooldownsMap(nmsPlayer.getCooldowns());
+        if (!cooldownsMap.isEmpty()) {
+            int tickCount = getCooldownTickCount(nmsPlayer.getCooldowns());
+            for (Map.Entry<Identifier, ?> entry : cooldownsMap.entrySet()) {
+                int remaining = Math.max(0, getCooldownEndTime(entry.getValue()) - tickCount);
+                nmsPlayer.connection.send(new ClientboundCooldownPacket(entry.getKey(), remaining));
             }
         }
         nmsPlayer.connection.send(new ClientboundSetExperiencePacket(nmsPlayer.experienceProgress, nmsPlayer.totalExperience, nmsPlayer.experienceLevel));

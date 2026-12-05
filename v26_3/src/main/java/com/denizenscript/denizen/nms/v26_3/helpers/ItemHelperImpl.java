@@ -122,7 +122,6 @@ public class ItemHelperImpl extends ItemHelper {
 
     public void setMaxStackSize(Material material, int size) {
         try {
-            ReflectionHelper.getFinalSetter(Material.class, "maxStack").invoke(material, size);
             Holder.Reference<Item> nmsItemHolder = BuiltInRegistries.ITEM.get(CraftNamespacedKey.toMinecraft(material.getKey())).orElseThrow();
             nmsItemHolder.bindComponents(DataComponentMap.composite(nmsItemHolder.components(), DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, size).build()));
         }

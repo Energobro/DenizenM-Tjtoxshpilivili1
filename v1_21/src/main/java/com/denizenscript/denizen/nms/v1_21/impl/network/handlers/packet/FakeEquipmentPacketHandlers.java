@@ -85,7 +85,7 @@ public class FakeEquipmentPacketHandlers {
         if (override == null) {
             return setContentPacket;
         }
-        List<ItemStack> items = setContentPacket.items();
+        List<ItemStack> items = new ArrayList<>(setContentPacket.items());
         if (override.head != null) {
             items.set(5, CraftItemStack.asNMSCopy(override.head.getItemStack()));
         }
