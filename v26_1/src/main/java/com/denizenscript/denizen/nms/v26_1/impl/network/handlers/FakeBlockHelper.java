@@ -39,9 +39,9 @@ import java.util.List;
 public class FakeBlockHelper {
 
     public static Field CHUNKDATA_BLOCK_ENTITIES = ReflectionHelper.getFields(ClientboundLevelChunkPacketData.class).getFirstOfType(List.class);
-    public static MethodHandle CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR = ReflectionHelper.getConstructor(ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0], int.class, int.class, BlockEntityType.class, CompoundTag.class);
+    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = Arrays.stream(ClientboundLevelChunkPacketData.class.getDeclaredClasses()).filter(c -> c.getSimpleName().equals("BlockEntityInfo")).findFirst().orElse(ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0]);
+    public static MethodHandle CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR = ReflectionHelper.getConstructor(CHUNKDATA_BLOCKENTITYINFO_CLASS, int.class, int.class, BlockEntityType.class, CompoundTag.class);
     public static MethodHandle CHUNKDATA_BUFFER_SETTER = ReflectionHelper.getFinalSetterForFirstOfType(ClientboundLevelChunkPacketData.class, byte[].class);
-    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0];
     public static Field CHUNKDATA_BLOCKENTITYINFO_PACKEDXZ = ReflectionHelper.getFields(CHUNKDATA_BLOCKENTITYINFO_CLASS).get("packedXZ");
     public static Field CHUNKDATA_BLOCKENTITYINFO_Y = ReflectionHelper.getFields(CHUNKDATA_BLOCKENTITYINFO_CLASS).get("y");
     public static MethodHandle CHUNKPACKET_CHUNKDATA_SETTER = ReflectionHelper.getFinalSetterForFirstOfType(ClientboundLevelChunkWithLightPacket.class, ClientboundLevelChunkPacketData.class);
@@ -162,6 +162,12 @@ public class FakeBlockHelper {
                             else if (newState.isAir() && !oldState.isAir()) {
                                 blockCount--;
                             }
+                            if (oldState.getFluidState().isEmpty() && !newState.getFluidState().isEmpty()) {
+                                fluidCount++;
+                            }
+                            else if (newState.getFluidState().isEmpty() && !oldState.getFluidState().isEmpty()) {
+                                fluidCount--;
+                            }
                             states.set(blockX, blockY, blockZ, newState);
                         }
                     }
@@ -171,7 +177,7 @@ public class FakeBlockHelper {
                 states.write(outputSerial);
                 biomes.write(outputSerial);
             }
-            byte[] outputBytes = outputSerial.array();
+            byte[] outputBytes = Arrays.copyOf(outputSerial.array(), outputSerial.writerIndex());
             CHUNKDATA_BUFFER_SETTER.invoke(packet, outputBytes);
             CHUNKPACKET_CHUNKDATA_SETTER.invoke(duplicateCorePacket, packet);
             return duplicateCorePacket;

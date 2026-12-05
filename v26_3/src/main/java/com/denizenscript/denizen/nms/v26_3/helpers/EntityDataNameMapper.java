@@ -36,11 +36,13 @@ import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.painting.Painting;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.monster.cubemob.Slime;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
@@ -56,7 +58,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.EyeOfEnder;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
@@ -64,7 +66,8 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.Fireball;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartCommandBlock;
 import net.minecraft.world.entity.vehicle.minecart.MinecartFurnace;
@@ -128,19 +131,18 @@ public class EntityDataNameMapper {
         registerDataName(Display.TextDisplay.class, 27, "text_display_flags");
 
         // Thrown item projectile
-        registerDataName(ThrowableProjectile.class, 8, "item");
+        registerDataName(ThrowableItemProjectile.class, 8, "item");
 
         // Eye of ender
         registerDataName(EyeOfEnder.class, 8, "item");
 
         // Falling block
-        registerDataName(FireworkRocketEntity.class, 8, "spawn_position");
+        registerDataName(FallingBlockEntity.class, 8, "spawn_position");
 
         // Area effect cloud
         registerDataName(AreaEffectCloud.class, 8, "radius");
-        registerDataName(AreaEffectCloud.class, 9, "color");
-        registerDataName(AreaEffectCloud.class, 10, "waiting");
-        registerDataName(AreaEffectCloud.class, 11, "particle");
+        registerDataName(AreaEffectCloud.class, 9, "waiting");
+        registerDataName(AreaEffectCloud.class, 10, "particle");
 
         // Fishing hook
         registerDataName(FishingHook.class, 8, "hooked_entity_id");
@@ -149,22 +151,22 @@ public class EntityDataNameMapper {
         // Abstract arrow
         registerDataName(AbstractArrow.class, 8, "abstract_arrow_flags");
         registerDataName(AbstractArrow.class, 9, "piercing_level");
+        registerDataName(AbstractArrow.class, 10, "in_ground");
 
         // Arrow
-        registerDataName(Arrow.class, 10, "color");
+        registerDataName(Arrow.class, 11, "color");
 
         // Thrown trident
-        registerDataName(ThrownTrident.class, 10, "loyalty_level");
-        registerDataName(ThrownTrident.class, 11, "enchantment_glint");
+        registerDataName(ThrownTrident.class, 11, "loyalty_level");
+        registerDataName(ThrownTrident.class, 12, "enchantment_glint");
 
-        // Boat
-        registerDataName(Boat.class, 8, "shaking_ticks");
-        registerDataName(Boat.class, 9, "shaking_direction");
-        registerDataName(Boat.class, 10, "damage_taken");
-        registerDataName(Boat.class, 11, "type");
-        registerDataName(Boat.class, 12, "left_paddle_moving");
-        registerDataName(Boat.class, 13, "right_paddle_moving");
-        registerDataName(Boat.class, 14, "bubble_shaking_ticks");
+        // Vehicle / Boat
+        registerDataName(VehicleEntity.class, 8, "shaking_ticks");
+        registerDataName(VehicleEntity.class, 9, "shaking_direction");
+        registerDataName(VehicleEntity.class, 10, "damage_taken");
+        registerDataName(AbstractBoat.class, 11, "left_paddle_moving");
+        registerDataName(AbstractBoat.class, 12, "right_paddle_moving");
+        registerDataName(AbstractBoat.class, 13, "bubble_shaking_ticks");
 
         // End crystal
         registerDataName(EndCrystal.class, 8, "beam_target");
@@ -184,12 +186,15 @@ public class EntityDataNameMapper {
         registerDataName(FireworkRocketEntity.class, 9, "shooter_id");
         registerDataName(FireworkRocketEntity.class, 10, "shot_at_angle");
 
+        // Hanging entity
+        registerDataName(HangingEntity.class, 8, "direction");
+
         // Item frame
-        registerDataName(ItemFrame.class, 8, "item");
-        registerDataName(ItemFrame.class, 9, "rotation");
+        registerDataName(ItemFrame.class, 9, "item");
+        registerDataName(ItemFrame.class, 10, "rotation");
 
         // Painting
-        registerDataName(Painting.class, 8, "painting_variant");
+        registerDataName(Painting.class, 9, "painting_variant");
 
         // Living entity
         registerDataName(LivingEntity.class, 8, "living_entity_flags");
@@ -200,11 +205,11 @@ public class EntityDataNameMapper {
         registerDataName(LivingEntity.class, 13, "bee_stingers_in_body");
         registerDataName(LivingEntity.class, 14, "bed_location");
 
-        // Player
-        registerDataName(Player.class, 15, "additional_hearts");
-        registerDataName(Player.class, 16, "score");
-        registerDataName(Player.class, 17, "skin_parts");
-        registerDataName(Player.class, 18, "main_hand");
+        // Avatar / Player
+        registerDataName(Avatar.class, 15, "main_hand");
+        registerDataName(Avatar.class, 16, "skin_parts");
+        registerDataName(Player.class, 17, "additional_hearts");
+        registerDataName(Player.class, 18, "score");
         registerDataName(Player.class, 19, "left_shoulder_entity");
         registerDataName(Player.class, 20, "right_shoulder_entity");
 
@@ -224,9 +229,8 @@ public class EntityDataNameMapper {
         registerDataName(Bat.class, 16, "bat_flags");
 
         // Dolphin
-        registerDataName(Dolphin.class, 16, "treasure_location");
-        registerDataName(Dolphin.class, 17, "has_fish");
-        registerDataName(Dolphin.class, 18, "moisture_level");
+        registerDataName(Dolphin.class, 18, "has_fish");
+        registerDataName(Dolphin.class, 19, "moisture_level");
 
         // Abstract Fish
         registerDataName(AbstractFish.class, 16, "from_bucket");
@@ -239,114 +243,114 @@ public class EntityDataNameMapper {
 
         // Ageable mob
         registerDataName(AgeableMob.class, 16, "is_baby");
+        registerDataName(AgeableMob.class, 17, "age_locked");
 
         // Sniffer
-        registerDataName(Sniffer.class, 17, "sniffer_state");
-        registerDataName(Sniffer.class, 18, "finish_dig_time");
+        registerDataName(Sniffer.class, 18, "sniffer_state");
+        registerDataName(Sniffer.class, 19, "finish_dig_time");
 
         // Abstract horse
-        registerDataName(AbstractHorse.class, 17, "horse_flags");
+        registerDataName(AbstractHorse.class, 18, "horse_flags");
 
         // Horse
-        registerDataName(Horse.class, 18, "variant");
+        registerDataName(Horse.class, 19, "variant");
 
         // Camel
-        registerDataName(Camel.class, 18, "is_dashing");
-        registerDataName(Camel.class, 19, "last_pose_change");
+        registerDataName(Camel.class, 19, "is_dashing");
+        registerDataName(Camel.class, 20, "last_pose_change");
 
         // Chested horse
-        registerDataName(AbstractChestedHorse.class, 18, "has_chest");
+        registerDataName(AbstractChestedHorse.class, 19, "has_chest");
 
         // Llama
-        registerDataName(Llama.class, 19, "strength");
-        registerDataName(Llama.class, 20, "carpet_color");
+        registerDataName(Llama.class, 20, "strength");
         registerDataName(Llama.class, 21, "variant");
 
         // Axolotl
-        registerDataName(Axolotl.class, 17, "variant");
-        registerDataName(Axolotl.class, 18, "playing_dead");
-        registerDataName(Axolotl.class, 19, "from_bucket");
+        registerDataName(Axolotl.class, 18, "variant");
+        registerDataName(Axolotl.class, 19, "playing_dead");
+        registerDataName(Axolotl.class, 20, "from_bucket");
 
         // Bee
-        registerDataName(Bee.class, 17, "bee_flags");
-        registerDataName(Bee.class, 18, "anger_time");
+        registerDataName(Bee.class, 18, "bee_flags");
+        registerDataName(Bee.class, 19, "anger_time");
 
         // Fox
-        registerDataName(Fox.class, 17, "type");
-        registerDataName(Fox.class, 18, "fox_flags");
-        registerDataName(Fox.class, 19, "first_trusted_uuid");
-        registerDataName(Fox.class, 20, "second_trusted_uuid");
+        registerDataName(Fox.class, 18, "type");
+        registerDataName(Fox.class, 19, "fox_flags");
+        registerDataName(Fox.class, 20, "first_trusted_uuid");
+        registerDataName(Fox.class, 21, "second_trusted_uuid");
 
         // Frog
-        registerDataName(Frog.class, 17, "variant");
-        registerDataName(Frog.class, 18, "target_id");
+        registerDataName(Frog.class, 18, "variant");
+        registerDataName(Frog.class, 19, "target_id");
 
         // Ocelot
-        registerDataName(Ocelot.class, 17, "is_trusting");
+        registerDataName(Ocelot.class, 18, "is_trusting");
 
         // Panda
-        registerDataName(Panda.class, 17, "ask_for_bamboo_timer");
-        registerDataName(Panda.class, 18, "sneeze_timer");
-        registerDataName(Panda.class, 19, "eat_timer");
-        registerDataName(Panda.class, 20, "main_gene");
-        registerDataName(Panda.class, 21, "hidden_gene");
-        registerDataName(Panda.class, 22, "panda_flags");
+        registerDataName(Panda.class, 18, "ask_for_bamboo_timer");
+        registerDataName(Panda.class, 19, "sneeze_timer");
+        registerDataName(Panda.class, 20, "eat_timer");
+        registerDataName(Panda.class, 21, "main_gene");
+        registerDataName(Panda.class, 22, "hidden_gene");
+        registerDataName(Panda.class, 23, "panda_flags");
 
         // Pig
-        registerDataName(Pig.class, 17, "has_saddle");
         registerDataName(Pig.class, 18, "boost_ticks");
+        registerDataName(Pig.class, 19, "variant");
+        registerDataName(Pig.class, 20, "sound_variant");
 
         // Rabbit
-        registerDataName(Rabbit.class, 17, "type");
+        registerDataName(Rabbit.class, 18, "type");
 
         // Turtle
-        registerDataName(Turtle.class, 17, "home_location");
         registerDataName(Turtle.class, 18, "has_egg");
         registerDataName(Turtle.class, 19, "laying_egg");
-        registerDataName(Turtle.class, 20, "travel_location");
-        registerDataName(Turtle.class, 21, "going_home");
-        registerDataName(Turtle.class, 20, "traveling");
 
         // Polar bear
-        registerDataName(PolarBear.class, 17, "standing_up");
+        registerDataName(PolarBear.class, 18, "standing_up");
 
         // Hoglin
-        registerDataName(Hoglin.class, 17, "immune_to_zombification");
+        registerDataName(Hoglin.class, 18, "immune_to_zombification");
 
         // Mooshroom
-        registerDataName(MushroomCow.class, 17, "variant");
+        registerDataName(MushroomCow.class, 18, "variant");
 
         // Sheep
-        registerDataName(Sheep.class, 17, "sheep_wool_flags");
+        registerDataName(Sheep.class, 18, "sheep_wool_flags");
 
         // Strider
-        registerDataName(Strider.class, 17, "boost_ticks");
-        registerDataName(Strider.class, 18, "shaking");
-        registerDataName(Strider.class, 19, "has_saddle");
+        registerDataName(Strider.class, 18, "boost_ticks");
+        registerDataName(Strider.class, 19, "shaking");
 
         // Tamable animal
-        registerDataName(TamableAnimal.class, 17, "tamable_animal_flags");
-        registerDataName(TamableAnimal.class, 18, "owner");
+        registerDataName(TamableAnimal.class, 18, "tamable_animal_flags");
+        registerDataName(TamableAnimal.class, 19, "owner");
 
         // Cat
-        registerDataName(Cat.class, 19, "variant");
-        registerDataName(Cat.class, 20, "lying");
-        registerDataName(Cat.class, 20, "relaxed");
-        registerDataName(Cat.class, 21, "collar_color");
+        registerDataName(Cat.class, 20, "variant");
+        registerDataName(Cat.class, 21, "lying");
+        registerDataName(Cat.class, 22, "relaxed");
+        registerDataName(Cat.class, 23, "collar_color");
+        registerDataName(Cat.class, 24, "sound_variant");
 
         // Wolf
-        registerDataName(Wolf.class, 19, "begging");
-        registerDataName(Wolf.class, 20, "collar_color");
-        registerDataName(Wolf.class, 21, "anger_time");
+        registerDataName(Wolf.class, 20, "begging");
+        registerDataName(Wolf.class, 21, "collar_color");
+        registerDataName(Wolf.class, 22, "anger_time");
+        registerDataName(Wolf.class, 23, "variant");
+        registerDataName(Wolf.class, 24, "sound_variant");
 
         // Parrot
-        registerDataName(Parrot.class, 19, "variant");
+        registerDataName(Parrot.class, 20, "variant");
 
         // Abstract villager
-        registerDataName(AbstractVillager.class, 17, "head_shake_ticks");
+        registerDataName(AbstractVillager.class, 18, "head_shake_ticks");
 
         // Villager
-        registerDataName(Villager.class, 18, "villager_data");
+        registerDataName(Villager.class, 19, "villager_data");
+        registerDataName(Villager.class, 20, "villager_data_finalized");
 
         // Iron golem
         registerDataName(IronGolem.class, 16, "iron_golem_flags");
@@ -356,9 +360,8 @@ public class EntityDataNameMapper {
 
         // Shulker
         registerDataName(Shulker.class, 16, "attach_face");
-        registerDataName(Shulker.class, 17, "attachment_location");
-        registerDataName(Shulker.class, 18, "peek");
-        registerDataName(Shulker.class, 19, "color");
+        registerDataName(Shulker.class, 17, "peek");
+        registerDataName(Shulker.class, 18, "color");
 
         // Base piglin
         registerDataName(AbstractPiglin.class, 16, "immune_to_zombification");
@@ -377,9 +380,9 @@ public class EntityDataNameMapper {
         registerDataName(Creeper.class, 18, "ignited");
 
         // Goat
-        registerDataName(Goat.class, 17, "screaming");
-        registerDataName(Goat.class, 18, "has_left_horn");
-        registerDataName(Goat.class, 19, "has_right_horn");
+        registerDataName(Goat.class, 18, "screaming");
+        registerDataName(Goat.class, 19, "has_left_horn");
+        registerDataName(Goat.class, 20, "has_right_horn");
 
         // Guardian
         registerDataName(Guardian.class, 16, "spikes_retracted");
@@ -423,6 +426,7 @@ public class EntityDataNameMapper {
         // Zombie villager
         registerDataName(ZombieVillager.class, 19, "is_converting");
         registerDataName(ZombieVillager.class, 20, "villager_data");
+        registerDataName(ZombieVillager.class, 21, "villager_data_finalized");
 
         // Enderman
         registerDataName(Enderman.class, 16, "carried_block");
@@ -438,26 +442,23 @@ public class EntityDataNameMapper {
         // Phantom
         registerDataName(Phantom.class, 16, "size");
 
-        // Slime
-        registerDataName(Slime.class, 16, "size");
+        // Abstract cube mob (Slime / MagmaCube)
+        registerDataName(AbstractCubeMob.class, 18, "size");
 
         // Abstract minecart
-        registerDataName(AbstractMinecart.class, 8, "shaking_ticks");
-        registerDataName(AbstractMinecart.class, 9, "shaking_direction");
-        registerDataName(AbstractMinecart.class, 10, "damage_taken");
         registerDataName(AbstractMinecart.class, 11, "display_block_id");
         registerDataName(AbstractMinecart.class, 12, "display_block_y");
-        registerDataName(AbstractMinecart.class, 13, "show_display_block");
 
-        // Minecraft furnace
-        registerDataName(MinecartFurnace.class, 14, "has_fuel");
+        // Minecart furnace
+        registerDataName(MinecartFurnace.class, 13, "has_fuel");
 
-        // Minecraft command block
-        registerDataName(MinecartCommandBlock.class, 14, "command");
-        registerDataName(MinecartCommandBlock.class, 15, "last_output");
+        // Minecart command block
+        registerDataName(MinecartCommandBlock.class, 13, "command");
+        registerDataName(MinecartCommandBlock.class, 14, "last_output");
 
         // Primed TNT
         registerDataName(PrimedTnt.class, 8, "fuse_ticks");
+        registerDataName(PrimedTnt.class, 9, "block_state");
     }
 
     public static int getIdForName(Class<? extends Entity> entityClass, String name) {
