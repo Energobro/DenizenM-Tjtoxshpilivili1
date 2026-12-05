@@ -81,13 +81,20 @@ public class PlayerPreparesEnchantScriptEvent extends BukkitScriptEvent implemen
                         event.getOffers()[i] = null;
                         continue;
                     }
-                    event.getOffers()[i].setCost(map.getElement("cost").asInt());
                     EnchantmentTag enchantment = map.getObjectAs("enchantment_type", EnchantmentTag.class, getTagContext(path));
                     if (enchantment == null) {
                         enchantment = map.getObjectAs("enchantment", EnchantmentTag.class, getTagContext(path));
                     }
-                    event.getOffers()[i].setEnchantment(enchantment.enchantment);
-                    event.getOffers()[i].setEnchantmentLevel(map.getElement("level").asInt());
+                    int cost = map.getElement("cost").asInt();
+                    int level = map.getElement("level").asInt();
+                    if (event.getOffers()[i] == null) {
+                        event.getOffers()[i] = new EnchantmentOffer(enchantment.enchantment, level, cost);
+                    }
+                    else {
+                        event.getOffers()[i].setCost(cost);
+                        event.getOffers()[i].setEnchantment(enchantment.enchantment);
+                        event.getOffers()[i].setEnchantmentLevel(level);
+                    }
                 }
                 return true;
             }

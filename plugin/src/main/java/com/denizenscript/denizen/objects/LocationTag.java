@@ -1353,10 +1353,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // This changes over time between <@link tag LocationTag.spawner_minimum_spawn_delay> and <@link tag LocationTag.spawner_maximum_spawn_delay>.
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_spawn_delay", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getDelay());
+            return new ElementTag(spawner.getDelay());
         });
 
         // <--[tag]
@@ -1368,10 +1368,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the minimum spawn delay for the mob spawner.
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_minimum_spawn_delay", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getMinSpawnDelay());
+            return new ElementTag(spawner.getMinSpawnDelay());
         });
 
         // <--[tag]
@@ -1383,10 +1383,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the maximum spawn delay for the mob spawner.
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_maximum_spawn_delay", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof  CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getMaxSpawnDelay());
+            return new ElementTag(spawner.getMaxSpawnDelay());
         });
 
         // <--[tag]
@@ -1398,10 +1398,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the maximum player range for the spawner (ie how close a player must be for this spawner to be active).
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_player_range", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getRequiredPlayerRange());
+            return new ElementTag(spawner.getRequiredPlayerRange());
         });
 
         // <--[tag]
@@ -1413,10 +1413,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the spawn range for the spawner (the radius mobs will spawn in).
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_range", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getSpawnRange());
+            return new ElementTag(spawner.getSpawnRange());
         });
 
         // <--[tag]
@@ -1428,10 +1428,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // 	Returns the maximum nearby entities for the spawner (the radius mobs will spawn in).
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_max_nearby_entities", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getMaxNearbyEntities());
+            return new ElementTag(spawner.getMaxNearbyEntities());
         });
 
         // <--[tag]
@@ -1443,10 +1443,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the spawn count for the spawner.
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_count", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
                 return null;
             }
-            return new ElementTag(((CreatureSpawner) object.getBlockStateForTag(attribute)).getSpawnCount());
+            return new ElementTag(spawner.getSpawnCount());
         });
 
         // <--[tag]
@@ -1458,10 +1458,9 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the password to a locked container.
         // -->
         tagProcessor.registerTag(ElementTag.class, "lock", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof Lockable)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof Lockable lock)) {
                 return null;
             }
-            Lockable lock = (Lockable) object.getBlockStateForTag(attribute);
             return new ElementTag(lock.isLocked() ? lock.getLock() : null);
         });
 
@@ -1474,10 +1473,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns whether the container is locked.
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_locked", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof Lockable)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof Lockable lock)) {
                 return null;
             }
-            return new ElementTag(((Lockable) object.getBlockStateForTag(attribute)).isLocked());
+            return new ElementTag(lock.isLocked());
         });
 
         // <--[tag]
@@ -1506,8 +1505,12 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             if (attribute.hasParam()) {
                 inputItem = attribute.paramAsType(ItemTag.class).getItemStack();
             }
+            Collection<ItemStack> drops = object.getDropsForTag(attribute, inputItem);
+            if (drops == null) {
+                return null;
+            }
             ListTag list = new ListTag();
-            for (ItemStack it : object.getDropsForTag(attribute, inputItem)) {
+            for (ItemStack it : drops) {
                 list.addObject(new ItemTag(it));
             }
             return list;
@@ -1708,14 +1711,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 attribute.echoError("The tag LocationTag.round_to[...] must have a value.");
                 return null;
             }
-            LocationTag result = object.clone();
-            int ten = (int) Math.pow(10, attribute.getIntParam());
-            result.setX(((double) Math.round(result.getX() * ten)) / ten);
-            result.setY(((double) Math.round(result.getY() * ten)) / ten);
-            result.setZ(((double) Math.round(result.getZ() * ten)) / ten);
-            result.setYaw(((float) Math.round(result.getYaw() * ten)) / ten);
-            result.setPitch(((float) Math.round(result.getPitch() * ten)) / ten);
-            return result;
+            int places = attribute.getIntParam();
+            if (places >= 0) {
+                return roundLocation(object, Math.pow(10, places), false);
+            }
+            return roundLocation(object, Math.pow(10, -(long) places), true);
         });
 
         // <--[tag]
@@ -1732,14 +1732,13 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 attribute.echoError("The tag LocationTag.round_to_precision[...] must have a value.");
                 return null;
             }
-            LocationTag result = object.clone();
-            float precision = 1f / (float) attribute.getDoubleParam();
-            result.setX(((double) Math.round(result.getX() * precision)) / precision);
-            result.setY(((double) Math.round(result.getY() * precision)) / precision);
-            result.setZ(((double) Math.round(result.getZ() * precision)) / precision);
-            result.setYaw(((float) Math.round(result.getYaw() * precision)) / precision);
-            result.setPitch(((float) Math.round(result.getPitch() * precision)) / precision);
-            return result;
+            double step = attribute.getDoubleParam();
+            if (!Double.isFinite(step) || step <= 0) {
+                attribute.echoError("Invalid round_to_precision value.");
+                return null;
+            }
+            double invStep = 1.0 / step;
+            return step >= 1.0 || !Double.isFinite(invStep) ? roundLocation(object, step, true) : roundLocation(object, invStep, false);
         });
 
         // <--[tag]
@@ -3391,7 +3390,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             }
             LocationTag toLocation = attribute.paramAsTypeIfMatches(LocationTag.class, LocationTag::matches);
             if (toLocation != null) {
-                if (object.getWorldName() == null) {
+                if (object.getWorldName() == null || toLocation.getWorldName() == null) {
                     return new ElementTag(object.toVector().distanceSquared(toLocation.toVector()));
                 }
                 if (!object.getWorldName().equalsIgnoreCase(toLocation.getWorldName())) {
@@ -3428,11 +3427,13 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                         return new ElementTag(Math.sqrt(dx * dx + dz * dz));
                     }
                     attribute.fulfill(1);
-                    if (object.getWorldName() != null && object.getWorldName().equalsIgnoreCase(toLocation.getWorldName())) {
-                        double dx = object.getX() - toLocation.getX();
-                        double dz = object.getZ() - toLocation.getZ();
-                        return new ElementTag(Math.sqrt(dx * dx + dz * dz));
+                    if (object.getWorldName() != null && toLocation.getWorldName() != null && !object.getWorldName().equalsIgnoreCase(toLocation.getWorldName())) {
+                        attribute.echoError("Can't measure distance between two different worlds!");
+                        return null;
                     }
+                    double dx = object.getX() - toLocation.getX();
+                    double dz = object.getZ() - toLocation.getZ();
+                    return new ElementTag(Math.sqrt(dx * dx + dz * dz));
                 }
 
                 // <--[tag]
@@ -3444,9 +3445,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                         return new ElementTag(Math.abs(object.getY() - toLocation.getY()));
                     }
                     attribute.fulfill(1);
-                    if (object.getWorldName() != null && object.getWorldName().equalsIgnoreCase(toLocation.getWorldName())) {
-                        return new ElementTag(Math.abs(object.getY() - toLocation.getY()));
+                    if (object.getWorldName() != null && toLocation.getWorldName() != null && !object.getWorldName().equalsIgnoreCase(toLocation.getWorldName())) {
+                        attribute.echoError("Can't measure distance between two different worlds!");
+                        return null;
                     }
+                    return new ElementTag(Math.abs(object.getY() - toLocation.getY()));
                 }
 
                 if (object.getWorldName() == null || toLocation.getWorldName() == null) {
@@ -3539,7 +3542,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the biome at the location.
         // -->
         tagProcessor.registerTag(ObjectTag.class, "biome", (attribute, object) -> {
-            return new BiomeTag(object.getBiomeForTag(attribute));
+            BiomeNMS biome = object.getBiomeForTag(attribute);
+            return biome != null ? new BiomeTag(biome) : null;
         });
 
         // <--[tag]
@@ -3818,10 +3822,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the name a command block is set to.
         // -->
         tagProcessor.registerTag(ElementTag.class, "command_block_name", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock cmdBlock)) {
                 return null;
             }
-            return new ElementTag(((CommandBlock) object.getBlockStateForTag(attribute)).getName());
+            return new ElementTag(cmdBlock.getName());
         });
 
         // <--[tag]
@@ -3833,10 +3837,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the command a command block is set to.
         // -->
         tagProcessor.registerTag(ElementTag.class, "command_block", (attribute, object) -> {
-            if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock)) {
+            if (!(object.getBlockStateForTag(attribute) instanceof CommandBlock cmdBlock)) {
                 return null;
             }
-            return new ElementTag(((CommandBlock) object.getBlockStateForTag(attribute)).getCommand());
+            return new ElementTag(cmdBlock.getCommand());
         });
 
         // <--[tag]
@@ -4013,7 +4017,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                     return new LocationTag(object.clone().add(vec));
                 }
             }
-            attribute.echoError("Block of type " + object.getBlockTypeForTag(attribute).name() + " isn't supported by other_block.");
+            attribute.echoError("Block of type " + b.getMaterial().name() + " isn't supported by other_block.");
             return null;
         });
 
@@ -4974,12 +4978,11 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.spawner_minimum_spawn_delay>
         // <LocationTag.spawner_maximum_spawn_delay>
         // -->
-        if (mechanism.matches("spawner_delay_data") && getBlockState() instanceof CreatureSpawner) {
+        if (mechanism.matches("spawner_delay_data") && getBlockState() instanceof CreatureSpawner spawner) {
             ListTag list = mechanism.valueAsType(ListTag.class);
             if (list.size() < 3) {
                 return;
             }
-            CreatureSpawner spawner = ((CreatureSpawner) getBlockState());
             spawner.setDelay(Integer.parseInt(list.get(0)));
             int minDelay = Integer.parseInt(list.get(1));
             int maxDelay = Integer.parseInt(list.get(2));
@@ -5178,8 +5181,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.command_block_name>
         // -->
         if (mechanism.matches("command_block_name")) {
-            if (getBlock().getState() instanceof CommandBlock) {
-                CommandBlock block = ((CommandBlock) getBlockState());
+            if (getBlockState() instanceof CommandBlock block) {
                 block.setName(mechanism.getValue().asString());
                 block.update();
             }
@@ -5195,8 +5197,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.command_block>
         // -->
         if (mechanism.matches("command_block")) {
-            if (getBlock().getState() instanceof CommandBlock) {
-                CommandBlock block = ((CommandBlock) getBlockState());
+            if (getBlockState() instanceof CommandBlock block) {
                 block.setCommand(mechanism.getValue().asString());
                 block.update();
             }
@@ -5234,8 +5235,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.brewing_time>
         // -->
         if (mechanism.matches("brewing_time")) {
-            if (getBlockState() instanceof BrewingStand) {
-                BrewingStand stand = (BrewingStand) getBlockState();
+            if (getBlockState() instanceof BrewingStand stand) {
                 stand.setBrewingTime(mechanism.valueAsType(DurationTag.class).getTicksAsInt());
                 stand.update();
             }
@@ -5293,8 +5293,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.furnace_cook_duration>
         // -->
         if (mechanism.matches("furnace_cook_duration")) {
-            if (getBlockState() instanceof Furnace) {
-                Furnace furnace = (Furnace) getBlockState();
+            if (getBlockState() instanceof Furnace furnace) {
                 furnace.setCookTime((short) mechanism.valueAsType(DurationTag.class).getTicks());
                 furnace.update();
             }
@@ -5318,8 +5317,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.furnace_cook_duration_total>
         // -->
         if (mechanism.matches("furnace_cook_duration_total")) {
-            if (getBlockState() instanceof Furnace) {
-                Furnace furnace = (Furnace) getBlockState();
+            if (getBlockState() instanceof Furnace furnace) {
                 furnace.setCookTimeTotal((short) mechanism.valueAsType(DurationTag.class).getTicks());
                 furnace.update();
             }
@@ -5934,6 +5932,42 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         }
         found.objectForms.sort((loc1, loc2) -> object.compare((LocationTag) loc1, (LocationTag) loc2));
         return found;
+    }
+
+    private static double roundToFactor(double value, double factor) {
+        double scaled = value * factor;
+        if (!Double.isFinite(scaled) || Math.abs(scaled) >= 0x1.0p53) {
+            return value;
+        }
+        double rounded = Math.round(scaled) / factor;
+        return Double.isFinite(rounded) ? rounded : value;
+    }
+
+    private static double roundToStep(double value, double step) {
+        if (!Double.isFinite(step)) {
+            return Double.isFinite(value) ? 0.0 : value;
+        }
+        double scaled = value / step;
+        if (!Double.isFinite(scaled) || Math.abs(scaled) >= 0x1.0p53) {
+            return value;
+        }
+        double rounded = Math.round(scaled) * step;
+        return Double.isFinite(rounded) ? rounded : value;
+    }
+
+    private static float roundFloat(float value, double scale, boolean byStep) {
+        float rounded = (float) (byStep ? roundToStep(value, scale) : roundToFactor(value, scale));
+        return Float.isFinite(rounded) ? rounded : value;
+    }
+
+    private static LocationTag roundLocation(LocationTag object, double scale, boolean byStep) {
+        LocationTag result = object.clone();
+        result.setX(byStep ? roundToStep(result.getX(), scale) : roundToFactor(result.getX(), scale));
+        result.setY(byStep ? roundToStep(result.getY(), scale) : roundToFactor(result.getY(), scale));
+        result.setZ(byStep ? roundToStep(result.getZ(), scale) : roundToFactor(result.getZ(), scale));
+        result.setYaw(roundFloat(result.getYaw(), scale, byStep));
+        result.setPitch(roundFloat(result.getPitch(), scale, byStep));
+        return result;
     }
 
     @Override

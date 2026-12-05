@@ -197,6 +197,7 @@ public class InventoryScriptContainer extends ScriptContainer {
                 if (contains("slots", List.class)) {
                     ItemStack[] finalItems = new ItemStack[size];
                     int itemsAdded = 0;
+                    slotsLoop:
                     for (String items : getStringList("slots")) {
                         items = TagManager.tag(items, context).trim();
                         if (items.isEmpty()) {
@@ -208,6 +209,10 @@ public class InventoryScriptContainer extends ScriptContainer {
                         }
                         String[] itemsInLine = items.substring(1, items.length() - 1).split("\\[?\\]?\\s+\\[", -1);
                         for (String item : itemsInLine) {
+                            if (itemsAdded >= size) {
+                                Debug.echoError(this, "Too many slots specified in inventory script '" + getName() + "' (expected at most " + size + ")... Ignoring extras.");
+                                break slotsLoop;
+                            }
                             if (item.isEmpty()) {
                                 finalItems[itemsAdded++] = new ItemStack(Material.AIR);
                                 continue;

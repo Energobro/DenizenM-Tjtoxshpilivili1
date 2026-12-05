@@ -143,7 +143,7 @@ public class PlayerReceivesTablistUpdateScriptEvent extends BukkitScriptEvent {
                     return true;
                 }
                 data.modified = true;
-                data.name = determination.substring("display:".length());
+                data.display = determination.substring("display:".length());
                 return true;
             }
             else if (determinationLow.startsWith("gamemode:")) {
@@ -180,12 +180,12 @@ public class PlayerReceivesTablistUpdateScriptEvent extends BukkitScriptEvent {
     @Override
     public ObjectTag getContext(String name) {
         switch (name) {
-            case "name": return new ElementTag(data.name);
+            case "name": return data.name == null ? null : new ElementTag(data.name, true);
             case "uuid": return new ElementTag(data.id.toString());
             case "mode": return new ElementTag(data.mode);
-            case "display": return new ElementTag(data.display);
-            case "gamemode": return new ElementTag(data.gamemode);
-            case "skin_blob": return new ElementTag(data.texture + ";" + data.signature);
+            case "display": return data.display == null ? null : new ElementTag(data.display, true);
+            case "gamemode": return data.gamemode == null ? null : new ElementTag(data.gamemode, true);
+            case "skin_blob": return data.texture == null ? null : new ElementTag(data.texture + ";" + (data.signature == null ? "" : data.signature), true);
             case "latency": return new ElementTag(data.latency);
             case "listed": return new ElementTag(data.isListed);
         }

@@ -101,9 +101,12 @@ public class SpawnCommand extends AbstractCommand {
         for (EntityTag entity : entities) {
             Location loc = location.clone();
             if (spread != null) {
-                loc.add(CoreUtilities.getRandom().nextInt(spread.asInt() * 2) - spread.asInt(),
-                        0,
-                        CoreUtilities.getRandom().nextInt(spread.asInt() * 2) - spread.asInt());
+                int spreadVal = spread.asInt();
+                if (spreadVal > 0) {
+                    loc.add(CoreUtilities.getRandom().nextInt(spreadVal * 2) - spreadVal,
+                            0,
+                            CoreUtilities.getRandom().nextInt(spreadVal * 2) - spreadVal);
+                }
             }
             entity = entity.duplicate();
             entity.spawnAt(loc, PlayerTeleportEvent.TeleportCause.PLUGIN, reason);

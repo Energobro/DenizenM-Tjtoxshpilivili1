@@ -14,6 +14,7 @@ import com.denizenscript.denizencore.utilities.debugging.Debug;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Registry;
+import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -103,7 +104,13 @@ public class PlayerHearsSoundScriptEvent extends BukkitScriptEvent implements Li
     public ObjectTag getContext(String name) {
         switch (name) {
             case "sound_key": return new ElementTag(soundName);
-            case "sound_name": return isCustom ? null : Utilities.enumLikeToLegacyElement(Registry.SOUNDS.get(Utilities.parseNamespacedKey(soundName)));
+            case "sound_name": {
+                if (isCustom) {
+                    return null;
+                }
+                Sound sound = Registry.SOUNDS.get(Utilities.parseNamespacedKey(soundName));
+                return sound == null ? null : Utilities.enumLikeToLegacyElement(sound);
+            }
             case "category": return new ElementTag(category);
             case "is_custom": return new ElementTag(isCustom);
             case "source_entity": return entity == null ? null : new EntityTag(entity);
@@ -126,6 +133,11 @@ public class PlayerHearsSoundScriptEvent extends BukkitScriptEvent implements Li
                 Debug.echoError(ex);
                 return false;
             }
+        }
+        if (!Bukkit.isPrimaryThread()) {
+            PlayerHearsSoundScriptEvent copy = (PlayerHearsSoundScriptEvent) clone();
+            copy.fill(player, soundName, category, isCustom, entity, location, volume, pitch);
+            return copy.fire().cancelled;
         }
         fill(player, soundName, category, isCustom, entity, location, volume, pitch);
         ScriptEvent fired = fire();

@@ -49,7 +49,7 @@ public class AsyncPlaceholders implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onExpansionRegister(ExpansionRegisterEvent event) {
         PlaceholderExpansion registering = event.getExpansion();
         if (registering == expansion || !IDENTIFIER.equalsIgnoreCase(registering.getIdentifier())) {

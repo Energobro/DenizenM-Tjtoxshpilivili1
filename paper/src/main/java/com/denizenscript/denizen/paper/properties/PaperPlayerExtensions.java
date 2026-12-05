@@ -141,7 +141,12 @@ public class PaperPlayerExtensions {
         // -->
         PlayerTag.registerOnlineOnlyMechanism("fake_op_level", ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {
-                object.getPlayerEntity().sendOpLevel((byte) input.asInt());
+                int level = input.asInt();
+                if (level < 0 || level > 4) {
+                    mechanism.echoError("Invalid fake_op_level '" + level + "': must be between 0 and 4.");
+                    return;
+                }
+                object.getPlayerEntity().sendOpLevel((byte) level);
             }
         });
 
