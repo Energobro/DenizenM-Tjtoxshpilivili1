@@ -235,10 +235,9 @@ public class DenizenCommandHandler {
             desc = "Shows the currently loaded version of Denizen.", modifiers = {"version"},
             min = 1, max = 3, permission = "denizen.basic")
     public void version(CommandContext args, CommandSender sender) throws CommandException {
-        Messaging.sendInfo(sender, "<2>DENIZEN<7>: A high-power scripting engine for Spigot!");
+        Messaging.sendInfo(sender, "<2>DENIZEN<7>: A high-power scripting engine for Paper!");
         Messaging.send(sender, "");
-        Messaging.send(sender, "<7>by: <f>the DenizenScript team, with help from many skilled contributors!");
-        Messaging.send(sender, "<7>chat with us at: <f>https://discord.gg/Q6pZGSR");
+        Messaging.send(sender, "<7>by: <f>the DenizenScript team and TjtoxStarsheli1, with help from many skilled contributors!");
         Messaging.send(sender, "<7>or learn more at: <f>https://denizenscript.com");
         Messaging.send(sender, "<7>version: <f>" + Denizen.versionTag + "<7>, core version: <f>" + DenizenCore.VERSION);
     }
