@@ -126,8 +126,8 @@ public class FakeBlock {
             return;
         }
         scheduled.put(coord, Bukkit.getScheduler().runTaskLater(Denizen.getInstance(), () -> {
-            world.refreshChunk(coord.x, coord.z);
             scheduled.remove(coord);
+            world.refreshChunk(coord.x, coord.z);
         }, 1));
     }
 

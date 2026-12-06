@@ -145,6 +145,18 @@ public class ShowFakeCommand extends AbstractCommand {
             Debug.report(scriptEntry, getName(), duration, cancel, db("materials", materials), db("locations", locations), db("players", players));
         }
         boolean shouldCancel = cancel.asBoolean();
+        if (!shouldCancel) {
+            if (materials.isEmpty()) {
+                Debug.echoError(scriptEntry, "Must specify valid material(s)!");
+                return;
+            }
+            for (MaterialTag mat : materials) {
+                if (!mat.hasModernData()) {
+                    Debug.echoError(scriptEntry, "Material '" + mat.getMaterial().name() + "' is not a block material!");
+                    return;
+                }
+            }
+        }
         int i = 0;
         for (LocationTag loc : locations) {
             if (!shouldCancel) {

@@ -23,6 +23,7 @@ public class FakeBlocksPacketHandlers {
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundLevelChunkWithLightPacket.class, FakeBlocksPacketHandlers::processShowFakeForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundSectionBlocksUpdatePacket.class, FakeBlocksPacketHandlers::processShowFakeForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundBlockUpdatePacket.class, FakeBlocksPacketHandlers::processShowFakeForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundBlockEntityDataPacket.class, FakeBlocksPacketHandlers::processShowFakeForPacket);
     }
 
     public static Field SECTIONPOS_MULTIBLOCKCHANGE = ReflectionHelper.getFields(ClientboundSectionBlocksUpdatePacket.class).get("sectionPos", SectionPos.class);
@@ -87,6 +88,14 @@ public class FakeBlocksPacketHandlers {
                 if (block != null) {
                     ClientboundBlockUpdatePacket newPacket = new ClientboundBlockUpdatePacket(((ClientboundBlockUpdatePacket) packet).getPos(), FakeBlockHelper.getNMSState(block));
                     return newPacket;
+                }
+            }
+            else if (packet instanceof ClientboundBlockEntityDataPacket blockEntityDataPacket) {
+                BlockPos pos = blockEntityDataPacket.getPos();
+                LocationTag loc = new LocationTag(networkManager.player.level().getWorld(), pos.getX(), pos.getY(), pos.getZ());
+                FakeBlock block = FakeBlock.getFakeBlockFor(networkManager.player.getUUID(), loc);
+                if (block != null) {
+                    return null;
                 }
             }
             else if (packet instanceof ClientboundBlockChangedAckPacket) {
