@@ -21,7 +21,7 @@ public class BanCommand extends AbstractCommand {
     public BanCommand() {
         setName("ban");
         setSyntax("ban ({add}/remove) [<player>|.../addresses:<address>|.../names:<name>|...] (reason:<text>) (expire:<time>) (source:<text>)");
-        setRequiredArguments(1, 5);
+        setRequiredArguments(1, 7);
         isProcedural = false;
         autoCompile();
         addRemappedPrefixes("addresses", "address");
@@ -32,7 +32,7 @@ public class BanCommand extends AbstractCommand {
     // @Name Ban
     // @Syntax ban ({add}/remove) [<player>|.../addresses:<address>|.../names:<name>|...] (reason:<text>) (expire:<time>) (source:<text>)
     // @Required 1
-    // @Maximum 5
+    // @Maximum 7
     // @Short Ban or un-ban players or ip addresses.
     // @Group server
     //

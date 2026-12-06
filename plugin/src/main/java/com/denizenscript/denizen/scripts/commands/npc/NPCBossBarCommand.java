@@ -21,14 +21,14 @@ public class NPCBossBarCommand extends AbstractCommand {
 
     public NPCBossBarCommand() {
         setName("npcbossbar");
-        setSyntax("npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<true/false>)");
+        setSyntax("npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<boolean>)");
         setRequiredArguments(1, 8);
         autoCompile();
     }
 
     // <--[command]
     // @Name npcbossbar
-    // @Syntax npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<true/false>)
+    // @Syntax npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<boolean>)
     // @Required 1
     // @Maximum 8
     // @Plugin Citizens
