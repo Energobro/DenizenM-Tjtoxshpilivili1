@@ -29,7 +29,7 @@ public class FakeInternalDataCommand extends AbstractCommand {
     // Denizen allows direct control over that data, as it can be useful for things like setting values that would usually be blocked.
     // Because this is such a direct control that's meant to impose less restriction, there's no limitations/verification on the values being set other than basic type checking.
     // Note as well that as these are raw internal values, they are liable to change between minecraft version updates, especially the numeric IDs.
-    // For all possible internal entity data values and their respective ids, see <@link url https://github.com/DenizenScript/Denizen/blob/dev/v1_20/src/main/java/com/denizenscript/denizen/nms/v1_20/helpers/EntityDataNameMapper.java#L50>.
+    // For all possible internal entity data values and their respective ids, see <@link url https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/blob/88e1ddb9d7c5a9b587cbe5cdb8dde6ce39538016/v26_3/src/main/java/com/denizenscript/denizen/nms/v26_3/helpers/EntityDataNameMapper.java#L86>.
     // Alternatively, you can use the number id directly instead of the names listed there.
     // For a list of all entity data ids and their values, see <@link url https://wiki.vg/Entity_metadata>
     // (note that it documents the values that eventually get sent to the client, so the input this expects might be slightly different in some cases).
