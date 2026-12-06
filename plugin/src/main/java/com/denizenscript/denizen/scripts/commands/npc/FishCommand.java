@@ -19,8 +19,8 @@ public class FishCommand extends AbstractCommand {
 
     public FishCommand() {
         setName("fish");
-        setSyntax("fish [<location>] (catch:{none}/default/junk/treasure/fish) (stop) (chance:<#>)");
-        setRequiredArguments(1, 4);
+        setSyntax("fish [<location>/stop] (catch:{none}/default/junk/treasure/fish) (chance:<#>)");
+        setRequiredArguments(1, 3);
         isProcedural = false;
     }
 
@@ -28,7 +28,7 @@ public class FishCommand extends AbstractCommand {
     // @Name Fish
     // @Syntax fish [<location>/stop] (catch:{none}/default/junk/treasure/fish) (chance:<#>)
     // @Required 1
-    // @Maximum 4
+    // @Maximum 3
     // @Plugin Citizens
     // @Short Causes an NPC to begin fishing around a specified location.
     // @Group npc

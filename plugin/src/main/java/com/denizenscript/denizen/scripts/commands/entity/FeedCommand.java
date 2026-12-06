@@ -41,7 +41,7 @@ public class FeedCommand extends AbstractCommand {
     // By default, the saturation change will be the same as the food level change.
     // This is also up to a total of 20 points. This value may also be negative.
     //
-    // Also accepts the 'target:<entity>' argument to specify the entity which will be fed the amount.
+    // Also accepts a player or NPC entity argument to specify which entity will be fed the amount.
     //
     // @Tags
     // <PlayerTag.food_level>

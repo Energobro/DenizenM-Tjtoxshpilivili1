@@ -20,14 +20,14 @@ public class MountCommand extends AbstractCommand {
     public MountCommand() {
         setName("mount");
         setSyntax("mount (cancel) [<entity>|...] (<location>)");
-        setRequiredArguments(0, 3);
+        setRequiredArguments(1, 3);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Mount
     // @Syntax mount (cancel) [<entity>|...] (<location>)
-    // @Required 0
+    // @Required 1
     // @Maximum 3
     // @Short Mounts one entity onto another.
     // @Group entity

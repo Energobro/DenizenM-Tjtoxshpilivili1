@@ -19,16 +19,16 @@ public class StatisticCommand extends AbstractCommand {
 
     public StatisticCommand() {
         setName("statistic");
-        setSyntax("statistic [<statistic>] [add/take/set] (<#>) (qualifier:<material>/<entity>)");
-        setRequiredArguments(2, 4);
+        setSyntax("statistic [<statistic>] [add/take/set] (<#>) (qualifier:<material>/<entity>) (players:<player>|...)");
+        setRequiredArguments(2, 5);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Statistic
-    // @Syntax statistic [<statistic>] [add/take/set] (<#>) (qualifier:<material>/<entity>)
+    // @Syntax statistic [<statistic>] [add/take/set] (<#>) (qualifier:<material>/<entity>) (players:<player>|...)
     // @Required 2
-    // @Maximum 4
+    // @Maximum 5
     // @Short Changes the specified statistic value for a player.
     // @Group player
     //
@@ -38,6 +38,7 @@ public class StatisticCommand extends AbstractCommand {
     // For statistic names, see <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.html>
     //
     // You can add, take, or set a numeric value to the statistic for the linked player.
+    // Optionally specify a list of players via 'players:<player>|...'; defaults to the linked player.
     // Works with offline players.
     //
     // Some statistics are unique per a material or entity - for those, use the "qualifier" argument.

@@ -23,17 +23,17 @@ public class SpawnCommand extends AbstractCommand {
 
     public SpawnCommand() {
         setName("spawn");
-        setSyntax("spawn [<entity>|...] (<location>) (target:<entity>) (persistent) (reason:<reason>)");
-        setRequiredArguments(1, 5);
+        setSyntax("spawn [<entity>|...] (<location>) (target:<entity>) (spread:<#>) (persistent) (reason:<reason>)");
+        setRequiredArguments(1, 6);
         isProcedural = false;
         autoCompile();
     }
 
     // <--[command]
     // @Name Spawn
-    // @Syntax spawn [<entity>|...] (<location>) (target:<entity>) (persistent) (reason:<reason>)
+    // @Syntax spawn [<entity>|...] (<location>) (target:<entity>) (spread:<#>) (persistent) (reason:<reason>)
     // @Required 1
-    // @Maximum 5
+    // @Maximum 6
     // @Short Spawns a list of entities at a certain location.
     // @Group entity
     //

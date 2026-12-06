@@ -15,8 +15,8 @@ public class ResetCommand extends AbstractCommand {
 
     public ResetCommand() {
         setName("reset");
-        setSyntax("reset (<player>|...) [cooldown/saves/global_cooldown] (<script>)");
-        setRequiredArguments(1, 3);
+        setSyntax("reset (<player>|...) [cooldown/global_cooldown] [<script>]");
+        setRequiredArguments(2, 3);
         isProcedural = false;
         // Same as CooldownCommand - it only calls into it. PlayerTag.valueOf keeps just the uuid, and isValid answers off-thread by design.
         asyncSafe = true;
@@ -24,8 +24,8 @@ public class ResetCommand extends AbstractCommand {
 
     // <--[command]
     // @Name Reset
-    // @Syntax reset (<player>|...) [cooldown/global_cooldown] (<script>)
-    // @Required 1
+    // @Syntax reset (<player>|...) [cooldown/global_cooldown] [<script>]
+    // @Required 2
     // @Maximum 3
     // @Short Resets various parts of Denizen's interact save data, including a script's cooldowns.
     // @Group core
