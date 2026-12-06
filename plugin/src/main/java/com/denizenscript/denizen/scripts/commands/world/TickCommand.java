@@ -17,7 +17,7 @@ public class TickCommand extends AbstractCommand {
     // @Group world
     //
     // @Description
-    // Controls the server's tick rate. MC versions 1.20+ only.
+    // Controls the server's tick rate.
     //
     // The tick rate affects things such as entity movement (including player movement), entity animations, plant growth, etc.
     // Be careful when setting the tick rate, as a high tick rate can overload the server.

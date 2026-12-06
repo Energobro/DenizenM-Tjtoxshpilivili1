@@ -16,8 +16,8 @@ public class MaterialAttachmentFace extends MaterialProperty<ElementTag> {
     // @input ElementTag
     // @description
     // Controls the current attach direction for attachable materials such as switches, grindstones, and bells.
-    // For bell values, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/data/type/Bell.Attachment.html>
-    // For all other supported type values, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/data/FaceAttachable.AttachedFace.html>
+    // For bell values, see <@link url https://jd.papermc.io/paper/org/bukkit/block/data/type/Bell.Attachment.html>
+    // For all other supported type values, see <@link url https://jd.papermc.io/paper/org/bukkit/block/data/FaceAttachable.AttachedFace.html>
     // -->
 
     public static boolean describes(MaterialTag material) {

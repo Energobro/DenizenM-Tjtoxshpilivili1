@@ -48,12 +48,12 @@ public class EntityInWaterTime implements Property {
 
         // <--[tag]
         // @attribute <EntityTag.in_water_duration>
-        // @returns ElementTag(Boolean)
+        // @returns DurationTag
         // @mechanism EntityTag.in_water_duration
         // @group properties
         // @description
         // If the entity is a zombie mob, returns the duration of time the zombie has been in water for.
-        // If this value exceeds 600 ticks, the zombie will begin converted to a Drowned mob.
+        // If this value exceeds 600 ticks, the zombie will begin converting to a Drowned mob.
         // See also <@link tag EntityTag.conversion_duration>
         // -->
         PropertyParser.registerTag(EntityInWaterTime.class, DurationTag.class, "in_water_duration", (attribute, object) -> {
@@ -67,10 +67,10 @@ public class EntityInWaterTime implements Property {
         // <--[mechanism]
         // @object EntityTag
         // @name in_water_duration
-        // @input ElementTag(Boolean)
+        // @input DurationTag
         // @description
         // If the entity is a zombie mob, sets the duration of time the zombie has been in water for.
-        // If this value exceeds 600 ticks, the zombie will begin converted to a Drowned mob.
+        // If this value exceeds 600 ticks, the zombie will begin converting to a Drowned mob.
         // See also <@link mechanism EntityTag.conversion_duration>
         // @tags
         // <EntityTag.in_water_duration>

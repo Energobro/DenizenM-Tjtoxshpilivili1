@@ -24,6 +24,7 @@ public class CustomModelDataAdapter extends DataComponentAdapter.Valued<ObjectTa
     // - "flags", ListTag of ElementTag(Boolean) - boolean values for condition model type.
     // - "colors", ListTag of ColorTag - RGB color values for model tints.
     // Alternatively, provide a single number to set only a float value (legacy behavior).
+    // See also <@link tag ItemTag.has_custom_model_data>.
     // @mechanism
     // Provide no input to reset the item to its default value.
     // -->

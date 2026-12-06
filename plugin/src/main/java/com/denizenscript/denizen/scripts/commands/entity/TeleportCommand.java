@@ -57,18 +57,18 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
     //
     // Instead of a valid entity, an unspawned NPC or an offline player may also be used.
     //
-    // Optionally specify "relative" to use relative teleportation (Paper only). This is primarily useful only for players, but available for all entities.
+    // Optionally specify "relative" to use relative teleportation. This is primarily useful only for players, but available for all entities.
     // Relative teleports are smoother for the client when teleporting over short distances.
     // Optionally, you may use "relative_axes:" to specify a set of axes to move relative on (and other axes will be treated as absolute), as any of "X", "Y", "Z", "YAW", "PITCH".
     // Optionally, you may use "offthread_repeat:" with the relative arg when teleporting a player to smooth out the teleport with a specified number of extra async packets sent within a single tick.
     // Optionally, specify "offthread_yaw" or "offthread_pitch" while using offthread_repeat to smooth the player's yaw/pitch to the new location's yaw/pitch.
     //
-    // Optionally, specify "async" to use asynchronous teleportation (Paper only). This is useful for cross-world teleports to avoid blocking the main thread.
+    // Optionally, specify "async" to use asynchronous teleportation. This is useful for cross-world teleports to avoid blocking the main thread.
     // The 'async' argument is ~waitable. Refer to <@link language ~waitable>.
     //
-    // Optionally, specify additional teleport options using the 'entity_options:' arguments (Paper only).
+    // Optionally, specify additional teleport options using the 'entity_options:' argument.
     // This allows things like retaining an open inventory when teleporting - see the links below for more information.
-    // See <@link url https://jd.papermc.io/paper/1.19/io/papermc/paper/entity/TeleportFlag.EntityState.html> for all possible options.
+    // See <@link url https://jd.papermc.io/paper/io/papermc/paper/entity/TeleportFlag.EntityState.html> for all possible options.
     // Note that the API this is based on is marked as experimental in Paper, and so may change in the future.
     //
     // @Tags

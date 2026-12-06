@@ -136,7 +136,7 @@ public class EntityPotionEffects implements Property {
         // @description
         // Returns whether the entity has a specified effect, or whether an arrow/area effect cloud will apply a certain effect.
         // If no effect is specified, returns whether the entity has any effect.
-        // The effect type must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html>.
+        // The effect type must be from <@link url https://jd.papermc.io/paper/org/bukkit/potion/PotionEffectType.html>.
         // -->
         PropertyParser.registerTag(EntityPotionEffects.class, ElementTag.class, "has_effect", (attribute, object) -> {
             boolean returnElement = false;

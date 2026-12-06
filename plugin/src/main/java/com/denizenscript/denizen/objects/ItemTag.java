@@ -75,7 +75,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
     // does not change the original item in the original inventory. You must set it back in.
     //
     // Find a list of valid materials at:
-    // <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html>
+    // <@link url https://jd.papermc.io/paper/org/bukkit/Material.html>
     // Note that some materials on that list are exclusively for use with blocks, and cannot be held as items.
     //
     // This object type is flaggable.
@@ -510,7 +510,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // If this returns true, it will enable access to:
         // <@link mechanism ItemTag.durability>,
         // <@link tag ItemTag.max_durability>, and <@link tag ItemTag.durability>.
-        // Note that due to odd design choices in Spigot, this is effectively true for all items, even though the durability value of most items is locked at zero.
+        // Note that due to odd design choices in Bukkit, this is effectively true for all items, even though the durability value of most items is locked at zero.
         // -->
         tagProcessor.registerTag(ElementTag.class, "repairable", (attribute, object) -> {
             return new ElementTag(ItemDurability.describes(object));
@@ -709,7 +709,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns a list in the Namespace:Key format, for example "minecraft:gold_nugget".
         // Optionally, specify a recipe type (CRAFTING, FURNACE, COOKING, BLASTING, SHAPED, SHAPELESS, SMOKING, STONECUTTING, BREWING)
         // to limit to just recipes of that type.
-        // Brewing recipes are only supported on Paper, and only custom ones are available.
+        // For brewing recipes, only custom ones are available.
         // -->
         tagProcessor.registerTag(ListTag.class, "recipe_ids", (attribute, object) -> {
             String type = attribute.hasParam() ? CoreUtilities.toLowerCase(attribute.getParam()) : null;

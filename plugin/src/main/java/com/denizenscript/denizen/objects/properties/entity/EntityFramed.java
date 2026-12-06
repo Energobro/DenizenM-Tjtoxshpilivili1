@@ -134,7 +134,7 @@ public class EntityFramed implements Property {
         // @input ItemTag(|ElementTag)
         // @description
         // Sets the entity's framed item and optionally the rotation as well.
-        // Valid rotations: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Rotation.html>
+        // Valid rotations: <@link url https://jd.papermc.io/paper/org/bukkit/Rotation.html>
         // For example: framed:diamond_sword|clockwise
         // @tags
         // <EntityTag.has_framed_item>

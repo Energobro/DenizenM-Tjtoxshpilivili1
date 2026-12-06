@@ -8,15 +8,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class ItemCustomModel extends ItemProperty<ElementTag> {
 
-    // <--[property]
-    // @object ItemTag
-    // @name custom_model_data
-    // @input ElementTag(Number)
-    // @description
-    // Controls the custom model data ID number of the item.
-    // Use with no input to remove the custom model data.
-    // See also <@link tag ItemTag.has_custom_model_data>
-    // -->
+    // Meta for ItemTag.custom_model_data is defined in CustomModelDataAdapter (Paper data component override).
     public static boolean describes(ItemTag item) {
         return !item.getBukkitMaterial().isAir();
     }
@@ -54,7 +46,7 @@ public class ItemCustomModel extends ItemProperty<ElementTag> {
         // @mechanism ItemTag.custom_model_data
         // @group properties
         // @description
-        // Returns whether the item has a custom model data ID number set on it.
+        // Returns whether the item has custom model data set on it.
         // See also <@link tag ItemTag.custom_model_data>.
         // -->
         PropertyParser.registerTag(ItemCustomModel.class, ElementTag.class, "has_custom_model_data", (attribute, prop) -> {

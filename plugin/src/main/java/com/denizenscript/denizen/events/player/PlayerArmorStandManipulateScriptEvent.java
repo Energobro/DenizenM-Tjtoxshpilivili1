@@ -28,7 +28,7 @@ public class PlayerArmorStandManipulateScriptEvent extends BukkitScriptEvent imp
     // @Triggers when a player modifies an armor stand entity.
     //
     // @Switch from:<item> to only process the event if the item on the armor stand being interacted with matches the specified item matcher.
-    // @Switch hand:<hand> to only process the event if the player is using a specific hand to interact with the armor stand. Available only on MC versions 1.19+.
+    // @Switch hand:<hand> to only process the event if the player is using a specific hand to interact with the armor stand.
     // @Switch to:<item> to only process the event if the item held by the player matches the specified item matcher.
     // @Switch slot:<slot> to only process the event if the armor stand's item slot that was interacted with is the specified slot.
     // @Switch armor_stand:<entity> to only process the event if the armor stand being interacted with matches the specified entity matcher.
@@ -36,9 +36,9 @@ public class PlayerArmorStandManipulateScriptEvent extends BukkitScriptEvent imp
     // @Context
     // <context.armor_stand_item> returns the ItemTag being interacted with on the armor stand.
     // <context.entity> returns an EntityTag of the armor stand.
-    // <context.hand> returns an ElementTag of the hand used by the player to interact with the armor stand, can be either HAND or OFF_HAND. Available only on MC versions 1.19+.
+    // <context.hand> returns an ElementTag of the hand used by the player to interact with the armor stand, can be either HAND or OFF_HAND.
     // <context.player_item> returns the ItemTag held by the player.
-    // <context.slot> returns an ElementTag of the armor stand's item slot that was interacted with. Valid equipment slot values can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/EquipmentSlot.html>.
+    // <context.slot> returns an ElementTag of the armor stand's item slot that was interacted with. Valid equipment slot values can be found at <@link url https://jd.papermc.io/paper/org/bukkit/inventory/EquipmentSlot.html>.
     //
     // @Player Always.
     // -->

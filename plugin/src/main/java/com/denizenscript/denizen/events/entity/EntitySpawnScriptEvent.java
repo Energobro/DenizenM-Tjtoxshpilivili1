@@ -33,7 +33,7 @@ public class EntitySpawnScriptEvent extends BukkitScriptEvent implements Listene
     // @Context
     // <context.entity> returns the EntityTag that spawned.
     // <context.location> returns the location the entity will spawn at.
-    // <context.reason> returns the reason the entity spawned, can be ENTITY_SPAWN or any of: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
+    // <context.reason> returns the reason the entity spawned, can be ENTITY_SPAWN or any of: <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
     // <context.spawner_location> returns the location of the mob spawner, when reason is SPAWNER.
     //
     // -->

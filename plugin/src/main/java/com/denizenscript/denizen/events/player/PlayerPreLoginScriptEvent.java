@@ -36,7 +36,7 @@ public class PlayerPreLoginScriptEvent extends BukkitScriptEvent implements List
     // This is during the EARLY authentication process, and should NOT be confused with <@link event player joins>.
     //
     // @Warning This is a very special-case handler, that delays logins until the events are handled on the main thread.
-    // Generally, prefer <@link event on player logs in>.
+    // Generally, prefer <@link event player logs in>.
     //
     // @Context
     // <context.hostname> returns an ElementTag of the player's hostname.

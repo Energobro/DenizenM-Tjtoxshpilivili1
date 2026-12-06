@@ -24,7 +24,7 @@ public class EntitySpellCastScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Context
     // <context.entity> returns the EntityTag of the Spellcaster entity.
-    // <context.spell> returns an ElementTag of the spell used. Valid spells can be found at <@link url https://jd.papermc.io/paper/1.20/org/bukkit/entity/Spellcaster.Spell.html>
+    // <context.spell> returns an ElementTag of the spell used. Valid spells can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/Spellcaster.Spell.html>
     //
     // -->
 

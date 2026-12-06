@@ -335,7 +335,7 @@ public class TextFormattingTags {
         // @returns ElementTag
         // @Plugin Paper
         // @description
-        // Returns a chat code that displays a player head in text, as the vanilla 'player_head' object component (requires Minecraft 1.21.9+).
+        // Returns a chat code that displays a player head in text, as the vanilla 'player_head' object component.
         // The input can be any of:
         // - A player's name, eg "Notch" - the client looks the skin up itself.
         // - A player's UUID, or a PlayerTag directly (the "p@" prefix is accepted and stripped).
@@ -419,7 +419,7 @@ public class TextFormattingTags {
         // @returns ElementTag
         // @Plugin Paper
         // @description
-        // Returns a chat code that displays a texture atlas sprite in text, as the vanilla 'atlas_sprite' object component (requires Minecraft 1.21.9+).
+        // Returns a chat code that displays a texture atlas sprite in text, as the vanilla 'atlas_sprite' object component.
         // Give just a sprite key to use the default "minecraft:blocks" atlas, or "<atlas>:<sprite>" to name the atlas as well.
         // The atlas is always written with its namespace ("minecraft:items"), and the sprite may carry its own namespace after it,
         // so "minecraft:items:mypack:item/ruby" is the sprite "mypack:item/ruby" in the "minecraft:items" atlas.

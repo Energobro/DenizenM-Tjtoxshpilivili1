@@ -26,8 +26,8 @@ public class ResourcePackCommand extends AbstractCommand {
     // <--[command]
     // @Name ResourcePack
     // @Syntax resourcepack ({set}/add/remove) (id:<id>) (url:<url>) (hash:<hash>) (forced) (prompt:<text>) (targets:<player>|...)
-    // @Required 2
-    // @Maximum 5
+    // @Required 1
+    // @Maximum 7
     // @Short Prompts a player to download a server resource pack.
     // @group player
     //
@@ -46,8 +46,6 @@ public class ResourcePackCommand extends AbstractCommand {
     // There are a variety of tools to generate the real hash, such as the `sha1sum` command on Linux, or using the 7-Zip GUI's Checksum option on Windows.
     //
     // Specify "forced" to tell the vanilla client they must accept the pack or quit the server. Hacked clients may still bypass this requirement.
-    //
-    // "Forced" and "prompt" inputs only work on Paper servers.
     //
     // Optionally specify players to send the pack to. If unspecified, will use the linked player.
     //

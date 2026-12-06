@@ -21,14 +21,14 @@ public class RaidScriptEvent<T extends RaidEvent> extends BukkitScriptEvent {
     // @name Raid Event Data
     // @group Useful Lists
     // @description
-    // Every event related to village raids has a <context.raid> property, a MapTag wrapper around raid data (see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Raid.html>).
+    // Every event related to village raids has a <context.raid> property, a MapTag wrapper around raid data (see <@link url https://jd.papermc.io/paper/org/bukkit/Raid.html>).
     // These events are <@link event player triggers raid>, <@link event raid finishes>, <@link event raid spawns wave>, and <@link event raid stops>.
     //
     // The data format is as follows:
     // location: a LocationTag of the raid's center
     // heroes: a list of PlayerTags that have participated in the raid
     // raiders: a list of raider EntityTags that remain in the current wave
-    // status: the current status of the raid. See <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Raid.RaidStatus.html>
+    // status: the current status of the raid. See <@link url https://jd.papermc.io/paper/org/bukkit/Raid.RaidStatus.html>
     // age: the raid's age (active time) as a DurationTag
     // level: the Bad Omen level that the raid was started with
     // spawned_groups: the number of raider groups spawned

@@ -16,10 +16,10 @@ public class EntityBoatType extends EntityProperty<ElementTag> {
     // @object EntityTag
     // @name boat_type
     // @input ElementTag
+    // @deprecated Separate boat wood types are separate entity types (e.g. 'oak_boat', 'spruce_boat', 'bamboo_raft'); use 'EntityTag.type' instead.
     // @description
-    // Controls the wood type of the boat.
-    // Valid wood types can be found here: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeSpecies.html>
-    // Deprecated in versions 1.19 and above. Use <@link property EntityTag.color>.
+    // Deprecated: separate boat wood types are separate entity types (e.g. 'oak_boat', 'spruce_boat', 'bamboo_raft').
+    // Use <@link tag EntityTag.type> to check a boat's type; an existing boat's wood type can no longer be changed without spawning a new entity.
     // -->
 
     public static boolean describes(EntityTag boat) {

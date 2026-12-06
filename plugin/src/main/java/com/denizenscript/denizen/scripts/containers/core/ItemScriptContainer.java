@@ -33,7 +33,7 @@ public class ItemScriptContainer extends ScriptContainer {
     // @description
     // Item script containers are an easy way to pre-define custom items for use within scripts. Item
     // scripts work with the ItemTag object, and can be fetched with the Object Fetcher by using the
-    // ItemTag constructor ItemTag_script_name. Example: - drop <player.location> super_dooper_diamond
+    // ItemTag constructor ItemTag_script_name. Example: - drop super_dooper_diamond <player.location>
     //
     // The following is the format for the container. Except for the 'material' key (and the dScript
     // required 'type' key), all other keys are optional.
@@ -60,19 +60,18 @@ public class ItemScriptContainer extends ScriptContainer {
     //       # This demonstrates how to add a custom attribute modifier.
     //       attribute_modifiers:
     //           # One subkey for each attribute you want to modify.
-    //           # Valid attribute names are listed at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html
-    //           generic_armor:
+    //           # Valid attribute names are listed at https://jd.papermc.io/paper/org/bukkit/attribute/Attribute.html
+    //           armor:
     //               # Each attribute can have a list of modifiers, using numbered keys. They will be applied in numeric order, low to high.
     //               1:
-    //                   # Each modifier requires keys 'operation' and 'amount', and can optionally have keys 'name', 'slot', and 'id'.
+    //                   # Each modifier requires keys 'key', 'operation', and 'amount', and can optionally have a 'slot' key.
+    //                   # Key is a namespaced identifier that must be unique per modifier of the same attribute.
+    //                   key: my_project:extra_armor
     //                   # Operations can be: ADD_NUMBER, ADD_SCALAR, and MULTIPLY_SCALAR_1
     //                   operation: add_number
     //                   amount: 5
-    //                   # Slots can be: HAND, OFF_HAND, FEET, LEGS, CHEST, HEAD, ANY
+    //                   # Slot groups are listed at https://jd.papermc.io/paper/org/bukkit/inventory/EquipmentSlotGroup.html
     //                   slot: head
-    //                   # ID is a UUID used to uniquely identify modifiers. If unspecified the ID will be randomly generated.
-    //                   # Items with modifiers that lack IDs cannot be stacked due to the random generation.
-    //                   id: 10000000-1000-1000-1000-100000000000
     //
     //     # The 'custom name' can be anything you wish. Use color tags to make colored custom names.
     //     # | Some item scripts should have this key!
@@ -111,7 +110,7 @@ public class ItemScriptContainer extends ScriptContainer {
     //     # | Most item scripts should exclude this key, unless you're specifically building craftable items.
     //     recipes:
     //         1:
-    //             # The type can be: shaped, shapeless, stonecutting, furnace, blast, smoker, campfire, or smithing.
+    //             # The type can be: shaped, shapeless, stonecutting, furnace, blast, smoker, campfire, smithing, or brewing.
     //             # | All recipes must include this key!
     //             type: shaped
     //             # The recipe can optionally have a custom internal recipe ID (for recipe books).
@@ -175,8 +174,7 @@ public class ItemScriptContainer extends ScriptContainer {
     //            experience: 5
     //            input: ItemTag
     //        6:
-    //            # Smithing recipes take one base item and one upgrade item.
-    //            # In versions 1.20 and up, smithing recipes take one template item, one base item, and one upgrade item.
+    //            # Smithing recipes take one template item, one base item, and one upgrade item.
     //            type: smithing
     //            template: ItemTag
     //            base: ItemTag
@@ -188,8 +186,7 @@ public class ItemScriptContainer extends ScriptContainer {
     //
     //        7:
     //            # Brewing recipes take one base item and one ingredient item.
-    //            # | Brewing recipes are only available on Paper versions 1.18 and up.
-    //            # | Brewing recipes also have a special input option on 1.20 and above: "matcher:<item matcher>", to allow advanced matchers on the input/ingredient items.
+    //            # | Brewing recipes also have a special input option: "matcher:<item matcher>", to allow advanced matchers on the input/ingredient items.
     //            type: brewing
     //            input: ItemTag
     //            ingredient: ItemTag

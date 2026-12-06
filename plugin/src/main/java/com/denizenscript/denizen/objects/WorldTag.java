@@ -419,7 +419,7 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag
         // @description
         // Returns the world type of the world.
-        // Can return any enum from: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/WorldType.html>
+        // Can return any enum from: <@link url https://jd.papermc.io/paper/org/bukkit/WorldType.html>
         // -->
         registerTag(ElementTag.class, "world_type", (attribute, object) -> {
             return new ElementTag(object.getWorld().getWorldType().getName());
@@ -1136,7 +1136,7 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
         // @name respawn_phase
         // @input ElementTag
         // @description
-        // Set the current respawn phase of the ender dragon. Valid phases can be found at <@link url https://jd.papermc.io/paper/1.21.3/org/bukkit/boss/DragonBattle.RespawnPhase.html>
+        // Set the current respawn phase of the ender dragon. Valid phases can be found at <@link url https://jd.papermc.io/paper/org/bukkit/boss/DragonBattle.RespawnPhase.html>
         // Only works if the world is an end world.
         // -->
         tagProcessor.registerMechanism("respawn_phase", false, ElementTag.class, (object, mechanism, input) -> {

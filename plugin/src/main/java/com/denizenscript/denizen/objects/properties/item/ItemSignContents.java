@@ -15,8 +15,7 @@ public class ItemSignContents extends ItemProperty<ListTag> {
     // @name sign_contents
     // @input ListTag
     // @description
-    // Controls the contents of a sign item.
-    // For MC 1.20+, this is the contents on the front of the sign.
+    // Controls the contents on the front of a sign item.
     // For the back of the sign, see <@link property ItemTag.sign_back_contents>.
     // -->
 

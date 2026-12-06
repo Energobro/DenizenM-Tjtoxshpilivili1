@@ -23,8 +23,6 @@ public class PlayerJumpScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Triggers when a player jumps.
     //
-    // @Warning On Spigot servers, this event and its data are inaccurate and unreliable. This event works more stably on Paper servers.
-    //
     // @Context
     // <context.location> returns the location the player jumped from.
     //

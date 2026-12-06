@@ -34,7 +34,7 @@ public class AreaEnterExitScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Group Entity
     //
-    // @Triggers when an entity enters or exits a noted area (cuboid, ellipsoid, or polygon). On Spigot servers, only fires for players. Paper is required for other mob types.
+    // @Triggers when an entity enters or exits a noted area (cuboid, ellipsoid, or polygon).
     //
     // @Warning cancelling this event will have different results depending on the cause. Teleporting the entity away 1 tick later might be safer.
     //

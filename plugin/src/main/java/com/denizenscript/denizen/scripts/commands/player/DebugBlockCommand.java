@@ -48,7 +48,7 @@ public class DebugBlockCommand extends AbstractCommand {
     //
     // If arguments are unspecified, the default color is white, the default player is the linked player, the default name is none, and the default duration is 10 seconds.
     //
-    // Note that on MC 1.21+ this has limitations (within Minecraft itself), namely:
+    // Note that this has limitations (within Minecraft itself), namely:
     // - the color is always green.
     // - the duration is always 10 seconds.
     // - the name can only be a LocationTag and defaults to the debug block's location if unspecified.
@@ -66,7 +66,7 @@ public class DebugBlockCommand extends AbstractCommand {
     // - debugblock <player.eye_location.forward[2]> color:0,255,0,128 d:5s
     //
     // @Usage
-    // Use to remove all debug blocks,
+    // Use to remove all debug blocks.
     // - debugblock clear
     // -->
 

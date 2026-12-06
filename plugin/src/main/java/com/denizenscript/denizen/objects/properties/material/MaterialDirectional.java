@@ -115,7 +115,7 @@ public class MaterialDirectional implements Property {
         // @group properties
         // @description
         // Returns the current facing direction for a directional material (like a door or a bed).
-        // This includes materials that Spigot classifies as "directional", "orientable", or "rotatable", as well as rails, dripstone, and jigsaw blocks.
+        // This includes materials that Bukkit classifies as "directional", "orientable", or "rotatable", as well as rails, dripstone, and jigsaw blocks.
         // Output is a direction name like "NORTH", or an axis like "X", or a rail direction like "ASCENDING_NORTH".
         // -->
         PropertyParser.registerStaticTag(MaterialDirectional.class, ElementTag.class, "direction", (attribute, material) -> {

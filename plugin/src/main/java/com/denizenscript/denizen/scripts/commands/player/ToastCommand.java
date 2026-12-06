@@ -49,7 +49,7 @@ public class ToastCommand extends AbstractCommand {
     // The icon argument changes the icon displayed in the toast pop-up notification.
     // The frame argument changes the type of advancement.
     //
-    // As of MC 1.20, an icon is required. Dirt will be used if it is missing.
+    // An icon is required; dirt will be used if it is missing.
     //
     // @Tags
     // None

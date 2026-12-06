@@ -23,7 +23,7 @@ public class PlayerChangesGamemodeScriptEvent extends BukkitScriptEvent implemen
     // @Triggers when a player's gamemode is changed.
     //
     // @Context
-    // <context.gamemode> returns an ElementTag of the gamemode. Game Modes: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/GameMode.html>
+    // <context.gamemode> returns an ElementTag of the gamemode. Game Modes: <@link url https://jd.papermc.io/paper/org/bukkit/GameMode.html>
     //
     // @Player Always.
     //

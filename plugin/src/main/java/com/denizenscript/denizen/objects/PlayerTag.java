@@ -1413,7 +1413,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Number)
         // @description
         // Returns the player's current value for the specified statistic.
-        // Valid statistics: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>
+        // Valid statistics: <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.html>
         // Works with offline players.
         // -->
         tagProcessor.registerTag(ElementTag.class, "statistic", (attribute, object) -> {
@@ -1435,7 +1435,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @description
             // Returns the player's current value for the specified statistic, with the
             // specified qualifier, which can be either an entity or material.
-            // Valid statistics: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>
+            // Valid statistics: <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.html>
             // To check a statistic type dynamically, refer to <@link tag server.statistic_type>.
             // -->
             if (attribute.startsWith("qualifier", 2)) {
@@ -2518,7 +2518,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Input is formatted equivalent to if it were typed into a chat bar, minus the '/' slash at the start.
         // Input must necessarily contain at least one space.
         // For example: "<player.tab_completions[npc ]>" will return all /NPC sub command names available to the player.
-        // This is only compatible with commands registered in Spigot. Meaning in particular, vanilla commands are not recognized or supported.
+        // This is only compatible with commands registered in Bukkit/Paper. Meaning in particular, vanilla commands are not recognized or supported.
         // -->
         registerOnlineOnlyTag(ListTag.class, "tab_completions", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -2903,7 +2903,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Sets various properties of a window the player has open, such as the open page in a lectern.
         // Input is of the form PROPERTY,VALUE where the value is a number.
         // Note that any adjusted window properties are entirely clientside.
-        // Valid properties: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryView.Property.html>
+        // Valid properties: <@link url https://jd.papermc.io/paper/org/bukkit/inventory/InventoryView.Property.html>
         // -->
         registerOnlineOnlyMechanism("window_property", (object, mechanism) -> {
             String[] split = mechanism.getValue().asString().split(",", 2);
@@ -3820,8 +3820,8 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @input ElementTag
         // @description
         // Shows the player fake patterns on a banner. Input must be in the form: "LOCATION|COLOR/PATTERN|..."
-        // As of Minecraft 1.13, the base color is unique material types, and so <@link command showfake> must be used for base color changes.
-        // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        // The base color is determined by the banner's material type, so <@link command showfake> must be used for base color changes.
+        // For the list of possible patterns, see <@link url https://jd.papermc.io/paper/org/bukkit/block/banner/PatternType.html>.
         // -->
         registerOnlineOnlyMechanism("banner_update", (object, mechanism) -> {
             if (!mechanism.getValue().asString().isEmpty()) {

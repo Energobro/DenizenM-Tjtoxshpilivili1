@@ -62,9 +62,9 @@ public class HealthTrait extends Trait implements Listener {
     // <@link command vulnerable>
     //
     // Related Actions
-    // <@link action on damage>
-    // <@link action on damaged>
-    // <@link action on no damage trigger>
+    // <@link action damage>
+    // <@link action damaged>
+    // <@link action no damage trigger>
     //
     // -->
 

@@ -36,7 +36,7 @@ public class PaperPlayerExtensions {
         // @description
         // Returns the player's client options.
         // The output map contains the following keys:
-        // - 'allow_server_listings' (ElementTag(Boolean)): whether the player allows server listings. Available only on MC 1.19+.
+        // - 'allow_server_listings' (ElementTag(Boolean)): whether the player allows server listings.
         // - 'chat_colors_enabled' (ElementTag(Boolean)): whether the player has chat colors enabled.
         // - 'chat_visibility' (ElementTag): the player's current chat visibility option. Possible output values are: FULL, SYSTEM, HIDDEN, and UNKNOWN.
         // - 'locale' (ElementTag): the player's current locale.
@@ -49,7 +49,7 @@ public class PaperPlayerExtensions {
         //   - 'right_sleeve' (ElementTag(Boolean)): whether the player's right sleeve is enabled.
         //   - 'left_pants' (ElementTag(Boolean)): whether the player's left pants is enabled.
         //   - 'right_pants' (ElementTag(Boolean)): whether the player's right pants is enabled.
-        // - 'text_filtering_enabled' (ElementTag(Boolean)): whether the player has text filtering enabled. Available only on MC 1.19+.
+        // - 'text_filtering_enabled' (ElementTag(Boolean)): whether the player has text filtering enabled.
         // - 'view_distance' (ElementTag(Number)): the player's current view distance.
         // -->
         PlayerTag.registerOnlineOnlyTag(MapTag.class, "client_options", (attribute, object) -> {
@@ -150,6 +150,9 @@ public class PaperPlayerExtensions {
             }
         });
 
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name view_distance
         // @input ElementTag(Number)
         // @Plugin Paper
         // @group paper
@@ -173,18 +176,57 @@ public class PaperPlayerExtensions {
             }
         });
 
+        // <--[tag]
+        // @attribute <PlayerTag.flying_fall_damage>
+        // @returns ElementTag(Boolean)
+        // @mechanism PlayerTag.flying_fall_damage
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // Returns whether this player takes fall damage while allowed to fly.
+        // -->
         PlayerTag.registerOnlineOnlyTag(ElementTag.class, "flying_fall_damage", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().hasFlyingFallDamage().toBooleanOrElse(false));
         });
 
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name add_tab_completions
+        // @input ListTag
+        // @Plugin Paper
+        // @group paper
+        // @description
+        // Adds custom chat tab completions shown to the player.
+        // See also <@link mechanism PlayerTag.remove_tab_completions>.
+        // -->
         PlayerTag.registerOnlineOnlyMechanism("add_tab_completions", ListTag.class, (object, mechanism, input) -> {
             object.getPlayerEntity().addAdditionalChatCompletions(input);
         });
 
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name remove_tab_completions
+        // @input ListTag
+        // @Plugin Paper
+        // @group paper
+        // @description
+        // Removes custom chat tab completions previously added for the player via <@link mechanism PlayerTag.add_tab_completions>.
+        // -->
         PlayerTag.registerOnlineOnlyMechanism("remove_tab_completions", ListTag.class, (object, mechanism, input) -> {
             object.getPlayerEntity().removeAdditionalChatCompletions(input);
         });
 
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name flying_fall_damage
+        // @input ElementTag(Boolean)
+        // @Plugin Paper
+        // @group paper
+        // @description
+        // Sets whether this player takes fall damage while allowed to fly.
+        // @tags
+        // <PlayerTag.flying_fall_damage>
+        // -->
         PlayerTag.registerOnlineOnlyMechanism("flying_fall_damage", ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireBoolean()) {
                 object.getPlayerEntity().setFlyingFallDamage(TriState.byBoolean(input.asBoolean()));

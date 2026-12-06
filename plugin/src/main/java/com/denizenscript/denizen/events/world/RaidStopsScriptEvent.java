@@ -22,7 +22,7 @@ public class RaidStopsScriptEvent extends RaidScriptEvent<RaidStopEvent> impleme
     //
     // @Context
     // <context.raid> returns the raid data. See <@link language Raid Event Data>.
-    // <context.reason> returns the reason for stopping. See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/raid/RaidStopEvent.Reason.html>.
+    // <context.reason> returns the reason for stopping. See <@link url https://jd.papermc.io/paper/org/bukkit/event/raid/RaidStopEvent.Reason.html>.
     //
     // -->
 

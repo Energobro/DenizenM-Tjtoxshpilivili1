@@ -41,13 +41,12 @@ public class PlayerRaiseLowerItemScriptEvent extends BukkitScriptEvent implement
     //
     // @Warning For 'lowers', the item may be tracked incorrectly. Prefer 'player lowers item' (the generic item form) for a 'lowers' event (similar for 'toggles').
     // Also be aware this event may misfire in some cases.
-    // This event and its data are more accurate on Paper servers.
     //
     // @Context
     // <context.state> returns an ElementTag(Boolean) of whether the player raised or lowered the item.
-    // <context.held_for> returns a DurationTag of how long the player held the item up for (only on Paper).
-    // <context.hand> returns an ElementTag of the hand that the player is raising or lowering (only on Paper).
-    // <context.item> returns an ItemTag of the item that the player is raising or lowering (only on Paper).
+    // <context.held_for> returns a DurationTag of how long the player held the item up for.
+    // <context.hand> returns an ElementTag of the hand that the player is raising or lowering.
+    // <context.item> returns an ItemTag of the item that the player is raising or lowering.
     // <context.reason> returns the reason for a state change. Can be: raise, lower, swap, hold, drop, quit, death.
     //
     // @Player Always.
