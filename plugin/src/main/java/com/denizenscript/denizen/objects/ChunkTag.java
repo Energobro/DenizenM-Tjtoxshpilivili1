@@ -897,11 +897,10 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // <--[mechanism]
         // @object ChunkTag
         // @name regenerate
-        // @deprecated functionality was removed from Spigot and Paper as of MC 1.21.
+        // @deprecated functionality was removed from Paper.
         // @input None
         // @description
-        // Causes the chunk to be entirely deleted and reformed from the world's seed.
-        // At time of writing this method only works as expected on Paper, and will error on Spigot.
+        // Previously caused the chunk to be deleted and reformed from the world's seed. No longer functions.
         // @example
         // - adjust <player.location.chunk> regenerate
         // -->
@@ -928,10 +927,10 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @object ChunkTag
         // @name refresh_chunk_sections
         // @input None
-        // @deprecated for MC 1.18+, use 'refresh_chunk'
+        // @deprecated use 'refresh_chunk'
         // @description
         // Refreshes all 16x16x16 chunk sections within the chunk.
-        // For MC 1.18+, prefer <@link mechanism ChunkTag.refresh_chunk>
+        // Prefer <@link mechanism ChunkTag.refresh_chunk>.
         // @example
         // - adjust <player.location.chunk> refresh_chunk_sections
         // -->

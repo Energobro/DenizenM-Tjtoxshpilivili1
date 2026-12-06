@@ -28,7 +28,7 @@ public class PlayerIncreasesExhaustionLevelScriptEvent extends BukkitScriptEvent
     //
     // @Context
     // <context.exhaustion> returns the amount of exhaustion added to the player.
-    // <context.reason> returns the reason of exhaustion. See <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityExhaustionEvent.ExhaustionReason.html> for a list of valid reasons.
+    // <context.reason> returns the reason of exhaustion. See <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/EntityExhaustionEvent.ExhaustionReason.html> for a list of valid reasons.
     //
     // @Determine
     // ElementTag(Decimal) to change the amount of exhaustion that will be added to the player.

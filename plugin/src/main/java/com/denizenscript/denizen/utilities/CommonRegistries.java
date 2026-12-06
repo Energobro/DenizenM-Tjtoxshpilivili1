@@ -226,7 +226,7 @@ public class CommonRegistries {
     //   fish_hook_min_lure_time, fish_hook_state, force_no_persist, fuse_ticks, get_leash_holder, get_passenger, get_passengers, get_shooter,
     //   get_vehicle, gliding, glowing, has_passenger, inside_vehicle, is_ageable, is_breeding, is_colorable, is_disguised, is_empty, is_enemy,
     //   is_hand_raised, is_in_block, is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_persistent,
-    //   is_projectile, is_sleeping, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed, location, max_oxygen, name,
+    //   is_projectile, is_sleeping, is_sneaking, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed, location, max_oxygen, name,
     //   on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, remove_when_far, script, shooter, skin_layers,
     //   standing_on, swimming, tameable, target, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle, velocity,
     //   visual_pose, world
@@ -241,19 +241,19 @@ public class CommonRegistries {
     //   placed_material, potion_base, potion_base_type, potion_effect, potion_effects, qty, quantity, raw_nbt, repair_cost, repairable, script,
     //   sign_back_contents, sign_contents, simple, skin, skull_skin, spawner_count, spawner_max_nearby_entities, spawner_maximum_spawn_delay,
     //   spawner_minimum_spawn_delay, spawner_player_range, spawner_range, spawner_spawn_delay, spawner_type, trim, unbreakable, with_flag
-    // @asyncsave LocationTag: above, add, areas, backward, backward_flat, below, block_facing, center, chunk, collision_boxes, cuboids, distance, distance_squared,
+    // @asyncsave LocationTag: above, add, areas, backward, backward_flat, below, block, block_facing, center, chunk, collision_boxes, cuboids, distance, distance_squared,
     //   div, down, ellipsoids, face, find_blocks, format, formatted, forward, forward_flat, get_chunk, left, material, mul, normalize, notable_name, note_name,
     //   other_block, pitch, points_around_x, points_around_y, points_around_z, points_between, polygons, quaternion_between_vectors, random_offset,
     //   raw, relative, right, rotate_around_x, rotate_around_y, rotate_around_z, rotate_pitch, rotate_yaw, round, round_down, round_to,
     //   round_to_precision, round_up, simple, simplex_3d, sub, to_axis_angle_quaternion, to_cuboid, to_ellipsoid, tree_distance, up, vector_length,
     //   vector_length_squared, vector_to_face, with_facing_direction, with_pitch, with_x, with_y, with_yaw, with_z, world, x, xyz, y, yaw, z
-    // @asyncsave NPCTag: absorption_health, ageable, attack_cooldown_duration, attack_cooldown_max_duration, attack_cooldown_percent, body_yaw,
+    // @asyncsave NPCTag: absorption_health, ageable, attached_entities, attached_offset, attached_to, attack_cooldown_duration, attack_cooldown_max_duration, attack_cooldown_percent, body_yaw,
     //   bounding_box, breeding, can_breed, can_pickup_items, colorable, disguise_to_others, disguised_type, dragon_phase, eid, empty, entity_type, experience,
     //   eye_height, fall_distance, fallingblock_material, fire_time, fish_hook_apply_lure, fish_hook_hooked_entity, fish_hook_in_open_water,
     //   fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state, force_no_persist, fuse_ticks, get_leash_holder,
     //   get_passenger, get_passengers, get_shooter, get_vehicle, gliding, glowing, has_passenger, id, inside_vehicle, is_ageable, is_breeding,
     //   is_colorable, is_disguised, is_empty, is_enemy, is_hand_raised, is_in_block, is_inside_vehicle, is_leashed, is_living, is_mob, is_monster,
-    //   is_npc, is_on_ground, is_persistent, is_projectile, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed,
+    //   is_npc, is_on_ground, is_persistent, is_projectile, is_sneaking, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed,
     //   max_oxygen, name, on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, remove_when_far, shooter,
     //   skin_layers, standing_on, swimming, tameable, target, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle,
     //   velocity, visual_pose, world
@@ -269,7 +269,7 @@ public class CommonRegistries {
     //   health_is_scaled, health_max, health_percentage, health_scale, held_item_slot, host_name, inside_vehicle, ip, ip_address, is_ageable,
     //   is_banned, is_blocking, is_breeding, is_colorable, is_disguised, is_empty, is_enemy, is_flying, is_hand_raised, is_in_block,
     //   is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_online, is_op, is_persistent, is_player,
-    //   is_projectile, is_sleeping, is_spawned, is_sprinting, is_tameable, is_trading, is_whitelisted, killer, last_action_time, last_damage,
+    //   is_projectile, is_sleeping, is_sneaking, is_spawned, is_sprinting, is_tameable, is_trading, is_whitelisted, killer, last_action_time, last_damage,
     //   last_played, last_played_time, leash_holder, leashed, list_flags, list_name, locale, location, main_hand, max_oxygen, name, nameplate,
     //   on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, ping, remove_when_far, saturation, script,
     //   shooter, sidebar_lines, sidebar_scores, sidebar_title, skin_blob, skin_layers, skull_skin, spawn_forced, spectator_target, standing_on,
@@ -312,9 +312,9 @@ public class CommonRegistries {
     // ASYNC COMMAND MAP - generated from AbstractCommand.asyncSafe / isAsyncSafe across core and plugin.
     // @asynccmd runsAsync: commands an async queue can run on its own thread. Anything not listed is handed to the main thread.
     // ===================================================================================================
-    // @asynccmd runsAsync: actionbar, announce, async, choose, debug, debug-invalid-command, debugblock, define, definemap, determine, draw, else,
-    //   filecopy, fileread, filewrite, flag, foreach, goto, if, image, inject, log, mark, narrate, playeffect, playsound, random, ratelimit, redis,
-    //   repeat, run, schematic, sidebar, sql, stop, tablist, title, toast, wait, waituntil, webget, webserver, while, yaml
+    // @asynccmd runsAsync: actionbar, announce, async, choose, cooldown, debug, debug-invalid-command, debugblock, define, definemap, determine, draw, else,
+    //   filecopy, fileread, filewrite, flag, foreach, goto, if, image, inject, log, mark, mongo, narrate, playeffect, playsound, random, ratelimit, redis,
+    //   repeat, reset, run, schematic, sidebar, sql, stop, tablist, title, toast, wait, waituntil, webget, webserver, while, yaml, zap
     //
     // Separate capability: an async queue may fire these off to the main thread and carry on without waiting for them.
     // They do NOT run on the async thread, so they are not part of the list above.

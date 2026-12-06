@@ -18,7 +18,6 @@ public class ItemSpawnerType extends ItemProperty<EntityTag> {
     // @description
     // The entity type a spawner item will spawn, if any.
     // For the mechanism: provide no input to unset the type.
-    // Note that the type can only be unset on 1.20 and above.
     // -->
 
     public static boolean describes(ItemTag item) {

@@ -21,6 +21,7 @@ public class ResumeCommand extends AbstractCommand {
     // @Name Resume
     // @Syntax resume [waypoints/activity] (<duration>)
     // @Required 1
+    // @Maximum 2
     // @Plugin Citizens
     // @Short Resumes an NPC's waypoint navigation or goal activity temporarily or indefinitely.
     // @Group npc

@@ -56,7 +56,7 @@ public class EntityReputation implements Property {
         // @Plugin Paper
         // @description
         // Returns a villager's reputations as a map of player UUIDs to reputation maps.
-        // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/1.19/com/destroystokyo/paper/entity/villager/ReputationType.html>.
+        // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/com/destroystokyo/paper/entity/villager/ReputationType.html>.
         // -->
         PropertyParser.registerTag(EntityReputation.class, MapTag.class, "reputation", (attribute, object) -> {
             return object.getReputationMap();
@@ -70,7 +70,7 @@ public class EntityReputation implements Property {
         // @group properties
         // @description
         // Sets a villager's reputations as a map of player UUIDs to reputation maps.
-        // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/1.19/com/destroystokyo/paper/entity/villager/ReputationType.html>.
+        // Reputation maps are maps of reputation types to integer values, a full list of all valid reputation types can be found at <@link url https://jd.papermc.io/paper/com/destroystokyo/paper/entity/villager/ReputationType.html>.
         // @tags
         // <EntityTag.reputation>
         // -->

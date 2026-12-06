@@ -50,7 +50,7 @@ public class AnimateCommand extends AbstractCommand {
     // START_USE_MAINHAND_ITEM, START_USE_OFFHAND_ITEM, STOP_USE_ITEM, EAT_FOOD, ARM_SWING_OFFHAND
     //
     // All entities also have available Bukkit's entity effect list:
-    // <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/EntityEffect.html>
+    // <@link url https://jd.papermc.io/paper/org/bukkit/EntityEffect.html>
     // These EntityEffect options can optionally be played only for specific players with the "for:" argument input.
     //
     // In addition, Denizen adds a few new entity animations:
@@ -63,7 +63,7 @@ public class AnimateCommand extends AbstractCommand {
     //
     // Note that the above list only applies where logical, EG 'WOLF_' animations only apply to wolves.
     //
-    // In versions 1.20+, to specify the direction of damage for the HURT animation, use <@link mechanism EntityTag.play_hurt_animation>
+    // To specify the direction of damage for the HURT animation, use <@link mechanism EntityTag.play_hurt_animation>
     //
     // @Tags
     // None

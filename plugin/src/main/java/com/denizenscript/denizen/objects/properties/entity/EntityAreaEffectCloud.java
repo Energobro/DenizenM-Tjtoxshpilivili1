@@ -81,9 +81,9 @@ public class EntityAreaEffectCloud implements Property {
         // @attribute <EntityTag.base_potion>
         // @returns ElementTag
         // @mechanism EntityTag.base_potion
-        // @deprecated use 'EntityTag.potion_type' on MC 1.20+.
+        // @deprecated use 'EntityTag.potion_type'.
         // @description
-        // Deprecated in favor of <@link property EntityTag.potion_type> on MC 1.20+.
+        // Deprecated in favor of <@link property EntityTag.potion_type>.
         // -->
         if (attribute.startsWith("base_potion")) {
             attribute = attribute.fulfill(1);
@@ -94,9 +94,9 @@ public class EntityAreaEffectCloud implements Property {
             // <--[tag]
             // @attribute <EntityTag.base_potion.type>
             // @returns ElementTag
-            // @deprecated use 'EntityTag.potion_type' on MC 1.20+.
+            // @deprecated use 'EntityTag.potion_type'.
             // @description
-            // Deprecated in favor of <@link property EntityTag.potion_type> on MC 1.20+.
+            // Deprecated in favor of <@link property EntityTag.potion_type>.
             // -->
             if (attribute.startsWith("type")) {
                 return new ElementTag(getHelper().getBPName())
@@ -106,9 +106,9 @@ public class EntityAreaEffectCloud implements Property {
             // <--[tag]
             // @attribute <EntityTag.base_potion.is_upgraded>
             // @returns ElementTag(Boolean)
-            // @deprecated use 'EntityTag.potion_type' on MC 1.20+.
+            // @deprecated use 'EntityTag.potion_type'.
             // @description
-            // Deprecated in favor of <@link property EntityTag.potion_type> on MC 1.20+.
+            // Deprecated in favor of <@link property EntityTag.potion_type>.
             // -->
             if (attribute.startsWith("is_upgraded")) {
                 return new ElementTag(getHelper().getBPUpgraded())
@@ -118,9 +118,9 @@ public class EntityAreaEffectCloud implements Property {
             // <--[tag]
             // @attribute <EntityTag.base_potion.is_extended>
             // @returns ElementTag(Boolean)
-            // @deprecated use 'EntityTag.potion_type' on MC 1.20+.
+            // @deprecated use 'EntityTag.potion_type'.
             // @description
-            // Deprecated in favor of <@link property EntityTag.potion_type> on MC 1.20+.
+            // Deprecated in favor of <@link property EntityTag.potion_type>.
             // -->
             if (attribute.startsWith("is_extended")) {
                 return new ElementTag(getHelper().getBPExtended())
@@ -487,9 +487,9 @@ public class EntityAreaEffectCloud implements Property {
         // @object EntityTag
         // @name base_potion
         // @input ElementTag
-        // @deprecated use 'EntityTag.potion_type' on MC 1.20+.
+        // @deprecated use 'EntityTag.potion_type'.
         // @description
-        // Deprecated in favor of <@link property EntityTag.potion_type> on MC 1.20+.
+        // Deprecated in favor of <@link property EntityTag.potion_type>.
         // @tags
         // <EntityTag.base_potion>
         // -->

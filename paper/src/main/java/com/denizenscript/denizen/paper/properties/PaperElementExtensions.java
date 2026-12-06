@@ -184,7 +184,7 @@ public class PaperElementExtensions {
         // @group text manipulation
         // @description
         // Adds a click command to the element, which makes the element execute the input command when clicked.
-        // To execute a command "/" should be used at the start. Prior to 1.19, leaving off the "/" would display the text as chat. This feature was removed as part of the 1.19 secure chat system.
+        // To execute a command, "/" should be used at the start.
         // For activating interact script chat triggers (<@link language Chat Triggers>), you can use the command "/denizenclickable chat SOME MESSAGE HERE" (requires players have permission "denizen.clickable")
         // For that, instead prefer <@link tag ElementTag.click_chat>
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.

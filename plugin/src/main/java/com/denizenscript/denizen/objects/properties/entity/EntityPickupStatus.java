@@ -77,7 +77,7 @@ public class EntityPickupStatus implements Property {
         // @input ElementTag
         // @description
         // Changes the pickup status of an arrow/trident.
-        // Available pickup statuses can be found here: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/AbstractArrow.PickupStatus.html>
+        // Available pickup statuses can be found here: <@link url https://jd.papermc.io/paper/org/bukkit/entity/AbstractArrow.PickupStatus.html>
         // @tags
         // <EntityTag.pickup_status>
         // -->

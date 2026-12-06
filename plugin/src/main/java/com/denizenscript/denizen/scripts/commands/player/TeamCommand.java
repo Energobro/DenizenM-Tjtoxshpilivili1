@@ -45,7 +45,7 @@ public class TeamCommand extends AbstractCommand {
     // The "entry" value can be a player's name to affect that player, or an entity's UUID to affect that entity.
     // You can alternately input a raw PlayerTag or EntityTag, and they will be automatically translated to the name/UUID internally.
     //
-    // Use the "color" argument to set the team color (for glowing, names, etc). Must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html>.
+    // Use the "color" argument to set the team color (for glowing, names, etc). Must be from <@link url https://jd.papermc.io/paper/org/bukkit/ChatColor.html>.
     //
     // Use the "add" and "remove" arguments to add or remove players by name to/from the team.
     //

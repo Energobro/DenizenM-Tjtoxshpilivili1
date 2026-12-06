@@ -143,8 +143,8 @@ public class EnchantmentScriptContainer extends ScriptContainer {
     //     # | Most enchantment scripts can exclude this key.
     //     damage_bonus: 0.0
     //
-    //     # A tag that returns an integer number indicating how much this item should protection against damage.
-    //     # Can make use of "<context.level>" for the enchantment level, and "<context.cause>" for the applicable damage cause, using internal cause names (different from Spigot Damage Causes).
+    //     # A tag that returns an integer number indicating how much this item should protect against damage.
+    //     # Can make use of "<context.level>" for the enchantment level, and "<context.cause>" for the applicable damage cause, using internal cause names (different from Bukkit Damage Causes).
     //     # Internal cause names: inFire, lightningBolt, onFire, lava, hotFloor, inWall, cramming, drown, starve, cactus, fall, flyIntoWall,
     //     # outOfWorld, generic, magic, wither, anvil, fallingBlock, dragonBreath, dryout, sweetBerryBush, freeze, fallingStalactite, stalagmite
     //     # Also "<context.attacker>" as an EntityTag if the cause has an attacker specified.

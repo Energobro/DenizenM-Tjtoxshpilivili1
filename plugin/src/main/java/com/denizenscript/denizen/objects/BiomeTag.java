@@ -200,10 +200,9 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
         // <--[tag]
         // @attribute <BiomeTag.downfall_type>
         // @returns ElementTag
-        // @mechanism BiomeTag.downfall_type
-        // @deprecated Minecraft changed the way biome downfall works, use <@link tag BiomeTag.downfall_at> on 1.19+.
+        // @deprecated Minecraft changed the way biome downfall works, use <@link tag BiomeTag.downfall_at>.
         // @description
-        // Deprecated in favor of <@link tag BiomeTag.downfall_at> on 1.19+, as downfall is block-specific now.
+        // Deprecated in favor of <@link tag BiomeTag.downfall_at>, as downfall is block-specific now.
         // Returns this biome's downfall type for when a world has weather.
         // This can be RAIN, SNOW, or NONE.
         // @example
@@ -552,24 +551,7 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
             }
         }, "temperature");
 
-        // <--[mechanism]
-        // @object BiomeTag
-        // @name downfall_type
-        // @input ElementTag
-        // @deprecated This functionality was removed from Minecraft as of 1.19.
-        // @description
-        // Deprecated on 1.19+, as Minecraft removed the ability to set this value.
-        // Sets the downfall-type for this biome server-wide.
-        // This can be RAIN, SNOW, or NONE.
-        // Resets on server restart.
-        // @tags
-        // <BiomeTag.base_temperature>
-        // @example
-        // # Adjusts the downfall type of the plains biome permanently, using a server start event to keep it applied.
-        // on server start:
-        // - adjust <biome[plains]> temperature:-0.2
-        // - adjust <biome[plains]> downfall_type:SNOW
-        // -->
+        // BiomeTag.downfall_type mechanism was removed as Minecraft removed the ability to set biome precipitation globally.
         //tagProcessor.registerMechanism("downfall_type", false, ElementTag.class, (object, mechanism, input) -> {
         //    if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
         //        BukkitImplDeprecations.biomeSettingDownfallType.warn(mechanism.context);

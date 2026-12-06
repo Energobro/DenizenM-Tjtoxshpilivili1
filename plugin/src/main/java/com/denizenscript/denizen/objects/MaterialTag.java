@@ -56,7 +56,7 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
     // Block materials may sometimes also contain property data,
     // for specific values on the block material such as the growth stage of a plant or the orientation of a stair block.
     //
-    // Material types: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html>.
+    // Material types: <@link url https://jd.papermc.io/paper/org/bukkit/Material.html>.
     //
     // This object type is flaggable.
     // Flags on this object type will be stored in the server saves file, under special sub-key "__materials"
@@ -632,7 +632,7 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // @returns ElementTag
         // @description
         // Returns the name of the instrument that would be used by a note block placed above or below (depending on the material type) a block of this material.
-        // See list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
+        // See list at <@link url https://jd.papermc.io/paper/org/bukkit/Instrument.html>.
         // For the current instrument of a note block material refer to <@link tag MaterialTag.instrument>.
         // -->
         tagProcessor.registerTag(ElementTag.class, "produced_instrument", (attribute, object) -> {

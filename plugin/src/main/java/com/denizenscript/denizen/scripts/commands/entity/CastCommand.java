@@ -43,7 +43,7 @@ public class CastCommand extends AbstractCommand {
     // @Description
     // Casts or removes a potion effect to or from a list of entities.
     //
-    // The effect type must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html>.
+    // The effect type must be from <@link url https://jd.papermc.io/paper/org/bukkit/potion/PotionEffectType.html>.
     //
     // If you don't specify a duration, it defaults to 60 seconds.
     // An infinite duration will apply an infinite duration potion effect, refer to <@link objecttype DurationTag> for more details.

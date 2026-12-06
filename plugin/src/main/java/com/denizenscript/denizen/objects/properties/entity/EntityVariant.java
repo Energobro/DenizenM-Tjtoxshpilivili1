@@ -36,12 +36,12 @@ public class EntityVariant extends EntityProperty<ElementTag> {
     // @input ElementTag
     // @description
     // Controls which variant a chicken, copper golem, cow, pig, wolf, or zombie nautilus is.
-    // A list of valid chicken variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Chicken.Variant.html>.
-    // A list of valid copper golem variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/CopperGolem.CopperWeatherState.html>.
-    // A list of valid cow variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Cow.Variant.html>.
-    // A list of valid pig variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Pig.Variant.html>.
-    // A list of valid wolf variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Wolf.Variant.html>.
-    // A list of valid zombie nautilus variants can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/ZombieNautilus.Variant.html>.
+    // A list of valid chicken variants can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/Chicken.Variant.html>.
+    // A list of valid copper golem variants can be found at <@link url https://jd.papermc.io/paper/io/papermc/paper/world/WeatheringCopperState.html>.
+    // A list of valid cow variants can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/Cow.Variant.html>.
+    // A list of valid pig variants can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/Pig.Variant.html>.
+    // A list of valid wolf variants can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/Wolf.Variant.html>.
+    // A list of valid zombie nautilus variants can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/ZombieNautilus.Variant.html>.
     // -->
 
     public static boolean describes(EntityTag entityTag) {

@@ -28,7 +28,7 @@ public class EntityChangesPoseScriptEvent extends BukkitScriptEvent implements L
     //
     // @Context
     // <context.entity> returns the EntityTag that changed its pose.
-    // <context.old_pose> returns the name of the old pose. See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Pose.html>
+    // <context.old_pose> returns the name of the old pose. See <@link url https://jd.papermc.io/paper/org/bukkit/entity/Pose.html>
     // <context.new_pose> returns the name of the new pose.
     //
     // @Player when the entity that changed its pose is a player.

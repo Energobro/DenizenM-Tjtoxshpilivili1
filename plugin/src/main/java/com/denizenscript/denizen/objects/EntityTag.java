@@ -1254,9 +1254,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <--[tag]
         // @attribute <EntityTag.entity_type>
         // @returns ElementTag
-        // @deprecated Use 'EntityTag.type' on MC 1.20+.
+        // @deprecated Use 'EntityTag.type'.
         // @description
-        // Deprecated in favor of <@link tag EntityTag.type> on MC 1.20+, which returns entity type names as specified by Mojang (scripts using this may need an update when switching).
+        // Deprecated in favor of <@link tag EntityTag.type>, which returns entity type names as specified by Mojang (scripts using this may need an update when switching).
         // -->
         tagProcessor.registerTag(ElementTag.class, "entity_type", (attribute, object) -> {
             BukkitImplDeprecations.oldSpigotNames.warn(attribute.context);
@@ -1392,7 +1392,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @description
         // Returns the entity's monster type, if it is a monster.
         // This is sometimes called 'mob type' or 'entity category', but it is only applicable to enemy monsters - this is used for enchanted damage bonuses, see <@link tag EnchantmentTag.damage_bonus>.
-        // This can be any of undead/water/illager/arthropod, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityCategory.html>.
+        // This can be any of undead/water/illager/arthropod, see <@link url https://jd.papermc.io/paper/org/bukkit/entity/EntityCategory.html>.
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "monster_type", (attribute, object) -> {
             if (!object.isLivingEntity()) {
@@ -1438,10 +1438,10 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <--[tag]
         // @attribute <EntityTag.horse_armor>
         // @returns ItemTag
-        // @deprecated Use 'EntityTag.equipment_map.get[body]' on MC 1.20+.
+        // @deprecated Use 'EntityTag.equipment_map.get[body]'.
         // @group inventory
         // @description
-        // Deprecated in favor of <@link tag EntityTag.equipment_map> with the 'body' key on MC 1.20+.
+        // Deprecated in favor of <@link tag EntityTag.equipment_map> with the 'body' key.
         // -->
         registerSpawnedOnlyTag(ItemTag.class, "horse_armor", (attribute, object) -> {
             if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
@@ -2314,7 +2314,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group attributes
         // @description
         // Returns the name of the entity's current visual pose.
-        // See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Pose.html>
+        // See <@link url https://jd.papermc.io/paper/org/bukkit/entity/Pose.html>
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "visual_pose", (attribute, object) -> {
             return new ElementTag(object.getBukkitEntity().getPose());
@@ -2364,7 +2364,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @returns ElementTag(Boolean)
         // @group data
         // @description
-        // Returns whether the entity type is an enemy. See <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Enemy.html>
+        // Returns whether the entity type is an enemy. See <@link url https://jd.papermc.io/paper/org/bukkit/entity/Enemy.html>
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_enemy", (attribute, object) -> {
             return new ElementTag(object.isEnemyType());
@@ -2500,7 +2500,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @group properties
         // @description
         // Returns the phase an EnderDragon is currently in.
-        // Valid phases: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EnderDragon.Phase.html>
+        // Valid phases: <@link url https://jd.papermc.io/paper/org/bukkit/entity/EnderDragon.Phase.html>
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "dragon_phase", (attribute, object) -> {
             if (!(object.getBukkitEntity() instanceof EnderDragon)) {
@@ -3014,7 +3014,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @attribute <EntityTag.anger_level>
             // @returns ElementTag
             // @description
-            // Returns a warden's current anger level, which will be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Warden.AngerLevel.html>.
+            // Returns a warden's current anger level, which will be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/Warden.AngerLevel.html>.
             // @example
             // # Use to get a warden's anger level and narrate it.
             // - narrate "The warden is <[warden].anger_level.to_lowercase>!"
@@ -3193,7 +3193,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name visual_pose
         // @input ElementTag
         // @description
-        // Sets the entity's visual pose, must be one of <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Pose.html>.
+        // Sets the entity's visual pose, must be one of <@link url https://jd.papermc.io/paper/org/bukkit/entity/Pose.html>.
         // Note that not all entities support all poses, some are only supported by specific entity types.
         // @tags
         // <EntityTag.visual_pose>
@@ -3293,7 +3293,6 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @description
             // Plays a hurt animation that makes the living entity flash red. When the entity is a player, you can change the direction the camera rotates.
             // Damage direction is relative to the player, where 0 is in front, 90 is to the right, 180 is behind, and 270 is to the left.
-            // For versions 1.19 or below, use <@link command animate>.
             // @example
             // # The player's camera will rotate as if the player took damage from the right and the player will flash red.
             // - adjust <player> play_hurt_animation:90

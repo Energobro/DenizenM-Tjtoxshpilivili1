@@ -659,7 +659,7 @@ public class Utilities {
     // Server links are represented in Denizen as <@link ObjectType MapTag>s with the following keys:
     // - link: The address of the link, required.
     // And one of:
-    // - type: The type of the link, valid types are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ServerLinks.Type.html>.
+    // - type: The type of the link, valid types are listed at <@link url https://jd.papermc.io/paper/org/bukkit/ServerLinks.Type.html>.
     // - display: The display name of the link.
     // -->
 

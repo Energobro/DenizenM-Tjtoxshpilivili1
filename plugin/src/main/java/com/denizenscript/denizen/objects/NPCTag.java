@@ -1895,8 +1895,6 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @input ElementTag
         // @description
         // Sets whether the NPC's nameplate is visible. Input is 'true' (always visible), 'false' (never visible), or 'hover' (only visible while looking at the NPC).
-        // @tags
-        // TODO
         // -->
         tagProcessor.registerMechanism("name_visible", false, ElementTag.class, (object, mechanism, input) -> {
             object.getCitizen().data().setPersistent(NPC.Metadata.NAMEPLATE_VISIBLE, input.asString());
@@ -1907,9 +1905,9 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @name glow_color
         // @input ElementTag
         // @description
-        // Sets the color the NPC will glow with, when it's glowing. Input must be from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html>.
+        // Sets the color the NPC will glow with, when it's glowing. Input must be from <@link url https://jd.papermc.io/paper/org/bukkit/ChatColor.html>.
         // @tags
-        // TODO
+        // <EntityTag.glowing>
         // -->
         tagProcessor.registerMechanism("glow_color", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireEnum(ChatColor.class)) {
@@ -1924,7 +1922,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Clears all waypoint locations in the NPC's path.
         // @tags
-        // TODO
+        // <NPCTag.waypoint_provider>
         // -->
         tagProcessor.registerMechanism("clear_waypoints", false, (object, mechanism) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);
@@ -1946,7 +1944,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Add a waypoint location to the NPC's path.
         // @tags
-        // TODO
+        // <NPCTag.waypoint_provider>
         // -->
         tagProcessor.registerMechanism("add_waypoint", false, LocationTag.class, (object, mechanism, input) -> {
             Waypoints wp = object.getCitizen().getOrAddTrait(Waypoints.class);

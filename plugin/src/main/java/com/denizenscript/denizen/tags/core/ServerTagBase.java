@@ -202,8 +202,8 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list in the Namespace:Key format, for example "minecraft:gold_nugget".
         // Optionally, specify a recipe type (CRAFTING, FURNACE, COOKING, BLASTING, SHAPED, SHAPELESS, SMOKING, CAMPFIRE, STONECUTTING, SMITHING, BREWING)
         // to limit to just recipes of that type.
-        // Brewing recipes are only supported on Paper, and only custom ones are available.
-        // Note: this will produce an error if all recipes of any one type have been removed from the server, due to an error in Spigot.
+        // For brewing recipes, only custom ones are available.
+        // Note: this will produce an error if all recipes of any one type have been removed from the server, due to an error in Bukkit.
         // -->
         tagProcessor.registerTag(ListTag.class, "recipe_ids", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -231,7 +231,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Returns a list of the items used as input to the recipe within the input ID.
         // This is formatted equivalently to the item script recipe input, with "material:" for non-exact matches, and a full ItemTag for exact matches.
         // Note that this won't represent all recipes perfectly (primarily those with multiple input choices per slot).
-        // Brewing recipes are only supported on Paper, and only custom ones are available.
+        // For brewing recipes, only custom ones are available.
         // For brewing recipes, currently "matcher:<item matcher>" input options are only supported in recipes added by Denizen.
         // For furnace-style and stonecutting recipes, this will return a list with only 1 item.
         // For shaped recipes, this will include 'air' for slots that are part of the shape but don't require an item.
@@ -318,7 +318,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns the type of recipe that the given recipe ID is.
         // Will be one of FURNACE, BLASTING, SHAPED, SHAPELESS, SMOKING, CAMPFIRE, STONECUTTING, SMITHING, BREWING.
-        // Brewing recipes are only supported on Paper, and only custom ones are available.
+        // For brewing recipes, only custom ones are available.
         // -->
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "recipe_type", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
@@ -337,7 +337,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @returns ItemTag
         // @description
         // Returns the item that a recipe will create when crafted.
-        // Brewing recipes are only supported on Paper, and only custom ones are available.
+        // For brewing recipes, only custom ones are available.
         // -->
         tagProcessor.registerTag(ItemTag.class, ElementTag.class, "recipe_result", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
@@ -446,7 +446,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                 // @attribute <server.scoreboard[(<board>)].objective[<name>].display_slot>
                 // @returns ElementTag
                 // @description
-                // Returns the display slot specified for the given objective. Can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/scoreboard/DisplaySlot.html>.
+                // Returns the display slot specified for the given objective. Can be any of <@link url https://jd.papermc.io/paper/org/bukkit/scoreboard/DisplaySlot.html>.
                 // Note that not all objectives have a display slot.
                 // Optionally, specify which scoreboard to use.
                 // -->
@@ -700,7 +700,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all registered attribute names.
         // Generally used with <@link tag EntityTag.has_attribute>.
-        // For the default ("vanilla") attribute types, see <@link url https://minecraft.wiki/w/Attribute#Attributes>.
+        // For the default ("vanilla") attribute types, see <@link url https://minecraft.wiki/w/Attribute#List_of_attributes>.
         // -->
         registerEnumListTag("nbt_attribute_types", org.bukkit.attribute.Attribute.class, "list_nbt_attribute_types");
 
@@ -710,7 +710,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all registered damage causes.
         // Generally used with <@link event entity damaged>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>.
         // -->
         registerEnumListTag("damage_causes", EntityDamageEvent.DamageCause.class, "list_damage_causes");
 
@@ -806,7 +806,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all materials known to the server.
         // Generally used with <@link objecttype MaterialTag>.
-        // This is only types listed in the Bukkit Material enum, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html>.
+        // This is only types listed in the Bukkit Material enum, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/Material.html>.
         // Note: Some materials might be disabled in specific worlds, check using <@link tag MaterialTag.is_enabled>.
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "material_types", (attribute, object) -> {
@@ -821,9 +821,9 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // <--[tag]
         // @attribute <server.sound_types>
         // @returns ListTag
-        // @deprecated Use 'server.sound_keys' on MC 1.21+.
+        // @deprecated Use 'server.sound_keys'.
         // @description
-        // Deprecated in favor of <@link tag server.sound_keys> on MC 1.21+.
+        // Deprecated in favor of <@link tag server.sound_keys>.
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "sound_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -863,7 +863,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all 'effect' types known to the server.
         // Generally used with <@link command playeffect>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Effect.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/Effect.html>.
         // Refer also to <@link tag server.particle_types>.
         // -->
         registerEnumListTag("effect_types", Effect.class, "list_effects");
@@ -884,7 +884,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all potion effects known to the server.
         // Can be used with <@link command cast>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/potion/PotionEffectType.html>.
         // Refer also to <@link tag server.potion_types>.
         // -->
         tagProcessor.registerTag(ListTag.class, "potion_effect_types", (attribute, object) -> {
@@ -918,7 +918,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all tree types known to the server.
         // Generally used with <@link mechanism LocationTag.generate_tree>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeType.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/TreeType.html>.
         // -->
         registerEnumListTag("tree_types", TreeType.class, "list_tree_types");
 
@@ -947,7 +947,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all world types known to the server.
         // Generally used with <@link command createworld>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/WorldType.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/WorldType.html>.
         // -->
         registerEnumListTag("world_types", WorldType.class, "list_world_types");
 
@@ -957,8 +957,8 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @description
         // Returns a list of all statistic types known to the server.
         // Generally used with <@link tag PlayerTag.statistic>.
-        // This is only their Bukkit enum names, as seen at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html>.
-        // Optionally, specify a type to limit to statistics of a given type. Can be any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.Type.html>.
+        // This is only their Bukkit enum names, as seen at <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.html>.
+        // Optionally, specify a type to limit to statistics of a given type. Can be any of <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.Type.html>.
         // Refer also to <@link tag server.statistic_type>.
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "statistic_types", (attribute, object) -> {
@@ -976,9 +976,9 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // <--[tag]
         // @attribute <server.structure_types>
         // @returns ListTag
-        // @deprecated use 'server.structures' on 1.19+.
+        // @deprecated use 'server.structures'.
         // @description
-        // Deprecated in favor of <@link tag server.structures> on 1.19+.
+        // Deprecated in favor of <@link tag server.structures>.
         // -->
         tagProcessor.registerTag(ListTag.class, "structure_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
@@ -1007,7 +1007,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @attribute <server.statistic_type[<statistic>]>
         // @returns ElementTag
         // @description
-        // Returns the qualifier type of the given statistic, will be one of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.Type.html>.
+        // Returns the qualifier type of the given statistic, will be one of <@link url https://jd.papermc.io/paper/org/bukkit/Statistic.Type.html>.
         // Generally relevant to usage with <@link tag PlayerTag.statistic.qualifier>.
         // Refer also to <@link tag server.statistic_types>.
         // -->
@@ -1791,7 +1791,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         //
         // Some inputs will be strictly required for some loot tables, and ignored for others.
         //
-        // A list of valid loot tables can be found here: <@link url https://minecraft.wiki/w/Loot_table#List_of_loot_tables>
+        // A list of valid loot tables can be found here: <@link url https://minecraft.wiki/w/Loot_table#Vanilla_usages>
         // Note that the tree view represented on the wiki should be split by slashes for the input - for example, "cow" is under "entities" in the tree so "entities/cow" is how you input that.
         // CAUTION: Invalid loot table IDs will generate an empty list rather than an error.
         //
@@ -2001,7 +2001,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Input must be a map with the key 'name' set to the permission name.
         // Can also set 'description' to a description of the permission.
         // Can also set 'parent' to the name of the parent permission (must already be registered).
-        // Can also set 'default' to any of <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/permissions/PermissionDefault.html> to define default accessibility.
+        // Can also set 'default' to any of <@link url https://jd.papermc.io/paper/org/bukkit/permissions/PermissionDefault.html> to define default accessibility.
         // This mechanism should probably be executed during <@link event server prestart>.
         // @tags
         // <server.has_whitelist>

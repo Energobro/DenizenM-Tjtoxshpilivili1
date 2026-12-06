@@ -364,7 +364,7 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
         // @description
         // Returns a map of all non-default raw NBT on this item.
         // Refer to format details at <@link language Raw NBT Encoding>.
-        // Deprecated in favor of <@link tag ItemTag.custom_data> on MC 1.20+.
+        // Deprecated in favor of <@link tag ItemTag.custom_data>.
         // -->
         PropertyParser.registerTag(ItemRawNBT.class, MapTag.class, "raw_nbt", (attribute, prop) -> {
             if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
@@ -383,7 +383,7 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
         // Sets the given map of raw NBT keys onto this item.
         // Note that the input format must be strictly perfect.
         // Refer to <@link language Raw NBT Encoding> for explanation of the input format.
-        // Deprecated in favor of <@link property ItemTag.custom_data> on MC 1.20+.
+        // Deprecated in favor of <@link property ItemTag.custom_data>.
         // @tags
         // <ItemTag.raw_nbt>
         // <ItemTag.all_raw_nbt>

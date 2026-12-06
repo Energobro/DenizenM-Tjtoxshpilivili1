@@ -31,7 +31,7 @@ public class PlayerSetSpawnScriptEvent extends BukkitScriptEvent implements List
     // @Switch cause:<cause> to only process when the cause for the event matches the input.
     //
     // @Context
-    // <context.cause> returns the reason the player's spawn point changed. A list of causes can be found at <@link url https://jd.papermc.io/paper/1.21.5/com/destroystokyo/paper/event/player/PlayerSetSpawnEvent.Cause.html>.
+    // <context.cause> returns the reason the player's spawn point changed. A list of causes can be found at <@link url https://jd.papermc.io/paper/com/destroystokyo/paper/event/player/PlayerSetSpawnEvent.Cause.html>.
     // <context.forced> returns whether this event will persist through source block (bed or respawn anchor) removal.
     // <context.location> returns a LocationTag of the new respawn location, if any.
     // <context.message> returns the notification message that is sent to the player.

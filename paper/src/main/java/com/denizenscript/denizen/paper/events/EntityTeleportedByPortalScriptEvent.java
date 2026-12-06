@@ -31,7 +31,7 @@ public class EntityTeleportedByPortalScriptEvent extends BukkitScriptEvent imple
     // @Context
     // <context.entity> returns an EntityTag of the entity being teleported.
     // <context.target_world> returns a WorldTag of the world the entity is being teleported to.
-    // <context.portal_type> returns an ElementTag of the portal's type. Will be one of <@link url https://jd.papermc.io/paper/1.19/org/bukkit/PortalType.html>.
+    // <context.portal_type> returns an ElementTag of the portal's type. Will be one of <@link url https://jd.papermc.io/paper/org/bukkit/PortalType.html>.
     //
     // @Determine
     // "TARGET_WORLD:<WorldTag>" to set the world the entity will be teleported to.

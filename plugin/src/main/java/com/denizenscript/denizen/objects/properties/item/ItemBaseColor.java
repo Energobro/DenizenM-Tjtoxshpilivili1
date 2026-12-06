@@ -15,7 +15,7 @@ public class ItemBaseColor extends ItemProperty<ElementTag> {
     // @input ElementTag
     // @description
     // Controls the base color of a shield.
-    // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
+    // For the list of possible colors, see <@link url https://jd.papermc.io/paper/org/bukkit/DyeColor.html>.
     // Give no input with a shield to remove the base color (and any patterns).
     // Tag returns null if there is no base color or patterns.
     // -->

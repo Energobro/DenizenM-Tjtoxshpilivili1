@@ -43,9 +43,9 @@ public class NPCBossBarCommand extends AbstractCommand {
     // Optionally specify a range around the NPC where the bossbar is visible, and/or a permission required to view it.
     // Input an empty view permission to remove it ('view_permission:').
     //
-    // Valid colors: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarColor.html>.
-    // Valid styles: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarStyle.html>.
-    // Valid options: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarFlag.html>.
+    // Valid colors: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarColor.html>.
+    // Valid styles: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarStyle.html>.
+    // Valid options: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarFlag.html>.
     //
     // @Usage
     // Makes the linked NPC's bossbar green, and changes its title.

@@ -30,7 +30,7 @@ public class GenericGameEventScriptEvent extends BukkitScriptEvent implements Li
     // @Context
     // <context.location> returns the location of the event.
     // <context.entity> returns the entity that triggered the event, if any.
-    // <context.game_event> returns the name of the Minecraft game event, for example "minecraft:block_change". See <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/GameEvent.html>.
+    // <context.game_event> returns the name of the Minecraft game event, for example "minecraft:block_change". See <@link url https://jd.papermc.io/paper/org/bukkit/GameEvent.html>.
     // <context.radius> returns the radius, in blocks, that the event is broadcast to.
     //
     // -->
