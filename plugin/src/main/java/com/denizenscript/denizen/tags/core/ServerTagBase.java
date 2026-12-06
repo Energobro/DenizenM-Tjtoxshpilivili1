@@ -1998,13 +1998,14 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @name register_permission
         // @input MapTag
         // @description
+        // Registers a custom Bukkit permission.
         // Input must be a map with the key 'name' set to the permission name.
         // Can also set 'description' to a description of the permission.
         // Can also set 'parent' to the name of the parent permission (must already be registered).
         // Can also set 'default' to any of <@link url https://jd.papermc.io/paper/org/bukkit/permissions/PermissionDefault.html> to define default accessibility.
         // This mechanism should probably be executed during <@link event server prestart>.
         // @tags
-        // <server.has_whitelist>
+        // <PlayerTag.has_permission[<permission>]>
         // -->
         tagProcessor.registerMechanism("register_permission", false, MapTag.class, (object, mechanism, input) -> {
             ElementTag name = input.getElement("name"), parentInput = input.getElement("parent"),

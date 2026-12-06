@@ -44,6 +44,8 @@ public class SpawnCommand extends AbstractCommand {
     //
     // Accepts the 'target:<entity>' argument which will cause all spawned entities to follow and attack the targeted entity.
     //
+    // Accepts the 'spread:<#>' argument to randomize each spawned entity's X and Z offset within the given block radius.
+    //
     // If the persistent argument is present, the entity will not despawn when no players are within range, causing the entity to remain until killed.
     //
     // Optionally specify 'reason:<reason>' to specify the reason an entity is spawning for the 'entity spawns' event,

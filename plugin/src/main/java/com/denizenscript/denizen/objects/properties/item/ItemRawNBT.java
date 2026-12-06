@@ -118,9 +118,10 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
     //
     // NBT Tags are encoded as follows:
     // CompoundTag: (a fully formed MapTag)
-    // ListTag: list:(NBT type-code):(a fully formed ListTag)
+    // ListTag: (a fully formed ListTag; legacy format list:(NBT type-code):(a fully formed ListTag) is also accepted as input)
     // ByteArrayTag: byte_array:(a pipe-separated list of numbers)
     // IntArrayTag: int_array:(a pipe-separated list of numbers)
+    // LongArrayTag: long_array:(a pipe-separated list of numbers)
     // ByteTag: byte:(#)
     // ShortTag: short:(#)
     // IntTag: int:(#)

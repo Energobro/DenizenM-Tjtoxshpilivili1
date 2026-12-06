@@ -219,9 +219,9 @@ public class PaperEntityExtensions {
         //
         // This mech will:
         // - Shear a sheep
-        // - harvest a bogged
-        // - harvest a mushroom cow (note: entity data will be lost as Minecraft will remove the entity and spawn an entirely new cow instead)
-        // - derp a snowman (i.e. remove the pumpkin)
+        // - Harvest a bogged
+        // - Harvest a mooshroom (note: entity data will be lost as Minecraft will remove the entity and spawn an entirely new cow instead)
+        // - Derp a snowman (i.e. remove the pumpkin)
         //
         // Optionally, specify a sound source to change the source of the sound.
         // Valid sound sources can be found here: <@link url https://jd.advntr.dev/api/latest/net/kyori/adventure/sound/Sound.Source.html>.

@@ -33,7 +33,7 @@ public class ItemScriptContainer extends ScriptContainer {
     // @description
     // Item script containers are an easy way to pre-define custom items for use within scripts. Item
     // scripts work with the ItemTag object, and can be fetched with the Object Fetcher by using the
-    // ItemTag constructor ItemTag_script_name. Example: - drop <player.location> super_dooper_diamond
+    // ItemTag constructor ItemTag_script_name. Example: - drop super_dooper_diamond <player.location>
     //
     // The following is the format for the container. Except for the 'material' key (and the dScript
     // required 'type' key), all other keys are optional.
@@ -110,7 +110,7 @@ public class ItemScriptContainer extends ScriptContainer {
     //     # | Most item scripts should exclude this key, unless you're specifically building craftable items.
     //     recipes:
     //         1:
-    //             # The type can be: shaped, shapeless, stonecutting, furnace, blast, smoker, campfire, or smithing.
+    //             # The type can be: shaped, shapeless, stonecutting, furnace, blast, smoker, campfire, smithing, or brewing.
     //             # | All recipes must include this key!
     //             type: shaped
     //             # The recipe can optionally have a custom internal recipe ID (for recipe books).

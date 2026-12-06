@@ -273,7 +273,7 @@ public class CommonRegistries {
     //   last_played, last_played_time, leash_holder, leashed, list_flags, list_name, locale, location, main_hand, max_oxygen, name, nameplate,
     //   on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, ping, remove_when_far, saturation, script,
     //   shooter, sidebar_lines, sidebar_scores, sidebar_title, skin_blob, skin_layers, skull_skin, spawn_forced, spectator_target, standing_on,
-    //   swimming, tameable, target, time, time_asleep, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle, velocity,
+    //   swimming, tameable, time, time_asleep, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle, velocity,
     //   visual_pose, walk_speed, weather, whitelisted, world, xp, xp_level, xp_to_next_level, xp_total
     // @asyncsave PolygonTag: approximate_overlap_areas, bounding_box, contains, contains_inclusive, contains_location, corners, flag,
     //   flag_expiration, flag_map, has_flag, include_y, is_within, list_flags, max_y, min_y, notable_name, note_name, outline, outline_2d, shell,

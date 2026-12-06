@@ -1158,7 +1158,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @returns LocationTag
         // @group world
         // @description
-        // Returns the location of the highest solid block at the location.
+        // Returns the location of the highest solid block at the location, or null if the chunk is unloaded.
         // -->
         tagProcessor.registerTag(LocationTag.class, "highest", (attribute, object) -> {
             Location result = object.getHighestBlockForTag(attribute);
@@ -1224,7 +1224,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
         // <--[tag]
         // @attribute <LocationTag.collision_boxes>
-        // @returns ListTag
+        // @returns ListTag(LocationTag)
         // @group world
         // @description
         // Returns the collision boxes of the block at the location as a flat list of corners: each box is two entries, its low corner then its high corner.
@@ -3422,8 +3422,19 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].horizontal>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the horizontal (X/Z) distance between 2 locations in the same world.
+                // -->
                 if (attribute.startsWith("horizontal", 2)) {
+                    // <--[tag]
+                    // @attribute <LocationTag.distance[<location>].horizontal.multiworld>
+                    // @returns ElementTag(Decimal)
+                    // @group math
+                    // @description
+                    // Returns the horizontal (X/Z) distance between 2 locations, ignoring world differences.
+                    // -->
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
                         double dx = object.getX() - toLocation.getX();
@@ -3442,8 +3453,19 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].vertical>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the vertical (Y) distance between 2 locations in the same world.
+                // -->
                 else if (attribute.startsWith("vertical", 2)) {
+                    // <--[tag]
+                    // @attribute <LocationTag.distance[<location>].vertical.multiworld>
+                    // @returns ElementTag(Decimal)
+                    // @group math
+                    // @description
+                    // Returns the vertical (Y) distance between 2 locations, ignoring world differences.
+                    // -->
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
                         return new ElementTag(Math.abs(object.getY() - toLocation.getY()));
@@ -5646,7 +5668,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @name vanilla_tick
         // @input None
         // @description
-        // Causes an immediate vanilla tick at a block location (normally processed at random according to the randomTickSpeed gamerule).
+        // Causes an immediate vanilla tick at a block location (normally processed at random according to the random_tick_speed gamerule).
         // -->
         if (mechanism.matches("vanilla_tick")) {
             NMSHandler.blockHelper.doRandomTick(this);

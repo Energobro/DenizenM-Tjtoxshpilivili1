@@ -19,8 +19,6 @@ public class PlayerChangesWorldScriptEvent extends BukkitScriptEvent implements 
     //
     // @Group Player
     //
-    // @Location true
-    //
     // @Switch from:<world> to only run if the player came from the specified world.
     // @Switch to:<world> to only run if the player is going to the specified world.
     //

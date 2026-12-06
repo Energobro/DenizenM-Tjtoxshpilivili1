@@ -31,6 +31,7 @@ public class EnchantmentScriptContainer extends ScriptContainer {
     // <--[language]
     // @name Enchantment Script Containers
     // @group Script Container System
+    // @warning Currently unimplemented in DenizenM due to Minecraft's data-driven enchantment rework; attempting to register an enchantment script will throw UnsupportedOperationException.
     // @description
     // Enchantment script containers allow you to register custom item enchantments.
     // For the most part, they work similarly to vanilla enchantments, albeit with some limitations.

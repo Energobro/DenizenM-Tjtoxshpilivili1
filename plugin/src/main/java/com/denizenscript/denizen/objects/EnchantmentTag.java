@@ -197,13 +197,14 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.full_name[<level>]>
         // @returns ElementTag
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the full name for this enchantment for a given level, like "Sharpness V".
         // For vanilla enchantments, uses language translation keys.
         // @example
         // # Narrates "You don your Thorns III armor."
         // # Note: vanilla enchantments have a color applied to them, such as grey or red.
-        // - narrate "You don your <enchantment[thorns].full_name[3]><reset> armor."
+        // - narrate "You don your <enchantment[thorns].full_name[3]><&r> armor."
         // -->
         tagProcessor.registerTag(ElementTag.class, "full_name", (attribute, object) -> {
             if (!attribute.hasParam()) {
@@ -279,6 +280,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.is_tradable>
         // @returns ElementTag(Boolean)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns whether this enchantment is only considered to be tradable. Villagers won't trade this enchantment if set to false.
         // @example
@@ -296,6 +298,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.is_discoverable>
         // @returns ElementTag(Boolean)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns whether this enchantment is only considered to be discoverable.
         // If true, this will spawn from vanilla sources like the enchanting table. If false, it can only be given directly by script.
@@ -314,6 +317,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.is_curse>
         // @returns ElementTag(Boolean)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns whether this enchantment is only considered to be a curse. Curses are removed at grindstones, and spread from crafting table repairs.
         // @example
@@ -345,6 +349,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.rarity>
         // @returns ElementTag
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the rarity of this enchantment. Can be any of: COMMON, UNCOMMON, RARE, VERY_RARE
         // @example
@@ -398,7 +403,8 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
 
         // <--[tag]
         // @attribute <EnchantmentTag.min_cost[<level>]>
-        // @returns ElementTag(Decimal)
+        // @returns ElementTag(Number)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the minimum cost for this enchantment for the given level.
         // @example
@@ -414,7 +420,8 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
 
         // <--[tag]
         // @attribute <EnchantmentTag.max_cost[<level>]>
-        // @returns ElementTag(Decimal)
+        // @returns ElementTag(Number)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the maximum cost for this enchantment for the given level.
         // @example
@@ -431,6 +438,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.damage_bonus[level=<level>;type=<type>]>
         // @returns ElementTag(Decimal)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the damage bonus this enchantment applies against the given monster type.
         // The input is a MapTag with a level value and a monster type specified, where the type can be any of: ARTHROPOD, ILLAGER, WATER, UNDEAD, or UNDEFINED
@@ -452,6 +460,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.damage_protection[level=<level>;type=<cause>;(attacker=<entity>)]>
         // @returns ElementTag(Number)
+        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns the damage protection this enchantment applies against the given damage cause and optional attacker.
         // The input is a MapTag with a level value and a damage type specified, where the damage type must be from <@link language Damage Cause>.

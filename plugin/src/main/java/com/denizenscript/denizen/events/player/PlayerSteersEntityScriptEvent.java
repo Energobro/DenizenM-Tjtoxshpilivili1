@@ -40,6 +40,8 @@ public class PlayerSteersEntityScriptEvent extends BukkitScriptEvent {
     //
     // @Player Always.
     //
+    // @NPC when the steered entity is an NPC.
+    //
     // @deprecated Use the 'player input' event instead.
     //
     // -->

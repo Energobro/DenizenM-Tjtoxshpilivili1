@@ -1561,6 +1561,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // Call with no value to clear the custom skin value.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
         // @tags
+        // <NPCTag.skin_blob>
         // <NPCTag.skin>
         // -->
         tagProcessor.registerMechanism("skin_blob", false, (object, mechanism) -> {

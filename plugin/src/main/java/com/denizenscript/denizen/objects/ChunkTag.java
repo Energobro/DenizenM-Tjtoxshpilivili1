@@ -836,7 +836,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Removes a chunk from memory without saving any recent changes.
         // @tags
-        // <chunk.is_loaded>
+        // <ChunkTag.is_loaded>
         // @example
         // - adjust <player.location.chunk.add[20,20]> unload_without_saving
         // -->

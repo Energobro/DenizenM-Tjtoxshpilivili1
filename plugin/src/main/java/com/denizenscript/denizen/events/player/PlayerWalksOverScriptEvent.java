@@ -22,8 +22,6 @@ public class PlayerWalksOverScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Group Player
     //
-    // @Location true
-    //
     // @Cancellable true
     //
     // @Triggers when a player walks over a noted location. In most cases, it is preferable to use <@link event entity enters area> with a small cuboid.

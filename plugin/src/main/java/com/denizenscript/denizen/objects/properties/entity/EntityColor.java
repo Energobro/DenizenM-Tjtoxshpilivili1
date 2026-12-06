@@ -335,8 +335,8 @@ public class EntityColor extends EntityProperty<ElementTag> {
     // For cats (not ocelots), the format is TYPE|COLOR (see below).
     //          The types are TABBY, BLACK, RED, SIAMESE, BRITISH_SHORTHAIR, CALICO, PERSIAN, RAGDOLL, WHITE, JELLIE, and ALL_BLACK.
     // For parrots, the types are BLUE, CYAN, GRAY, GREEN, or RED.
-    // For llamas, the types are CREAMY, WHITE, BROWN, and GRAY.
-    // For mushroom_cows, the types are RED and BROWN.
+    // For llamas and trader_llamas, the types are CREAMY, WHITE, BROWN, and GRAY.
+    // For mooshrooms, the types are RED and BROWN.
     // For foxes, the types are RED and SNOW.
     // For pandas, the format is MAIN_GENE|HIDDEN_GENE.
     //          The gene types are NORMAL, LAZY, WORRIED, PLAYFUL, BROWN, WEAK, and AGGRESSIVE.
@@ -348,7 +348,7 @@ public class EntityColor extends EntityProperty<ElementTag> {
     // For goats, the input is SCREAMING or NORMAL.
     // For axolotl, the types are BLUE, CYAN, GOLD, LUCY, or WILD.
     // For frogs, the types are TEMPERATE, WARM, or COLD.
-    // For boats, the types are ACACIA, BAMBOO, BIRCH, CHERRY, DARK_OAK, JUNGLE, MANGROVE, OAK, or SPRUCE.
+    // (Note: boat wood types are separate entity types such as oak_boat or bamboo_raft, and can no longer be changed via EntityTag.color.)
     //
     // For all places where a DyeColor is needed, the options are:
     // BLACK, BLUE, BROWN, CYAN, GRAY, GREEN, LIGHT_BLUE, LIGHT_GRAY, LIME, MAGENTA, ORANGE, PINK, PURPLE, RED, WHITE, or YELLOW.
