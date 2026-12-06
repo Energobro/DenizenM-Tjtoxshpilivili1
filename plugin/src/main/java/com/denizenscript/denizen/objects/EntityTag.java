@@ -1461,8 +1461,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // If the entity is a pig or horse, returns whether it has a saddle equipped.
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "has_saddle", (attribute, object) -> {
-            if (object.getLivingEntity() instanceof AbstractHorse) {
-                return new ElementTag(((AbstractHorse) object.getLivingEntity()).getInventory().getSaddle().getType() == Material.SADDLE);
+            if (object.getLivingEntity() instanceof AbstractHorse horse) {
+                ItemStack saddle = horse.getInventory().getSaddle();
+                return new ElementTag(saddle != null && saddle.getType() == Material.SADDLE);
             }
             else if (object.getLivingEntity() instanceof Steerable) {
                 return new ElementTag(((Steerable) object.getLivingEntity()).hasSaddle());
@@ -1658,6 +1659,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns a living entity's body yaw (separate from head yaw).
         // -->
         registerSpawnedOnlyTag(ElementTag.class, "body_yaw", (attribute, object) -> {
+            if (!object.isLivingEntity()) {
+                return null;
+            }
             return new ElementTag(NMSHandler.entityHelper.getBaseYaw(object.getLivingEntity()));
         });
 
@@ -3328,6 +3332,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // See also <@link tag LocationTag.slot>
             // -->
             registerSpawnedOnlyTag(ElementTag.class, "bookshelf_slot", (attribute, object) -> {
+                if (!object.isLivingEntity()) {
+                    return null;
+                }
                 RayTraceResult result = object.getLivingEntity().rayTraceBlocks(4.5);
                 if (result == null || result.getHitBlock().getType() != Material.CHISELED_BOOKSHELF) {
                     attribute.echoError("'EntityTag.bookshelf_slot' requires the entity to look at a Chiseled Bookshelf block.");

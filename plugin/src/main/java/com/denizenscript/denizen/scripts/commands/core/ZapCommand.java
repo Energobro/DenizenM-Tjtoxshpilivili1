@@ -87,11 +87,15 @@ public class ZapCommand extends AbstractCommand implements Listener {
                     && !scriptEntry.hasObject("step")
                     && arg.hasPrefix()
                     && arg.getPrefix().matchesArgumentType(ScriptTag.class)) {
-                BukkitImplDeprecations.zapPrefix.warn(scriptEntry);
-                scriptEntry.addObject("script", arg.getPrefix().asType(ScriptTag.class));
-                scriptEntry.addObject("step", arg.asElement());
+                ScriptTag prefixScript = ScriptTag.valueOf(arg.getPrefix().getValue(), scriptEntry.context);
+                if (prefixScript != null && prefixScript.getContainer() instanceof InteractScriptContainer) {
+                    BukkitImplDeprecations.zapPrefix.warn(scriptEntry);
+                    scriptEntry.addObject("script", prefixScript);
+                    scriptEntry.addObject("step", arg.asElement());
+                    continue;
+                }
             }
-            else if (!scriptEntry.hasObject("script")
+            if (!scriptEntry.hasObject("script")
                     && arg.matchesArgumentType(ScriptTag.class)
                     && arg.asType(ScriptTag.class).getContainer() instanceof InteractScriptContainer
                     && arg.limitToOnlyPrefix("script")) {
@@ -129,12 +133,14 @@ public class ZapCommand extends AbstractCommand implements Listener {
             }
             if (!scriptEntry.hasObject("script")) {
                 NPCTag npc = Utilities.getEntryNPC(scriptEntry);
-                if (npc != null && npc.getCitizen().hasTrait(AssignmentTrait.class)) {
-                    AssignmentTrait trait = npc.getCitizen().getOrAddTrait(AssignmentTrait.class);
-                    for (AssignmentScriptContainer container : trait.containerCache) {
-                        if (container != null && container.getInteract() != null) {
-                            scriptEntry.addObject("script", new ScriptTag(container.getInteract()));
-                            break;
+                if (npc != null && npc.isValid()) {
+                    AssignmentTrait trait = npc.getCitizen().getTraitNullable(AssignmentTrait.class);
+                    if (trait != null) {
+                        for (AssignmentScriptContainer container : trait.containerCache) {
+                            if (container != null && container.getInteract() != null) {
+                                scriptEntry.addObject("script", new ScriptTag(container.getInteract()));
+                                break;
+                            }
                         }
                     }
                 }

@@ -36,7 +36,7 @@ public class RecipeHelper {
     }
 
     public static int tryRecipeMatch(ItemStack[] matrix, int matrixWidth, ShapeHelper shape, int offsetX, int offsetY) {
-        int max = 64;
+        int max = Integer.MAX_VALUE;
         for (int shapeX = 0; shapeX < shape.width; shapeX++) {
             for (int shapeY = 0; shapeY < shape.height; shapeY++) {
                 if (shape.shapeText[shapeY].length() <= shapeX) {
@@ -55,7 +55,7 @@ public class RecipeHelper {
                 }
             }
         }
-        return max;
+        return max == Integer.MAX_VALUE ? 0 : max;
     }
 
     public static int getShapedQuantity(CraftingInventory inventory, ShapeHelper shape) {
@@ -80,10 +80,10 @@ public class RecipeHelper {
         for (RecipeChoice choice : choices) {
             for (int i = 0; i < items.size(); i++) {
                 ItemStack item = items.get(i);
-                if (choice.test(item) && !used.contains(i)) {
+                if (item != null && choice.test(item) && !used.contains(i)) {
                     used.add(i);
                     if (item.getAmount() == 1) {
-                        items.remove(i);
+                        items.set(i, null);
                     }
                     else {
                         item.setAmount(item.getAmount() - 1);

@@ -107,7 +107,7 @@ public class FakeBlock {
 
     public static void stopShowingTo(List<PlayerTag> players, final LocationTag location) {
         for (PlayerTag player : players) {
-            FakeBlockMap playerBlocks = blocks.get(player.getPlayerEntity().getUniqueId());
+            FakeBlockMap playerBlocks = blocks.get(player.getUUID());
             if (playerBlocks != null) {
                 FakeBlock block = playerBlocks.byLocation.get(location);
                 if (block != null) {
@@ -138,9 +138,11 @@ public class FakeBlock {
         }
         material = null;
         FakeBlockMap mapping = blocks.get(player.getUUID());
-        mapping.remove(this);
-        if (mapping.byChunk.isEmpty()) {
-            blocks.remove(player.getUUID());
+        if (mapping != null) {
+            mapping.remove(this);
+            if (mapping.byChunk.isEmpty()) {
+                blocks.remove(player.getUUID());
+            }
         }
         if (player.isOnline()) {
             scheduleChunkRefresh(location.getWorld(), chunkCoord);

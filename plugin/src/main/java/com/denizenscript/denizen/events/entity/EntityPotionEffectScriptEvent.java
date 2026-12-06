@@ -96,7 +96,7 @@ public class EntityPotionEffectScriptEvent extends BukkitScriptEvent implements 
         if (determinationObj instanceof ElementTag) {
             String lower = CoreUtilities.toLowerCase(determinationObj.toString());
             if (lower.startsWith("override:")) {
-                event.setOverride(lower.substring("override".length()).equals("true"));
+                event.setOverride(lower.substring("override:".length()).equals("true"));
                 return true;
             }
         }

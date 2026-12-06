@@ -138,11 +138,14 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
             relativeAxes = Arrays.asList(Relative.values());
         }
         LocationTag location = locationRaw.asType(LocationTag.class, scriptEntry.context);
-        ListTag entities = entityList.asType(ListTag.class, scriptEntry.context);
+        ListTag entities = entityList == null ? null : entityList.asType(ListTag.class, scriptEntry.context);
         if (location == null || entities == null) {
             throw new InvalidArgumentsRuntimeException("Location or entity list missing or invalid for Teleport command");
         }
-        int[] asyncCounter = new int[1];
+        if (offthreadRepeats != null && (!offthreadRepeats.isInt() || offthreadRepeats.asInt() < 0)) {
+            throw new InvalidArgumentsRuntimeException("Invalid offthread_repeat value '" + offthreadRepeats + "': must be a non-negative integer.");
+        }
+        int[] asyncCounter = {1};
         for (ObjectTag entityObj : entities.objectForms) {
             if (entityObj.shouldBeType(PlayerTag.class)) {
                 PlayerTag player = entityObj.asType(PlayerTag.class, scriptEntry.context);
@@ -172,7 +175,7 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
                 NMSHandler.entityHelper.snapPositionTo(bukkitEntity, location.toVector());
                 NMSHandler.entityHelper.look(bukkitEntity, location.getYaw(), location.getPitch());
                 handleVehicle(vehicle, bukkitEntity, location, cause);
-                return;
+                continue;
             }
             if (offthreadRepeats != null && relativeAxes != null && entity.isPlayer()) {
                 NetworkInterceptHelper.enable();
@@ -221,8 +224,7 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
                 if (scriptEntry.shouldWaitFor()) {
                     asyncCounter[0]++;
                     PaperAPITools.instance.teleportAsync(entity.getBukkitEntity(), location, cause, entityOptions, relativeAxes, success -> {
-                        asyncCounter[0]--;
-                        if (asyncCounter[0] <= 0) {
+                        if (--asyncCounter[0] == 0) {
                             scriptEntry.setFinished(true);
                         }
                     }, scriptEntry);
@@ -240,6 +242,9 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
             }
 
             handleVehicle(vehicle, bukkitEntity, location, cause);
+        }
+        if (scriptEntry.shouldWaitFor() && --asyncCounter[0] == 0) {
+            scriptEntry.setFinished(true);
         }
     }
 

@@ -168,7 +168,6 @@ public class WalkCommand extends AbstractCommand implements Holdable {
         for (final EntityTag entity : entities) {
             if (entity.isCitizensNPC()) {
                 NPCTag npc = entity.getDenizenNPC();
-                npcs.add(npc);
                 if (!npc.isSpawned()) {
                     Debug.echoError(scriptEntry, "NPC " + npc.identify() + " is not spawned!");
                     continue;
@@ -177,6 +176,7 @@ public class WalkCommand extends AbstractCommand implements Holdable {
                     npc.getNavigator().cancelNavigation();
                     continue;
                 }
+                npcs.add(npc);
                 if (auto_range != null && auto_range.asBoolean()) {
                     double distance = npc.getLocation().distance(loc);
                     if (npc.getNavigator().getLocalParameters().range() < distance + 10) {
@@ -204,12 +204,17 @@ public class WalkCommand extends AbstractCommand implements Holdable {
             }
         }
         if (scriptEntry.shouldWaitFor()) {
-            held.add(scriptEntry);
-            if (!npcs.isEmpty()) { // TODO: de-jank this
-                scriptEntry.addObject("tally", npcs);
+            if (npcs.isEmpty() && waitForEntities.isEmpty()) {
+                scriptEntry.setFinished(true);
             }
-            if (!waitForEntities.isEmpty()) {
-                scriptEntry.addObject("entities", waitForEntities);
+            else {
+                held.add(scriptEntry);
+                if (!npcs.isEmpty()) { // TODO: de-jank this
+                    scriptEntry.addObject("tally", npcs);
+                }
+                if (!waitForEntities.isEmpty()) {
+                    scriptEntry.addObject("entities", waitForEntities);
+                }
             }
         }
     }

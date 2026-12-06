@@ -9,6 +9,7 @@ import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.commands.AbstractCommand;
+import org.bukkit.entity.LivingEntity;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -121,12 +122,12 @@ public class HealCommand extends AbstractCommand {
         else {
             double amount = amountelement.asDouble();
             for (EntityTag entity : entities) {
-                if (entity.getLivingEntity().getHealth() + amount < entity.getLivingEntity().getMaxHealth()) {
-                    entity.getLivingEntity().setHealth(entity.getLivingEntity().getHealth() + amount);
+                if (!entity.isLivingEntity()) {
+                    continue;
                 }
-                else {
-                    entity.getLivingEntity().setHealth(entity.getLivingEntity().getMaxHealth());
-                }
+                LivingEntity living = entity.getLivingEntity();
+                double newHealth = Math.max(0, Math.min(living.getMaxHealth(), living.getHealth() + amount));
+                living.setHealth(newHealth);
             }
         }
     }

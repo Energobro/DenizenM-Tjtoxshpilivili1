@@ -630,6 +630,9 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // -->
         tagProcessor.registerTag(LocationTag.class, ElementTag.class, "pose", (attribute, object, param) -> {
             Pose pose = object.getCitizen().getOrAddTrait(Poses.class).getPose(param.asString());
+            if (pose == null) {
+                return null;
+            }
             return new LocationTag(Bukkit.getWorlds().get(0), 0, 0, 0, pose.getYaw(), pose.getPitch());
         }, "get_pose");
 
