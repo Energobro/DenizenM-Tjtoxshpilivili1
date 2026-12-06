@@ -7,11 +7,15 @@ import com.denizenscript.denizen.utilities.blocks.FakeBlock;
 import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.world.level.biome.Biome;
@@ -19,28 +23,32 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.Strategy;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_21_R7.CraftRegistry;
 import org.bukkit.craftbukkit.v1_21_R7.CraftWorld;
 import org.bukkit.craftbukkit.v1_21_R7.block.data.CraftBlockData;
-import org.bukkit.craftbukkit.v1_21_R7.util.CraftMagicNumbers;
 
 import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class FakeBlockHelper {
 
     public static Field CHUNKDATA_BLOCK_ENTITIES = ReflectionHelper.getFields(ClientboundLevelChunkPacketData.class).getFirstOfType(List.class);
-    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = Arrays.stream(ClientboundLevelChunkPacketData.class.getDeclaredClasses()).filter(c -> c.getSimpleName().equals("BlockEntityInfo")).findFirst().orElse(ClientboundLevelChunkPacketData.class.getDeclaredClasses()[0]);
+    public static Class CHUNKDATA_BLOCKENTITYINFO_CLASS = Arrays.stream(ClientboundLevelChunkPacketData.class.getDeclaredClasses()).filter(c -> c.getSimpleName().equals("BlockEntityInfo")).findFirst()
+            .orElseGet(() -> Arrays.stream(ClientboundLevelChunkPacketData.class.getDeclaredClasses()).filter(c -> !c.isInterface()).findFirst().get());
     public static MethodHandle CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR = ReflectionHelper.getConstructor(CHUNKDATA_BLOCKENTITYINFO_CLASS, int.class, int.class, BlockEntityType.class, CompoundTag.class);
     public static MethodHandle CHUNKDATA_BUFFER_SETTER = ReflectionHelper.getFinalSetterForFirstOfType(ClientboundLevelChunkPacketData.class, byte[].class);
     public static Field CHUNKDATA_BLOCKENTITYINFO_PACKEDXZ = ReflectionHelper.getFields(CHUNKDATA_BLOCKENTITYINFO_CLASS).get(ReflectionMappingsInfo.ClientboundLevelChunkPacketDataBlockEntityInfo_packedXZ);
@@ -48,16 +56,28 @@ public class FakeBlockHelper {
     public static MethodHandle CHUNKPACKET_CHUNKDATA_SETTER = ReflectionHelper.getFinalSetterForFirstOfType(ClientboundLevelChunkWithLightPacket.class, ClientboundLevelChunkPacketData.class);
     public static Constructor<?> PALETTEDCONTAINER_CTOR = Arrays.stream(PalettedContainer.class.getConstructors()).filter(c -> c.getParameterCount() == 2).findFirst().get();
 
+    public record FakeBlockEntry(int x, int y, int z, BlockState state) {
+    }
+
+    private static class AntiXrayExecutorHolder {
+        static final ScheduledExecutorService INSTANCE = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread thread = new Thread(r, "Denizen-FakeBlock-AntiXray");
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
+
+    public static long antiXrayTimeoutNanos = TimeUnit.SECONDS.toNanos(5);
+
     public static BlockState getNMSState(FakeBlock block) {
         return ((CraftBlockData) block.material.getModernData()).getState();
     }
 
-    public static boolean anyBlocksInSection(List<FakeBlock> blocks, int y) {
+    public static boolean anyBlocksInSection(List<FakeBlockEntry> entries, int y) {
         int minY = y << 4;
         int maxY = (y << 4) + 16;
-        for (FakeBlock block : blocks) {
-            int blockY = block.location.getBlockY();
-            if (blockY >= minY && blockY < maxY) {
+        for (FakeBlockEntry entry : entries) {
+            if (entry.y >= minY && entry.y < maxY) {
                 return true;
             }
         }
@@ -66,39 +86,185 @@ public class FakeBlockHelper {
 
     public static Field PAPER_CHUNK_READY;
     public static boolean tryPaperPatch = true;
+    public static MethodHandle PAPER_CHUNK_IS_READY;
+    public static boolean tryPaperReadyCheck = true;
+    public static MethodHandle PAPER_CHUNKDATA_GET_EXTRA_PACKETS;
+    public static boolean tryPaperExtraPackets = true;
 
-    public static void copyPacketPaperPatch(ClientboundLevelChunkWithLightPacket newPacket, ClientboundLevelChunkWithLightPacket oldPacket) {
+    public static boolean setPaperReady(ClientboundLevelChunkWithLightPacket packet, boolean ready) {
         if (!Denizen.supportsPaper || !tryPaperPatch) {
-            return;
+            return false;
         }
         try {
             if (PAPER_CHUNK_READY == null) {
                 PAPER_CHUNK_READY = ReflectionHelper.getFields(ClientboundLevelChunkWithLightPacket.class).get("ready");
             }
+            PAPER_CHUNK_READY.setBoolean(packet, ready);
+            return true;
         }
         catch (Throwable ex) {
             tryPaperPatch = false;
             Debug.echoError("Paper packet patch failed:");
             Debug.echoError(ex);
+            return false;
+        }
+    }
+
+    public static boolean isPaperReady(ClientboundLevelChunkWithLightPacket packet) {
+        if (!Denizen.supportsPaper || !tryPaperReadyCheck) {
+            return true;
+        }
+        try {
+            if (PAPER_CHUNK_IS_READY == null) {
+                PAPER_CHUNK_IS_READY = MethodHandles.publicLookup().unreflect(ClientboundLevelChunkWithLightPacket.class.getMethod("isReady"));
+            }
+            return (boolean) PAPER_CHUNK_IS_READY.invoke(packet);
+        }
+        catch (Throwable ex) {
+            tryPaperReadyCheck = false;
+            Debug.echoError("Paper chunk ready check failed:");
+            Debug.echoError(ex);
+            return true;
+        }
+    }
+
+    public static boolean isOverriddenByFakeBlock(BlockPos pos, List<FakeBlockEntry> entries) {
+        int x = pos.getX();
+        int y = pos.getY();
+        int z = pos.getZ();
+        for (FakeBlockEntry entry : entries) {
+            if (entry.x == x && entry.y == y && entry.z == z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void copyFilteredExtraPackets(ClientboundLevelChunkPacketData originalData, ClientboundLevelChunkPacketData modifiedData, List<FakeBlockEntry> entries) {
+        if (!Denizen.supportsPaper || !tryPaperExtraPackets) {
             return;
         }
         try {
-            PAPER_CHUNK_READY.setBoolean(newPacket, true);
+            if (PAPER_CHUNKDATA_GET_EXTRA_PACKETS == null) {
+                PAPER_CHUNKDATA_GET_EXTRA_PACKETS = MethodHandles.publicLookup().unreflect(ClientboundLevelChunkPacketData.class.getMethod("getExtraPackets"));
+            }
+            List<Packet<?>> originalExtra = (List<Packet<?>>) PAPER_CHUNKDATA_GET_EXTRA_PACKETS.invoke(originalData);
+            if (originalExtra.isEmpty()) {
+                return;
+            }
+            List<Packet<?>> modifiedExtra = (List<Packet<?>>) PAPER_CHUNKDATA_GET_EXTRA_PACKETS.invoke(modifiedData);
+            for (Packet<?> extra : originalExtra) {
+                if (extra instanceof ClientboundBlockEntityDataPacket bePacket && isOverriddenByFakeBlock(bePacket.getPos(), entries)) {
+                    continue;
+                }
+                modifiedExtra.add(extra);
+            }
         }
         catch (Throwable ex) {
+            tryPaperExtraPackets = false;
+            Debug.echoError("Paper chunk extraPackets copy failed:");
             Debug.echoError(ex);
         }
     }
 
+    public static byte[] rewriteChunkSections(ClientboundLevelChunkPacketData originalData, int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries) throws Throwable {
+        FriendlyByteBuf serial = originalData.getReadBuffer();
+        FriendlyByteBuf outputSerial = new FriendlyByteBuf(Unpooled.buffer(serial.readableBytes()));
+        int minChunkY = worldMinY >> 4;
+        int maxChunkY = worldMaxY >> 4;
+        for (int y = minChunkY; y < maxChunkY; y++) {
+            int blockCount = serial.readShort();
+            // reflected constructors as workaround for spigot remapper bug - Mojang "IdMap" became Spigot "IRegistry" but should be "Registry"
+            PalettedContainer<BlockState> states = (PalettedContainer<BlockState>) PALETTEDCONTAINER_CTOR.newInstance(Blocks.AIR.defaultBlockState(), Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY));
+            states.read(serial);
+            PalettedContainer<Holder<Biome>> biomes = (PalettedContainer<Holder<Biome>>) PALETTEDCONTAINER_CTOR.newInstance(biomeRegistry.getOrThrow(Biomes.PLAINS), Strategy.createForBiomes(biomeRegistry.asHolderIdMap()));
+            biomes.read(serial);
+            if (anyBlocksInSection(entries, y)) {
+                int minY = y << 4;
+                int maxY = (y << 4) + 16;
+                for (FakeBlockEntry entry : entries) {
+                    int blockY = entry.y;
+                    if (blockY >= minY && blockY < maxY) {
+                        int blockX = entry.x & 15;
+                        blockY &= 15;
+                        int blockZ = entry.z & 15;
+                        BlockState oldState = states.get(blockX, blockY, blockZ);
+                        BlockState newState = entry.state;
+                        if (oldState.isAir() && !newState.isAir()) {
+                            blockCount++;
+                        }
+                        else if (newState.isAir() && !oldState.isAir()) {
+                            blockCount--;
+                        }
+                        states.set(blockX, blockY, blockZ, newState);
+                    }
+                }
+            }
+            outputSerial.writeShort(blockCount);
+            states.write(outputSerial);
+            biomes.write(outputSerial);
+        }
+        return Arrays.copyOf(outputSerial.array(), outputSerial.writerIndex());
+    }
+
+    public static byte[] copyRawBuffer(ClientboundLevelChunkPacketData data) {
+        FriendlyByteBuf buf = data.getReadBuffer();
+        byte[] bytes = new byte[buf.readableBytes()];
+        buf.readBytes(bytes);
+        return bytes;
+    }
+
+    public static void scheduleAsyncChunkRewrite(ClientboundLevelChunkWithLightPacket originalPacket, ClientboundLevelChunkPacketData modifiedChunkData, ClientboundLevelChunkWithLightPacket modifiedPacket,
+                                                 int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries, long deadlineNanos) {
+        Runnable task = new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (!isPaperReady(originalPacket)) {
+                        if (System.nanoTime() < deadlineNanos) {
+                            AntiXrayExecutorHolder.INSTANCE.schedule(this, 1, TimeUnit.MILLISECONDS);
+                            return;
+                        }
+                        CHUNKDATA_BUFFER_SETTER.invoke(modifiedChunkData, copyRawBuffer(originalPacket.getChunkData()));
+                        setPaperReady(modifiedPacket, true);
+                        return;
+                    }
+                    byte[] outputBytes = rewriteChunkSections(originalPacket.getChunkData(), worldMinY, worldMaxY, biomeRegistry, entries);
+                    CHUNKDATA_BUFFER_SETTER.invoke(modifiedChunkData, outputBytes);
+                    setPaperReady(modifiedPacket, true);
+                }
+                catch (Throwable ex) {
+                    Debug.echoError(ex);
+                    try {
+                        CHUNKDATA_BUFFER_SETTER.invoke(modifiedChunkData, copyRawBuffer(originalPacket.getChunkData()));
+                    }
+                    catch (Throwable ignored) {
+                    }
+                    setPaperReady(modifiedPacket, true);
+                }
+            }
+        };
+        AntiXrayExecutorHolder.INSTANCE.execute(task);
+    }
+
     public static ClientboundLevelChunkWithLightPacket handleMapChunkPacket(World world, ClientboundLevelChunkWithLightPacket originalPacket, int chunkX, int chunkZ, List<FakeBlock> blocks) {
         try {
+            int worldMinY = world.getMinHeight();
+            int worldMaxY = world.getMaxHeight();
+            List<FakeBlockEntry> entries = new ArrayList<>(blocks.size());
+            for (FakeBlock block : blocks) {
+                if (block.material != null) {
+                    LocationTag loc = block.location;
+                    entries.add(new FakeBlockEntry(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ(), getNMSState(block)));
+                }
+            }
+            if (entries.isEmpty()) {
+                return originalPacket;
+            }
             ClientboundLevelChunkWithLightPacket duplicateCorePacket = DenizenNetworkManagerImpl.copyPacket(originalPacket, ClientboundLevelChunkWithLightPacket.STREAM_CODEC);
-            copyPacketPaperPatch(duplicateCorePacket, originalPacket);
             RegistryFriendlyByteBuf copier = new RegistryFriendlyByteBuf(Unpooled.buffer(), CraftRegistry.getMinecraftRegistry());
             originalPacket.getChunkData().write(copier);
             ClientboundLevelChunkPacketData packet = new ClientboundLevelChunkPacketData(copier, chunkX, chunkZ);
-            FriendlyByteBuf serial = originalPacket.getChunkData().getReadBuffer();
-            FriendlyByteBuf outputSerial = new FriendlyByteBuf(Unpooled.buffer(serial.readableBytes()));
             List blockEntities = new ArrayList((List) CHUNKDATA_BLOCK_ENTITIES.get(originalPacket.getChunkData()));
             CHUNKDATA_BLOCK_ENTITIES.set(packet, blockEntities);
             for (int i = 0; i < blockEntities.size(); i++) {
@@ -107,78 +273,46 @@ public class FakeBlockHelper {
                 int y = CHUNKDATA_BLOCKENTITYINFO_Y.getInt(blockEnt);
                 int x = (chunkX << 4) + ((xz >> 4) & 15);
                 int z = (chunkZ << 4) + (xz & 15);
-                for (FakeBlock block : blocks) {
-                    LocationTag loc = block.location;
-                    if (loc.getBlockX() == x && loc.getBlockY() == y && loc.getBlockZ() == z && block.material != null) {
-                        Material bukkitMaterial = block.material.getMaterial();
-                        BlockState nmsState = CraftMagicNumbers.getBlock(bukkitMaterial).defaultBlockState();
-
-                        if (nmsState.getBlock() instanceof EntityBlock entityBlock) {
-                            net.minecraft.world.level.block.entity.BlockEntity newBlockEnt = entityBlock.newBlockEntity(net.minecraft.core.BlockPos.ZERO, nmsState);
-
-                            if (newBlockEnt != null) {
-                                try {
-                                    Object newData = CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR.invoke(xz, y, newBlockEnt.getType(), newBlockEnt.getUpdateTag(net.minecraft.core.HolderLookup.Provider.create(java.util.stream.Stream.empty())));
-                                    blockEntities.set(i, newData);
-                                } catch (Exception e) {
-                                    e.printStackTrace();
-                                }
-                            }
-                        } else {
-                            // Если это обычный блок или ВОЗДУХ — просто удаляем запись о BlockEntity из этого слота чанка
-                            blockEntities.remove(i--);
-                        }
+                for (FakeBlockEntry entry : entries) {
+                    if (entry.x == x && entry.y == y && entry.z == z) {
+                        blockEntities.remove(i--);
                         break;
                     }
                 }
             }
-            int worldMinY = world.getMinHeight();
-            int worldMaxY = world.getMaxHeight();
-            int minChunkY = worldMinY >> 4;
-            int maxChunkY = worldMaxY >> 4;
-            Registry<Biome> biomeRegistry = ((CraftWorld) world).getHandle().registryAccess().lookupOrThrow(Registries.BIOME);
-            for (int y = minChunkY; y < maxChunkY; y++) {
-                int blockCount = serial.readShort();
-                // reflected constructors as workaround for spigot remapper bug - Mojang "IdMap" became Spigot "IRegistry" but should be "Registry"
-                PalettedContainer<BlockState> states = (PalettedContainer<BlockState>) PALETTEDCONTAINER_CTOR.newInstance(Blocks.AIR.defaultBlockState(), Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY));
-                states.read(serial);
-                PalettedContainer<Biome> biomes = (PalettedContainer<Biome>) PALETTEDCONTAINER_CTOR.newInstance(biomeRegistry.getOrThrow(Biomes.PLAINS), Strategy.createForBiomes(biomeRegistry));
-                biomes.read(serial);
-                if (anyBlocksInSection(blocks, y)) {
-                    int minY = y << 4;
-                    int maxY = (y << 4) + 16;
-                    for (FakeBlock block : blocks) {
-                        int blockY = block.location.getBlockY();
-                        if (blockY >= minY && blockY < maxY && block.material != null) {
-                            int blockX = block.location.getBlockX();
-                            int blockZ = block.location.getBlockZ();
-                            blockX -= (blockX >> 4) * 16;
-                            blockY -= (blockY >> 4) * 16;
-                            blockZ -= (blockZ >> 4) * 16;
-                            BlockState oldState = states.get(blockX, blockY, blockZ);
-                            BlockState newState = getNMSState(block);
-                            if (oldState.isAir() && !newState.isAir()) {
-                                blockCount++;
-                            }
-                            else if (newState.isAir() && !oldState.isAir()) {
-                                blockCount--;
-                            }
-                            states.set(blockX, blockY, blockZ, newState);
-                        }
+            for (FakeBlockEntry entry : entries) {
+                if (entry.y < worldMinY || entry.y >= worldMaxY) {
+                    continue;
+                }
+                if (entry.state.getBlock() instanceof EntityBlock entityBlock) {
+                    BlockEntity newBlockEnt = entityBlock.newBlockEntity(new BlockPos(entry.x, entry.y, entry.z), entry.state);
+                    if (newBlockEnt != null) {
+                        int xz = ((entry.x & 15) << 4) | (entry.z & 15);
+                        CompoundTag tag = newBlockEnt.getUpdateTag(CraftRegistry.getMinecraftRegistry());
+                        Object newData = CHUNKDATA_BLOCK_ENTITY_CONSTRUCTOR.invoke(xz, entry.y, newBlockEnt.getType(), tag.isEmpty() ? null : tag);
+                        blockEntities.add(newData);
                     }
                 }
-                outputSerial.writeShort(blockCount);
-                states.write(outputSerial);
-                biomes.write(outputSerial);
             }
-            byte[] outputBytes = Arrays.copyOf(outputSerial.array(), outputSerial.writerIndex());
-            CHUNKDATA_BUFFER_SETTER.invoke(packet, outputBytes);
+            copyFilteredExtraPackets(originalPacket.getChunkData(), packet, entries);
             CHUNKPACKET_CHUNKDATA_SETTER.invoke(duplicateCorePacket, packet);
+            Registry<Biome> biomeRegistry = ((CraftWorld) world).getHandle().registryAccess().lookupOrThrow(Registries.BIOME);
+            if (!isPaperReady(originalPacket)) {
+                CHUNKDATA_BUFFER_SETTER.invoke(packet, new byte[0]);
+                if (!setPaperReady(duplicateCorePacket, false)) {
+                    return originalPacket;
+                }
+                scheduleAsyncChunkRewrite(originalPacket, packet, duplicateCorePacket, worldMinY, worldMaxY, biomeRegistry, entries, System.nanoTime() + antiXrayTimeoutNanos);
+                return duplicateCorePacket;
+            }
+            byte[] outputBytes = rewriteChunkSections(originalPacket.getChunkData(), worldMinY, worldMaxY, biomeRegistry, entries);
+            CHUNKDATA_BUFFER_SETTER.invoke(packet, outputBytes);
+            setPaperReady(duplicateCorePacket, true);
             return duplicateCorePacket;
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
         }
-        return null;
+        return originalPacket;
     }
 }
