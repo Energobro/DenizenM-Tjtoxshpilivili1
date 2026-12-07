@@ -22,14 +22,14 @@ public class SignCommand extends AbstractCommand {
     public SignCommand() {
         setName("sign");
         setSyntax("sign (type:{automatic}/sign_post/wall_sign) (material:<material>) [<line>|...] [<location>] (direction:north/east/south/west)");
-        setRequiredArguments(1, 5);
+        setRequiredArguments(2, 5);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Sign
     // @Syntax sign (type:{automatic}/sign_post/wall_sign) (material:<material>) [<line>|...] [<location>] (direction:north/east/south/west)
-    // @Required 1
+    // @Required 2
     // @Maximum 5
     // @Short Modifies a sign.
     // @Group world

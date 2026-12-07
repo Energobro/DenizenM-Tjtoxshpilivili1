@@ -15,14 +15,14 @@ public class LookcloseCommand extends AbstractCommand {
 
     public LookcloseCommand() {
         setName("lookclose");
-        setSyntax("lookclose (<npc>) (state:<true/false>) (range:<#>) (realistic)");
+        setSyntax("lookclose (<npc>) (state:true/false) (range:<#>) (realistic)");
         setRequiredArguments(0, 4);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name LookClose
-    // @Syntax lookclose (<npc>) (state:<true/false>) (range:<#>) (realistic)
+    // @Syntax lookclose (<npc>) (state:true/false) (range:<#>) (realistic)
     // @Required 0
     // @Maximum 4
     // @Plugin Citizens

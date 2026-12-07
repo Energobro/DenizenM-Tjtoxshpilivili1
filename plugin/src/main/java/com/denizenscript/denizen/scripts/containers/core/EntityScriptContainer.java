@@ -30,7 +30,7 @@ public class EntityScriptContainer extends ScriptContainer {
     // @description
     // Entity script containers are an easy way to pre-define custom entities for use within scripts. Entity
     // scripts work with the EntityTag object, and can be fetched with the Object Fetcher by using the
-    // EntityTag constructor of simply the script name. Example: - spawn <player.location> MyEntity
+    // EntityTag constructor of simply the script name. Example: - spawn MyEntity <player.location>
     //
     // The following is the format for the container.
     // Except for the 'entity_type' key (and the required 'type' key), all other keys are optional.
@@ -74,7 +74,7 @@ public class EntityScriptContainer extends ScriptContainer {
     //         age: baby/adult/<#>
     // </code>
     //
-    // MORE MECHANISM OPTIONS ARE LISTED HERE: <@link url https://meta.denizenscript.com/Docs/Mechanisms/entitytag.>
+    // MORE MECHANISM OPTIONS ARE LISTED HERE: <@link url https://denizenm-meta.vercel.app/Docs/Mechanisms/entitytag>.
     //
     // -->
 

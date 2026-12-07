@@ -15,9 +15,9 @@ public class EntityStepHeight extends EntityProperty<ElementTag> {
     // @object EntityTag
     // @name step_height
     // @input ElementTag(Decimal)
-    // @deprecated Use the step height attribute on MC 1.20+.
+    // @deprecated Use the step height attribute.
     // @description
-    // Deprecated in favor of the step height attribute on MC 1.20+, see <@link language Attribute Modifiers>.
+    // Deprecated in favor of the step height attribute, see <@link language Attribute Modifiers>.
     // -->
 
     public static boolean describes(EntityTag entity) {

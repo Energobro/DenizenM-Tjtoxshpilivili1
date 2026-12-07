@@ -64,11 +64,11 @@ public class PlaySoundCommand extends AbstractCommand {
     // Plays a sound to a player or nearby players at a location.
     // The sound is played through the player's client just like any other sounds in Minecraft.
     //
-    // For a list of all sounds, check <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html>
+    // For a list of all sounds, check <@link url https://jd.papermc.io/paper/org/bukkit/Sound.html>
     //
     // Sounds are by default played under their normal sound type (eg zombie sounds are under the type Mobs/Animals).
     // You can optionally instead specify an alternate sound category to use.
-    // For a list of all valid sound categories, check <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html>
+    // For a list of all valid sound categories, check <@link url https://jd.papermc.io/paper/org/bukkit/SoundCategory.html>
     //
     // Specifying a player or list of players will only play the sound for each player, from their own location (but will not follow them if they move).
     // Those players may be given as a plain unprefixed list, or with the 'targets:' prefix - the two are the same input, but only the prefixed
@@ -91,6 +91,7 @@ public class PlaySoundCommand extends AbstractCommand {
     // A volume above 1.0 however will not be louder - instead it will be audible from farther (approximately 1 extra chunk of distance per value, eg 2.0 is 2 more chunks, 5.0 is 5 more chunks, etc.).
     //
     // @Tags
+    // <server.sound_keys>
     // <server.sound_types>
     //
     // @Usage

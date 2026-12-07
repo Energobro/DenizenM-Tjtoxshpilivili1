@@ -28,8 +28,8 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
     // @name Damage Cause
     // @group Useful Lists
     // @description
-    // Possible damage causes: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>
-    // These are used in <@link event entity damage>, <@link tag server.damage_causes>, <@link tag EntityTag.last_damage.cause>, ...
+    // Possible damage causes: <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html>
+    // These are used in <@link event entity damaged>, <@link tag server.damage_causes>, <@link tag EntityTag.last_damage.cause>, ...
     // -->
 
     // <--[event]

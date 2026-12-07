@@ -29,7 +29,7 @@ public class PlayerAnimatesScriptEvent extends BukkitScriptEvent implements List
     // @Triggers when a player performs an animation.
     //
     // @Context
-    // <context.animation> returns the name of the animation, from <@link url https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/player/PlayerAnimationType.html>.
+    // <context.animation> returns the name of the animation, from <@link url https://jd.papermc.io/paper/org/bukkit/event/player/PlayerAnimationType.html>.
     //
     // @Player Always.
     //

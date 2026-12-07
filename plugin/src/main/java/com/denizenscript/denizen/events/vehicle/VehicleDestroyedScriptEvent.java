@@ -34,7 +34,7 @@ public class VehicleDestroyedScriptEvent extends BukkitScriptEvent implements Li
     // <context.vehicle> returns the EntityTag of the vehicle.
     // <context.entity> returns the EntityTag of the attacking entity.
     //
-    // @NPC when the entity that destroyed the vehicle is a player..
+    // @Player when the entity that destroyed the vehicle is a player.
     //
     // @NPC when the entity that destroyed the vehicle is an NPC.
     //

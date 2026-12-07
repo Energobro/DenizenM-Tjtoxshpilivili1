@@ -45,7 +45,7 @@ public class MaterialInstrument implements Property {
         // @group properties
         // @description
         // Returns the name of the instrument played from this note block,
-        // see list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
+        // see list at <@link url https://jd.papermc.io/paper/org/bukkit/Instrument.html>.
         // For the instrument that a material *would* produce if below a noteblock <@link tag MaterialTag.produced_instrument>.
         // -->
         PropertyParser.registerStaticTag(MaterialInstrument.class, ElementTag.class, "instrument", (attribute, material) -> {
@@ -80,7 +80,7 @@ public class MaterialInstrument implements Property {
         // @input ElementTag
         // @description
         // Sets the instrument played from this note block,
-        // for valid instruments see list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
+        // for valid instruments see list at <@link url https://jd.papermc.io/paper/org/bukkit/Instrument.html>.
         // @tags
         // <MaterialTag.instrument>
         // -->

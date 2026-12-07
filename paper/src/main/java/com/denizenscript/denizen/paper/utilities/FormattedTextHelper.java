@@ -44,9 +44,9 @@ public class FormattedTextHelper {
     // Be aware that many inputs do not support raw JSON, and as such are limited only the historical Minecraft legacy format.
     // Also be aware that click events, hover events, etc. are exclusively limited to the chat bar and the pages of books, as you cannot mouse over anything else.
     //
-    // Also note that RGB colors use a format that Spigot invented, meaning they will work in places that use Spigot's parser OR Denizen's version, but nowhere that uses the vanilla format still.
+    // Also note that RGB colors use a legacy hex format that works in places supporting Denizen's or Paper's legacy parser, but not vanilla legacy formatting.
     //
-    // Thanks to Paper's implementation of component APIs where Spigot was too lazy to, Paper servers have advanced text formatting available in more areas.
+    // Paper's Adventure component APIs allow Denizen to support advanced text formatting across most text inputs.
     // -->
 
     public static AsciiMatcher needsEscapeMatcher = new AsciiMatcher("&;[]");

@@ -15,14 +15,14 @@ public class PushableCommand extends AbstractCommand {
 
     public PushableCommand() {
         setName("pushable");
-        setSyntax("pushable (state:true/false/{toggle}) (delay:<duration>) (returnable:true/false)");
+        setSyntax("pushable (state:true/false/{toggle}) (delay:<duration>) (return:true/false)");
         setRequiredArguments(0, 3);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Pushable
-    // @Syntax pushable (state:true/false/{toggle}) (delay:<duration>) (returnable:true/false)
+    // @Syntax pushable (state:true/false/{toggle}) (delay:<duration>) (return:true/false)
     // @Required 0
     // @Maximum 3
     // @Plugin Citizens
@@ -41,7 +41,7 @@ public class PushableCommand extends AbstractCommand {
     //
     // @Usage
     // Use to enable the Pushable trait and return after 2 seconds.
-    // - pushable state:true delay:2s returnable:true
+    // - pushable state:true delay:2s return:true
     // -->
 
     private enum Toggle {TOGGLE, TRUE, FALSE, ON, OFF}

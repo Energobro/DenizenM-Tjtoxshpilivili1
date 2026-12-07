@@ -16,14 +16,14 @@ public class PermissionCommand extends AbstractCommand {
 
     public PermissionCommand() {
         setName("permission");
-        setSyntax("permission [add/remove] [permission] (group:<name>) (<world>)");
+        setSyntax("permission [add/remove] [<permission>] (group:<name>) (<world>)");
         setRequiredArguments(2, 4);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Permission
-    // @Syntax permission [add/remove] [permission] (group:<name>) (<world>)
+    // @Syntax permission [add/remove] [<permission>] (group:<name>) (<world>)
     // @Required 2
     // @Maximum 4
     // @Short Gives or takes a permission node to/from the player or group.

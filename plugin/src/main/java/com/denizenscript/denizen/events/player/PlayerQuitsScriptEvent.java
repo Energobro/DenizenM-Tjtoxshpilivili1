@@ -22,7 +22,7 @@ public class PlayerQuitsScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Group Player
     //
-    // @Switch cause:<cause> to only process the event when it matches the specific cause (only on Paper).
+    // @Switch cause:<cause> to only process the event when it matches the specific cause.
     //
     // @Location true
     //
@@ -30,7 +30,7 @@ public class PlayerQuitsScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Context
     // <context.message> returns an ElementTag of the quit message.
-    // <context.cause> returns an ElementTag of the cause of the quit (only on Paper): <@link url https://jd.papermc.io/paper/1.21.1/org/bukkit/event/player/PlayerQuitEvent.QuitReason.html>.
+    // <context.cause> returns an ElementTag of the cause of the quit: <@link url https://jd.papermc.io/paper/org/bukkit/event/player/PlayerQuitEvent.QuitReason.html>.
     //
     // @Determine
     // ElementTag to change the quit message.

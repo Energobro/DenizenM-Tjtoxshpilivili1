@@ -42,7 +42,7 @@ public class PlayerClicksBlockScriptEvent extends BukkitScriptEvent implements L
     // <context.item> returns the ItemTag the player is clicking with.
     // <context.location> returns the LocationTag the player is clicking on.
     // <context.relative> returns a LocationTag of the air block in front of the clicked block.
-    // <context.click_type> returns an ElementTag of the Spigot API click type <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/block/Action.html>.
+    // <context.click_type> returns an ElementTag of the Bukkit API click type <@link url https://jd.papermc.io/paper/org/bukkit/event/block/Action.html>.
     // <context.hand> returns an ElementTag of the used hand.
     //
     // @Player Always.

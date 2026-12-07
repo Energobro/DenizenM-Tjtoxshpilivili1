@@ -27,7 +27,7 @@ public class PaperEntityExtensions {
         // @Plugin Paper
         // @description
         // Returns the entity's spawn reason.
-        // Valid spawn reasons can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
+        // Valid spawn reasons can be found at <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
         // -->
         EntityTag.registerSpawnedOnlyTag(ElementTag.class, "spawn_reason", (attribute, entity) -> {
             return new ElementTag(entity.getBukkitEntity().getEntitySpawnReason());
@@ -40,7 +40,7 @@ public class PaperEntityExtensions {
         // @Plugin Paper
         // @description
         // If the entity is an experience orb, returns its spawn reason.
-        // Valid spawn reasons can be found at <@link url https://papermc.io/javadocs/paper/1.17/org/bukkit/entity/ExperienceOrb.SpawnReason.html>
+        // Valid spawn reasons can be found at <@link url https://jd.papermc.io/paper/org/bukkit/entity/ExperienceOrb.SpawnReason.html>
         // -->
         EntityTag.registerSpawnedOnlyTag(ElementTag.class, "xp_spawn_reason", (attribute, entity) -> {
             if (!(entity.getBukkitEntity() instanceof ExperienceOrb experienceOrb)) {
@@ -187,7 +187,7 @@ public class PaperEntityExtensions {
         // Damages the given equipment slot for the given amount.
         // This runs all vanilla logic associated with damaging an item like gamemode and enchantment checks, events, stat changes, advancement triggers, and notifying clients to play break animations.
         // Input is a map with "slot" as a valid equipment slot, and "amount" as the damage amount to be dealt.
-        // Valid equipment slot values can be found at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/EquipmentSlot.html>.
+        // Valid equipment slot values can be found at <@link url https://jd.papermc.io/paper/org/bukkit/inventory/EquipmentSlot.html>.
         //
         // @example
         // # Damages your precious boots! :(
@@ -211,7 +211,7 @@ public class PaperEntityExtensions {
         // @object EntityTag
         // @name shear
         // @input None
-        // @Plugin paper
+        // @Plugin Paper
         // @group paper
         // @description
         // Shears entities in the same way as a player can do using shears, including drops.
@@ -219,9 +219,9 @@ public class PaperEntityExtensions {
         //
         // This mech will:
         // - Shear a sheep
-        // - harvest a bogged
-        // - harvest a mushroom cow (note: entity data will be lost as Minecraft will remove the entity and spawn an entirely new cow instead)
-        // - derp a snowman (i.e. remove the pumpkin)
+        // - Harvest a bogged
+        // - Harvest a mooshroom (note: entity data will be lost as Minecraft will remove the entity and spawn an entirely new cow instead)
+        // - Derp a snowman (i.e. remove the pumpkin)
         //
         // Optionally, specify a sound source to change the source of the sound.
         // Valid sound sources can be found here: <@link url https://jd.advntr.dev/api/latest/net/kyori/adventure/sound/Sound.Source.html>.

@@ -23,17 +23,17 @@ public class SpawnCommand extends AbstractCommand {
 
     public SpawnCommand() {
         setName("spawn");
-        setSyntax("spawn [<entity>|...] (<location>) (target:<entity>) (persistent) (reason:<reason>)");
-        setRequiredArguments(1, 5);
+        setSyntax("spawn [<entity>|...] (<location>) (target:<entity>) (spread:<#>) (persistent) (reason:<reason>)");
+        setRequiredArguments(1, 6);
         isProcedural = false;
         autoCompile();
     }
 
     // <--[command]
     // @Name Spawn
-    // @Syntax spawn [<entity>|...] (<location>) (target:<entity>) (persistent) (reason:<reason>)
+    // @Syntax spawn [<entity>|...] (<location>) (target:<entity>) (spread:<#>) (persistent) (reason:<reason>)
     // @Required 1
-    // @Maximum 4
+    // @Maximum 6
     // @Short Spawns a list of entities at a certain location.
     // @Group entity
     //
@@ -44,10 +44,12 @@ public class SpawnCommand extends AbstractCommand {
     //
     // Accepts the 'target:<entity>' argument which will cause all spawned entities to follow and attack the targeted entity.
     //
+    // Accepts the 'spread:<#>' argument to randomize each spawned entity's X and Z offset within the given block radius.
+    //
     // If the persistent argument is present, the entity will not despawn when no players are within range, causing the entity to remain until killed.
     //
-    // Optionally specify 'reason:<reason>' (Paper only) to specify the reason an entity is spawning for the 'entity spawns' event,
-    // using any reason from <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
+    // Optionally specify 'reason:<reason>' to specify the reason an entity is spawning for the 'entity spawns' event,
+    // using any reason from <@link url https://jd.papermc.io/paper/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html>
     //
     // If the location isn't specified, will use either the linked NPC's location, or the linked player's location.
     //

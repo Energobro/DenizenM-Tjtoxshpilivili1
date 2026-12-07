@@ -30,7 +30,7 @@ public class LightCommand extends AbstractCommand {
     // @Group world
     //
     // @Warning May cause lag spikes, use carefully.
-    // @Warning Incompatible with Paper in 1.17+. Use Spigot, or use vanilla Light blocks.
+    // @Warning Incompatible with Paper's lighting engine. Use vanilla Light blocks instead.
     //
     // @Description
     // This command can create and reset a light source at a specified location, regardless of the type of block.

@@ -144,12 +144,11 @@ public class PaperWorldExtensions  {
         // @Plugin Paper
         // @group paper
         // @description
-        // Sets this world's view distance. All chunks within this radius will be tracked by the server.
+        // Sets this world's simulation distance. All chunks within this radius will be ticked by the server.
         // Input should be a number from 2 to 32.
         // See also <@link mechanism WorldTag.view_distance>
         // @tags
-        // <WorldTag.view_distance>
-        // <server.view_distance>
+        // <WorldTag.simulation_distance>
         // -->
         WorldTag.tagProcessor.registerMechanism("simulation_distance", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {

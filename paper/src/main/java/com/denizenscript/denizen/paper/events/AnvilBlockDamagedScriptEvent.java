@@ -30,7 +30,7 @@ public class AnvilBlockDamagedScriptEvent extends BukkitScriptEvent implements L
     // @Triggers when an anvil is damaged from being used.
     //
     // @Context
-    // <context.state> returns an ElementTag of the anvil's new damage state. Refer to <@link url https://jd.papermc.io/paper/1.19/com/destroystokyo/paper/event/block/AnvilDamagedEvent.DamageState.html>.
+    // <context.state> returns an ElementTag of the anvil's new damage state. Refer to <@link url https://jd.papermc.io/paper/com/destroystokyo/paper/event/block/AnvilDamagedEvent.DamageState.html>.
     // <context.break> returns an ElementTag(Boolean) that signifies whether the anvil will break.
     // <context.inventory> returns the InventoryTag of the anvil's inventory.
     //

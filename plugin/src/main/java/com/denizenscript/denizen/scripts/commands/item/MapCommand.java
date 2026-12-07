@@ -50,7 +50,7 @@ public class MapCommand extends AbstractCommand {
     // You can also specify 'reset_to_blank' to reset without specified location.
     //
     // The 'scale' argument takes input of one of the values listed here:
-    // <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/map/MapView.Scale.html>
+    // <@link url https://jd.papermc.io/paper/org/bukkit/map/MapView.Scale.html>
     //
     // The 'tracking' argument determines if the map will track its location on the map it displays.
     // This is often the player holding the map's location.

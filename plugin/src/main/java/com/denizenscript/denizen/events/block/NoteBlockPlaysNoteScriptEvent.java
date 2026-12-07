@@ -30,7 +30,7 @@ public class NoteBlockPlaysNoteScriptEvent extends BukkitScriptEvent implements 
     //
     // @Context
     // <context.location> returns the LocationTag of the note block.
-    // <context.instrument> returns the name of the instrument played, see list at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Instrument.html>.
+    // <context.instrument> returns the name of the instrument played, see list at <@link url https://jd.papermc.io/paper/org/bukkit/Instrument.html>.
     // <context.sound> returns the name of the sound (that fits into <@link command playsound>) represented by the instrument.
     // <context.tone> returns the note tone played (A to G).
     // <context.octave> returns the octave the note is played at (as a number).

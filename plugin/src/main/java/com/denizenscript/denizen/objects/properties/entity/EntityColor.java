@@ -335,20 +335,20 @@ public class EntityColor extends EntityProperty<ElementTag> {
     // For cats (not ocelots), the format is TYPE|COLOR (see below).
     //          The types are TABBY, BLACK, RED, SIAMESE, BRITISH_SHORTHAIR, CALICO, PERSIAN, RAGDOLL, WHITE, JELLIE, and ALL_BLACK.
     // For parrots, the types are BLUE, CYAN, GRAY, GREEN, or RED.
-    // For llamas, the types are CREAMY, WHITE, BROWN, and GRAY.
-    // For mushroom_cows, the types are RED and BROWN.
+    // For llamas and trader_llamas, the types are CREAMY, WHITE, BROWN, and GRAY.
+    // For mooshrooms, the types are RED and BROWN.
     // For foxes, the types are RED and SNOW.
     // For pandas, the format is MAIN_GENE|HIDDEN_GENE.
     //          The gene types are NORMAL, LAZY, WORRIED, PLAYFUL, BROWN, WEAK, and AGGRESSIVE.
     // For villagers and zombie_villagers, the types are DESERT, JUNGLE, PLAINS, SAVANNA, SNOW, SWAMP, and TAIGA.
-    // For tropical_fish, the input is PATTERN|BODYCOLOR|PATTERNCOLOR, where BodyColor and PatterenColor are both DyeColor (see below),
-    //          and PATTERN is KOB, SUNSTREAK, SNOOPER, DASHER, BRINELY, SPOTTY, FLOPPER, STRIPEY, GLITTER, BLOCKFISH, BETTY, is CLAYFISH.
+    // For tropical_fish, the input is PATTERN|BODYCOLOR|PATTERNCOLOR, where BodyColor and PatternColor are both DyeColor (see below),
+    //          and PATTERN is KOB, SUNSTREAK, SNOOPER, DASHER, BRINELY, SPOTTY, FLOPPER, STRIPEY, GLITTER, BLOCKFISH, BETTY, or CLAYFISH.
     // For sheep, wolf, and shulker entities, the input is a Dye Color.
     // For Tipped Arrow and Area effect cloud entities, the input is a ColorTag.
     // For goats, the input is SCREAMING or NORMAL.
     // For axolotl, the types are BLUE, CYAN, GOLD, LUCY, or WILD.
     // For frogs, the types are TEMPERATE, WARM, or COLD.
-    // For boats, type types are ACACIA, BAMBOO, BIRCH, CHERRY, DARK_OAK, JUNGLE, MANGROVE, OAK, or SPRUCE.
+    // (Note: boat wood types are separate entity types such as oak_boat or bamboo_raft, and can no longer be changed via EntityTag.color.)
     //
     // For all places where a DyeColor is needed, the options are:
     // BLACK, BLUE, BROWN, CYAN, GRAY, GREEN, LIGHT_BLUE, LIGHT_GRAY, LIME, MAGENTA, ORANGE, PINK, PURPLE, RED, WHITE, or YELLOW.

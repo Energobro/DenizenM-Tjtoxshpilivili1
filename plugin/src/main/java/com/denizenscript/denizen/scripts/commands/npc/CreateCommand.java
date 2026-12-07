@@ -22,14 +22,14 @@ public class CreateCommand extends AbstractCommand {
     public CreateCommand() {
         setName("create");
         setSyntax("create [<entity>] [<name>] (<location>) (traits:<trait>|...) (registry:<name>)");
-        setRequiredArguments(1, 5);
+        setRequiredArguments(2, 5);
         isProcedural = false;
     }
 
     // <--[command]
     // @Name Create
     // @Syntax create [<entity>] [<name>] (<location>) (traits:<trait>|...) (registry:<name>)
-    // @Required 1
+    // @Required 2
     // @Maximum 5
     // @Plugin Citizens
     // @Short Creates a new NPC, and optionally spawns it at a location.

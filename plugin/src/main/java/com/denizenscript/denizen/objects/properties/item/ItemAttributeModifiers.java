@@ -145,7 +145,7 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // @name remove_attribute_modifiers
         // @input ListTag
         // @description
-        // Removes attribute modifiers from an item. Specify a list of attribute names or modifier keys (UUIDs on versions below MC 1.21) as input.
+        // Removes attribute modifiers from an item. Specify a list of attribute names or modifier keys as input.
         // See also <@link language attribute modifiers>.
         // @tags
         // <ItemTag.attribute_modifiers>

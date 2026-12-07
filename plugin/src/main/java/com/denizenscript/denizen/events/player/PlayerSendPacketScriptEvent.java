@@ -29,7 +29,7 @@ public class PlayerSendPacketScriptEvent extends BukkitScriptEvent {
     // @Warning This event will fire extremely rapidly. Use with caution.
     //
     // @Context
-    // <context.class> returns an ElementTag of the packet's class name. Note that these are spigot-mapped names, not Mojang-mapped.
+    // <context.class> returns an ElementTag of the packet's class name. Note that these are Mojang-mapped class names.
     // <context.reflect_packet> returns a JavaReflectedObjectTag of the packet object.
     //
     // @Player Always.

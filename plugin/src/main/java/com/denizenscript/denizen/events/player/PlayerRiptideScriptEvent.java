@@ -20,8 +20,6 @@ public class PlayerRiptideScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Group Player
     //
-    // @Group Player
-    //
     // @Location true
     //
     // @Triggers when a player activates the riptide effect.

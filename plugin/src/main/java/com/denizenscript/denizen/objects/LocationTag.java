@@ -1158,7 +1158,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @returns LocationTag
         // @group world
         // @description
-        // Returns the location of the highest solid block at the location.
+        // Returns the location of the highest solid block at the location, or null if the chunk is unloaded.
         // -->
         tagProcessor.registerTag(LocationTag.class, "highest", (attribute, object) -> {
             Location result = object.getHighestBlockForTag(attribute);
@@ -1224,7 +1224,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
         // <--[tag]
         // @attribute <LocationTag.collision_boxes>
-        // @returns ListTag
+        // @returns ListTag(LocationTag)
         // @group world
         // @description
         // Returns the collision boxes of the block at the location as a flat list of corners: each box is two entries, its low corner then its high corner.
@@ -1260,8 +1260,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group world
         // @description
         // Lists the patterns of the banner at this location in the form "COLOR/PATTERN|COLOR/PATTERN" etc.
-        // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
-        // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        // For the list of possible colors, see <@link url https://jd.papermc.io/paper/org/bukkit/DyeColor.html>.
+        // For the list of possible patterns, see <@link url https://jd.papermc.io/paper/org/bukkit/block/banner/PatternType.html>.
         // -->
         tagProcessor.registerTag(ListTag.class, "patterns", (attribute, object) -> {
             ListTag list = new ListTag();
@@ -3141,9 +3141,9 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // <--[tag]
             // @attribute <LocationTag.find.structure[<type>].within[<#.#>]>
             // @returns LocationTag
-            // @deprecated Use 'LocationTag.find_structure' on 1.19+.
+            // @deprecated Use 'LocationTag.find_structure'.
             // @description
-            // Deprecated in favor of <@link tag LocationTag.find_structure> on 1.19+.
+            // Deprecated in favor of <@link tag LocationTag.find_structure>.
             // -->
             else if (attribute.startsWith("structure", 2) && attribute.hasContext(2)) {
                 BukkitImplDeprecations.findStructureTags.warn(attribute.context);
@@ -3164,9 +3164,9 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             // <--[tag]
             // @attribute <LocationTag.find.unexplored_structure[<type>].within[<#.#>]>
             // @returns LocationTag
-            // @deprecated Use 'LocationTag.find_structure' with 'unexplored=true' on 1.19+.
+            // @deprecated Use 'LocationTag.find_structure' with 'unexplored=true'.
             // @description
-            // Deprecated in favor of <@link tag LocationTag.find_structure> with 'unexplored=true' on 1.19+.
+            // Deprecated in favor of <@link tag LocationTag.find_structure> with 'unexplored=true'.
             // -->
             else if (attribute.startsWith("unexplored_structure", 2) && attribute.hasContext(2)) {
                 BukkitImplDeprecations.findStructureTags.warn(attribute.context);
@@ -3422,8 +3422,19 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].horizontal>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the horizontal (X/Z) distance between 2 locations in the same world.
+                // -->
                 if (attribute.startsWith("horizontal", 2)) {
+                    // <--[tag]
+                    // @attribute <LocationTag.distance[<location>].horizontal.multiworld>
+                    // @returns ElementTag(Decimal)
+                    // @group math
+                    // @description
+                    // Returns the horizontal (X/Z) distance between 2 locations, ignoring world differences.
+                    // -->
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
                         double dx = object.getX() - toLocation.getX();
@@ -3442,8 +3453,19 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
 
                 // <--[tag]
                 // @attribute <LocationTag.distance[<location>].vertical>
-                // ...
+                // @returns ElementTag(Decimal)
+                // @group math
+                // @description
+                // Returns the vertical (Y) distance between 2 locations in the same world.
+                // -->
                 else if (attribute.startsWith("vertical", 2)) {
+                    // <--[tag]
+                    // @attribute <LocationTag.distance[<location>].vertical.multiworld>
+                    // @returns ElementTag(Decimal)
+                    // @group math
+                    // @description
+                    // Returns the vertical (Y) distance between 2 locations, ignoring world differences.
+                    // -->
                     if (attribute.startsWith("multiworld", 3)) {
                         attribute.fulfill(2);
                         return new ElementTag(Math.abs(object.getY() - toLocation.getY()));
@@ -4342,7 +4364,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ElementTag
         // @description
         // Changes the glow color on the back of a sign.
-        // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
+        // For the list of possible colors, see <@link url https://jd.papermc.io/paper/org/bukkit/DyeColor.html>.
         // Use <@link mechanism LocationTag.sign_back_glowing> to toggle whether the sign is glowing.
         // If a sign is not glowing, this is equivalent to applying a chat color to the sign.
         // To set the color of the front, see <@link mechanism LocationTag.sign_glow_color>.
@@ -4531,7 +4553,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Returns a decorated pot's sherds as a map of sides to <@link objecttype MaterialTag>s of the sherds.
         // The map will always contain every side, with a brick being the default value for when a side has no sherd.
-        // Valid sides are: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/DecoratedPot.Side.html>.
+        // Valid sides are: <@link url https://jd.papermc.io/paper/org/bukkit/block/DecoratedPot.Side.html>.
         // Valid sherd materials are either a brick or any pottery sherd.
         // @example
         // # Tells the player if they're looking at a pot that has any sherds.
@@ -4558,7 +4580,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @description
         // Sets a decorated pot's sherds, input is a map of sides to <@link objecttype MaterialTag>s of the sherds.
         // You only need to specify the sides you want to set, and the default value (for removing a side's sherd) is a brick.
-        // Valid sides are: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/DecoratedPot.Side.html>.
+        // Valid sides are: <@link url https://jd.papermc.io/paper/org/bukkit/block/DecoratedPot.Side.html>.
         // Valid materials are either a brick or any pottery sherd.
         // @tags
         // <LocationTag.sherds>
@@ -4746,7 +4768,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input EntityTag
         // @description
         // Sets the entity that a mob spawner will spawn.
-        // Provide no input to unset (only on 1.20 and above).
+        // Provide no input to unset.
         // @tags
         // <LocationTag.spawner_type>
         // -->
@@ -4812,7 +4834,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ListTag
         // @description
         // Sets the contents of a sign block.
-        // For MC 1.20+, this sets the contents on the front of the sign.
+        // This sets the contents on the front of the sign.
         // To set the contents of the back, see <@link mechanism LocationTag.sign_back_contents>.
         // @tags
         // <LocationTag.sign_contents>
@@ -4843,7 +4865,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ElementTag(Boolean)
         // @description
         // Changes whether the sign at the location is glowing.
-        // For MC 1.20+, this sets the glowing status on the front of the sign.
+        // This sets the glowing status on the front of the sign.
         // To set the glowing status of the back, see <@link mechanism LocationTag.sign_back_glowing>.
         // @tags
         // <LocationTag.sign_glow_color>
@@ -4867,10 +4889,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ElementTag
         // @description
         // Changes the glow color of a sign.
-        // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
+        // For the list of possible colors, see <@link url https://jd.papermc.io/paper/org/bukkit/DyeColor.html>.
         // If a sign is not glowing, this is equivalent to applying a chat color to the sign.
         // Use <@link mechanism LocationTag.sign_glowing> to toggle whether the sign is glowing.
-        // For MC 1.20+, this sets the color on the front of the sign.
+        // This sets the color on the front of the sign.
         // To set the color of the back, see <@link mechanism LocationTag.sign_back_glow_color>.
         // @tags
         // <LocationTag.sign_glow_color>
@@ -5341,8 +5363,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ListTag
         // @description
         // Changes the patterns of the banner at this location. Input must be in the form "COLOR/PATTERN|COLOR/PATTERN" etc.
-        // For the list of possible colors, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html>.
-        // For the list of possible patterns, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html>.
+        // For the list of possible colors, see <@link url https://jd.papermc.io/paper/org/bukkit/DyeColor.html>.
+        // For the list of possible patterns, see <@link url https://jd.papermc.io/paper/org/bukkit/block/banner/PatternType.html>.
         // @tags
         // <LocationTag.patterns>
         // <server.pattern_types>
@@ -5387,7 +5409,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ElementTag
         // @description
         // Generates a tree at this location if possible.
-        // For a list of valid tree types, see <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeType.html>
+        // For a list of valid tree types, see <@link url https://jd.papermc.io/paper/org/bukkit/TreeType.html>
         // @tags
         // <server.tree_types>
         // -->
@@ -5646,7 +5668,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @name vanilla_tick
         // @input None
         // @description
-        // Causes an immediate vanilla tick at a block location (normally processed at random according to the randomTickSpeed gamerule).
+        // Causes an immediate vanilla tick at a block location (normally processed at random according to the random_tick_speed gamerule).
         // -->
         if (mechanism.matches("vanilla_tick")) {
             NMSHandler.blockHelper.doRandomTick(this);

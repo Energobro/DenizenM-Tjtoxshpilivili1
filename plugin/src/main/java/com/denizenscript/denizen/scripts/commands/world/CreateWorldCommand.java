@@ -51,7 +51,7 @@ public class CreateWorldCommand extends AbstractCommand implements Holdable {
     // Optionally specify additional generator settings as JSON input.
     //
     // Optionally specify a world type which can be specified with 'worldtype:' (defaults to NORMAL).
-    // For all world types, see: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/WorldType.html>
+    // For all world types, see: <@link url https://jd.papermc.io/paper/org/bukkit/WorldType.html>
     //
     // Optionally specify an environment (defaults to NORMAL, can also be NETHER, THE_END).
     //

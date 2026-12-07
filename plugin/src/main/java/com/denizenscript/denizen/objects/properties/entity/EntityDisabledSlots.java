@@ -164,7 +164,7 @@ public class EntityDisabledSlots implements Property {
         // Sets the disabled slots of an armor stand as a map of slot names to list of actions.
         // For example: [HEAD=PLACE|REMOVE;CHEST=PLACE;FEET=ALL]
         // Provide no input to enable all slots.
-        // Slots: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/EquipmentSlot.html>
+        // Slots: <@link url https://jd.papermc.io/paper/org/bukkit/inventory/EquipmentSlot.html>
         // Actions: ALL, REMOVE, PLACE
         // NOTE: Minecraft contains a bug where disabling ALL for the HAND slot still allows item removal.
         // To fully disable hand interaction, disable ALL and REMOVE.

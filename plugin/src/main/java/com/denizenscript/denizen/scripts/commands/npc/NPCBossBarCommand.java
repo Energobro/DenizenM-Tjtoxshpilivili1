@@ -21,16 +21,17 @@ public class NPCBossBarCommand extends AbstractCommand {
 
     public NPCBossBarCommand() {
         setName("npcbossbar");
-        setSyntax("npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<true/false>)");
+        setSyntax("npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<boolean>)");
         setRequiredArguments(1, 8);
         autoCompile();
     }
 
     // <--[command]
     // @Name npcbossbar
-    // @Syntax npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<true/false>)
+    // @Syntax npcbossbar (remove) (color:<color>) (options:<option>|...) (range:<#>) (style:<style>) (title:<title>) (progress:<progress>) (view_permission:<permission>) (visible:<boolean>)
     // @Required 1
     // @Maximum 8
+    // @Plugin Citizens
     // @Short Controls or removes the linked NPC's bossbar.
     // @Group npc
     //
@@ -43,9 +44,9 @@ public class NPCBossBarCommand extends AbstractCommand {
     // Optionally specify a range around the NPC where the bossbar is visible, and/or a permission required to view it.
     // Input an empty view permission to remove it ('view_permission:').
     //
-    // Valid colors: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarColor.html>.
-    // Valid styles: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarStyle.html>.
-    // Valid options: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarFlag.html>.
+    // Valid colors: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarColor.html>.
+    // Valid styles: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarStyle.html>.
+    // Valid options: <@link url https://jd.papermc.io/paper/org/bukkit/boss/BarFlag.html>.
     //
     // @Usage
     // Makes the linked NPC's bossbar green, and changes its title.

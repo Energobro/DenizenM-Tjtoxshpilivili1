@@ -203,7 +203,7 @@ public class EntityAttributeModifiers implements Property {
     // @group Properties
     // @description
     // In minecraft, the "attributes" system defined certain core numerical values on entities, such as max health or attack damage.
-    // The value of an "attribute" is determined by its "base value" modified mathematically by each of its "attribute modififers".
+    // The value of an "attribute" is determined by its "base value" modified mathematically by each of its "attribute modifiers".
     // "Attribute modifiers" can be added either directly to the entity, or onto items - when on an item, an entity can equip it into the correct slot to automatically apply the modifier.
     //
     // These can be read via such tags as <@link tag EntityTag.attribute_modifiers>, <@link tag ItemTag.attribute_modifiers>,
@@ -213,22 +213,18 @@ public class EntityAttributeModifiers implements Property {
     // <@link mechanism EntityTag.remove_attribute_modifiers>, <@link mechanism ItemTag.attribute_modifiers>, <@link mechanism ItemTag.add_attribute_modifiers>, <@link mechanism ItemTag.remove_attribute_modifiers>, ...
     //
     // The input format of each of the 'add' and set mechanisms is slightly complicated: a MapTag where the keys are attribute names, and values are a ListTag of modifiers,
-    // where each modifier is itself a MapTag with required keys 'operation' and 'amount', and additionally:
-    // Before MC 1.21: optional 'name', 'slot', and 'id' keys.
-    // The default ID will be randomly generated, the default name will be the attribute name.
-    // After MC 1.21: required 'key' key, and optional 'slot'.
-    // The 'key' is the attribute's name/identifier in a "namespace:key" format (defaulting to the "minecraft" namespace), which has to be distinct to other modifiers of the same type on the object.
+    // where each modifier is itself a MapTag with required keys 'operation', 'amount', and 'key', and an optional 'slot' key.
+    // The 'key' is the attribute's name/identifier in a "namespace:key" format (defaulting to the "minecraft" namespace), which has to be distinct from other modifiers of the same type on the object.
     //
     // Valid operations: ADD_NUMBER, ADD_SCALAR, and MULTIPLY_SCALAR_1
-    // Valid slots (used up to MC 1.20.6): HAND, OFF_HAND, FEET, LEGS, CHEST, HEAD, ANY
-    // Valid slot groups (used on MC 1.20.6+): <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/EquipmentSlotGroup.html>
-    // Valid attribute names are listed at <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html>
-    // The default slot/slot group is "any".
+    // Valid slot groups: <@link url https://jd.papermc.io/paper/org/bukkit/inventory/EquipmentSlotGroup.html>
+    // Valid attribute names are listed at <@link url https://jd.papermc.io/paper/org/bukkit/attribute/Attribute.html>
+    // The default slot group is "any".
     //
     // Operation names are based on the Bukkit enum.
     // ADD_NUMBER corresponds to Mojang "ADDITION" - adds on top of the base value.
     // ADD_SCALAR corresponds to Mojang "MULTIPLY_BASE" - adds to the total, multiplied by the base value.
-    // MULTIPLY_SCALAR_1 corresponds to Mojang "MULTIPLY_TOTAL", multiplies the final value (after both "add_number" and "add_scaler") by the amount given plus one.
+    // MULTIPLY_SCALAR_1 corresponds to Mojang "MULTIPLY_TOTAL", multiplies the final value (after both "add_number" and "add_scalar") by the amount given plus one.
     //
     // They are combined like (pseudo-code):
     // <code>
@@ -245,12 +241,12 @@ public class EntityAttributeModifiers implements Property {
     //
     // See also <@link url https://minecraft.wiki/w/Attribute#Modifiers>
     //
-    // For a quick and dirty in-line input, you can do for example: [generic_max_health=<list[<map[key=my_project:add_health;operation=ADD_NUMBER;amount=20;slot=HEAD]>]>]
+    // For a quick and dirty in-line input, you can do for example: [max_health=<list[<map[key=my_project:add_health;operation=ADD_NUMBER;amount=20;slot=HEAD]>]>]
     //
     // For more clean/proper input, instead do something like:
     // <code>
     // - definemap attributes:
-    //     generic_max_health:
+    //     max_health:
     //         1:
     //             key: my_project:add_health
     //             operation: ADD_NUMBER
@@ -390,7 +386,7 @@ public class EntityAttributeModifiers implements Property {
         // @name remove_attribute_modifiers
         // @input ListTag
         // @description
-        // Removes attribute modifiers from an entity. Specify a list of attribute names or modifier keys (UUIDs on versions below MC 1.21) as input.
+        // Removes attribute modifiers from an entity. Specify a list of attribute names or modifier keys as input.
         // See also <@link language attribute modifiers>.
         // @tags
         // <EntityTag.has_attribute>

@@ -126,7 +126,7 @@ public class EntityHealth implements Property {
         // <--[tag]
         // @attribute <EntityTag.health_data>
         // @returns ElementTag
-        // @mechanism EntityTag.health
+        // @mechanism EntityTag.health_data
         // @group attributes
         // @description
         // Returns the current health data of the entity, in the format of current/max.
@@ -165,6 +165,7 @@ public class EntityHealth implements Property {
         // Note to change the current health at the same time as max_health (might be needed when setting max health higher rather than lower),
         // use <@link mechanism EntityTag.health_data>.
         // @tags
+        // <EntityTag.health_data>
         // <EntityTag.health>
         // <EntityTag.health_max>
         // -->
@@ -193,6 +194,7 @@ public class EntityHealth implements Property {
         // Sets the amount of health the entity has, and the maximum health it has.
         // The entity must be living.
         // @tags
+        // <EntityTag.health_data>
         // <EntityTag.health>
         // <EntityTag.health_max>
         // -->
@@ -215,6 +217,7 @@ public class EntityHealth implements Property {
         // Sets the amount of health the entity has.
         // The entity must be living.
         // @tags
+        // <EntityTag.health_data>
         // <EntityTag.health>
         // <EntityTag.health_max>
         // -->

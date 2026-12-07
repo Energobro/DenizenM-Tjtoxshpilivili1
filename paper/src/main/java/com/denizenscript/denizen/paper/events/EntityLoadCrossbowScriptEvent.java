@@ -17,8 +17,6 @@ public class EntityLoadCrossbowScriptEvent extends BukkitScriptEvent implements 
     // @Events
     // <entity> loads crossbow
     //
-    // @Location true
-    //
     // @Plugin Paper
     //
     // @Group Paper

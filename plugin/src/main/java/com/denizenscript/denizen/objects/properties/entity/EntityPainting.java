@@ -110,7 +110,7 @@ public class EntityPainting implements Property {
         // @name painting
         // @input ElementTag
         // @description
-        // Changes the art shown by a painting. Valid a types: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Art.html>.
+        // Changes the art shown by a painting. Valid a types: <@link url https://jd.papermc.io/paper/org/bukkit/Art.html>.
         // @tags
         // <EntityTag.painting>
         // <server.art_types>

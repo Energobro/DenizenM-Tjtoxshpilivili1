@@ -42,6 +42,8 @@ public class PlayerRightClicksEntityScriptEvent extends BukkitScriptEvent implem
     //
     // @Player Always.
     //
+    // @NPC when the entity clicked is an NPC.
+    //
     // -->
 
     PlayerInteractEntityEvent event;

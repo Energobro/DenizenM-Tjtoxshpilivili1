@@ -23,12 +23,12 @@ public class BellRingScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @Cancellable true
     //
-    // @Triggers when a bell block rings. (Requires Paper on versions lower than 1.19)
+    // @Triggers when a bell block rings.
     //
     // @Context
     // <context.entity> returns the EntityTag that rung the bell, if any.
     // <context.location> returns the LocationTag of the bell being rung.
-    // <context.direction> returns the ElementTag of the direction the bell was rung in. Can be "north", "west", "south", "east". Available only on MC 1.19+.
+    // <context.direction> returns the ElementTag of the direction the bell was rung in. Can be "north", "west", "south", "east".
     //
     // @Player when the ringing entity is a player.
     //

@@ -14,8 +14,6 @@ public class SpongeAbsorbsScriptEvent extends BukkitScriptEvent implements Liste
     // @Events
     // sponge absorbs water
     //
-    // @Location true
-    //
     // @Group Block
     //
     // @Warning this event may in some cases double-fire, requiring usage of the 'ratelimit' command (like 'ratelimit <context.location> 1t') to prevent doubling actions.

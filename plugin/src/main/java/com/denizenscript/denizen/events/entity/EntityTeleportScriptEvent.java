@@ -21,7 +21,7 @@ public class EntityTeleportScriptEvent extends BukkitScriptEvent implements List
     // @name Teleport Cause
     // @group Useful Lists
     // @description
-    // Possible player teleport causes: <@link url https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/PlayerTeleportEvent.TeleportCause.html>
+    // Possible player teleport causes: <@link url https://jd.papermc.io/paper/org/bukkit/event/player/PlayerTeleportEvent.TeleportCause.html>
     // These are used in <@link event entity teleports>, <@link tag server.teleport_causes>, <@link command teleport>, ...
     // Note that these causes will only work for player entities.
     //

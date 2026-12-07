@@ -12,8 +12,8 @@ public class RarityColorAdapter extends DataComponentAdapter.Valued<ColorTag, It
     // @name rarity_color
     // @input ColorTag
     // @description
-    // Controls an item's rarity based on its associated ColorTag.
-    // Returns the ColorTag associated with the item's current rarity.
+    // Controls an item's rarity via its associated <@link objecttype ColorTag> (see also <@link property ItemTag.rarity>).
+    // Valid exact RGB colors are: 255,255,255 (COMMON), 255,255,85 (UNCOMMON), 85,255,255 (RARE), and 255,85,255 (EPIC).
     // @mechanism
     // Provide no input to reset the item to its default value.
     // -->
