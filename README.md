@@ -7,6 +7,7 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
 
 > [!IMPORTANT]
 > Support for versions below **1.21.11** has been officially dropped.
+> This build is for **Paper** and Paper forks (such as Purpur) only. Spigot is not supported.
 
 > ⚡ **Full Compatibility:** Works flawlessly with **[Denizen Utilities](https://modrinth.com/plugin/denizen-utilities)** and **[Denizen Reflect](https://modrinth.com/plugin/denizen-reflect)** right after installation.
 
@@ -23,8 +24,9 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
         * `<context.entity>` – The **EntityTag** involved.
         * `<context.slot>` – The name of the equipment slot.
         * `<context.new_item>` / `<context.old_item>` – The current and previous **ItemTag** in the slot.
+        * `<context.is_swap>` – Whether one item was swapped for another (both old and new items are not air).
 * **BiomeTag (by `isnsest`):**
-    * Added 'BiomeTag.attribute' mechanism ang tag to set a specific biome vanilla attributes, accepts a `MapTag`.
+    * Added `BiomeTag.attribute` mechanism and tag to get or set vanilla environment attributes of a biome, accepts a `MapTag`.
     * Note: Specify only the attribute name directly (e.g. `SKY_COLOR`, not `visuals/SKY_COLOR`).
     * More details you can find [here](https://minecraft.wiki/w/Environment_attribute).
     * Usage examples:
@@ -74,11 +76,13 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
   * The first thread-crossing operation may take up to a tick, while subsequent sequential calls take only microseconds.
   * Fire-and-forget commands (`narrate`, `playsound`, `playeffect`, `runlater`, etc.) hand over without waiting at all.
 * **New Script Commands & Switches:**
-  * Added `async` parameter support to `run`, `runlater`, `define`, and `definemap` executions.
+  * Added the `async` argument to `run` and `runlater`, and the new `async` block command.
+  * `define`, `definemap` and `yaml` can run off-thread when written with `~`.
   * Usage examples:
     * Run async - `run my_task async`
     * Schedule async task - `runlater nightly_report delay:1h async`
     * Async definition - `~define result <[huge_list].parse_tag[<[parse_value].to_uppercase>]>`
+    * Background block that the script does not wait for - `async detached copy_defs:data:` (only the listed definitions are copied in)
     * Async block:
       ```
       - async:
@@ -119,6 +123,16 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
   * Usage examples:
     * `runlater <script> delay:5s async`
     * `run <script> async`
+* **Posteffect (Minecraft 26.3 and newer):**
+  * New `posteffect` command to add, remove, set or clear post effects (screen shaders) for players.
+  * New `<PlayerTag.post_effects>` tag, returns the list of post effects a player has right now.
+  * Syntax - `posteffect [add/remove/set/clear] (effects:<effect>|...) (targets:<player>|...)`
+  * Effects are namespaced keys, so effects from resource packs work too (`my_pack:scary`). Without `targets:` the linked player is used.
+  * Usage examples:
+    * Blur the screen - `posteffect add effects:minecraft:blur`
+    * Replace all effects - `posteffect set effects:minecraft:creeper targets:<server.online_players>`
+    * Remove everything - `posteffect clear`
+  * Based on upstream Denizen PR #2847.
 
 ## 🧪 Items & Mechanics
 * **Attributes:**
@@ -148,16 +162,22 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
     * The `.scriptname` tag has been removed from all objects.
     * `Denizen ASAP Strong Warning` has been fully removed.
     * Some very old, deprecated Denizen tags.
-    * **[WIP]** Removed NMSVersion checks for versions prior to 26.1.
+    * **[WIP]** Cleaning up version checks for Minecraft versions older than 1.21.11. Some are still in the code, they have no effect on supported versions.
 
 ## 🐛 Bug Fixes
-* **showfake:** Fixed an issue where the command would trigger an error message despite functioning correctly.
+* **showfake:** Fixed an issue where the command would trigger an error message despite functioning correctly. Block entities (signs, chests) work with fake blocks again.
 * **fakeinternaldata:** Fixed a critical bug where the command was non-functional and threw an error.
+* **execute:** `as_server` returns the command output again (`<entry[name].output>`), including vanilla commands.
+* **Hover text:** a hover with an air item no longer removes the text it is attached to.
+* **Minecraft 26.2/26.3:** entity data names, item cooldowns, game time, connection handling and fake block chunk data fixed.
+* **Math:** `div` and long math chains are fast and exact again.
+* Hundreds of smaller fixes in commands, tags, mechanisms and events. See the release notes of each version for the full list.
 
 **Learn about Denizen from the Beginner's guide:** https://guide.denizenscript.com/guides/background/index.html
 
 #### Need help using Denizen? Try one of these places:
 
+- **Meta Documentation**: - based on DenizenM, modern, strong: https://denizenm-meta.vercel.app/
 - **My Telegram Channel** - spoilers, works with Denizen, new features: https://t.me/energ0bro
 - **Denizen Home Page** - a link directory: https://denizenscript.com/
 - **Meta Documentation (!! WITHOUT NEW CHANGES !!)** - command/tag/event/etc. search: https://meta.denizenscript.com/
@@ -168,13 +188,16 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
 - **Citizens2 (NPC support)**: https://github.com/CitizensDev/Citizens2/
 - **Depenizen (Other plugin support)**: https://github.com/DenizenScript/Depenizen
 - **dDiscordBot (Adds a Discord bot to Denizen)**: https://github.com/DenizenScript/dDiscordBot
-- **DenizenCore (Our core, needed for building)**: https://github.com/DenizenScript/Denizen-Core
+- **DenizenM-Core (This fork's core, needed for building)**: https://github.com/Energobro/DenizenM-Core
+- **DenizenCore (Upstream core)**: https://github.com/DenizenScript/Denizen-Core
 
 ### Building
 
-- Built against JDK 25, using maven `pom.xml` as project file.
-- Requires building all listed versions of Spigot via Spigot BuildTools: https://www.spigotmc.org/wiki/buildtools/
-- Install all Paper dependencies.
+- Built with JDK 25, using maven `pom.xml` as project file.
+- First build and install **DenizenM-Core** with `mvn install`. The plugin takes the core from your local maven repository, not from the upstream DenizenCore.
+- The `v1_21`, `v26_1` and `v26_2` modules need the remapped Spigot jars of those versions, built with Spigot BuildTools: https://www.spigotmc.org/wiki/buildtools/
+- The `v26_3` and `v26_4` modules build against the Paper server jars (`io.papermc.paper:paper-server` 26.3 and 26.4). Install them into your local maven repository from the patched Paper server jar.
+- The plugin itself builds against `paper-api` from https://repo.papermc.io/repository/maven-public/
 
 ### Licensing pre-note:
 
