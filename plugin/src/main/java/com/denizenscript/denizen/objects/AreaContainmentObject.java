@@ -113,7 +113,7 @@ public interface AreaContainmentObject extends ObjectTag {
         // For single-member CuboidTags, this tag returns a copy of the cuboid.
         // @example
         // # Notes the polygon's bounding box to efficiently check when things are near the polygon, even if not exactly inside.
-        // - note <polygon[my_poly].bounding_box> my_bound_box
+        // - note <polygon[my_poly].bounding_box> as:my_bound_box
         // -->
         processor.registerTag(CuboidTag.class, "bounding_box", (attribute, area) -> {
             return area.getCuboidBoundary();
@@ -198,7 +198,7 @@ public interface AreaContainmentObject extends ObjectTag {
         // @returns ListTag(EntityTag)
         // @description
         // Gets a list of all living entities currently within the area.
-        // This includes Players, mobs, NPCs, etc., but excludes dropped items, experience orbs, etc.
+        // This includes Players and mobs, etc., but excludes Citizens NPCs, dropped items, experience orbs, etc.
         // @example
         // # Narrates the name of all the living entities within the area.
         // - foreach <cuboid[my_cuboid].living_entities> as:entity:
@@ -356,7 +356,7 @@ public interface AreaContainmentObject extends ObjectTag {
         // Returns a copy of the area, with the specified world.
         // @example
         // # Notes a copy of "my_cuboid" with the same coordinates transposed from the overworld to the end world.
-        // - note my_new_cuboid <cuboid[my_cuboid].with_world[world_the_end]>
+        // - note <cuboid[my_cuboid].with_world[world_the_end]> as:my_new_cuboid
         // -->
         processor.registerTag(type, WorldTag.class, "with_world", (attribute, area, world) -> {
             return (T) area.withWorld(world);

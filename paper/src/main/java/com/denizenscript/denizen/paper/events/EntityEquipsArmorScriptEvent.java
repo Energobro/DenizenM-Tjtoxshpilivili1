@@ -60,8 +60,8 @@ public class EntityEquipsArmorScriptEvent extends BukkitScriptEvent implements L
     }
 
     public EntityEquipsArmorScriptEvent() {
-        registerCouldMatcher("<entity> (equips|unequips) armor|helmet|chestplate|leggings|boots|body");
-        registerCouldMatcher("<entity> (equips|unequips) <item>");
+        registerCouldMatcher("<entity> equips|unequips armor|helmet|chestplate|leggings|boots|body");
+        registerCouldMatcher("<entity> equips|unequips <item>");
     }
 
     public ItemTag oldItem;

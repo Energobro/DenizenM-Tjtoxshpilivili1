@@ -28,7 +28,7 @@ public class ItemMergesScriptEvent extends BukkitScriptEvent implements Listener
     // <context.item> returns the ItemTag of the entity.
     // <context.entity> returns the EntityTag.
     // <context.target> returns the EntityTag being merged into.
-    // <context.location> returns the location of the entity to be spawned.
+    // <context.location> returns the LocationTag of the target item entity being merged into.
     //
     // -->
 

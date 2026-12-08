@@ -149,7 +149,7 @@ public class ScoreboardCommand extends AbstractCommand {
                     arg.matches("none"))) {
                 scriptEntry.addObject("displayslot", arg.asElement());
             }
-            else if (!scriptEntry.hasObject("displayslot")
+            else if (!scriptEntry.hasObject("displayname")
                     && arg.matchesPrefix("displayname")) {
                 scriptEntry.addObject("displayname", arg.asElement());
             }

@@ -21,6 +21,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class FakeEquipCommand extends AbstractCommand {
 
@@ -76,7 +77,7 @@ public class FakeEquipCommand extends AbstractCommand {
     //
     // @Usage
     // Use to make all players within 30 blocks of an entity see it permanently equip a shield.
-    // - fakeequip <[entity]> offhand:shield for:<[entity].find_players_within[30]> duration:0
+    // - fakeequip <[entity]> offhand:shield for:<[entity].location.find_players_within[30]> duration:0
     //
     // -->
 
@@ -176,13 +177,17 @@ public class FakeEquipCommand extends AbstractCommand {
 
     public static EquipmentOverride getOverrideFor(UUID entity, Player player) {
         HashMap<UUID, EquipmentOverride> playerMap = overrides.get(player.getUniqueId());
-        if (playerMap == null) {
-            playerMap = overrides.get(null);
-            if (playerMap == null) {
-                return null;
+        if (playerMap != null) {
+            EquipmentOverride override = playerMap.get(entity);
+            if (override != null) {
+                return override.getVariantFor(player);
             }
         }
-        EquipmentOverride override = playerMap.get(entity);
+        HashMap<UUID, EquipmentOverride> globalMap = overrides.get(null);
+        if (globalMap == null) {
+            return null;
+        }
+        EquipmentOverride override = globalMap.get(entity);
         if (override == null) {
             return null;
         }
@@ -190,6 +195,19 @@ public class FakeEquipCommand extends AbstractCommand {
     }
 
     public static HashMap<UUID, HashMap<UUID, EquipmentOverride>> overrides = new HashMap<>();
+
+    public static final Set<UUID> activeViewers = ConcurrentHashMap.newKeySet();
+
+    public static volatile boolean hasGlobalOverrides = false;
+
+    public static boolean hasOverrideFor(UUID viewerId) {
+        return hasGlobalOverrides || (!activeViewers.isEmpty() && activeViewers.contains(viewerId));
+    }
+
+    public static void updateGlobalOverrideFlag() {
+        HashMap<UUID, EquipmentOverride> globalMap = overrides.get(null);
+        hasGlobalOverrides = globalMap != null && !globalMap.isEmpty();
+    }
 
     @Override
     public void execute(ScriptEntry scriptEntry) {
@@ -204,7 +222,8 @@ public class FakeEquipCommand extends AbstractCommand {
         }
         boolean isReset = reset != null && reset.asBoolean();
         for (PlayerTag player : playersFor) {
-            HashMap<UUID, EquipmentOverride> playersMap = overrides.computeIfAbsent(player.getUUID(), (k) -> new HashMap<>());
+            UUID playerUUID = player.getUUID();
+            HashMap<UUID, EquipmentOverride> playersMap = overrides.get(playerUUID);
             for (EntityTag entity : entities) {
                 if (entity.isGeneric()) {
                     Debug.echoError(scriptEntry, "Cannot equip generic entity " + entity.identify() + "!");
@@ -217,39 +236,68 @@ public class FakeEquipCommand extends AbstractCommand {
                 }
                 EquipmentOverride entityData;
                 if (isReset) {
-                    entityData = playersMap.remove(entity.getUUID());
-                    if (playersMap.isEmpty()) {
-                        overrides.remove(player.getUUID());
+                    entityData = playersMap != null ? playersMap.remove(entity.getUUID()) : null;
+                    if (playersMap != null && playersMap.isEmpty()) {
+                        overrides.remove(playerUUID);
+                        playersMap = null;
+                        if (playerUUID != null) {
+                            activeViewers.remove(playerUUID);
+                        }
+                        else {
+                            updateGlobalOverrideFlag();
+                        }
                     }
                 }
                 else {
+                    if (playersMap == null) {
+                        playersMap = new HashMap<>();
+                        overrides.put(playerUUID, playersMap);
+                    }
                     entityData = playersMap.computeIfAbsent(entity.getUUID(), (k) -> new EquipmentOverride());
                     entityData.copyFrom(equipment);
+                    if (playerUUID != null) {
+                        activeViewers.add(playerUUID);
+                    }
+                    else {
+                        updateGlobalOverrideFlag();
+                    }
                 }
                 if (entityData != null) {
                     if (entityData.cancelTask != null && !entityData.cancelTask.isCancelled()) {
                         entityData.cancelTask.cancel();
                         entityData.cancelTask = null;
                     }
-                    if (duration != null && duration.getTicks() > 0) {
+                    if (!isReset && duration != null && duration.getTicks() > 0) {
                         entityData.cancelTask = new BukkitRunnable() {
                             @Override
                             public void run() {
                                 entityData.cancelTask = null;
-                                HashMap<UUID, EquipmentOverride> playersMap = overrides.get(player.getUUID());
+                                HashMap<UUID, EquipmentOverride> playersMap = overrides.get(playerUUID);
                                 if (playersMap != null) {
                                     if (playersMap.remove(entity.getUUID()) != null) {
                                         if (playersMap.isEmpty()) {
-                                            overrides.remove(player.getUUID());
+                                            overrides.remove(playerUUID);
+                                            if (playerUUID != null) {
+                                                activeViewers.remove(playerUUID);
+                                            }
+                                            else {
+                                                updateGlobalOverrideFlag();
+                                            }
                                         }
-                                        NMSHandler.packetHelper.resetEquipment(player.getPlayerEntity(), livingEntity);
+                                        Player onlinePlayer = player.getPlayerEntity();
+                                        if (onlinePlayer != null) {
+                                            NMSHandler.packetHelper.resetEquipment(onlinePlayer, livingEntity);
+                                        }
                                     }
                                 }
                             }
                         }.runTaskLater(Denizen.getInstance(), duration.getTicks());
                     }
                 }
-                NMSHandler.packetHelper.resetEquipment(player.getPlayerEntity(), livingEntity);
+                Player onlinePlayer = player.getPlayerEntity();
+                if (onlinePlayer != null) {
+                    NMSHandler.packetHelper.resetEquipment(onlinePlayer, livingEntity);
+                }
             }
         }
     }

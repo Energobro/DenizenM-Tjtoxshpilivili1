@@ -4,7 +4,6 @@ import com.denizenscript.denizen.nms.abstracts.Sidebar;
 import com.denizenscript.denizen.nms.v1_21.Handler;
 import com.denizenscript.denizen.nms.v1_21.helpers.PacketHelperImpl;
 import com.denizenscript.denizen.utilities.PaperAPITools;
-import com.denizenscript.denizencore.utilities.debugging.Debug;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.numbers.StyledFormat;
 import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket;
@@ -18,7 +17,6 @@ import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import org.bukkit.entity.Player;
 
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -28,18 +26,7 @@ public class SidebarImpl extends Sidebar {
     // TODO: 1.20.3: the scoreboard system saw significant changes, there is likely a better way to do this now
 
     public static Scoreboard dummyScoreboard = new Scoreboard();
-    public static ObjectiveCriteria dummyCriteria;
-
-    static {
-        try {
-            Constructor<ObjectiveCriteria> constructor = ObjectiveCriteria.class.getDeclaredConstructor(String.class);
-            constructor.setAccessible(true);
-            dummyCriteria = constructor.newInstance("dummy");
-        }
-        catch (Throwable ex) {
-            Debug.echoError(ex);
-        }
-    }
+    public static final ObjectiveCriteria dummyCriteria = ObjectiveCriteria.DUMMY;
 
     public Objective obj1;
     public Objective obj2;

@@ -46,7 +46,7 @@ public class HungerTrait extends Trait implements Listener {
             double td = getDistance(npc.getStoredLocation());
             if (td > 0) {
                 location = npc.getStoredLocation().clone();
-                currenthunger = currenthunger - (td * 0.01 * multiplier);
+                currenthunger = Math.min(maxhunger, currenthunger + (td * 0.01 * multiplier));
             }
         }
     }
@@ -140,7 +140,10 @@ public class HungerTrait extends Trait implements Listener {
      * @return hunger percentage
      */
     public int getHungerPercentage() {
-        return (int) ((int) currenthunger / maxhunger);
+        if (maxhunger <= 0) {
+            return 0;
+        }
+        return (int) Math.round((currenthunger / maxhunger) * 100.0);
     }
 
     /**
@@ -169,8 +172,11 @@ public class HungerTrait extends Trait implements Listener {
      * @param hunger new hunger level
      */
     public void setHunger(double hunger) {
-        if (currenthunger > maxhunger) {
+        if (hunger > maxhunger) {
             currenthunger = maxhunger;
+        }
+        else if (hunger < 0) {
+            currenthunger = 0;
         }
         else {
             currenthunger = hunger;

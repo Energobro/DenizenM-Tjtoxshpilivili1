@@ -28,6 +28,19 @@ public class MultiVersionHelper1_19 {
                     return null;
                 }
                 BukkitImplDeprecations.gettingBoatType.warn();
+                String typeName = entity.getType().name();
+                if (typeName.endsWith("_CHEST_BOAT")) {
+                    return typeName.substring(0, typeName.length() - "_CHEST_BOAT".length());
+                }
+                if (typeName.endsWith("_BOAT")) {
+                    return typeName.substring(0, typeName.length() - "_BOAT".length());
+                }
+                if (typeName.endsWith("_CHEST_RAFT")) {
+                    return typeName.substring(0, typeName.length() - "_CHEST_RAFT".length());
+                }
+                if (typeName.endsWith("_RAFT")) {
+                    return typeName.substring(0, typeName.length() - "_RAFT".length());
+                }
             }
             return boat.getBoatType().name();
         }

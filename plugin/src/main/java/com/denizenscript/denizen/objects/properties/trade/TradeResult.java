@@ -3,6 +3,7 @@ package com.denizenscript.denizen.objects.properties.trade;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.TradeTag;
 import com.denizenscript.denizencore.objects.Mechanism;
+import org.bukkit.inventory.ItemStack;
 
 public class TradeResult extends TradeProperty<ItemTag> {
 
@@ -25,7 +26,12 @@ public class TradeResult extends TradeProperty<ItemTag> {
 
     @Override
     public void setPropertyValue(ItemTag item, Mechanism mechanism) {
-        object.setRecipe(TradeTag.duplicateRecipe(item.getItemStack(), getRecipe()));
+        ItemStack stack = item.getItemStack();
+        if (stack == null || stack.getType().isAir() || stack.getAmount() <= 0) {
+            mechanism.echoError("Trade recipe result cannot be air/empty!");
+            return;
+        }
+        object.setRecipe(TradeTag.duplicateRecipe(stack, getRecipe()));
     }
 
     @Override

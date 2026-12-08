@@ -13,7 +13,10 @@ import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.commands.AbstractCommand;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
+import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
@@ -73,6 +76,22 @@ public class ExecuteCommand extends AbstractCommand {
     enum Type {AS_SERVER, AS_NPC, AS_PLAYER, AS_OP}
 
     public DenizenCommandSender dcs = new DenizenCommandSender();
+
+    public static final Class<?> VANILLA_COMMAND_WRAPPER = ReflectionHelper.getClassOrThrow("org.bukkit.craftbukkit.command.VanillaCommandWrapper");
+
+    private CommandSender feedbackSender;
+
+    private CommandSender getServerSenderFor(String commandLine) {
+        int space = commandLine.indexOf(' ');
+        Command command = Bukkit.getCommandMap().getCommand(space == -1 ? commandLine : commandLine.substring(0, space));
+        if (!VANILLA_COMMAND_WRAPPER.isInstance(command)) {
+            return dcs;
+        }
+        if (feedbackSender == null) {
+            feedbackSender = Bukkit.createCommandSender(message -> dcs.sendMessage(message));
+        }
+        return feedbackSender;
+    }
     // Copy-on-write, as the chat packet handler reads this on whatever thread sent the message - which an async script's own thread now can be -
     // while this command adds and removes on the main thread. Silencing is rare and reading is not, which is exactly what this list type is for.
     public static final List<UUID> silencedPlayers = new CopyOnWriteArrayList<>();
@@ -132,18 +151,26 @@ public class ExecuteCommand extends AbstractCommand {
         switch (Type.valueOf(type.asString())) {
             case AS_PLAYER:
                 try {
-                    PlayerCommandPreprocessEvent pcpe = new PlayerCommandPreprocessEvent(Utilities.getEntryPlayer(scriptEntry).getPlayerEntity(), "/" + command);
+                    Player player = Utilities.getEntryPlayer(scriptEntry).getPlayerEntity();
+                    if (player == null) {
+                        Debug.echoError(scriptEntry, "Cannot EXECUTE AS_PLAYER unless the Player is online.");
+                        return;
+                    }
+                    PlayerCommandPreprocessEvent pcpe = new PlayerCommandPreprocessEvent(player, "/" + command);
                     Bukkit.getPluginManager().callEvent(pcpe);
                     if (!pcpe.isCancelled()) {
-                        Player player = Utilities.getEntryPlayer(scriptEntry).getPlayerEntity();
                         if (silent) {
                             NetworkInterceptHelper.enable();
                             silencedPlayers.add(player.getUniqueId());
                         }
-                        player.performCommand(pcpe.getMessage().startsWith("/") ?
-                                pcpe.getMessage().substring(1) : pcpe.getMessage());
-                        if (silent) {
-                            silencedPlayers.remove(player.getUniqueId());
+                        try {
+                            player.performCommand(pcpe.getMessage().startsWith("/") ?
+                                    pcpe.getMessage().substring(1) : pcpe.getMessage());
+                        }
+                        finally {
+                            if (silent) {
+                                silencedPlayers.remove(player.getUniqueId());
+                            }
                         }
                     }
                 }
@@ -158,6 +185,10 @@ public class ExecuteCommand extends AbstractCommand {
                     return;
                 }
                 Player player = Utilities.getEntryPlayer(scriptEntry).getPlayerEntity();
+                if (player == null) {
+                    Debug.echoError(scriptEntry, "Cannot EXECUTE AS_OP unless the Player is online.");
+                    return;
+                }
                 boolean isOp = player.isOp();
                 if (!isOp) {
                     NMSHandler.playerHelper.setTemporaryOp(player, true);
@@ -170,10 +201,14 @@ public class ExecuteCommand extends AbstractCommand {
                             NetworkInterceptHelper.enable();
                             silencedPlayers.add(player.getUniqueId());
                         }
-                        player.performCommand(pcpe.getMessage().startsWith("/") ?
-                                pcpe.getMessage().substring(1) : pcpe.getMessage());
-                        if (silent) {
-                            silencedPlayers.remove(player.getUniqueId());
+                        try {
+                            player.performCommand(pcpe.getMessage().startsWith("/") ?
+                                    pcpe.getMessage().substring(1) : pcpe.getMessage());
+                        }
+                        finally {
+                            if (silent) {
+                                silencedPlayers.remove(player.getUniqueId());
+                            }
                         }
                     }
                 }
@@ -181,8 +216,10 @@ public class ExecuteCommand extends AbstractCommand {
                     Debug.echoError(scriptEntry, "Exception while executing command as OP.");
                     Debug.echoError(scriptEntry, e);
                 }
-                if (!isOp) {
-                    NMSHandler.playerHelper.setTemporaryOp(player, false);
+                finally {
+                    if (!isOp) {
+                        NMSHandler.playerHelper.setTemporaryOp(player, false);
+                    }
                 }
                 break;
             case AS_NPC:
@@ -194,22 +231,27 @@ public class ExecuteCommand extends AbstractCommand {
                     Debug.echoError(scriptEntry, "Cannot EXECUTE AS_NPC unless the NPC is Player-Type.");
                     return;
                 }
-                Utilities.getEntryNPC(scriptEntry).getEntity().setOp(true);
+                Player npcPlayer = (Player) Utilities.getEntryNPC(scriptEntry).getEntity();
+                npcPlayer.setOp(true);
                 try {
-                    ((Player) Utilities.getEntryNPC(scriptEntry).getEntity()).performCommand(command);
+                    npcPlayer.performCommand(command);
                 }
                 catch (Throwable e) {
                     Debug.echoError(scriptEntry, "Exception while executing command as NPC-OP.");
                     Debug.echoError(scriptEntry, e);
                 }
-                Utilities.getEntryNPC(scriptEntry).getEntity().setOp(false);
+                finally {
+                    npcPlayer.setOp(false);
+                }
                 break;
             case AS_SERVER:
                 dcs.clearOutput();
                 dcs.silent = silent;
                 ServerCommandEvent sce = new ServerCommandEvent(dcs, command);
                 Bukkit.getPluginManager().callEvent(sce);
-                Denizen.getInstance().getServer().dispatchCommand(dcs, sce.getCommand());
+                if (!sce.isCancelled()) {
+                    Denizen.getInstance().getServer().dispatchCommand(getServerSenderFor(sce.getCommand()), sce.getCommand());
+                }
                 scriptEntry.saveObject("output", new ListTag(dcs.getOutput()));
                 break;
         }

@@ -133,7 +133,7 @@ public class PlayEffectCommand extends AbstractCommand {
     //
     // @Usage
     // Use to create a fake explosion.
-    // - playeffect effect:EXPLOSION_HUGE at:<player.location> visibility:500 quantity:10 offset:2.0
+    // - playeffect effect:EXPLOSION_EMITTER at:<player.location> visibility:500 quantity:10 offset:2.0
     //
     // @Usage
     // Use to play a cloud effect.
@@ -141,7 +141,7 @@ public class PlayEffectCommand extends AbstractCommand {
     //
     // @Usage
     // Use to play some effects at spawn.
-    // - playeffect effect:FIREWORKS_SPARK at:<world[world].spawn_location> visibility:100 quantity:375 data:0 offset:50.0
+    // - playeffect effect:FIREWORK at:<world[world].spawn_location> visibility:100 quantity:375 data:0 offset:50.0
     //
     // @Usage
     // Use to spawn a cloud of rainbow-colored ENTITY_EFFECT particles around yourself.

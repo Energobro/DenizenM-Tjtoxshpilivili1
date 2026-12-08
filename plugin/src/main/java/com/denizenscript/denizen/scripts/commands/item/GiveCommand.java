@@ -33,7 +33,7 @@ public class GiveCommand extends AbstractCommand {
     // @Syntax give [<item>|...] (quantity:<#>) (unlimit_stack_size) (to:<inventory>) (slot:<slot>) (allowed_slots:<slot-matcher>) (ignore_leftovers)
     // @Required 1
     // @Maximum 7
-    // @Short Gives the player an item or xp.
+    // @Short Gives the player items.
     // @Group item
     //
     // @Description

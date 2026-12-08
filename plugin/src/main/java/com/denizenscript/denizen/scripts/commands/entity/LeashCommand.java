@@ -65,6 +65,7 @@ public class LeashCommand extends AbstractCommand {
                 scriptEntry.addObject("cancel", "");
             }
             else if (!scriptEntry.hasObject("entities")
+                    && !arg.hasPrefix()
                     && arg.matchesArgumentList(EntityTag.class)) {
                 scriptEntry.addObject("entities", arg.asType(ListTag.class).filter(EntityTag.class, scriptEntry));
             }

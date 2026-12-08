@@ -1,5 +1,7 @@
 package com.denizenscript.denizen.utilities.command.scripted;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.command.ConsoleCommandSender;
@@ -69,8 +71,21 @@ public class DenizenCommandSender implements ConsoleCommandSender {
     }
 
     @Override
+    public void sendMessage(Component message) {
+        output.add(LegacyComponentSerializer.legacySection().serialize(message));
+        if (!silent) {
+            Bukkit.getServer().getConsoleSender().sendMessage(message);
+        }
+    }
+
+    @Override
     public String getName() {
         return Bukkit.getConsoleSender().getName();
+    }
+
+    @Override
+    public Component name() {
+        return Bukkit.getConsoleSender().name();
     }
 
     @Override

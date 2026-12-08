@@ -10,7 +10,6 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.*;
 
 public class MaterialCount extends MaterialProperty<ElementTag> {
-    // TODO: once 1.21 is the minimum supported version, remove PinkPetals usage in favor of FlowerBed
 
     // <--[property]
     // @object MaterialTag
@@ -26,7 +25,6 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
                 || data instanceof TurtleEgg
                 || data instanceof RespawnAnchor
                 || data instanceof Candle
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && data instanceof PinkPetals)
                 || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && (data instanceof FlowerBed
                                                                         || data instanceof LeafLitter));
     }
@@ -44,9 +42,6 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         }
         else if (getBlockData() instanceof Candle candle) {
             return new ElementTag(candle.getCandles());
-        }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof PinkPetals pinkPetals) {
-            return new ElementTag(pinkPetals.getFlowerAmount());
         }
         else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
             return new ElementTag(flowerBed.getFlowerAmount());
@@ -77,9 +72,6 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
             else if (getBlockData() instanceof Candle candle) {
                 candle.setCandles(count);
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof PinkPetals pinkPetals) {
-                pinkPetals.setFlowerAmount(count);
-            }
             else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
                 flowerBed.setFlowerAmount(count);
             }
@@ -102,7 +94,7 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         // @mechanism MaterialTag.count
         // @group properties
         // @description
-        // Returns the maximum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, or petals in a Pink Petals material.
+        // Returns the maximum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, flowers in a flower bed (such as Pink Petals), or leaves in a leaf litter.
         // -->
         PropertyParser.registerStaticTag(MaterialCount.class, ElementTag.class, "count_max", (attribute, material) -> {
             return new ElementTag(material.getMax());
@@ -114,7 +106,7 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         // @mechanism MaterialTag.count
         // @group properties
         // @description
-        // Returns the minimum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, or petals in a Pink Petals material.
+        // Returns the minimum amount of pickles allowed in a Sea Pickle material, eggs in a Turtle Egg material, charges in a Respawn Anchor material, candles in a Candle material, flowers in a flower bed (such as Pink Petals), or leaves in a leaf litter.
         // -->
         PropertyParser.registerStaticTag(MaterialCount.class, ElementTag.class, "count_min", (attribute, material) -> {
             return new ElementTag(material.getMin());
@@ -136,9 +128,6 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Candle candle) {
             return candle.getMaximumCandles();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof PinkPetals pinkPetals) {
-            return pinkPetals.getMaximumFlowerAmount();
-        }
         else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
             return flowerBed.getMaximumFlowerAmount();
         }
@@ -159,9 +148,6 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
             return 0;
         }
         else if (getBlockData() instanceof Candle) {
-            return 1;
-        }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof PinkPetals) {
             return 1;
         }
         else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed) {

@@ -167,18 +167,20 @@ public class BlockLightImpl extends BlockLight {
 
     public boolean checkIfChangedBy(BitSet bitmask, List<byte[]> data) {
         Location blockLoc = block.getLocation();
-        int layer = (blockLoc.getBlockY() >> 4) + 1;
+        int minSection = block.getWorld().getMinHeight() >> 4;
+        int layer = (blockLoc.getBlockY() >> 4) - minSection + 1;
+        int layers = ((block.getWorld().getMaxHeight() - block.getWorld().getMinHeight()) >> 4) + 2;
         if (!bitmask.get(layer)) {
             return false;
         }
         int found = 0;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < layers; i++) {
             if (bitmask.get(i)) {
                 if (i == layer) {
                     byte[] blocks = data.get(found);
                     DataLayer arr = new DataLayer(blocks);
                     int x = blockLoc.getBlockX() - (chunkCoord.x << 4);
-                    int y = blockLoc.getBlockY() % 16;
+                    int y = Math.floorMod(blockLoc.getBlockY(), 16);
                     int z = blockLoc.getBlockZ() - (chunkCoord.z << 4);
                     int level = arr.get(x, y, z);
                     return intendedLevel != level;

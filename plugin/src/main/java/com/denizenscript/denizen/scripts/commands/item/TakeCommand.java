@@ -217,6 +217,9 @@ public class TakeCommand extends AbstractCommand {
                 arg.reportUnhandled();
             }
         }
+        if (scriptEntry.hasObject("quantity")) {
+            scriptEntry.addObject("quantity_specified", new ElementTag(true));
+        }
         scriptEntry.defaultObject("type", Type.ITEM)
                 .defaultObject("quantity", new ElementTag(1));
         Type type = (Type) scriptEntry.getObject("type");
@@ -324,11 +327,11 @@ public class TakeCommand extends AbstractCommand {
                     Debug.echoError(scriptEntry, "Must specify item/items!");
                     return;
                 }
+                boolean quantitySpecified = scriptEntry.hasObject("quantity_specified");
                 for (ItemTag item : items) {
-                    ItemStack is = item.getItemStack().clone();
-                    is.setAmount(quantity.asInt());
-                    if (!removeItem(inventory.getInventory(), item, item.getAmount())) {
-                        Debug.echoDebug(scriptEntry, "Inventory does not contain at least " + quantity.asInt() + " of " + item.identify() + "... Taking all...");
+                    int amount = quantitySpecified ? quantity.asInt() : item.getAmount();
+                    if (!removeItem(inventory.getInventory(), item, amount)) {
+                        Debug.echoDebug(scriptEntry, "Inventory does not contain at least " + amount + " of " + item.identify() + "... Taking all...");
                     }
                 }
                 break;

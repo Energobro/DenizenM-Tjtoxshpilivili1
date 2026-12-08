@@ -7,6 +7,7 @@ import com.denizenscript.denizen.nms.abstracts.BlockLight;
 import com.denizenscript.denizen.nms.abstracts.ProfileEditor;
 import com.denizenscript.denizen.nms.abstracts.Sidebar;
 import com.denizenscript.denizen.nms.util.PlayerProfile;
+import com.denizenscript.denizen.nms.v26_3.commands.PostEffectCommand;
 import com.denizenscript.denizen.nms.v26_3.helpers.*;
 import com.denizenscript.denizen.nms.v26_3.impl.BiomeNMSImpl;
 import com.denizenscript.denizen.nms.v26_3.impl.ProfileEditorImpl;
@@ -15,10 +16,13 @@ import com.denizenscript.denizen.nms.v26_3.impl.blocks.BlockLightImpl;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.LocationTag;
 import com.denizenscript.denizen.objects.MaterialTag;
+import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.objects.properties.item.ItemRawNBT;
+import com.denizenscript.denizen.scripts.commands.BukkitCommandRegistry;
 import com.denizenscript.denizen.utilities.PaperAPITools;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
+import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
 import com.denizenscript.denizencore.objects.core.QuaternionTag;
 import com.denizenscript.denizencore.scripts.commands.core.ReflectionSetCommand;
@@ -75,7 +79,7 @@ import org.bukkit.craftbukkit.legacy.FieldRename;
 import org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer;
 import org.bukkit.craftbukkit.util.ApiVersion;
 import org.bukkit.craftbukkit.util.CraftChatMessage;
-import org.bukkit.craftbukkit.util.CraftMagicNumbers;
+import org.bukkit.craftbukkit.util.CraftLocation;
 import org.bukkit.craftbukkit.util.CraftNamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -83,7 +87,6 @@ import org.bukkit.inventory.InventoryView;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-import org.spigotmc.AsyncCatcher;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Field;
@@ -97,13 +100,12 @@ import java.util.function.Function;
 
 public class Handler extends NMSHandler {
 
-    public static BlockPos toBlockPos(Location location) { // TODO: Paper renamed 'CraftLocation#toBlockPosition', switch back once on Paper NMS
-        return new BlockPos(location.getBlockX(), location.getBlockY(), location.getBlockZ());
+    public static BlockPos toBlockPos(Location location) {
+        return CraftLocation.toBlockPos(location);
     }
 
-    // TODO: Paper renamed some NMS methods, switch back to direct calls once on Paper NMS
     public static MethodHandle reflectPaperRenamed(Class<?> clazz, String spigot, String paper, Class<?>... params) {
-        return ReflectionHelper.getMethodHandle(clazz, Denizen.supportsPaper ? paper : spigot, params);
+        return ReflectionHelper.getMethodHandle(clazz, paper, params);
     }
 
     public Handler() {
@@ -143,22 +145,41 @@ public class Handler extends NMSHandler {
 
     private final ProfileEditor profileEditor = new ProfileEditorImpl();
 
-    private boolean wasAsyncCatcherEnabled;
-
     @Override
     public void disableAsyncCatcher() {
-        wasAsyncCatcherEnabled = AsyncCatcher.enabled;
-        AsyncCatcher.enabled = false;
     }
 
     @Override
     public void undisableAsyncCatcher() {
-        AsyncCatcher.enabled = wasAsyncCatcherEnabled;
     }
 
     @Override
     public boolean isExactServerVersionMatch() {
-        return Denizen.supportsPaper ? SharedConstants.getCurrentVersion().id().equals("26.3") : CraftMagicNumbers.INSTANCE.getMappingsVersion().equals("e8ece90188c951d866bd2fffc52c803e");
+        return SharedConstants.getCurrentVersion().id().equals("26.3");
+    }
+
+    @Override
+    public void registerVersionFeatures() {
+        try {
+            Player.class.getMethod("postEffects");
+        }
+        catch (NoSuchMethodException ex) {
+            return;
+        }
+        BukkitCommandRegistry.registerCommand(PostEffectCommand.class);
+
+        // <--[tag]
+        // @attribute <PlayerTag.post_effects>
+        // @returns ListTag
+        // @group attributes
+        // @description
+        // Returns the list of post-processing effects applied to the player's view, as namespaced keys.
+        // Only available on 26.3 and newer.
+        // See <@link command posteffect> to change them.
+        // -->
+        PlayerTag.registerOnlineOnlyTag(ListTag.class, "post_effects", (attribute, object) -> {
+            return new ListTag(object.getPlayerEntity().postEffects().values(), effect -> new ElementTag(effect.asString(), true));
+        });
     }
 
     @Override

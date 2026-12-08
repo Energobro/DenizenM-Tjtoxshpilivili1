@@ -24,6 +24,8 @@ public class PlayerOpensInvScriptEvent extends BukkitScriptEvent implements List
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when a player opens an inventory. (EG, chests, not the player's main inventory.)
     //
     // @Context

@@ -52,7 +52,8 @@ public class EntitySpawnScriptEvent extends BukkitScriptEvent implements Listene
         if (!super.couldMatch(path)) {
             return false;
         }
-        if (path.eventLower.startsWith("item") || path.eventLower.startsWith("spawner") || path.eventLower.startsWith("npc")) {
+        String target = path.eventArgLowerAt(0);
+        if (target.equals("item") || target.equals("spawner") || target.equals("npc")) {
             return false;
         }
         return true;

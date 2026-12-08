@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.LevelAccessor;
@@ -213,8 +214,15 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public void setPushReaction(Material mat, PistonPushReaction reaction) {
+        var nmsBlock = CraftMagicNumbers.getBlock(mat);
+        if (nmsBlock == null) {
+            return;
+        }
+        PushReaction nmsReaction = PushReaction.values()[reaction.ordinal()];
         try {
-            MATERIAL_PUSH_REACTION_SETTER.invoke(getMaterialBlockState(mat), PushReaction.values()[reaction.ordinal()]);
+            for (BlockState state : nmsBlock.getStateDefinition().getPossibleStates()) {
+                MATERIAL_PUSH_REACTION_SETTER.invoke(state, nmsReaction);
+            }
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
@@ -223,13 +231,20 @@ public class BlockHelperImpl implements BlockHelper {
 
     @Override
     public float getBlockStrength(Material mat) {
-        return getMaterialBlockState(mat).getDestroySpeed(null, null);
+        BlockState state = getMaterialBlockState(mat);
+        return state != null ? state.getDestroySpeed(null, null) : 0;
     }
 
     @Override
     public void setBlockStrength(Material mat, float strength) {
+        var nmsBlock = CraftMagicNumbers.getBlock(mat);
+        if (nmsBlock == null) {
+            return;
+        }
         try {
-            BLOCK_STRENGTH_SETTER.invoke(getMaterialBlockState(mat), strength);
+            for (BlockState state : nmsBlock.getStateDefinition().getPossibleStates()) {
+                BLOCK_STRENGTH_SETTER.invoke(state, strength);
+            }
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
@@ -240,20 +255,21 @@ public class BlockHelperImpl implements BlockHelper {
     public void doRandomTick(Location location) {
         BlockPos pos = Handler.toBlockPos(location);
         ChunkAccess nmsChunk = ((CraftChunk) location.getChunk()).getHandle(ChunkStatus.FULL);
-        net.minecraft.world.level.block.state.BlockState nmsBlock = nmsChunk.getBlockState(pos);
+        BlockState nmsBlock = nmsChunk.getBlockState(pos);
         ServerLevel nmsWorld = ((CraftWorld) location.getWorld()).getHandle();
         if (nmsBlock.isRandomlyTicking()) {
             nmsBlock.randomTick(nmsWorld, pos, nmsWorld.getRandom());
         }
         FluidState fluid = nmsBlock.getFluidState();
         if (fluid.isRandomlyTicking()) {
-            fluid.animateTick(nmsWorld, pos, nmsWorld.getRandom());
+            fluid.randomTick(nmsWorld, pos, nmsWorld.getRandom());
         }
     }
 
     @Override
     public Instrument getInstrumentFor(Material mat) {
-        return Instrument.values()[getMaterialBlockState(mat).instrument().ordinal()];
+        BlockState state = getMaterialBlockState(mat);
+        return state != null ? Instrument.values()[state.instrument().ordinal()] : null;
     }
 
     @Override
@@ -263,7 +279,7 @@ public class BlockHelperImpl implements BlockHelper {
             return 0;
         }
         return blockType.getExpDrop(getNMSState(block), ((CraftBlock) block).getCraftWorld().getHandle(), ((CraftBlock) block).getPosition(),
-                item == null ? null : CraftItemStack.asNMSCopy(item), true);
+                item == null ? ItemStack.EMPTY : CraftItemStack.asNMSCopy(item), true);
     }
 
     @Override
@@ -274,7 +290,6 @@ public class BlockHelperImpl implements BlockHelper {
         }
         try {
             // Wrangle a fake entity
-            // TODO: 1.21.6: seems to have a bug where the "Pos" value being set prevents it from spawning?
             org.bukkit.entity.Entity bukkitEntity = ((CraftWorld) spawner.getWorld()).createEntity(spawner.getLocation(), entity.getBukkitEntityType().getEntityClass());
             Entity nmsEntity = ((CraftEntity) bukkitEntity).getHandle();
             EntityTag entityTag = new EntityTag(bukkitEntity);
@@ -286,7 +301,10 @@ public class BlockHelperImpl implements BlockHelper {
             nmsEntity.unsetRemoved();
             // Store it into the spawner
             SpawnerBlockEntity nmsSnapshot = (SpawnerBlockEntity) craftBlockEntityState_snapshot.get(spawner);
-            Handler.useValueOutput(nmsSnapshot.getSpawner().nextSpawnData.getEntityToSpawn(), nmsEntity::saveWithoutId);
+            CompoundTag entityToSpawn = nmsSnapshot.getSpawner().nextSpawnData.getEntityToSpawn();
+            Handler.useValueOutput(entityToSpawn, nmsEntity::saveWithoutId);
+            entityToSpawn.remove("Pos");
+            entityToSpawn.remove("UUID");
         }
         catch (Throwable ex) {
             Debug.echoError(ex);
@@ -301,7 +319,12 @@ public class BlockHelperImpl implements BlockHelper {
             BaseSpawner nmsSpawner = nmsSnapshot.getSpawner();
             SpawnData toSpawn = nmsSpawner.nextSpawnData;
             SpawnData.CustomSpawnRules rules = skyMin == -1 ? null : new SpawnData.CustomSpawnRules(new InclusiveRange<>(skyMin, skyMax), new InclusiveRange<>(blockMin, blockMax));
-            nmsSpawner.nextSpawnData = new SpawnData(toSpawn.entityToSpawn(), Optional.ofNullable(rules), toSpawn.equipment());
+            if (toSpawn == null) {
+                nmsSpawner.nextSpawnData = new SpawnData(new CompoundTag(), Optional.ofNullable(rules), Optional.empty());
+            }
+            else {
+                nmsSpawner.nextSpawnData = new SpawnData(toSpawn.entityToSpawn(), Optional.ofNullable(rules), toSpawn.equipment());
+            }
             nmsSpawner.spawnPotentials = WeightedList.of();
         }
         catch (Throwable ex) {

@@ -183,7 +183,7 @@ public class PropertyRegistry {
         registerItemProperty(ItemColor.class, "dyed_color", "map_color"); // Potion color included in ItemPotion's "potion_contents"
         PropertyParser.registerProperty(ItemComponentsPatch.class, ItemTag.class);
         registerItemProperty(ItemCustomData.class, "custom_data");
-        registerItemProperty(ItemCustomModel.class, "custom_model_data");
+        ItemCustomModel.register();
         registerItemProperty(ItemChargedProjectile.class, "charged_projectiles");
         registerItemProperty(ItemEnchantments.class, "enchantments", "stored_enchantments");
         registerItemProperty(ItemFireworkPower.class, "fireworks");

@@ -55,7 +55,7 @@ public class PlayerReceivesMessageScriptEvent extends BukkitScriptEvent {
     public ElementTag system;
     public boolean modified;
     public PlayerTag player;
-    public boolean loaded;
+    public volatile boolean loaded;
 
     public void reset() {
         player = null;

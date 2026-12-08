@@ -725,7 +725,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @attribute <ChunkTag.blocks_flagged[<flag_name>]>
         // @returns ListTag(LocationTag)
         // @description
-        // Gets a list of all block locations with a specified flag within the CuboidTag.
+        // Gets a list of all block locations with a specified flag within the ChunkTag.
         // Searches the internal flag lists, rather than through all possible blocks.
         // @example
         // # Spawns a debugblock to highlight every block in the chunk flagged "my_flag"
@@ -849,7 +849,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // @name force_loaded
         // @input ElementTag(Boolean)
         // @description
-        // Sets whether this plugin is force-loaded or not.
+        // Sets whether this chunk is force-loaded or not.
         // Unless you have a specific reason to use this, prefer <@link command chunkload>.
         // @tags
         // <ChunkTag.force_loaded>

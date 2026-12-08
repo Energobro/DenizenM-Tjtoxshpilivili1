@@ -115,7 +115,6 @@ public class ChatTrigger extends AbstractTrigger implements Listener {
     //
     // @Context
     // <context.message> returns the triggering message
-    // <context.keyword> returns the keyword matched by a RegEx trigger
     //
     // @Determine
     // "CANCELLED" to stop the player from chatting.

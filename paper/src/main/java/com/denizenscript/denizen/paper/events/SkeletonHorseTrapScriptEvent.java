@@ -23,6 +23,8 @@ public class SkeletonHorseTrapScriptEvent extends BukkitScriptEvent implements L
     //
     // @Plugin Paper
     //
+    // @Cancellable true
+    //
     // @Triggers when a player gets too close to a trapped skeleton horse and triggers the trap.
     //
     // @Context

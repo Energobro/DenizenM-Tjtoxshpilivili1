@@ -13,12 +13,12 @@ public class PacketInSteerVehicleImpl implements PacketInSteerVehicle {
 
     @Override
     public float getLeftwardInput() {
-        return internal.input().left() ? 1 : 0;
+        return (internal.input().left() ? 1 : 0) - (internal.input().right() ? 1 : 0);
     }
 
     @Override
     public float getForwardInput() {
-        return internal.input().forward() ? 1 : 0;
+        return (internal.input().forward() ? 1 : 0) - (internal.input().backward() ? 1 : 0);
     }
 
     @Override

@@ -100,6 +100,9 @@ public class EntityShootsBowScriptEvent extends BukkitScriptEvent implements Lis
             cancellationChanged();
             // Get the list of entities
             List<EntityTag> newProjectiles = ListTag.getListFor(determinationObj, getTagContext(path)).filter(EntityTag.class, path.container, true);
+            if (newProjectiles.isEmpty()) {
+                return true;
+            }
             // Go through all the entities, spawning/teleporting them
             for (EntityTag newProjectile : newProjectiles) {
                 newProjectile.spawnAt(entity.getEyeLocation().add(entity.getEyeLocation().getDirection()));
@@ -117,7 +120,9 @@ public class EntityShootsBowScriptEvent extends BukkitScriptEvent implements Lis
             // Give it the same velocity as the arrow that would
             // have been shot by the bow
             // Note: No, I can't explain why this has to be multiplied by three, it just does.
-            lastProjectile.setVelocity(event.getEntity().getLocation().getDirection().multiply(event.getForce() * 3));
+            if (lastProjectile != null) {
+                lastProjectile.setVelocity(event.getEntity().getLocation().getDirection().multiply(event.getForce() * 3));
+            }
             return true;
         }
         return super.applyDetermination(path, determinationObj);

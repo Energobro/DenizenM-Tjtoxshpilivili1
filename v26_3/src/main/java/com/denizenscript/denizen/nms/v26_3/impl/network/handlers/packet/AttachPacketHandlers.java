@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.nms.v26_3.impl.network.handlers.packet;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.v26_3.Handler;
 import com.denizenscript.denizen.nms.v26_3.impl.network.handlers.DenizenNetworkManagerImpl;
 import com.denizenscript.denizen.utilities.entity.EntityAttachmentHelper;
 import com.denizenscript.denizencore.utilities.CoreConfiguration;
@@ -16,7 +15,6 @@ import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.util.CraftVector;
 import org.bukkit.util.Vector;
 
-import java.lang.invoke.MethodHandle;
 import java.util.Set;
 import net.minecraft.network.protocol.game.VecDelta;
 import net.minecraft.network.protocol.game.VecDeltaCodec;
@@ -35,15 +33,8 @@ public class AttachPacketHandlers {
 
     public static Vector VECTOR_ZERO = new Vector(0, 0, 0);
 
-    public static final MethodHandle CRAFT_VECTOR_TO_VEC3 = Handler.reflectPaperRenamed(CraftVector.class, "toNMS", "toVec3", Vector.class);
-
     public static Vec3 toVec3(Vector vector) {
-        try {
-            return (Vec3) CRAFT_VECTOR_TO_VEC3.invoke(vector);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return CraftVector.toVec3(vector);
     }
 
     public static void tryProcessMovePacketForAttach(DenizenNetworkManagerImpl networkManager, ClientboundMoveEntityPacket packet, Entity e) throws IllegalAccessException {

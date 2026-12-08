@@ -18,6 +18,8 @@ public class EntityUnleashedScriptEvent extends BukkitScriptEvent implements Lis
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when an entity is unleashed.
     //
     // @Context

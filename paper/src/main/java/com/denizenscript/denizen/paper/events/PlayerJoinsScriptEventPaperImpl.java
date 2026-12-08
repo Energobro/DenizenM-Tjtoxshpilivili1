@@ -10,17 +10,20 @@ public class PlayerJoinsScriptEventPaperImpl extends PlayerJoinsScriptEvent {
 
     public PlayerJoinsScriptEventPaperImpl() {
         this.<PlayerJoinsScriptEventPaperImpl>registerTextDetermination("none", (evt) -> {
-            event.joinMessage(null);
+            evt.event.joinMessage(null);
         });
         this.<PlayerJoinsScriptEventPaperImpl, ElementTag>registerDetermination(null, ElementTag.class, (evt, context, determination) -> {
-            event.joinMessage(FormattedTextHelper.parse(determination.asString(), NamedTextColor.WHITE));
+            evt.event.joinMessage(FormattedTextHelper.parse(determination.asString(), NamedTextColor.WHITE));
         });
     }
 
     @Override
     public ObjectTag getContext(String name) {
         return switch (name) {
-            case "message" -> new ElementTag(FormattedTextHelper.stringify(event.joinMessage()), true);
+            case "message" -> {
+                String msg = FormattedTextHelper.stringify(event.joinMessage());
+                yield msg != null ? new ElementTag(msg, true) : null;
+            }
             default -> super.getContext(name);
         };
     }

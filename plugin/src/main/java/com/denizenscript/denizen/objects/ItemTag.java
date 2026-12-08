@@ -244,13 +244,20 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
 
     @Override
     public void reapplyTracker(AbstractFlagTracker tracker) {
+        if (item == null || item.getType().isAir()) {
+            return;
+        }
+        ItemStack result;
         if (tracker instanceof MapTagFlagTracker && ((MapTagFlagTracker) tracker).map.isEmpty()) {
-            setItemStack(CustomNBT.removeCustomNBT(getItemStack(), "flags", "Denizen"));
+            result = CustomNBT.removeCustomNBT(getItemStack(), "flags", "Denizen");
         }
         else {
-            setItemStack(CustomNBT.addCustomNBT(getItemStack(), "flags", tracker.toString(), "Denizen"));
+            result = CustomNBT.addCustomNBT(getItemStack(), "flags", tracker.toString(), "Denizen");
         }
-        flagTrackerCache = tracker;
+        if (result != null) {
+            setItemStack(result);
+            flagTrackerCache = tracker;
+        }
     }
 
     private ItemStack item;
@@ -769,6 +776,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
         // -->
         tagProcessor.registerMechanism("material", true, MaterialTag.class, (object, mechanism, material) -> {
             object.item.setType(material.getMaterial());
+            object.resetCache();
         });
 
         // <--[tag]

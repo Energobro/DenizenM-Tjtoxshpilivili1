@@ -70,7 +70,8 @@ public class PlaySoundCommand extends AbstractCommand {
     // You can optionally instead specify an alternate sound category to use.
     // For a list of all valid sound categories, check <@link url https://jd.papermc.io/paper/org/bukkit/SoundCategory.html>
     //
-    // Specifying a player or list of players will only play the sound for each player, from their own location (but will not follow them if they move).
+    // Specifying a player or list of players (without a location) will only play the sound for each player:
+    // vanilla sounds will follow the player as they move, while 'custom' sounds play from their current location (and do not follow them).
     // Those players may be given as a plain unprefixed list, or with the 'targets:' prefix - the two are the same input, but only the prefixed
     // form can run off the main thread, since it is the only one an async script can recognize as naming its listeners before it parses the line.
     // If a location is specified, it will play the sound for any players that are near the location specified.

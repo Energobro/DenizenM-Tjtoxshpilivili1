@@ -300,6 +300,7 @@ public class Denizen extends JavaPlugin {
             ScriptEventRegistry.registerMainEvents();
             CommonRegistries.registerMainObjects();
             CommonRegistries.registerMainTagHandlers();
+            NMSHandler.instance.registerVersionFeatures();
         }
         catch (Exception e) {
             Debug.echoError(e);
@@ -571,6 +572,9 @@ public class Denizen extends JavaPlugin {
 
     @Override
     public ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
+        if (id == null) {
+            return null;
+        }
         return switch (CoreUtilities.toLowerCase(id)) {
             case "void" -> new VoidGenerator(true);
             case "void_biomes" -> new VoidGenerator(false);

@@ -12,17 +12,19 @@ import com.denizenscript.denizen.utilities.packets.DenizenPacketHandler;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketUtils;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.ServerPlayer;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_21_R7.block.CraftBlock;
 import org.bukkit.event.block.SignChangeEvent;
 
 public class DenizenPacketListenerImpl extends AbstractListenerPlayInImpl {
 
-    public BlockPos fakeSignExpected;
+    public volatile BlockPos fakeSignExpected;
 
     public DenizenPacketListenerImpl(DenizenNetworkManagerImpl networkManager, ServerPlayer entityPlayer) {
         super(networkManager, entityPlayer, entityPlayer.connection);
@@ -57,27 +59,48 @@ public class DenizenPacketListenerImpl extends AbstractListenerPlayInImpl {
 
     @Override
     public void handleAnimate(ServerboundSwingPacket packet) {
-        FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
-        if (override != null && (override.hand != null || override.offhand != null)) {
-            player.getBukkitEntity().updateInventory();
+        if (FakeEquipCommand.hasOverrideFor(player.getUUID())) {
+            Bukkit.getScheduler().runTask(NMSHandler.getJavaPlugin(), () -> {
+                if (!player.getBukkitEntity().isOnline()) {
+                    return;
+                }
+                FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
+                if (override != null && (override.hand != null || override.offhand != null)) {
+                    player.getBukkitEntity().updateInventory();
+                }
+            });
         }
         super.handleAnimate(packet);
     }
 
     @Override
     public void handleSetCarriedItem(ServerboundSetCarriedItemPacket packet) {
-        FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
-        if (override != null && override.hand != null) {
-            Bukkit.getScheduler().runTaskLater(NMSHandler.getJavaPlugin(), player.getBukkitEntity()::updateInventory, 2);
+        if (FakeEquipCommand.hasOverrideFor(player.getUUID())) {
+            Bukkit.getScheduler().runTaskLater(NMSHandler.getJavaPlugin(), () -> {
+                if (!player.getBukkitEntity().isOnline()) {
+                    return;
+                }
+                FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
+                if (override != null && override.hand != null) {
+                    player.getBukkitEntity().updateInventory();
+                }
+            }, 2);
         }
         super.handleSetCarriedItem(packet);
     }
 
     @Override
     public void handleContainerClick(ServerboundContainerClickPacket packet) {
-        FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
-        if (override != null && packet.containerId() == 0) {
-            Bukkit.getScheduler().runTaskLater(NMSHandler.getJavaPlugin(), player.getBukkitEntity()::updateInventory, 1);
+        if (packet.containerId() == 0 && FakeEquipCommand.hasOverrideFor(player.getUUID())) {
+            Bukkit.getScheduler().runTaskLater(NMSHandler.getJavaPlugin(), () -> {
+                if (!player.getBukkitEntity().isOnline()) {
+                    return;
+                }
+                FakeEquipCommand.EquipmentOverride override = FakeEquipCommand.getOverrideFor(player.getUUID(), getCraftPlayer());
+                if (override != null) {
+                    player.getBukkitEntity().updateInventory();
+                }
+            }, 1);
         }
         super.handleContainerClick(packet);
     }
@@ -92,22 +115,31 @@ public class DenizenPacketListenerImpl extends AbstractListenerPlayInImpl {
 
     @Override
     public void handleSignUpdate(ServerboundSignUpdatePacket packet) {
-        if (fakeSignExpected != null && packet.getPos().equals(fakeSignExpected)) {
-            LocationTag loc = new LocationTag(player.getBukkitEntity().getWorld(), fakeSignExpected.getX(), fakeSignExpected.getY(), fakeSignExpected.getZ());
-            this.connection.send(new ClientboundBlockUpdatePacket(player.level(), fakeSignExpected));
-            PlayerChangesSignScriptEvent evt = (PlayerChangesSignScriptEvent) PlayerChangesSignScriptEvent.instance.clone();
-            evt.material = new MaterialTag(org.bukkit.Material.OAK_WALL_SIGN);
-            evt.location = new LocationTag(player.getBukkitEntity().getLocation());
-            evt.event = new SignChangeEvent(CraftBlock.at(player.level(), fakeSignExpected), player.getBukkitEntity(), packet.getLines());
+        BlockPos expected = fakeSignExpected;
+        if (expected != null && packet.getPos().equals(expected)) {
             fakeSignExpected = null;
-            evt.fire(evt.event);
+            Bukkit.getScheduler().runTask(NMSHandler.getJavaPlugin(), () -> {
+                if (!player.getBukkitEntity().isOnline()) {
+                    return;
+                }
+                if (player.level().isLoaded(expected)) {
+                    this.connection.send(new ClientboundBlockUpdatePacket(player.level(), expected));
+                }
+                PlayerChangesSignScriptEvent evt = (PlayerChangesSignScriptEvent) PlayerChangesSignScriptEvent.instance.clone();
+                evt.material = new MaterialTag(Material.OAK_WALL_SIGN);
+                evt.location = new LocationTag(player.getBukkitEntity().getLocation());
+                evt.event = new SignChangeEvent(CraftBlock.at(player.level(), expected), player.getBukkitEntity(), packet.getLines());
+                evt.fire(evt.event);
+            });
+            return;
         }
         super.handleSignUpdate(packet);
     }
 
     @Override
     public void handleMovePlayer(ServerboundMovePlayerPacket packet) {
-        if (DenizenPacketHandler.forceNoclip.contains(player.getUUID())) {
+        if (!DenizenPacketHandler.forceNoclip.isEmpty() && DenizenPacketHandler.forceNoclip.contains(player.getUUID())) {
+            PacketUtils.ensureRunningOnSameThread(packet, this, player.level());
             player.noPhysics = true;
         }
         super.handleMovePlayer(packet);

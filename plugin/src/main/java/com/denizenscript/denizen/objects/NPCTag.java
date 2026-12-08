@@ -265,7 +265,8 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
             return new LocationTag(getEntity().getLocation());
         }
         else {
-            return new LocationTag(getCitizen().getStoredLocation());
+            Location stored = getCitizen().getStoredLocation();
+            return stored == null ? null : new LocationTag(stored);
         }
     }
 
@@ -277,7 +278,8 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
             return new LocationTag(getEntity().getLocation());
         }
         else {
-            return new LocationTag(getCitizen().getStoredLocation());
+            Location stored = getCitizen().getStoredLocation();
+            return stored == null ? null : new LocationTag(stored);
         }
     }
 
@@ -286,7 +288,8 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
             return getEntity().getWorld();
         }
         else {
-            return getCitizen().getStoredLocation().getWorld();
+            Location stored = getCitizen().getStoredLocation();
+            return stored == null ? null : stored.getWorld();
         }
     }
 
@@ -925,7 +928,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
             if (trait != null) {
                 return new ElementTag(trait.isTargetable());
             }
-            return new ElementTag(object.getCitizen().data().get(NPC.Metadata.DEFAULT_PROTECTED, true));
+            return new ElementTag(!object.getCitizen().data().get(NPC.Metadata.DEFAULT_PROTECTED, true));
         });
 
         // <--[tag]
@@ -1142,7 +1145,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @attribute <NPCTag.target_type>
         // @returns ElementTag
         // @description
-        // Returns the entity type of the NPC's current navigation target (if any).
+        // Returns the Citizens TargetType of the NPC's current navigation target (ENTITY, LOCATION, or NONE), if any.
         // -->
         tagProcessor.registerTag(ElementTag.class, "target_type", (attribute, object) -> {
             if (object.getNavigator().getTargetType() == null) {
@@ -1392,7 +1395,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Sets the NPC's assignment script. Equivalent to 'clear_assignments' + 'add_assignment'.
         // @tags
-        // <NPCTag.script>
+        // <NPCTag.scripts>
         // -->
         tagProcessor.registerMechanism("set_assignment", false, ScriptTag.class, (object, mechanism, input) -> {
             AssignmentTrait trait = object.getCitizen().getOrAddTrait(AssignmentTrait.class);
@@ -1407,7 +1410,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Adds an assignment script to the NPC.
         // @tags
-        // <NPCTag.script>
+        // <NPCTag.scripts>
         // -->
         tagProcessor.registerMechanism("add_assignment", false, ScriptTag.class, (object, mechanism, input) -> {
             object.getCitizen().getOrAddTrait(AssignmentTrait.class).addAssignmentScript((AssignmentScriptContainer) input.getContainer(), null);
@@ -1420,7 +1423,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Removes an assignment script from the NPC.
         // @tags
-        // <NPCTag.script>
+        // <NPCTag.scripts>
         // -->
         tagProcessor.registerMechanism("remove_assignment", false, (object, mechanism) -> {
             if (!object.getCitizen().hasTrait(AssignmentTrait.class)) {
@@ -1445,7 +1448,7 @@ public class NPCTag implements ObjectTag, Adjustable, InventoryHolder, EntityFor
         // @description
         // Removes all the NPC's assignment scripts.
         // @tags
-        // <NPCTag.script>
+        // <NPCTag.scripts>
         // -->
         tagProcessor.registerMechanism("clear_assignments", false, (object, mechanism) -> {
             if (object.getCitizen().hasTrait(AssignmentTrait.class)) {

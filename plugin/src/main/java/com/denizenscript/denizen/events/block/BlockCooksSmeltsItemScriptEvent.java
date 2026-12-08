@@ -35,7 +35,7 @@ public class BlockCooksSmeltsItemScriptEvent extends BukkitScriptEvent implement
     public BlockCooksSmeltsItemScriptEvent() {
         registerCouldMatcher("<block> cooks|smelts <item> (into <item>)");
         this.<BlockCooksSmeltsItemScriptEvent, ItemTag>registerDetermination(null, ItemTag.class, (evt, context, result) -> {
-            event.setResult(result.getItemStack());
+            evt.event.setResult(result.getItemStack());
         });
     }
 

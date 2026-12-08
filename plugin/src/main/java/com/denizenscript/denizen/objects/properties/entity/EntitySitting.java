@@ -64,7 +64,7 @@ public class EntitySitting implements Property {
         // @mechanism EntityTag.sitting
         // @group properties
         // @description
-        // If the entity is a wolf, cat, or parrot, returns whether the animal is sitting.
+        // If the entity is a wolf, cat, parrot, fox, panda, or camel, returns whether the animal is sitting.
         // -->
         if (attribute.startsWith("sitting")) {
             return new ElementTag(((Sittable) entity.getBukkitEntity()).isSitting())
@@ -82,7 +82,7 @@ public class EntitySitting implements Property {
         // @name sitting
         // @input ElementTag(Boolean)
         // @description
-        // Changes the sitting state of a wolf, cat, or parrot.
+        // Changes the sitting state of a wolf, cat, parrot, fox, panda, or camel.
         // @tags
         // <EntityTag.sitting>
         // -->

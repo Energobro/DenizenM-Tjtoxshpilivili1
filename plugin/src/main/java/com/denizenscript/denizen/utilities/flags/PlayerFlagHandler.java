@@ -291,7 +291,7 @@ public class PlayerFlagHandler implements Listener {
     public static void saveAllNow(boolean lockUntilDone) {
         for (Map.Entry<UUID, CachedPlayerFlag> entry : playerFlagTrackerCache.entrySet()) {
             CachedPlayerFlag flags = entry.getValue();
-            if (flags.tracker.modified) {
+            if (flags.tracker != null && flags.tracker.modified) {
                 if (!lockUntilDone && flags.savingNow.get() || flags.loadingNow.get()) {
                     continue;
                 }
@@ -308,8 +308,15 @@ public class PlayerFlagHandler implements Listener {
                 final UUID id = entry.getKey();
                 final String data = flags.tracker.toString();
                 Runnable doSave = () -> {
-                    saveFlags(id, data);
-                    flags.savingNow.set(false);
+                    try {
+                        saveFlags(id, data);
+                    }
+                    catch (Throwable ex) {
+                        Debug.echoError(ex);
+                    }
+                    finally {
+                        flags.savingNow.set(false);
+                    }
                 };
                 if (lockUntilDone) {
                     doSave.run();

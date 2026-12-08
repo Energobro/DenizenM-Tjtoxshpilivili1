@@ -41,6 +41,7 @@ public class BlockBuiltScriptEvent extends BukkitScriptEvent implements Listener
     public BlockBuiltScriptEvent() {
         registerCouldMatcher("<block> being built (on <block>)");
         this.<BlockBuiltScriptEvent>registerTextDetermination("buildable", (evt) -> {
+            evt.cancelled = false;
             evt.event.setBuildable(true);
         });
     }
@@ -55,7 +56,7 @@ public class BlockBuiltScriptEvent extends BukkitScriptEvent implements Listener
         if (!runInCheck(path, location)) {
             return false;
         }
-        if (!path.tryArgObject(4, oldMaterial)) {
+        if (path.eventArgLowerAt(3).equals("on") && !path.tryArgObject(4, oldMaterial)) {
             return false;
         }
         if (!path.tryArgObject(0, newMaterial)) {
@@ -93,6 +94,7 @@ public class BlockBuiltScriptEvent extends BukkitScriptEvent implements Listener
         newMaterial = new MaterialTag(event.getBlockData());
         cancelled = !event.isBuildable();
         this.event = event;
-        fire(event);
+        currentEvent = event;
+        fire();
     }
 }

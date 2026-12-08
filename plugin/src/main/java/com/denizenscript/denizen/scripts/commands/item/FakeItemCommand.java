@@ -55,7 +55,7 @@ public class FakeItemCommand extends AbstractCommand {
     // Slots function as follows:
     // Player inventory is slots 1-36, same as normal inventory slot indices.
     // If the player has an open inventory, to apply the item to a slot in that inventory, add 36 to the slot index.
-    // If the player does not have an open inventory, slots 36-40 are equipment, 41 is offhand, 42 is recipe result, 43-46 are recipe.
+    // If the player does not have an open inventory, slots 37-40 are equipment, 41 is offhand, 42 is recipe result, 43-46 are recipe.
     //
     // For modifying equipment, consider <@link mechanism PlayerTag.fake_equipment> instead.
     //

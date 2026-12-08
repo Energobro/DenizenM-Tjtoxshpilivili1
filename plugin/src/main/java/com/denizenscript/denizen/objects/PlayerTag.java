@@ -857,7 +857,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // @attribute <PlayerTag.target[(<matcher>)].within[(<#.#>)]>
             // @returns EntityTag
             // @description
-            // Returns the living entity that the player is looking at within the specified range limit,
+            // Returns the entity that the player is looking at within the specified range limit,
             // or null if the player is not looking at an entity.
             // Optionally, specify an entity type matcher to only count matches as possible targets.
             // -->
@@ -1960,7 +1960,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @mechanism PlayerTag.fly_speed
         // @description
         // Returns the speed the player can fly at.
-        // Default value is '0.2'.
+        // Default value is '0.1'.
         // Works with offline players.
         // -->
         registerOfflineTag(ElementTag.class, "fly_speed", (attribute, object) -> {
@@ -2015,11 +2015,10 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // May be 'starving', 'famished', 'parched, 'hungry', or 'healthy'.
         // -->
         registerOnlineOnlyTag(ElementTag.class, "formatted_food_level", (attribute, object) -> {
-            double maxHunger = object.getPlayerEntity().getMaxHealth();
+            double maxHunger = 20;
             if (attribute.hasParam()) {
                 maxHunger = attribute.getIntParam();
             }
-            attribute.fulfill(1);
             int foodLevel = object.getFoodLevel();
             if (foodLevel / maxHunger < .10) {
                 return new ElementTag("starving");
@@ -2183,7 +2182,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
 
         // <--[tag]
         // @attribute <PlayerTag.calculate_xp>
-        // @returns ElementTag(Number)
+        // @returns ElementTag(Decimal)
         // @description
         // Returns the calculated total amount of XP the player has, based on the amount of experience needed per level, for each level the player has.
         // Works with offline players.
@@ -3011,7 +3010,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name fly_speed
         // @input ElementTag(Decimal)
         // @description
-        // Sets the fly speed of the player. Valid range is 0.0 to 1.0
+        // Sets the fly speed of the player. Default value is '0.1'. Valid range is -1.0 to 1.0 (negative values invert movement).
         // Works with offline players.
         // @tags
         // <PlayerTag.fly_speed>
@@ -3211,7 +3210,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name walk_speed
         // @input ElementTag(Decimal)
         // @description
-        // Sets the walk speed of the player. The standard value is '0.2'. Valid range is 0.0 to 1.0
+        // Sets the walk speed of the player. The standard value is '0.2'. Valid range is -1.0 to 1.0 (negative values invert movement).
         // Works with offline players.
         // @tags
         // <PlayerTag.walk_speed>
@@ -3790,7 +3789,7 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                 }
             }
             else {
-                object.getPlayerEntity().setPlayerListHeaderFooter(null, null);
+                object.getPlayerEntity().setPlayerListHeaderFooter((String) null, (String) null);
             }
         });
 
@@ -3894,9 +3893,9 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name name
         // @input ElementTag
         // @description
-        // Changes the name on this player's nameplate.
+        // Changes the name on this player's nameplate. Maximum 16 characters.
         // @tags
-        // <PlayerTag.name>
+        // <PlayerTag.nameplate>
         // -->
         registerOnlineOnlyMechanism("name", ElementTag.class, (object, mechanism, input) -> {
             String name = input.asString();

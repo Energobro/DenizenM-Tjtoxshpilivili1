@@ -54,9 +54,9 @@ public class InteractScriptHelper {
             if (!CooldownCommand.checkCooldown(player, interactScript.getName())) {
                 if (Debug.shouldDebug(interactScript) && showDebug) {
                     Debug.log(ChatColor.GOLD + interactScript.getName() + " isn't cooled down yet! Skipping.");
-                    interactScripts.remove(i--);
-                    continue;
                 }
+                interactScripts.remove(i--);
+                continue;
             }
             if (Debug.shouldDebug(interactScript) && showDebug) {
                 Debug.log("Interact script is " + interactScript.getName() + ". Current step for this script is: " + getCurrentStep(player, interactScript.getName()));

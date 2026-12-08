@@ -107,13 +107,13 @@ public class ItemScriptHelper implements Listener {
 
     public static String getIdFor(ItemScriptContainer container, String type, int id) {
         String basicId = type + "_" + Utilities.cleanseNamespaceID(container.getName()) + "_" + id;
-        if (!recipeIdToItemScript.containsKey(basicId)) {
+        if (!recipeIdToItemScript.containsKey("denizen:" + basicId)) {
             recipeIdToItemScript.put("denizen:" + basicId, container);
             return basicId;
         }
-        int newNumber = 1;
+        int newNumber = 2;
         String newId = basicId + "_1";
-        while (recipeIdToItemScript.containsKey(newId)) {
+        while (recipeIdToItemScript.containsKey("denizen:" + newId)) {
             newId = basicId + "_" + newNumber++;
         }
         recipeIdToItemScript.put("denizen:" + newId, container);

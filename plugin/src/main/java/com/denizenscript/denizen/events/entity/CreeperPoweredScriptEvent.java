@@ -63,7 +63,7 @@ public class CreeperPoweredScriptEvent extends BukkitScriptEvent implements List
 
     @EventHandler
     public void onCreeperPowered(CreeperPowerEvent event) {
-        lightning = new EntityTag(event.getLightning());
+        lightning = event.getLightning() != null ? new EntityTag(event.getLightning()) : null;
         entity = new EntityTag(event.getEntity());
         cause = new ElementTag(event.getCause());
         this.event = event;

@@ -102,7 +102,7 @@ public class ChunkHelperImpl implements ChunkHelper {
         int i = QuartPos.fromBlock(chunkcoordintpair.getMinBlockX());
         int j = QuartPos.fromBlock(chunkcoordintpair.getMinBlockZ());
         LevelHeightAccessor levelheightaccessor = nmsChunk.getHeightAccessorForGeneration();
-        for(int k = levelheightaccessor.getMinSectionY(); k < levelheightaccessor.getMaxSectionY(); ++k) {
+        for(int k = levelheightaccessor.getMinSectionY(); k <= levelheightaccessor.getMaxSectionY(); ++k) {
             LevelChunkSection chunksection = nmsChunk.getSection(nmsChunk.getSectionIndexFromSectionY(k));
             PalettedContainer<Holder<Biome>> datapaletteblock = (PalettedContainer<Holder<Biome>>) chunksection.getBiomes();
             datapaletteblock.acquire();
@@ -115,5 +115,6 @@ public class ChunkHelperImpl implements ChunkHelper {
             }
             datapaletteblock.release();
         }
+        nmsChunk.markUnsaved();
     }
 }

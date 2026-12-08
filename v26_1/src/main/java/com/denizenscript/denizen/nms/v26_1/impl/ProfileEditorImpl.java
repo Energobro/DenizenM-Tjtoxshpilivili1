@@ -105,15 +105,18 @@ public class ProfileEditorImpl extends ProfileEditor {
             }
             String rename = RenameCommand.getCustomNameFor(entry.profileId(), networkManager.player.getBukkitEntity(), false);
             GameProfile baseProfile = fakeProfiles.containsKey(entry.profileId()) ? getGameProfile(fakeProfiles.get(entry.profileId())) : entry.profile();
-            PropertyMap modifiedProperties;
-            if (ProfileEditor.mirrorUUIDs.contains(entry.profileId())) {
-                modifiedProperties = ownProfile.properties();
+            GameProfile modifiedProfile = null;
+            if (baseProfile != null) {
+                PropertyMap modifiedProperties;
+                if (ProfileEditor.mirrorUUIDs.contains(entry.profileId())) {
+                    modifiedProperties = ownProfile.properties();
+                }
+                else {
+                    // On Paper 1.19+, we use Paper's PlayerProfile API instead of this system
+                    modifiedProperties = Denizen.supportsPaper && entry.profile() != null ? entry.profile().properties() : baseProfile.properties();
+                }
+                modifiedProfile = new GameProfile(baseProfile.id(), rename != null ? (rename.length() > 16 ? rename.substring(0, 16) : rename) : baseProfile.name(), modifiedProperties);
             }
-            else {
-                // On Paper 1.19+, we use Paper's PlayerProfile API instead of this system
-                modifiedProperties = Denizen.supportsPaper ? entry.profile().properties() : baseProfile.properties();
-            }
-            GameProfile modifiedProfile = new GameProfile(baseProfile.id(), rename != null ? (rename.length() > 16 ? rename.substring(0, 16) : rename) : baseProfile.name(), modifiedProperties);
             String listRename = RenameCommand.getCustomNameFor(entry.profileId(), networkManager.player.getBukkitEntity(), true);
             Component displayName = listRename != null ? Handler.parseNMSComponent(listRename, PaperAPITools.BaseColor.WHITE) : entry.displayName();
             ClientboundPlayerInfoUpdatePacket.Entry modifiedEntry = new ClientboundPlayerInfoUpdatePacket.Entry(entry.profileId(), modifiedProfile, entry.listed(), entry.latency(), entry.gameMode(), displayName, entry.showHat(), entry.listOrder(), entry.chatSession());

@@ -28,7 +28,7 @@ public class CustomColorTagBase {
             customColors.put(nameLow, result);
             return result;
         }
-        if (TagManager.isStaticParsing) {
+        if (TagManager.isStaticParsing()) {
             return null;
         }
         if (defaultColor == null) {

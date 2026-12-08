@@ -61,7 +61,7 @@ public class MapScriptContainer extends ScriptContainer {
     //             width: 128
     //             height: 128
     //             # Specify a tag to show or hide custom content! Valid for all objects.
-    //             # Note that all inputs other than 'type' for all objects support tags that will be dynamically reparsed per-player each time the map updates.
+    //             # Note that most object inputs (x, y, visible, text, color, font, size, style, cursor, direction, radius) support tags that are dynamically reparsed per-player when the map updates, while 'type', 'image', 'width', 'height', 'world_coordinates', and 'show_past_edge' are static.
     //             visible: <player.name.contains_text[bob].not>
     //
     //         2:

@@ -308,8 +308,10 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                             cancel();
                             return;
                         }
-                        no_physics = !doPhysics;
-                        boolean was_static = preSetup(loc);
+                        boolean prevNoPhysics = no_physics;
+                        boolean doNoPhysics = !doPhysics;
+                        boolean was_static = preSetup(loc, doNoPhysics);
+                        no_physics = doNoPhysics;
                         try {
                             while ((locations != null && locations.size() > index) || (location_list != null && location_list.size() > index)) {
                                 LocationTag nLoc;
@@ -332,7 +334,7 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                             }
                         }
                         finally {
-                            postComplete(loc, was_static);
+                            postComplete(loc, was_static, doNoPhysics, prevNoPhysics);
                         }
                         if ((locations != null && locations.size() == index) || (location_list != null && location_list.size() == index)) {
                             if (script != null) {
@@ -362,8 +364,10 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                 scriptEntry.setFinished(true);
                 return;
             }
-            no_physics = !doPhysics;
-            boolean was_static = preSetup(loc);
+            boolean prevNoPhysics = no_physics;
+            boolean doNoPhysics = !doPhysics;
+            boolean was_static = preSetup(loc, doNoPhysics);
+            no_physics = doNoPhysics;
             int index = 0;
             try {
                 if (locations != null) {
@@ -389,28 +393,28 @@ public class ModifyBlockCommand extends AbstractCommand implements Listener, Hol
                 }
             }
             finally {
-                postComplete(loc, was_static);
+                postComplete(loc, was_static, doNoPhysics, prevNoPhysics);
             }
             scriptEntry.setFinished(true);
         }
     }
 
-    boolean preSetup(LocationTag loc0) {
+    boolean preSetup(LocationTag loc0, boolean doNoPhysics) {
         // Freeze the first world in the list.
         World world = loc0.getWorld();
         boolean was_static = NMSHandler.worldHelper.isStatic(world);
-        if (no_physics) {
+        if (doNoPhysics) {
             NMSHandler.worldHelper.setStatic(world, true);
         }
         return was_static;
     }
 
-    void postComplete(Location loc, boolean was_static) {
+    void postComplete(Location loc, boolean was_static, boolean doNoPhysics, boolean prevNoPhysics) {
         // Unfreeze the first world in the list.
-        if (no_physics) {
+        if (doNoPhysics) {
             NMSHandler.worldHelper.setStatic(loc.getWorld(), was_static);
         }
-        no_physics = false;
+        no_physics = prevNoPhysics;
     }
 
     <T extends Event & Cancellable> boolean callEvent(T event, ScriptEntry scriptEntry) {

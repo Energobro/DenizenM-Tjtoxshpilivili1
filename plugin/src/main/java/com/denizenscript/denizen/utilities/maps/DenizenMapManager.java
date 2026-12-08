@@ -37,7 +37,7 @@ public class DenizenMapManager {
         Map<Integer, List<MapRenderer>> oldMapRenderers = new HashMap<>();
         for (Map.Entry<Integer, DenizenMapRenderer> entry : mapRenderers.entrySet()) {
             DenizenMapRenderer renderer = entry.getValue();
-            oldMapRenderers.put(entry.getKey(), renderer.getOldRenderers());
+            oldMapRenderers.put(entry.getKey(), new ArrayList<>(renderer.getOldRenderers()));
             renderer.deactivate();
         }
         mapRenderers.clear();
@@ -170,7 +170,7 @@ public class DenizenMapManager {
 
     public static List<MapRenderer> removeDenizenRenderers(MapView map) {
         List<MapRenderer> oldRenderers = new ArrayList<>();
-        for (MapRenderer renderer : map.getRenderers()) {
+        for (MapRenderer renderer : new ArrayList<>(map.getRenderers())) {
             if (renderer instanceof DenizenMapRenderer) {
                 map.removeRenderer(renderer);
                 oldRenderers.addAll(((DenizenMapRenderer) renderer).getOldRenderers());

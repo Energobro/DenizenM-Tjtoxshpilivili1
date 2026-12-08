@@ -49,20 +49,27 @@ public class BlockTagsSetter implements Listener {
         try {
             BootstrapContext fakeContext = (BootstrapContext) BOOTSTRAP_CONTEXT_CONSTRUCTOR.invoke(plugin.getPluginMeta(), plugin.getDataPath(), plugin.getComponentLogger(), plugin.getFile().toPath());
             fakeContext.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.BLOCK), event -> {
-                Map<TagKey<BlockType>, Collection<TypedKey<BlockType>>> allTags = event.registrar().getAllTags();
+                Map<TagKey<BlockType>, Collection<TypedKey<BlockType>>> snapshot = event.registrar().getAllTags();
+                Map<TagKey<BlockType>, List<TypedKey<BlockType>>> modified = new HashMap<>();
                 for (Map.Entry<TypedKey<BlockType>, Set<TagKey<BlockType>>> entry : modifiedTags.entrySet()) {
                     TypedKey<BlockType> blockType = entry.getKey();
                     Set<TagKey<BlockType>> tags = entry.getValue();
-                    for (Map.Entry<TagKey<BlockType>, Collection<TypedKey<BlockType>>> tagEntry : allTags.entrySet()) {
+                    for (Map.Entry<TagKey<BlockType>, Collection<TypedKey<BlockType>>> tagEntry : snapshot.entrySet()) {
                         TagKey<BlockType> tagKey = tagEntry.getKey();
-                        Collection<TypedKey<BlockType>> values = tagEntry.getValue();
-                        if (values.contains(blockType) && !tags.contains(tagKey)) {
-                            List<TypedKey<BlockType>> modifiedValues = new ArrayList<>(values);
-                            modifiedValues.remove(blockType);
-                            event.registrar().setTag(tagKey, modifiedValues);
+                        Collection<TypedKey<BlockType>> currentValues = modified.getOrDefault(tagKey, null);
+                        Collection<TypedKey<BlockType>> checkValues = currentValues != null ? currentValues : tagEntry.getValue();
+                        if (checkValues.contains(blockType) && !tags.contains(tagKey)) {
+                            List<TypedKey<BlockType>> list = modified.computeIfAbsent(tagKey, k -> new ArrayList<>(tagEntry.getValue()));
+                            list.remove(blockType);
                         }
                     }
-                    for (TagKey<BlockType> tag : tags) {
+                }
+                for (Map.Entry<TagKey<BlockType>, List<TypedKey<BlockType>>> modEntry : modified.entrySet()) {
+                    event.registrar().setTag(modEntry.getKey(), modEntry.getValue());
+                }
+                for (Map.Entry<TypedKey<BlockType>, Set<TagKey<BlockType>>> entry : modifiedTags.entrySet()) {
+                    TypedKey<BlockType> blockType = entry.getKey();
+                    for (TagKey<BlockType> tag : entry.getValue()) {
                         event.registrar().addToTag(tag, List.of(blockType));
                     }
                 }
@@ -88,7 +95,7 @@ public class BlockTagsSetter implements Listener {
         if (tagKeys.equals(oldTagKeys)) {
             return;
         }
-        VanillaTagHelper.tagsByMaterial.put(material, tags.stream().map(Utilities::namespacedKeyToString).collect(Collectors.toCollection(HashSet::new)));
+        VanillaTagHelper.setMaterialTags(material, tags.stream().map(Utilities::namespacedKeyToString).collect(Collectors.toCollection(HashSet::new)));
         batchReloadNeeded = true;
     }
 }

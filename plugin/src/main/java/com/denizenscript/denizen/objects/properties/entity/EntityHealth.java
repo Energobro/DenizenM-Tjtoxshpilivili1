@@ -90,7 +90,8 @@ public class EntityHealth implements Property {
         // May be 'dying', 'seriously wounded', 'injured', 'scraped', or 'healthy'.
         // -->
         if (attribute.startsWith("formatted_health")) {
-            return getHealthFormatted(entity, attribute.hasParam() ? attribute.getDoubleParam() : null);
+            return getHealthFormatted(entity, attribute.hasParam() ? attribute.getDoubleParam() : null)
+                    .getObjectAttribute(attribute.fulfill(1));
         }
 
         // <--[tag]

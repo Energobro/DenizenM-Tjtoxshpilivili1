@@ -14,8 +14,8 @@ public class SpawnableHelper {
      */
     public static HashSet<Material> DANGEROUS_MATERIALS = new HashSet<>(Utilities.allMaterialsThatMatch(
             "fire|cactus|water|lava|magma_block|*cauldron|*campfire|*portal" // Core problems
-            + "|cobweb|ladder|*fence|*door|end_rod|iron_bars|chain|*wall|*_pane" // Unstable
-            + "*egg|*plate|tripwire|*piston")); // Could hurt
+            + "|cobweb|ladder|*fence|*door|end_rod|iron_bars|chain|*_chain|*wall|*_pane" // Unstable
+            + "|*egg|*plate|tripwire|*piston")); // Could hurt
 
     /**
      * Returns true if the location would likely be safe to spawn a player at (based on material solidity at, below, and above the location).

@@ -65,7 +65,7 @@ public class EntityShulkerPeek implements Property {
         // @mechanism EntityTag.shulker_peek
         // @group properties
         // @description
-        // Returns the peek value of a shulker box (where 0 is fully closed, 100 is fully open).
+        // Returns the peek value of a shulker (where 0 is fully closed, 100 is fully open).
         // -->
         if (attribute.startsWith("shulker_peek")) {
             return new ElementTag(getPeek()).getObjectAttribute(attribute.fulfill(1));
@@ -82,7 +82,7 @@ public class EntityShulkerPeek implements Property {
         // @name shulker_peek
         // @input ElementTag(Number)
         // @description
-        // Sets the peek value of a shulker box (where 0 is fully closed, 100 is fully open).
+        // Sets the peek value of a shulker (where 0 is fully closed, 100 is fully open).
         // @tags
         // <EntityTag.shulker_peek>
         // -->

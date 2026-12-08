@@ -11,6 +11,7 @@ import com.denizenscript.denizencore.tags.Attribute;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
+import net.kyori.adventure.key.InvalidKeyException;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
@@ -36,7 +37,11 @@ public class HoverFormatHelper {
             if (item == null) {
                 return true;
             }
-            content = item.getItemStack();
+            ItemStack itemStack = item.getItemStack();
+            if (itemStack.getType().isAir() || itemStack.getAmount() < 1 || itemStack.getAmount() > 99) {
+                return true;
+            }
+            content = itemStack;
         }
         else if (action == HoverEvent.Action.SHOW_ENTITY) {
             String rawInput = FormattedTextHelper.unescape(input);
@@ -65,7 +70,12 @@ public class HoverFormatHelper {
                 }
                 ElementTag rawName = entityHoverData.getElement("name");
                 Component name = rawName != null ? FormattedTextHelper.parse(rawName.asString(), NamedTextColor.WHITE) : null;
-                content = HoverEvent.showEntity(Key.key(type.asString()), uuid, name);
+                try {
+                    content = HoverEvent.showEntity(Key.key(type.asString()), uuid, name);
+                }
+                catch (InvalidKeyException ex) {
+                    return true;
+                }
             }
         }
         else {
@@ -137,6 +147,10 @@ public class HoverFormatHelper {
                 attribute.echoError("Invalid hover object '" + object + "' specified for type 'SHOW_ENTITY': must be an EntityTag.");
                 return null;
             }
+            if (toShow.getUUID() == null || toShow.getBukkitEntityType() == null) {
+                attribute.echoError("Invalid hover object '" + object + "' specified for type 'SHOW_ENTITY': entity must be spawned with a valid UUID and type.");
+                return null;
+            }
             return createEntityHoverData(toShow.getUUID(), toShow.getBukkitEntityType().key(), toShow.getBukkitEntity() != null ? toShow.getBukkitEntity().customName() : null).savable();
         }
         else if (action == HoverEvent.Action.SHOW_ITEM) {
@@ -158,7 +172,7 @@ public class HoverFormatHelper {
 
     private static HoverEventSource<HoverEvent.ShowEntity> parseLegacyEntityHover(String input) {
         EntityTag entity = EntityTag.valueOf(input, CoreUtilities.basicContext);
-        if (entity == null) {
+        if (entity == null || entity.getUUID() == null || entity.getBukkitEntityType() == null) {
             return null;
         }
         Component name = null;

@@ -114,7 +114,7 @@ public class ItemScriptContainer extends ScriptContainer {
     //             # | All recipes must include this key!
     //             type: shaped
     //             # The recipe can optionally have a custom internal recipe ID (for recipe books).
-    //             # If not specified, will be of the form "<type>_<script.name>_<id>" where ID is the recipe list index (starting at 1, counting up).
+    //             # If not specified, will be of the form "<type>_recipe_<script.name>_<id>" where ID is the recipe list index (starting at 1, counting up).
     //             # IDs will always have the namespace "denizen". So, for the below, the full ID is "denizen:my_custom_item_id"
     //             # Note that most users should not set a custom ID. If you choose to set a custom one, be careful to avoid duplicates or invalid text.
     //             # Note that the internal rules for Recipe IDs are very strict (limited to "a-z", "0-9", "/", ".", "_", or "-").

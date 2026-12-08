@@ -1,6 +1,7 @@
 package com.denizenscript.denizen.events.player;
 
 import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
+import com.denizenscript.denizen.utilities.inventory.SlotHelper;
 import com.denizenscript.denizen.events.BukkitScriptEvent;
 import com.denizenscript.denizen.objects.*;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -108,7 +109,7 @@ public class PlayerClicksInInventoryScriptEvent extends BukkitScriptEvent implem
         registerCouldMatcher("player (<'click_type'>) clicks (<item>) in <inventory>");
         registerSwitches("with", "in_area", "action", "slot");
         this.<PlayerClicksInInventoryScriptEvent, ItemTag>registerDetermination(null, ItemTag.class, (evt, context, current) -> {
-            event.setCurrentItem(current.getItemStack());
+            evt.event.setCurrentItem(current.getItemStack());
         });
     }
 
@@ -175,8 +176,18 @@ public class PlayerClicksInInventoryScriptEvent extends BukkitScriptEvent implem
         if (!runGenericSwitchCheck(path, "action", event.getAction().name())) {
             return false;
         }
-        if (!trySlot(path, "slot", event.getWhoClicked(), event.getSlot()) && !runGenericSwitchCheck(path, "slot", event.getSlotType().name())) {
-            return false;
+        String slotSwitch = path.switches.get("slot");
+        if (slotSwitch != null) {
+            boolean negate = false;
+            while (slotSwitch.startsWith("!")) {
+                negate = !negate;
+                slotSwitch = slotSwitch.substring(1);
+            }
+            boolean matched = SlotHelper.doesMatch(slotSwitch, event.getWhoClicked(), event.getSlot())
+                    || runGenericCheck(slotSwitch, event.getSlotType().name());
+            if (matched == negate) {
+                return false;
+            }
         }
         return super.matches(path);
     }

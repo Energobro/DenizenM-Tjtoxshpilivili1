@@ -56,7 +56,7 @@ public class EntityPatrolTarget implements Property {
         // @mechanism EntityTag.patrol_target
         // @group properties
         // @description
-        // If the entity is raider mob (like a pillager), returns whether the entity is allowed to join active raids.
+        // If the entity is a raider mob (like a pillager), returns the LocationTag of its patrol target block, if any.
         // -->
         PropertyParser.registerTag(EntityPatrolTarget.class, LocationTag.class, "patrol_target", (attribute, object) -> {
             Block target = ((Raider) object.entity.getBukkitEntity()).getPatrolTarget();
@@ -75,7 +75,7 @@ public class EntityPatrolTarget implements Property {
         // @name patrol_target
         // @input LocationTag
         // @description
-        // If the entity is raider mob (like a pillager), changes whether the entity is allowed to join active raids.
+        // If the entity is a raider mob (like a pillager), sets the patrol target block location, or clears it if no value is specified.
         // @tags
         // <EntityTag.patrol_target>
         // -->

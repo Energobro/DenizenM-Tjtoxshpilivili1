@@ -41,9 +41,10 @@ public class DenizenCommandHandler {
     //
     // Additionally:
     // denizen.npc.health, denizen.npc.sneak,
-    // denizen.npc.effect, denizen.npc.fish, denizen.npc.sleep, denizen.npc.stand,
-    // denizen.npc.sit, denizen.npc.nameplate, denizen.npc.nickname, denizen.npc.trigger,
-    // denizen.npc.assign, denizen.npc.constants, denizen.npc.pushable
+    // denizen.npc.fish, denizen.npc.sleep, denizen.npc.stand,
+    // denizen.npc.sit, denizen.npc.nickname, denizen.npc.trigger,
+    // denizen.npc.assign, denizen.npc.constants, denizen.npc.pushable,
+    // denizen.npc.mirror, denizen.npc.invisible
     //
     // However, we recommend just giving op to whoever needs to access Denizen - they can op themselves through Denizen anyway, why not save the trouble?
     // ( EG, /ex execute as_server "op <player.name>" )
@@ -321,7 +322,7 @@ public class DenizenCommandHandler {
         }
         String filter = null;
         if (args.hasValueFlag("filter")) {
-            filter = args.getFlag("filter");
+            filter = CoreUtilities.toLowerCase(args.getFlag("filter"));
         }
         Set<String> scripts = ScriptRegistry.scriptContainers.keySet();
         Paginator paginator = new Paginator().header("Scripts");
@@ -331,7 +332,7 @@ public class DenizenCommandHandler {
             if (type != null) {
                 if (scriptContainer.getContainerType().equalsIgnoreCase(type)) {
                     if (filter != null) {
-                        if (script.contains(filter.toUpperCase())) {
+                        if (script.contains(filter)) {
                             paginator.addLine("<a>" + scriptContainer.getContainerType().substring(0, 3) + "  <b>" + script);
                         }
                     }
@@ -341,7 +342,7 @@ public class DenizenCommandHandler {
                 }
             }
             else if (filter != null) {
-                if (script.contains(filter.toUpperCase())) {
+                if (script.contains(filter)) {
                     paginator.addLine("<a>" + scriptContainer.getContainerType().substring(0, 3) + "  <b>" + script);
                 }
             }

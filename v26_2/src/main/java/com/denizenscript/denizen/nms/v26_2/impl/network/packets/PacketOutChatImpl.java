@@ -2,7 +2,7 @@ package com.denizenscript.denizen.nms.v26_2.impl.network.packets;
 
 import com.denizenscript.denizen.nms.interfaces.packets.PacketOutChat;
 import com.denizenscript.denizen.utilities.PaperAPITools;
-import net.md_5.bungee.chat.ComponentSerializer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundPlayerChatPacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import org.bukkit.craftbukkit.util.CraftChatMessage;
@@ -24,7 +24,8 @@ public class PacketOutChatImpl extends PacketOutChat {
 
     public PacketOutChatImpl(ClientboundPlayerChatPacket internal) {
         playerPacket = internal;
-        rawJson = ComponentSerializer.toString(internal.body().content());
+        Component content = internal.unsignedContent() != null ? internal.unsignedContent() : Component.literal(internal.body().content());
+        rawJson = CraftChatMessage.toJSON(content);
         message = PaperAPITools.instance.parseJsonToText(rawJson);
     }
 

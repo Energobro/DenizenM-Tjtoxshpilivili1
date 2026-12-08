@@ -72,8 +72,14 @@ public class ResetCommand extends AbstractCommand {
                 arg.reportUnhandled();
             }
         }
+        if (!scriptEntry.hasObject("type")) {
+            throw new InvalidArgumentsException("Must specify a valid reset type (cooldown or global_cooldown)!");
+        }
         if (!scriptEntry.getObject("type").equals(Type.GLOBAL_COOLDOWN)) {
             scriptEntry.defaultObject("players", Utilities.getEntryPlayer(scriptEntry));
+            if (!scriptEntry.hasObject("players")) {
+                throw new InvalidArgumentsException("Must specify a player or have a linked player!");
+            }
         }
         if (!scriptEntry.hasObject("script")) {
             throw new InvalidArgumentsException("Must specify a script!");

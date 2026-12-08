@@ -118,23 +118,20 @@ public class NPCCommandHandler {
     // @name /npc constant command
     // @group Console Commands
     // @description
-    // The /npc constants command configures a NPC's constants. Uses Denizen's ConstantTrait to keep track of
+    // The /npc constants command configures a NPC's constants. Uses Denizen's ConstantsTrait to keep track of
     // NPC-specific constants. This provides seamless integration with an assignment script's 'Default Constants' in
     // which text variables can be stored and retrieved with the use of 'replaceable tags', or API. Constants set at
     // the NPC level override any constants from the NPC's assignment script.
     //
-    // Constants may be used in several ways: Setting, Removing, and Viewing
+    // Constants may be managed in two ways: Setting and Removing
     //
     // To set a constant, all that is required is a name and value. Use the Bukkit command in the
-    // following manner: (Note the use of quotes on multi world values)
+    // following manner: (Note the use of quotes on multi word values)
     // /npc constant --set constant_name --value 'multi word value'
     //
     // Removing a constant from an NPC only requires a name. Note: It is not possible to remove a
     // constant set by the NPCs Assignment Script, except by modifying the script itself.
     // /npc constant --remove constant_name
-    //
-    // Viewing constants is easy, just use '/npc constant #', specifying a page number. Constants which
-    // have been overridden by the NPC are formatted with a strike-through to indicate this case.
     //
     // To reference a constant value, use the replaceable tag to get the NPCs 'constant' attribute. For example:
     // <npc.constant[constant_name]>. Constants may also have other tags in their value, which will be replaced

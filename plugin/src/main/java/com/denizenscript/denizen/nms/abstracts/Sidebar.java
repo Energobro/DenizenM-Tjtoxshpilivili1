@@ -106,12 +106,14 @@ public abstract class Sidebar {
     }
 
     public List<String> getLinesText() {
-        return new ArrayList<>(Arrays.asList(display.lines));
+        Display current = display;
+        return new ArrayList<>(Arrays.asList(current.lines).subList(0, current.count));
     }
 
     /** A copy, because the stored array is part of a published Display and must not be written to. */
     public int[] getScores() {
-        return display.scores.clone();
+        Display current = display;
+        return Arrays.copyOf(current.scores, current.count);
     }
 
     public final void setTitle(String title) {

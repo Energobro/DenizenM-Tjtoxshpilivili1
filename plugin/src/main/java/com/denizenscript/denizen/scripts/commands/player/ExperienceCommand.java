@@ -97,7 +97,7 @@ public class ExperienceCommand extends AbstractCommand {
 
     public static void takeExperience(PlayerTag player, int toTake) {
         int pastLevelStart = (int) (player.getExp() * XP_FOR_NEXT_LEVEL(player.getLevel()));
-        while (toTake >= pastLevelStart) {
+        while (toTake > pastLevelStart) {
             toTake -= pastLevelStart;
             player.setExp(0);
             if (player.getLevel() == 0) {

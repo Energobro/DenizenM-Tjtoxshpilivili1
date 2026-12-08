@@ -1351,7 +1351,8 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Works with offline players.
         // -->
         tagProcessor.registerTag(ElementTag.class, "uuid", (attribute, object) -> {
-            return new ElementTag(object.getUUID().toString(), true);
+            UUID uuid = object.getUUID();
+            return uuid == null ? null : new ElementTag(uuid.toString(), true);
         });
 
         // <--[tag]
@@ -2137,14 +2138,14 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // This is the entity that a hostile mob is currently trying to attack.
         // -->
         registerSpawnedOnlyTag(EntityFormObject.class, "target", (attribute, object) -> {
-            if (object.getBukkitEntity() instanceof Creature) {
-                Entity target = ((Creature) object.getLivingEntity()).getTarget();
+            if (object.getBukkitEntity() instanceof Mob mob) {
+                Entity target = mob.getTarget();
                 if (target != null) {
                     return new EntityTag(target).getDenizenObject();
                 }
             }
-            else if (object.getBukkitEntity() instanceof ShulkerBullet) {
-                Entity target = ((ShulkerBullet) object.getLivingEntity()).getTarget();
+            else if (object.getBukkitEntity() instanceof ShulkerBullet bullet) {
+                Entity target = bullet.getTarget();
                 if (target != null) {
                     return new EntityTag(target).getDenizenObject();
                 }
@@ -2248,7 +2249,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             if (!(object.getBukkitEntity() instanceof Item)) {
                 return null;
             }
-            return new DurationTag(((Item) object.getBukkitEntity()).getPickupDelay() * 20);
+            return new DurationTag((long) ((Item) object.getBukkitEntity()).getPickupDelay());
         }, "pickupdelay");
 
         // <--[tag]
@@ -2511,7 +2512,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
 
         // <--[tag]
         // @attribute <EntityTag.weapon_damage[(<entity>)]>
-        // @returns ElementTag(Number)
+        // @returns ElementTag(Decimal)
         // @group properties
         // @description
         // Returns the amount of damage the entity will do based on its held item.
@@ -3352,7 +3353,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             // Returns the entity's entire raw NBT data as a MapTag.
             // See <@link language Raw NBT Encoding> for more information.
             // -->
-            tagProcessor.registerTag(MapTag.class, "all_raw_nbt", (attribute, object) -> {
+            registerSpawnedOnlyTag(MapTag.class, "all_raw_nbt", (attribute, object) -> {
                 CompoundBinaryTag tag = NMSHandler.entityHelper.getRawNBT(object.getBukkitEntity());
                 return (MapTag) ItemRawNBT.nbtTagToObject(tag);
             });
@@ -3588,7 +3589,12 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // <EntityTag.can_breed>
         // -->
         if (mechanism.matches("can_breed") && mechanism.requireBoolean()) {
-            ((Ageable) getLivingEntity()).setBreed(true);
+            if (getBukkitEntity() instanceof Breedable breedable) {
+                breedable.setBreed(mechanism.getValue().asBoolean());
+            }
+            else {
+                mechanism.echoError("Entity is not breedable!");
+            }
         }
 
         // <--[mechanism]
@@ -4369,7 +4375,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name fish_hook_min_lure_time
         // @input DurationTag
         // @description
-        // Returns the minimum possible time before this fish hook can lure a fish.
+        // Sets the minimum possible time before this fish hook can lure a fish.
         // @tags
         // <EntityTag.fish_hook_min_lure_time>
         // -->
@@ -4386,7 +4392,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // @name fish_hook_max_lure_time
         // @input DurationTag
         // @description
-        // Returns the maximum possible time before this fish hook will lure a fish.
+        // Sets the maximum possible time before this fish hook will lure a fish.
         // @tags
         // <EntityTag.fish_hook_max_lure_time>
         // -->
@@ -4606,6 +4612,9 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             return trySpecialEntityMatcher(text, isCitizensNPC());
         }
         if (text.startsWith("npc_") && !text.startsWith("npc_flagged")) {
+            if (!isCitizensNPC()) {
+                return false;
+            }
             String check = text.substring("npc_".length());
             if (specialEntityMatchables.contains(check)) {
                 if (check.equals("player")) { // Special case

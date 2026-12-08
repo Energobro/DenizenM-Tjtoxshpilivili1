@@ -31,8 +31,8 @@ public class MapCursor extends MapObject {
         return Utilities.elementToEnumlike(new ElementTag(tag(typeTag, player)), org.bukkit.map.MapCursor.Type.class);
     }
 
-    private byte yawToDirection(double yaw) {
-        return (byte) (Math.floor((yaw / 22.5) + 0.5) % 16);
+    private static byte yawToDirection(double yaw) {
+        return (byte) Math.floorMod((int) Math.floor((yaw / 22.5) + 0.5), 16);
     }
 
     @Override

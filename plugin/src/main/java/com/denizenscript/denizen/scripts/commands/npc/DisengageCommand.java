@@ -26,7 +26,7 @@ public class DisengageCommand extends AbstractCommand {
     // @Group npc
     //
     // @Description
-    // Re-enables any toggled triggers that have been disabled by disengage.
+    // Re-enables any toggled triggers that have been disabled by engage.
     // Using disengage inside scripts must have an NPC to reference, or one may be specified by supplying a valid NPCTag object with the npc argument.
     //
     // Engaging an NPC by default affects all players attempting to interact with the NPC.

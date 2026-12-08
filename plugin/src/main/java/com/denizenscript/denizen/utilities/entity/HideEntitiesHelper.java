@@ -28,7 +28,7 @@ public class HideEntitiesHelper {
         public HashSet<String> matchersHidden = new HashSet<>();
 
         public boolean shouldHideViaMatcher(Entity entity) {
-            if (entity == null) {
+            if (entity == null || entity.getUniqueId().equals(player)) {
                 return false;
             }
             if (!matchersHidden.isEmpty()) {
@@ -52,7 +52,7 @@ public class HideEntitiesHelper {
         }
 
         public boolean shouldHide(Entity entity) {
-            if (entity == null) {
+            if (entity == null || entity.getUniqueId().equals(player)) {
                 return false;
             }
             if (overridinglyShow.contains(entity.getUniqueId())) {

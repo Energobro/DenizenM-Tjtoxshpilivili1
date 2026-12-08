@@ -99,10 +99,10 @@ public class ClickableCommand extends BracedCommand {
     // - narrate "Do you want to know the secret? <blue><element[Yes].on_click[<entry[secretmessage].command>]><reset> / No."
     // @Usage
     // Use to generate a clickable message and cancel it manually later.
-    // - clickable test_script save:my_clickable save:myclickable
+    // - clickable test_script save:my_clickable
     // - narrate "Click <blue><element[here].on_click[<entry[my_clickable].command>]><reset> before you land!"
     // - waituntil rate:1s max:30s <player.is_on_ground>
-    // - clickable cancel:<entry[myclickable].id>
+    // - clickable cancel:<entry[my_clickable].id>
     //
     // -->
 

@@ -1368,7 +1368,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // @attribute <server.plugins>
         // @returns ListTag(PluginTag)
         // @description
-        // Gets a list of currently enabled PluginTags from the server.
+        // Gets a list of all loaded PluginTags from the server (including disabled plugins).
         // -->
         tagProcessor.registerTag(ListTag.class, "plugins", (attribute, object) -> {
             listDeprecateWarn(attribute);

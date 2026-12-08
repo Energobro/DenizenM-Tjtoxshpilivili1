@@ -82,8 +82,8 @@ public class InventoryTrackerSystem implements Listener {
         }
         if (!idTrackedInventories.containsKey(tagForm.uniquifier)) {
             idTrackedInventories.put(tagForm.uniquifier, tagForm);
-            temporaryInventoryLinks.put(inventory, tagForm);
         }
+        temporaryInventoryLinks.put(inventory, tagForm);
     }
 
     public static void setup() {

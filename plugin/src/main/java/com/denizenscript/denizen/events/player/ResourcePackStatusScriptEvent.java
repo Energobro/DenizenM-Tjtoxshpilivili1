@@ -21,7 +21,7 @@ public class ResourcePackStatusScriptEvent extends BukkitScriptEvent {
     // @Switch status:<status> to only process the event when a specific status is returned. Same status names as returned by 'context.status'.
     //
     // @Context
-    // <context.status> returns an ElementTag of the status. Can be: SUCCESSFULLY_LOADED, DECLINED, FAILED_DOWNLOAD, ACCEPTED.
+    // <context.status> returns an ElementTag of the status. Can be: SUCCESSFULLY_LOADED, DECLINED, FAILED_DOWNLOAD, ACCEPTED, DOWNLOADED, INVALID_URL, FAILED_RELOAD, DISCARDED.
     //
     // @Player Always.
     //

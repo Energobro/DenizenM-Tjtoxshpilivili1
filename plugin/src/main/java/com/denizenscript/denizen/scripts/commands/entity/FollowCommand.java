@@ -45,7 +45,7 @@ public class FollowCommand extends AbstractCommand {
     // The 'max' and 'allow_wander' arguments can only be used on non-NPC entities.
     //
     // @Tags
-    // <NPCTag.navigator.target_entity> returns the entity the npc is following.
+    // <NPCTag.target_entity> returns the entity the npc is following.
     //
     // @Usage
     // To make an NPC follow the player in an interact script.

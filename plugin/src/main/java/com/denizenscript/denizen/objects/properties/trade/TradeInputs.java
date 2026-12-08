@@ -38,11 +38,19 @@ public class TradeInputs extends TradeProperty<ListTag> {
             return;
         }
         for (ItemTag item : list) {
-            ingredients.add(item.getItemStack());
+            ItemStack stack = item.getItemStack();
+            if (stack == null || stack.getType().isAir() || stack.getAmount() <= 0) {
+                mechanism.echoError("Trade recipe input cannot be air/empty!");
+                continue;
+            }
+            ingredients.add(stack);
         }
         if (ingredients.size() > 2) {
-            mechanism.echoError("Trade recipe input was given " + list.size() + " items. Only using the first two items!");
+            mechanism.echoError("Trade recipe input was given " + ingredients.size() + " items. Only using the first two items!");
             ingredients = ingredients.subList(0, 2);
+        }
+        if (ingredients.isEmpty()) {
+            return;
         }
         getRecipe().setIngredients(ingredients);
     }

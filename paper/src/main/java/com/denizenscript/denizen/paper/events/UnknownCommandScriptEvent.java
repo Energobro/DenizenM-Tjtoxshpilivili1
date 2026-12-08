@@ -31,8 +31,6 @@ public class UnknownCommandScriptEvent extends BukkitScriptEvent implements List
     //
     // @Group Paper
     //
-    // @Cancellable true
-    //
     // @Triggers when an unknown command is processed by the server.
     //
     // @Context

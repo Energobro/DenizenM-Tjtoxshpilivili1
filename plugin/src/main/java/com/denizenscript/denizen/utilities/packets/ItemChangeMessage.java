@@ -39,7 +39,7 @@ public class ItemChangeMessage implements Listener {
         ItemTag itemTag = new ItemTag(item);
         NMSHandler.itemHelper.setDisplayName(itemTag, message);
         int slot = player.getInventory().getHeldItemSlot() + 36;
-        NMSHandler.packetHelper.setSlot(player, slot, item, true);
+        NMSHandler.packetHelper.setSlot(player, slot, itemTag.getItemStack(), true);
         slotChanged.put(player.getUniqueId(), slot);
     }
 

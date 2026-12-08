@@ -34,7 +34,7 @@ public class PlayerElytraBoostScriptEvent extends BukkitScriptEvent implements L
     // @Context
     // <context.item> returns the firework item used to boost.
     // <context.entity> returns the firework entity that was spawned.
-    // <context.should_keep> returns whether the firework item gets consumed.
+    // <context.should_keep> returns an ElementTag(Boolean) of whether the firework item should be kept (not consumed).
     //
     // @Player Always.
     //

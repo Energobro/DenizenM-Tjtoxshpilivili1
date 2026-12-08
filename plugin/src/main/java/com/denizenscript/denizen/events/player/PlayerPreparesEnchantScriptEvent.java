@@ -26,6 +26,8 @@ public class PlayerPreparesEnchantScriptEvent extends BukkitScriptEvent implemen
     //
     // @Group Player
     //
+    // @Cancellable true
+    //
     // @Triggers when a player prepares to enchant an item.
     //
     // @Context

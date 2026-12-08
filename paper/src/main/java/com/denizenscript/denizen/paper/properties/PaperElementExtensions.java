@@ -59,7 +59,7 @@ public class PaperElementExtensions {
         // @Plugin Paper
         // @group conversion
         // @description
-        // Un-hides the element's text from invisible color codes back to normal text.
+        // Converts Minecraft-style "raw JSON" text back to normal colored text.
         // Inverts <@link tag ElementTag.to_raw_json>.
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "from_raw_json", (attribute, object) -> {
@@ -400,7 +400,7 @@ public class PaperElementExtensions {
             else if (colorName.startsWith("co@")) {
                 ColorTag color = ColorTag.valueOf(colorName, attribute.context);
                 if (color == null) {
-                    if (!TagManager.isStaticParsing) {
+                    if (!TagManager.isStaticParsing()) {
                         attribute.echoError("Color '" + colorName + "' doesn't exist (for ElementTag.color[...]).");
                     }
                     return null;
@@ -422,7 +422,7 @@ public class PaperElementExtensions {
                         }
                         return new ElementTag(FormattedTextHelper.LEGACY_SECTION + "[color=#" + hex + "]" + object.asString() + FormattedTextHelper.LEGACY_SECTION + "[reset=color]", true);
                     }
-                    if (!TagManager.isStaticParsing) {
+                    if (!TagManager.isStaticParsing()) {
                         attribute.echoError("Color '" + colorName + "' doesn't exist (for ElementTag.color[...]).");
                     }
                     return null;

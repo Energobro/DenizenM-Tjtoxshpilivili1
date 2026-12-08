@@ -73,10 +73,13 @@ public class DataPersistenceFlagTracker extends MapTagBasedFlagTracker {
             if (!(map instanceof MapTag)) {
                 continue;
             }
-            if (isExpired(((MapTag) map).getObject(expirationString))) {
-                holder.getPersistentDataContainer().remove(key);
+            ObjectTag expiration = ((MapTag) map).getObject(expirationString);
+            if (expiration != null) {
+                if (isExpired(expiration)) {
+                    holder.getPersistentDataContainer().remove(key);
+                    continue;
+                }
                 containsAnyToCheck = true;
-                continue;
             }
             ObjectTag subValue = ((MapTag) map).getObject(valueString);
             if (subValue instanceof MapTag) {

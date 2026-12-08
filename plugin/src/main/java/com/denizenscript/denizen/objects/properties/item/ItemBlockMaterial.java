@@ -12,6 +12,7 @@ public class ItemBlockMaterial implements Property {
 
     public static boolean describes(ObjectTag item) {
         return item instanceof ItemTag
+                && ((ItemTag) item).getBukkitMaterial().isBlock()
                 && ((ItemTag) item).getItemMeta() instanceof BlockDataMeta;
     }
 
@@ -91,8 +92,12 @@ public class ItemBlockMaterial implements Property {
         // <ItemTag.block_material>
         // -->
         if (mechanism.matches("block_material") && mechanism.requireObject(MaterialTag.class)) {
-            BlockDataMeta meta = (BlockDataMeta) item.getItemMeta();
             MaterialTag mat = mechanism.valueAsType(MaterialTag.class);
+            if (!mat.hasModernData()) {
+                mechanism.echoError("Material '" + mat + "' is not a block material.");
+                return;
+            }
+            BlockDataMeta meta = (BlockDataMeta) item.getItemMeta();
             meta.setBlockData(mat.getModernData());
             item.setItemMeta(meta);
         }

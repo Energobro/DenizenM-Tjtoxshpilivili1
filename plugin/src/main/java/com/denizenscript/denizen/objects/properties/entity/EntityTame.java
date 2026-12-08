@@ -127,8 +127,9 @@ public class EntityTame implements Property {
                 mechanism.echoError("Missing value for 'tame' mechanism!");
                 return;
             }
-            if (new ElementTag(list.get(0)).isBoolean()) {
-                ((Tameable) entity.getBukkitEntity()).setTamed(mechanism.getValue().asBoolean());
+            ElementTag state = new ElementTag(list.get(0));
+            if (state.isBoolean()) {
+                ((Tameable) entity.getBukkitEntity()).setTamed(state.asBoolean());
             }
             else {
                 mechanism.echoError("Invalid boolean value!");
@@ -151,11 +152,11 @@ public class EntityTame implements Property {
         // <EntityTag.owner>
         // -->
         if (mechanism.matches("owner")) {
-            if (mechanism.hasValue() && mechanism.requireObject(PlayerTag.class)) {
-                ((Tameable) entity.getBukkitEntity()).setOwner(mechanism.valueAsType(PlayerTag.class).getOfflinePlayer());
-            }
-            else {
+            if (!mechanism.hasValue()) {
                 ((Tameable) entity.getBukkitEntity()).setOwner(null);
+            }
+            else if (mechanism.requireObject(PlayerTag.class)) {
+                ((Tameable) entity.getBukkitEntity()).setOwner(mechanism.valueAsType(PlayerTag.class).getOfflinePlayer());
             }
         }
 

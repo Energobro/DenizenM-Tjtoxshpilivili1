@@ -22,6 +22,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -39,6 +40,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
@@ -172,9 +174,13 @@ public class EntityHelperImpl extends EntityHelper {
     @Override
     public void forceInteraction(Player player, Location location) {
         ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
-        BlockHelperImpl.getNMSState(location.getBlock()).useItemOn(nmsPlayer.getMainHandItem(), ((CraftWorld) location.getWorld()).getHandle(),
-                nmsPlayer, InteractionHand.MAIN_HAND,
-                new BlockHitResult(new Vec3(0, 0, 0), null, Handler.toBlockPos(location), false));
+        ServerLevel nmsLevel = ((CraftWorld) location.getWorld()).getHandle();
+        BlockState blockState = BlockHelperImpl.getNMSState(location.getBlock());
+        BlockHitResult hitResult = new BlockHitResult(new Vec3(location.getX(), location.getY(), location.getZ()), Direction.UP, Handler.toBlockPos(location), false);
+        InteractionResult result = blockState.useItemOn(nmsPlayer.getMainHandItem(), nmsLevel, nmsPlayer, InteractionHand.MAIN_HAND, hitResult);
+        if (result instanceof InteractionResult.TryEmptyHandInteraction) {
+            blockState.useWithoutItem(nmsLevel, nmsPlayer, hitResult);
+        }
     }
 
     @Override
@@ -200,8 +206,9 @@ public class EntityHelperImpl extends EntityHelper {
             return;
         }
         UUID uuid = follower.getUniqueId();
-        if (followTasks.containsKey(uuid)) {
-            followTasks.get(uuid).cancel();
+        BukkitTask task = followTasks.remove(uuid);
+        if (task != null) {
+            task.cancel();
         }
     }
 
@@ -227,20 +234,23 @@ public class EntityHelperImpl extends EntityHelper {
 
         UUID uuid = follower.getUniqueId();
 
-        if (followTasks.containsKey(uuid)) {
-            followTasks.get(uuid).cancel();
+        BukkitTask oldTask = followTasks.remove(uuid);
+        if (oldTask != null) {
+            oldTask.cancel();
         }
 
         final int locationNearInt = (int) Math.floor(lead);
         final boolean hasMax = maxRange > lead;
 
-        followTasks.put(follower.getUniqueId(), new BukkitRunnable() {
+        followTasks.put(uuid, new BukkitRunnable() {
 
             private boolean inRadius = false;
 
             public void run() {
                 if (!target.isValid() || !follower.isValid()) {
                     this.cancel();
+                    followTasks.remove(uuid);
+                    return;
                 }
                 followerNavigation.setSpeedModifier(2D);
                 Location targetLocation = target.getLocation();
@@ -254,6 +264,8 @@ public class EntityHelperImpl extends EntityHelper {
                         }
                         else {
                             cancel();
+                            followTasks.remove(uuid);
+                            return;
                         }
                     }
                     else {
@@ -286,10 +298,16 @@ public class EntityHelperImpl extends EntityHelper {
     @Override
     public void walkTo(final LivingEntity entity, Location location, Double speed, final Runnable callback) {
         if (entity == null || location == null) {
+            if (callback != null) {
+                Bukkit.getScheduler().runTask(NMSHandler.getJavaPlugin(), callback);
+            }
             return;
         }
         net.minecraft.world.entity.Entity nmsEntity = ((CraftEntity) entity).getHandle();
         if (!(nmsEntity instanceof final Mob nmsMob)) {
+            if (callback != null) {
+                Bukkit.getScheduler().runTask(NMSHandler.getJavaPlugin(), callback);
+            }
             return;
         }
         final PathNavigation entityNavigation = nmsMob.getNavigation();
@@ -344,6 +362,12 @@ public class EntityHelperImpl extends EntityHelper {
         // TODO: generate waypoints to the target location?
         else {
             entity.teleport(location);
+            if (aiDisabled) {
+                entity.setAI(false);
+            }
+            if (callback != null) {
+                Bukkit.getScheduler().runTask(NMSHandler.getJavaPlugin(), callback);
+            }
         }
     }
 
@@ -704,7 +728,7 @@ public class EntityHelperImpl extends EntityHelper {
         SpawnerBlockEntity nmsSpawner = BlockHelperImpl.getTE((CraftCreatureSpawner) spawner);
         ServerLevel level = ((CraftWorld) spawner.getWorld()).getHandle();
         net.minecraft.world.entity.Entity nmsEntity = nmsSpawner.getSpawner().getOrCreateDisplayEntity(level, nmsSpawner.getBlockPos());
-        return new EntityTag(nmsEntity.getBukkitEntity());
+        return nmsEntity == null ? null : new EntityTag(nmsEntity.getBukkitEntity());
     }
 
     public static final Field ZOMBIE_INWATERTIME = ReflectionHelper.getFields(net.minecraft.world.entity.monster.zombie.Zombie.class).get("inWaterTime", int.class);

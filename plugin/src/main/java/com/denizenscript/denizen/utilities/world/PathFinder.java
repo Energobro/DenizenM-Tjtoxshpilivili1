@@ -19,6 +19,9 @@ public class PathFinder {
     public static AStarMachine ASTAR = AStarMachine.createWithDefaultStorage();
 
     public static List<LocationTag> getPath(Location start, Location dest) {
+        if (start == null || dest == null || start.getWorld() == null || !start.getWorld().equals(dest.getWorld())) {
+            return new ArrayList<>();
+        }
         VectorGoal goal = new VectorGoal(dest, 1);
         Path plan = (Path) ASTAR.runFully(goal, new VectorNode(goal, start, new ChunkBlockSource(start, 100), new NavigatorParameters().examiner(new MinecraftBlockExaminer())), 50000);
         if (plan == null) {

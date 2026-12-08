@@ -59,15 +59,16 @@ public class ItemCooldownCommand extends AbstractCommand {
     @Override
     public void parseArgs(ScriptEntry scriptEntry) throws InvalidArgumentsException {
         for (Argument arg : scriptEntry) {
-            if (!scriptEntry.hasObject("materials")
-                    && (arg.matchesArgumentType(MaterialTag.class)
-                    || arg.matchesArgumentType(ListTag.class))) {
-                scriptEntry.addObject("materials", arg.asType(ListTag.class).filter(MaterialTag.class, scriptEntry));
-            }
-            else if (!scriptEntry.hasObject("duration")
+            if (!scriptEntry.hasObject("duration")
                     && arg.matchesPrefix("d", "duration")
                     && arg.matchesArgumentType(DurationTag.class)) {
                 scriptEntry.addObject("duration", arg.asType(DurationTag.class));
+            }
+            else if (!scriptEntry.hasObject("materials")
+                    && !arg.hasPrefix()
+                    && (arg.matchesArgumentType(MaterialTag.class)
+                    || arg.matchesArgumentType(ListTag.class))) {
+                scriptEntry.addObject("materials", arg.asType(ListTag.class).filter(MaterialTag.class, scriptEntry));
             }
             else {
                 arg.reportUnhandled();

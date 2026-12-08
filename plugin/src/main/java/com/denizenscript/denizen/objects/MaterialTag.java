@@ -129,10 +129,11 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         if (object instanceof MaterialTag) {
             return getMaterial() == ((MaterialTag) object).getMaterial();
         }
-        else {
+        else if (object != null) {
             MaterialTag parsed = valueOf(object.toString(), CoreUtilities.noDebugContext);
-            return equals(parsed);
+            return parsed != null && getMaterial() == parsed.getMaterial();
         }
+        return false;
     }
 
     public MaterialTag(Material material) {
@@ -263,6 +264,12 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
     public boolean isFlagTrackerAsyncSafe() {
         // A material's flags are a corner of the server flag map, named after an enum constant this object already holds.
         return true;
+    }
+
+    public static void putSoundName(MapTag map, String key, Sound sound) {
+        if (sound != null) {
+            map.putObject(key, new ElementTag(sound.name()));
+        }
     }
 
     public static void register() {
@@ -565,6 +572,9 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // Returns the material's piston reaction. (Only for block materials).
         // -->
         tagProcessor.registerTag(ElementTag.class, "piston_reaction", (attribute, object) -> {
+            if (!object.material.isBlock()) {
+                return null;
+            }
             return new ElementTag(NMSHandler.blockHelper.getPushReaction(object.material));
         });
 
@@ -584,6 +594,7 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
             }
             if (!object.getMaterial().isBlock()) {
                 mechanism.echoError("'piston_reaction' mechanism is only valid for block types.");
+                return;
             }
             NMSHandler.blockHelper.setPushReaction(object.getMaterial(), input.asEnum(BlockHelper.PistonPushReaction.class));
         });
@@ -597,6 +608,9 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // This is a representation of how much time mining is needed to break a block.
         // -->
         tagProcessor.registerTag(ElementTag.class, "block_strength", (attribute, object) -> {
+            if (!object.material.isBlock()) {
+                return null;
+            }
             return new ElementTag(NMSHandler.blockHelper.getBlockStrength(object.material));
         });
 
@@ -636,6 +650,9 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
         // For the current instrument of a note block material refer to <@link tag MaterialTag.instrument>.
         // -->
         tagProcessor.registerTag(ElementTag.class, "produced_instrument", (attribute, object) -> {
+            if (!object.material.isBlock()) {
+                return null;
+            }
             return new ElementTag(NMSHandler.blockHelper.getInstrumentFor(object.getMaterial()));
         });
 
@@ -654,14 +671,19 @@ public class MaterialTag implements ObjectTag, Adjustable, FlaggableObject {
                 return null;
             }
             SoundGroup group = object.getModernData().getSoundGroup();
+            Sound breakSound = group.getBreakSound();
+            Sound stepSound = group.getStepSound();
+            Sound placeSound = group.getPlaceSound();
+            Sound hitSound = group.getHitSound();
+            Sound fallSound = group.getFallSound();
             MapTag result = new MapTag();
             result.putObject("volume", new ElementTag(group.getVolume()));
             result.putObject("pitch", new ElementTag(group.getPitch()));
-            result.putObject("break_sound", new ElementTag(group.getBreakSound().name()));
-            result.putObject("step_sound", new ElementTag(group.getStepSound().name()));
-            result.putObject("place_sound", new ElementTag(group.getPlaceSound().name()));
-            result.putObject("hit_sound", new ElementTag(group.getHitSound().name()));
-            result.putObject("fall_sound", new ElementTag(group.getFallSound().name()));
+            putSoundName(result, "break_sound", breakSound);
+            putSoundName(result, "step_sound", stepSound);
+            putSoundName(result, "place_sound", placeSound);
+            putSoundName(result, "hit_sound", hitSound);
+            putSoundName(result, "fall_sound", fallSound);
             return result;
         });
 

@@ -212,6 +212,7 @@ public class AbstractListenerPlayInImpl extends ServerGamePacketListenerImpl {
 
     @Override
     public void handleChatAck(ServerboundChatAckPacket serverboundchatackpacket) {
+        if (handlePacketIn(serverboundchatackpacket)) { return; }
         oldListener.handleChatAck(serverboundchatackpacket);
     }
 

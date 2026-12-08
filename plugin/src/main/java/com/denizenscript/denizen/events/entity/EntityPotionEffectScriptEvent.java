@@ -10,6 +10,7 @@ import com.denizenscript.denizencore.scripts.ScriptEntryData;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityEvent;
 import org.bukkit.event.entity.EntityPotionEffectEvent;
 
 public class EntityPotionEffectScriptEvent extends BukkitScriptEvent implements Listener {
@@ -126,7 +127,7 @@ public class EntityPotionEffectScriptEvent extends BukkitScriptEvent implements 
 
     @EventHandler
     public void onEntityPotionEffect(EntityPotionEffectEvent event) {
-        entity = new EntityTag(event.getEntity());
+        entity = new EntityTag(((EntityEvent) event).getEntity());
         this.event = event;
         fire(event);
     }

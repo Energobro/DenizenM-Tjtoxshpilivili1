@@ -35,31 +35,38 @@ public class DenizenPacketHandler {
     }
 
     public boolean receivePacket(final Player player, final PacketInSteerVehicle steerVehicle, Runnable allow) {
-        if (PlayerSteersEntityScriptEvent.instance.eventData.isEnabled) {
-            Runnable process = () -> {
-                if (!player.isInsideVehicle()) {
-                    return;
-                }
-                PlayerSteersEntityScriptEvent event = PlayerSteersEntityScriptEvent.instance;
-                event.player = PlayerTag.mirrorBukkitPlayer(player);
-                event.entity = new EntityTag(player.getVehicle());
-                event.sideways = new ElementTag(steerVehicle.getLeftwardInput());
-                event.forward = new ElementTag(steerVehicle.getForwardInput());
-                event.jump = new ElementTag(steerVehicle.getJumpInput());
-                event.dismount = new ElementTag(steerVehicle.getDismountInput());
-                event.cancelled = false;
-                event.modifyCancellation = (c) -> event.cancelled = c;
-                event.fire();
-                if (!event.cancelled) {
-                    allow.run();
-                }
-            };
-            if (Bukkit.isPrimaryThread()) {
-                process.run();
+        if (!PlayerSteersEntityScriptEvent.instance.eventData.isEnabled) {
+            allow.run();
+            return false;
+        }
+        Runnable process = () -> {
+            if (!player.isInsideVehicle()) {
+                allow.run();
+                return;
             }
-            else {
-                Bukkit.getScheduler().runTask(Denizen.getInstance(), process);
+            PlayerSteersEntityScriptEvent event = PlayerSteersEntityScriptEvent.instance;
+            event.player = PlayerTag.mirrorBukkitPlayer(player);
+            event.entity = new EntityTag(player.getVehicle());
+            event.sideways = new ElementTag(steerVehicle.getLeftwardInput());
+            event.forward = new ElementTag(steerVehicle.getForwardInput());
+            event.jump = new ElementTag(steerVehicle.getJumpInput());
+            event.dismount = new ElementTag(steerVehicle.getDismountInput());
+            event.cancelled = false;
+            event.modifyCancellation = (c) -> event.cancelled = c;
+            event.fire();
+            if (!event.cancelled) {
+                allow.run();
             }
+        };
+        if (Bukkit.isPrimaryThread()) {
+            process.run();
+        }
+        else {
+            Bukkit.getScheduler().runTask(Denizen.getInstance(), () -> {
+                if (player.isOnline()) {
+                    process.run();
+                }
+            });
         }
         return false;
     }
@@ -73,22 +80,22 @@ public class DenizenPacketHandler {
         if (!PlayerRaiseLowerItemScriptEvent.instance.eventData.isEnabled) {
             return;
         }
-        if (isHoldingRaisable(player)) {
-            Bukkit.getScheduler().runTask(Denizen.getInstance(), () -> {
+        Bukkit.getScheduler().runTask(Denizen.getInstance(), () -> {
+            if (player.isOnline() && isHoldingRaisable(player)) {
                 PlayerRaiseLowerItemScriptEvent.signalDidRaise(player);
-            });
-        }
+            }
+        });
     }
 
     public void receiveDigPacket(final Player player) {
         if (Denizen.supportsPaper || !PlayerRaiseLowerItemScriptEvent.instance.eventData.isEnabled) {
             return;
         }
-        if (isHoldingRaisable(player)) {
-            Bukkit.getScheduler().runTask(Denizen.getInstance(), () -> {
+        Bukkit.getScheduler().runTask(Denizen.getInstance(), () -> {
+            if (player.isOnline() && isHoldingRaisable(player)) {
                 PlayerRaiseLowerItemScriptEvent.signalDidLower(player, "lower");
-            });
-        }
+            }
+        });
     }
 
     public boolean shouldInterceptChatPacket() {

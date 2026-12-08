@@ -66,7 +66,7 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
     // @ExampleForReturns
     // - note %VALUE% as:my_new_inventory
     // @ExampleForReturns
-    // - inventory set o:%VALUE% d:stick slot:5
+    // - inventory set o:stick d:%VALUE% slot:5
     // @format
     // The identity format for inventories is the classification type of inventory to use. All other data is specified through properties.
     //
@@ -978,7 +978,7 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                 max = item.getMaxStackSize();
             }
             else {
-                max = 64;
+                max = Math.max(64, item.getMaxStackSize());
             }
             while (true) {
                 // Do we already have a stack of it?
@@ -1120,14 +1120,14 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
             return this;
         }
         for (int i = 0; i < c; i++) {
-            if (i >= items.length || items[i] == null) {
-                NMSHandler.itemHelper.setInventoryItem(inventory, new ItemStack(Material.AIR), slot + i);
-            }
-            ItemStack item = items[i];
             if (slot + i < 0 || slot + i >= inventory.getSize()) {
                 break;
             }
-            NMSHandler.itemHelper.setInventoryItem(inventory, item, slot + i);
+            if (i >= items.length || items[i] == null) {
+                NMSHandler.itemHelper.setInventoryItem(inventory, new ItemStack(Material.AIR), slot + i);
+                continue;
+            }
+            NMSHandler.itemHelper.setInventoryItem(inventory, items[i], slot + i);
         }
         if (Depends.citizens != null && idHolder instanceof NPCTag) {
             ((NPCTag) idHolder).getInventoryTrait().setContents(inventory.getContents());
@@ -1530,7 +1530,7 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                             continue;
                         }
                         ItemMeta meta = item.getItemMeta();
-                        if (item.getType() == Material.WRITTEN_BOOK && ((BookMeta) meta).getTitle().equalsIgnoreCase(search_string)) {
+                        if (item.getType() == Material.WRITTEN_BOOK && ((BookMeta) meta).hasTitle() && ((BookMeta) meta).getTitle().equalsIgnoreCase(search_string)) {
                             found_items += item.getAmount();
                             if (found_items >= qty) {
                                 break;
@@ -1550,7 +1550,7 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
                             continue;
                         }
                         ItemMeta meta = item.getItemMeta();
-                        if (item.getType() == Material.WRITTEN_BOOK && CoreUtilities.toLowerCase(((BookMeta) meta).getTitle()).contains(CoreUtilities.toLowerCase(search_string))) {
+                        if (item.getType() == Material.WRITTEN_BOOK && ((BookMeta) meta).hasTitle() && CoreUtilities.toLowerCase(((BookMeta) meta).getTitle()).contains(CoreUtilities.toLowerCase(search_string))) {
                             found_items += item.getAmount();
                             if (found_items >= qty) {
                                 break;
@@ -2193,8 +2193,8 @@ public class InventoryTag implements ObjectTag, Notable, Adjustable, FlaggableOb
         // @attribute <InventoryTag.recipe>
         // @returns ElementTag
         // @description
-        // Returns the recipe ID for the recipe currently formed in a crafting inventory.
-        // Returns a list in the Namespace:Key format, for example "minecraft:stick".
+        // Returns the recipe ID for the recipe currently formed in a crafting or smithing inventory.
+        // Returns an ID in the Namespace:Key format, for example "minecraft:stick".
         // -->
         tagProcessor.registerTag(ElementTag.class, "recipe", (attribute, object) -> {
             Recipe recipe;

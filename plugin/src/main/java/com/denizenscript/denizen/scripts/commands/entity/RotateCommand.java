@@ -110,7 +110,7 @@ public class RotateCommand extends AbstractCommand implements Holdable {
         scriptEntry.defaultObject("entities", Utilities.entryDefaultEntityList(scriptEntry, true));
         scriptEntry.defaultObject("yaw", new ElementTag(10));
         scriptEntry.defaultObject("pitch", new ElementTag(0));
-        scriptEntry.defaultObject("duration", new DurationTag(20));
+        scriptEntry.defaultObject("duration", new DurationTag(20L));
         scriptEntry.defaultObject("frequency", new DurationTag(1L));
         if (!scriptEntry.hasObject("entities")) {
             throw new InvalidArgumentsException("Must specify entity/entities!");
@@ -139,6 +139,7 @@ public class RotateCommand extends AbstractCommand implements Holdable {
             }
         }
         if (cancel) {
+            scriptEntry.setFinished(true);
             return;
         }
         BukkitRunnable task = new BukkitRunnable() {

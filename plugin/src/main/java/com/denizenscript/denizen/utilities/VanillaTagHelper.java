@@ -41,7 +41,7 @@ public class VanillaTagHelper {
         synchronized (writeLock) {
             HashMap<Material, HashSet<String>> byObject = deepCopy(tagsByMaterial);
             HashMap<String, HashSet<Material>> byKey = deepCopy(materialTagsByKey);
-            if (byKey.containsKey(tag.getKey().getKey())) {
+            if (byKey.containsKey(Utilities.namespacedKeyToString(tag.getKey()))) {
                 update(tag, byObject, byKey);
             }
             else {
@@ -56,7 +56,7 @@ public class VanillaTagHelper {
         synchronized (writeLock) {
             HashMap<EntityType, HashSet<String>> byObject = deepCopy(tagsByEntity);
             HashMap<String, HashSet<EntityType>> byKey = deepCopy(entityTagsByKey);
-            if (byKey.containsKey(tag.getKey().getKey())) {
+            if (byKey.containsKey(Utilities.namespacedKeyToString(tag.getKey()))) {
                 update(tag, byObject, byKey);
             }
             else {
@@ -64,6 +64,32 @@ public class VanillaTagHelper {
             }
             tagsByEntity = byObject;
             entityTagsByKey = byKey;
+        }
+    }
+
+    public static void setMaterialTags(Material material, HashSet<String> newTags) {
+        synchronized (writeLock) {
+            HashMap<Material, HashSet<String>> byObject = deepCopy(tagsByMaterial);
+            HashMap<String, HashSet<Material>> byKey = deepCopy(materialTagsByKey);
+            HashSet<String> oldTags = byObject.put(material, new HashSet<>(newTags));
+            if (oldTags != null) {
+                for (String oldTag : oldTags) {
+                    if (!newTags.contains(oldTag)) {
+                        HashSet<Material> mats = byKey.get(oldTag);
+                        if (mats != null) {
+                            mats.remove(material);
+                            if (mats.isEmpty()) {
+                                byKey.remove(oldTag);
+                            }
+                        }
+                    }
+                }
+            }
+            for (String newTag : newTags) {
+                byKey.computeIfAbsent(newTag, k -> new HashSet<>()).add(material);
+            }
+            tagsByMaterial = byObject;
+            materialTagsByKey = byKey;
         }
     }
 

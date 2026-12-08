@@ -26,11 +26,11 @@ public class VillagerReplenishesTradeScriptEvent extends BukkitScriptEvent imple
     // @Context
     // <context.entity> returns the EntityTag of the villager.
     // <context.trade> returns the TradeTag for the trade being replenished.
-    // <context.bonus> returns the number of bonus uses added.
+    // <context.bonus> returns the trade's current uses count (deprecated since MC 1.14 changed villager restocking; use <context.trade.uses> instead).
     //
     // @Determine
     // TradeTag to change the trade being replenished.
-    // ElementTag(Number) to change the number of bonus uses added.
+    // ElementTag(Number) (deprecated; has no effect since MC 1.14).
     // -->
 
     public VillagerReplenishesTradeScriptEvent() {

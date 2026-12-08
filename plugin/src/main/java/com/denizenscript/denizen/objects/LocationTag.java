@@ -74,8 +74,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
     // - teleport <player> %VALUE%
     // @format
     // The identity format for locations is <x>,<y>,<z>,<pitch>,<yaw>,<world>
-    // Note that you can leave off the world, and/or pitch and yaw, and/or the z value.
-    // You cannot leave off both the z and the pitch+yaw at the same time.
+    // Note that you can leave off the world, and/or pitch and yaw, or leave off z, pitch, yaw, and world together (for a 2D 'x,y' location).
+    // You cannot leave off z while keeping pitch+yaw or world.
     // For example, 'l@1,2.15,3,45,90,space' or 'l@7.5,99,3.2'
     //
     // @description
@@ -173,7 +173,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         if (string.startsWith("l@")) {
             string = string.substring(2);
         }
-        if (!TagManager.isStaticParsing) {
+        if (!TagManager.isStaticParsing()) {
             Notable noted = NoteManager.getSavedObject(string);
             if (noted instanceof LocationTag) {
                 return (LocationTag) noted;
@@ -183,7 +183,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         try {
             int size = split.size();
             if (size < 2 || size > 6) {
-                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
                     Debug.log("Minor: valueOf LocationTag returning null, not formatted as a LocationTag: " + string);
                 }
                 return null;
@@ -995,7 +995,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location to the left of this location based on pitch and yaw. Optionally specify a number of blocks to go left.
-        // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the yaw and the pitch set to 0.
+        // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the yaw and the pitch set to 0.
         // -->
         tagProcessor.registerTag(LocationTag.class, "left", (attribute, object) -> {
             Location loc = object.clone();
@@ -1010,7 +1010,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location to the right of this location based on pitch and yaw. Optionally specify a number of blocks to go right.
-        // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the yaw and the pitch set to 0.
+        // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the yaw and the pitch set to 0.
         // -->
         tagProcessor.registerTag(LocationTag.class, "right", (attribute, object) -> {
             Location loc = object.clone();
@@ -1025,7 +1025,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location above this location based on pitch and yaw. Optionally specify a number of blocks to go up.
-        // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the pitch.
+        // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the pitch.
         // To just get the location above this location, use <@link tag LocationTag.above> instead.
         // -->
         tagProcessor.registerTag(LocationTag.class, "up", (attribute, object) -> {
@@ -1041,8 +1041,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @group math
         // @description
         // Returns the location below this location based on pitch and yaw. Optionally specify a number of blocks to go down.
-        // This is equivalent to <@link tag LocationTag.forward> with a -90 degree rotation to the pitch.
-        // To just get the location above this location, use <@link tag LocationTag.below> instead.
+        // This is equivalent to <@link tag LocationTag.forward> with a +90 degree rotation to the pitch.
+        // To just get the location below this location, use <@link tag LocationTag.below> instead.
         // -->
         tagProcessor.registerTag(LocationTag.class, "down", (attribute, object) -> {
             Location loc = object.clone();
@@ -1425,7 +1425,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @mechanism LocationTag.spawner_max_nearby_entities
         // @group world
         // @description
-        // 	Returns the maximum nearby entities for the spawner (the radius mobs will spawn in).
+        // Returns the maximum number of nearby entities allowed before the spawner stops spawning.
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawner_max_nearby_entities", (attribute, object) -> {
             if (!(object.getBlockStateForTag(attribute) instanceof CreatureSpawner spawner)) {
@@ -1712,12 +1712,12 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                 return null;
             }
             LocationTag result = object.clone();
-            int ten = (int) Math.pow(10, attribute.getIntParam());
-            result.setX(((double) Math.round(result.getX() * ten)) / ten);
-            result.setY(((double) Math.round(result.getY() * ten)) / ten);
-            result.setZ(((double) Math.round(result.getZ() * ten)) / ten);
-            result.setYaw(((float) Math.round(result.getYaw() * ten)) / ten);
-            result.setPitch(((float) Math.round(result.getPitch() * ten)) / ten);
+            double ten = Math.pow(10, attribute.getIntParam());
+            result.setX(Math.round(result.getX() * ten) / ten);
+            result.setY(Math.round(result.getY() * ten) / ten);
+            result.setZ(Math.round(result.getZ() * ten) / ten);
+            result.setYaw((float) (Math.round(result.getYaw() * ten) / ten));
+            result.setPitch((float) (Math.round(result.getPitch() * ten) / ten));
             return result;
         });
 
@@ -2928,6 +2928,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <--[tag]
         // @attribute <LocationTag.find_npcs_within[<#.#>]>
         // @returns ListTag(NPCTag)
+        // @Plugin Citizens
         // @group finding
         // @description
         // Returns a list of NPCs within a radius.
@@ -3230,10 +3231,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         tagProcessor.registerTag(ElementTag.class, ElementTag.class, "format", (attribute, object, formatElem) -> {
             String format = formatElem.asString();
             String prefix = format.contains("$") ? "$" : "";
-            format = format.replace(prefix + "world", object.getWorldName() == null ? "" : object.getWorldName());
             format = object.formatHelper(format, prefix + "b", (d) -> String.valueOf((long) Math.floor(d)));
             format = object.formatHelper(format, prefix + "f", CoreUtilities::doubleToString);
             format = object.formatHelper(format, prefix + "s", (d) -> CoreUtilities.doubleToString(Math.round(d * 100) / 100.0));
+            format = format.replace(prefix + "world", object.getWorldName() == null ? "" : object.getWorldName());
             return new ElementTag(format, true);
         });
 
@@ -3931,7 +3932,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @mechanism LocationTag.furnace_cook_duration_total
         // @group world
         // @description
-        // Returns the total cook time a furnace has left.
+        // Returns the total cook time required for the furnace to finish cooking the current item.
         // -->
         tagProcessor.registerTag(DurationTag.class, "furnace_cook_duration_total", (attribute, object) -> {
             return new DurationTag((long) ((Furnace) object.getBlockStateForTag(attribute)).getCookTimeTotal());
@@ -4736,7 +4737,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // <LocationTag.disabled_slots>
         // @example
         // # Disables the slots in the top left and middle right
-        // - adjustblock <[location]> disabled_slots:1|6
+        // - adjust <[location]> disabled_slots:1|6
         // -->
         tagProcessor.registerMechanism("disabled_slots", false, ListTag.class, (object, mechanism, input) -> {
             if (!(object.getBlockState() instanceof Crafter crafter)) {
@@ -4803,6 +4804,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             }
             if (mechanism.requireInteger()) {
                 chiseledBookshelf.setLastInteractedSlot(input.asInt() - 1);
+                chiseledBookshelf.update();
             }
         });
 
@@ -5477,7 +5479,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // @input ElementTag(Number)
         // @deprecated Use LocationTag.page
         // @description
-        // Deprecated in favor of <@link tag LocationTag.page>.
+        // Deprecated in favor of <@link mechanism LocationTag.page>.
         // @tags
         // <LocationTag.lectern_page>
         // -->

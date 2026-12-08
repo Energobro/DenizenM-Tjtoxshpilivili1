@@ -19,8 +19,6 @@ public class ChunkUnloadScriptEvent extends BukkitScriptEvent implements Listene
     //
     // @Warning This event will fire *extremely* rapidly and often!
     //
-    // @Cancellable true
-    //
     // @Triggers when a chunk is unloaded
     //
     // @Context

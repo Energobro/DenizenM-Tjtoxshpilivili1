@@ -2,7 +2,6 @@ package com.denizenscript.denizen.utilities;
 
 import com.denizenscript.denizen.nms.NMSHandler;
 import com.denizenscript.denizen.nms.NMSVersion;
-import com.denizenscript.denizen.nms.interfaces.BlockHelper;
 import com.denizenscript.denizen.npc.traits.TriggerTrait;
 import com.denizenscript.denizen.objects.*;
 import com.denizenscript.denizen.objects.properties.material.MaterialDirectional;
@@ -53,7 +52,12 @@ public class Utilities {
         input = CoreUtilities.toLowerCase(input);
         int colonIndex = input.indexOf(':');
         if (colonIndex != -1) {
-            return new NamespacedKey(input.substring(0, colonIndex), cleanseNamespaceID(input.substring(colonIndex + 1)));
+            String namespace = namespaceOnlyMatcher.trimToMatches(input.substring(0, colonIndex));
+            String key = cleanseNamespaceID(input.substring(colonIndex + 1));
+            if (namespace.isEmpty()) {
+                return NamespacedKey.minecraft(key);
+            }
+            return new NamespacedKey(namespace, key);
         }
         else {
             return NamespacedKey.minecraft(cleanseNamespaceID(input));
@@ -78,8 +82,10 @@ public class Utilities {
         if (colonIndex == -1) {
             return namespaceMatcherButCaseInsensitive.isOnlyMatches(input);
         }
-        return namespaceMatcherButCaseInsensitive.isOnlyMatches(input.substring(0, colonIndex)) && namespaceMatcherButCaseInsensitive.isOnlyMatches(input.substring(colonIndex + 1));
+        return colonIndex > 0 && namespaceOnlyMatcherButCaseInsensitive.isOnlyMatches(input.substring(0, colonIndex)) && namespaceMatcherButCaseInsensitive.isOnlyMatches(input.substring(colonIndex + 1));
     }
+
+    public static AsciiMatcher namespaceOnlyMatcherButCaseInsensitive = new AsciiMatcher(AsciiMatcher.LETTERS_LOWER + AsciiMatcher.LETTERS_UPPER + ".-_" + AsciiMatcher.DIGITS);
 
     public static AsciiMatcher namespaceMatcherButCaseInsensitive = new AsciiMatcher(AsciiMatcher.LETTERS_LOWER + AsciiMatcher.LETTERS_UPPER + ".-_/" + AsciiMatcher.DIGITS);
 
@@ -88,8 +94,10 @@ public class Utilities {
         if (colonIndex == -1) {
             return namespaceMatcher.isOnlyMatches(input);
         }
-        return namespaceMatcher.isOnlyMatches(input.substring(0, colonIndex)) && namespaceMatcher.isOnlyMatches(input.substring(colonIndex + 1));
+        return colonIndex > 0 && namespaceOnlyMatcher.isOnlyMatches(input.substring(0, colonIndex)) && namespaceMatcher.isOnlyMatches(input.substring(colonIndex + 1));
     }
+
+    public static AsciiMatcher namespaceOnlyMatcher = new AsciiMatcher(AsciiMatcher.LETTERS_LOWER + ".-_" + AsciiMatcher.DIGITS);
 
     public static AsciiMatcher namespaceMatcher = new AsciiMatcher(AsciiMatcher.LETTERS_LOWER + ".-_/" + AsciiMatcher.DIGITS);
 
@@ -165,11 +173,11 @@ public class Utilities {
                 return false;
             }
             if (!CoreConfiguration.allowStrangeFileSaves &&
-                    !f.getCanonicalPath().startsWith(new File(".").getCanonicalPath())) {
+                    !f.getCanonicalFile().toPath().startsWith(new File(".").getCanonicalFile().toPath())) {
                 return false;
             }
             if (!CoreUtilities.equalsIgnoreCase(Settings.fileLimitPath(), "none")
-                    && !f.getCanonicalPath().startsWith(new File("./" + Settings.fileLimitPath()).getCanonicalPath())) {
+                    && !f.getCanonicalFile().toPath().startsWith(new File("./" + Settings.fileLimitPath()).getCanonicalFile().toPath())) {
                 return false;
             }
             return true;
@@ -223,11 +231,11 @@ public class Utilities {
                 Debug.log("Checking file canWrite: " + lown);
             }
             if (!CoreConfiguration.allowStrangeFileSaves &&
-                    !f.getCanonicalPath().startsWith(new File(".").getCanonicalPath())) {
+                    !f.getCanonicalFile().toPath().startsWith(new File(".").getCanonicalFile().toPath())) {
                 return false;
             }
             if (!CoreUtilities.toLowerCase(Settings.fileLimitPath()).equals("none")
-                    && !f.getCanonicalPath().startsWith(new File("./" + Settings.fileLimitPath()).getCanonicalPath())) {
+                    && !f.getCanonicalFile().toPath().startsWith(new File("./" + Settings.fileLimitPath()).getCanonicalFile().toPath())) {
                 return false;
             }
             return isFileCanonicalStringSafeToWrite(lown) && isFileCanonicalStringSafeToWrite(lown + "/");
@@ -281,10 +289,10 @@ public class Utilities {
     }
 
     public static boolean isWalkable(Location location) {
-        if (location.getBlockY() < 1 || location.getBlockY() > 254) {
+        World world = location.getWorld();
+        if (world == null || location.getBlockY() <= world.getMinHeight() || location.getBlockY() >= world.getMaxHeight() - 1) {
             return false;
         }
-        BlockHelper blockHelper = NMSHandler.blockHelper;
         return location.clone().subtract(0, 1, 0).getBlock().getType().isSolid()
                 && !location.getBlock().getType().isSolid()
                 && !location.clone().add(0, 1, 0).getBlock().getType().isSolid();
@@ -611,8 +619,9 @@ public class Utilities {
             }
             return enumValue;
         }
-        String updatedName = NMSHandler.updateLegacyNameCached(type, element.asString());
-        if (CoreUtilities.equalsIgnoreCase(element.asString(), updatedName)) {
+        String legacyInput = CoreUtilities.toUpperCase(element.asString()).replace('.', '_');
+        String updatedName = NMSHandler.updateLegacyNameCached(type, legacyInput);
+        if (CoreUtilities.equalsIgnoreCase(legacyInput, updatedName)) {
             return null;
         }
         if (showWarning) {

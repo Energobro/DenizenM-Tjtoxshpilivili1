@@ -423,7 +423,10 @@ public class FullBlockData {
                 newData.setFace(face, false);
             }
             for (BlockFace face : ((MultipleFacing) data).getFaces()) {
-                newData.setFace(flipFaceY(face), true);
+                BlockFace flipped = flipFaceY(face);
+                if (newData.getAllowedFaces().contains(flipped)) {
+                    newData.setFace(flipped, true);
+                }
             }
             return new FullBlockData(newData, tileEntityData, flags);
         }

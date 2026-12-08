@@ -81,19 +81,31 @@ public class EntityDropsItemScriptEvent extends BukkitScriptEvent implements Lis
     public void onPlayerDropsItem(PlayerDropItemEvent event) {
         dropper = new EntityTag(event.getPlayer());
         location = dropper.getLocation();
-        itemEntity = new EntityTag(event.getItemDrop());
-        EntityTag.rememberEntity(itemEntity.getBukkitEntity());
-        item = new ItemTag(((Item) itemEntity.getBukkitEntity()).getItemStack());
-        fire(event);
+        Item dropped = event.getItemDrop();
+        itemEntity = new EntityTag(dropped);
+        EntityTag.rememberEntity(dropped);
+        item = new ItemTag(dropped.getItemStack());
+        try {
+            fire(event);
+        }
+        finally {
+            EntityTag.forgetEntity(dropped);
+        }
     }
 
     @EventHandler
     public void onEntityDropsItem(EntityDropItemEvent event) {
         dropper = new EntityTag(event.getEntity());
         location = dropper.getLocation();
-        itemEntity = new EntityTag(event.getItemDrop());
-        EntityTag.rememberEntity(itemEntity.getBukkitEntity());
-        item = new ItemTag(((Item) itemEntity.getBukkitEntity()).getItemStack());
-        fire(event);
+        Item dropped = event.getItemDrop();
+        itemEntity = new EntityTag(dropped);
+        EntityTag.rememberEntity(dropped);
+        item = new ItemTag(dropped.getItemStack());
+        try {
+            fire(event);
+        }
+        finally {
+            EntityTag.forgetEntity(dropped);
+        }
     }
 }

@@ -86,7 +86,13 @@ public class PushCommand extends AbstractCommand implements Holdable {
     @Override
     public void parseArgs(ScriptEntry scriptEntry) throws InvalidArgumentsException {
         for (Argument arg : scriptEntry) {
-            if (!scriptEntry.hasObject("origin")
+            if (!scriptEntry.hasObject("speed")
+                    && arg.matchesFloat()
+                    && arg.matchesPrefix("speed", "s")) {
+                scriptEntry.addObject("speed", arg.asElement());
+            }
+            else if (!scriptEntry.hasObject("origin_entity")
+                    && !scriptEntry.hasObject("origin_location")
                     && arg.matchesPrefix("origin", "o", "source", "shooter", "s")) {
                 if (arg.matchesArgumentType(EntityTag.class)) {
                     scriptEntry.addObject("origin_entity", arg.asType(EntityTag.class));
@@ -108,17 +114,13 @@ public class PushCommand extends AbstractCommand implements Holdable {
                     && arg.matchesPrefix("duration", "d")) {
                 scriptEntry.addObject("duration", arg.asType(DurationTag.class));
             }
-            else if (!scriptEntry.hasObject("speed")
-                    && arg.matchesFloat()
-                    && arg.matchesPrefix("speed", "s")) {
-                scriptEntry.addObject("speed", arg.asElement());
-            }
             else if (!scriptEntry.hasObject("script")
                     && ((arg.matchesArgumentType(ScriptTag.class) && arg.asType(ScriptTag.class).getContainer() instanceof TaskScriptContainer)
                     || arg.matchesPrefix("script"))) {
                 scriptEntry.addObject("script", arg.asType(ScriptTag.class));
             }
             else if (!scriptEntry.hasObject("entities")
+                    && !arg.hasPrefix()
                     && arg.matchesArgumentList(EntityTag.class)) {
                 scriptEntry.addObject("entities", arg.asType(ListTag.class).filter(EntityTag.class, scriptEntry));
             }

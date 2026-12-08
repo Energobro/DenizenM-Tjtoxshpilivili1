@@ -24,6 +24,8 @@ public class TargetBlockHitScriptEvent extends BukkitScriptEvent implements List
     //
     // @Plugin Paper
     //
+    // @Cancellable true
+    //
     // @Triggers when a target block is hit by a projectile such as an arrow.
     //
     // @Context

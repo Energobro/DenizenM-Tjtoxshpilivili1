@@ -47,7 +47,7 @@ public class ItemBookGeneration implements Property {
 
         // <--[tag]
         // @attribute <ItemTag.book_generation>
-        // @returns ListTag
+        // @returns ElementTag
         // @mechanism ItemTag.book_generation
         // @group properties
         // @description
@@ -84,7 +84,7 @@ public class ItemBookGeneration implements Property {
         // <--[mechanism]
         // @object ItemTag
         // @name book_generation
-        // @input ListTag
+        // @input ElementTag
         // @description
         // Sets the generation of the book (if any), as ORIGINAL, COPY_OF_ORIGINAL, COPY_OF_COPY, or TATTERED.
         // @tags

@@ -55,7 +55,7 @@ public class InternalEventScriptEvent extends BukkitScriptEvent implements Liste
 
     @Override
     public boolean matches(ScriptPath path) {
-        if (!currentEvent.getClass().getCanonicalName().equals(path.switches.get("event"))) {
+        if (!currentEvent.getClass().getName().equals(path.switches.get("event"))) {
             return false;
         }
         return true;
@@ -124,34 +124,39 @@ public class InternalEventScriptEvent extends BukkitScriptEvent implements Liste
     @Override
     public void init() {
         registeredHandlers = new ArrayList<>();
-        HashSet<String> eventsGrabbed = new HashSet<>();
+        Map<String, Map<EventPriority, InternalEventScriptEvent>> eventsGrabbed = new HashMap<>();
         for (ScriptPath path : new ArrayList<>(eventPaths)) {
             String eventName = path.switches.get("event");
-            if (!eventsGrabbed.add(eventName)) {
+            EventPriority priority = EventPriority.NORMAL;
+            String bukkitPriority = path.switches.get("bukkit_priority");
+            if (bukkitPriority != null) {
+                try {
+                    priority = EventPriority.valueOf(CoreUtilities.toUpperCase(bukkitPriority));
+                }
+                catch (IllegalArgumentException ex) {
+                    Debug.echoError("Invalid 'bukkit_priority' switch for event '" + path.event + "' in script '" + path.container.getName() + "'.");
+                    Debug.echoError(ex);
+                }
+            }
+            Map<EventPriority, InternalEventScriptEvent> byPriority = eventsGrabbed.get(eventName);
+            InternalEventScriptEvent existing = byPriority != null ? byPriority.get(priority) : null;
+            if (existing != null) {
+                existing.eventPaths.add(path);
+                eventPaths.remove(path);
                 continue;
             }
             try {
                 Class<?> clazz = Class.forName(eventName);
                 if (!Event.class.isAssignableFrom(clazz)) {
                     Debug.echoError("Cannot initialize Internal Bukkit Event for event '" + eventName + "': that class is not an event class.");
-                    return;
-                }
-                EventPriority priority = EventPriority.NORMAL;
-                String bukkitPriority = path.switches.get("bukkit_priority");
-                if (bukkitPriority != null) {
-                    try {
-                        priority = EventPriority.valueOf(bukkitPriority.toUpperCase());
-                    }
-                    catch (IllegalArgumentException ex) {
-                        Debug.echoError("Invalid 'bukkit_priority' switch for event '" + path.event + "' in script '" + path.container.getName() + "'.");
-                        Debug.echoError(ex);
-                    }
+                    continue;
                 }
                 InternalEventScriptEvent handler = (InternalEventScriptEvent) clone();
                 handler.eventPaths = new ArrayList<>();
                 handler.eventPaths.add(path);
                 handler.registeredHandlers = null;
                 handler.initForPriority(priority, this, (Class<? extends Event>) clazz);
+                eventsGrabbed.computeIfAbsent(eventName, k -> new HashMap<>()).put(priority, handler);
                 eventPaths.remove(path);
             }
             catch (ClassNotFoundException ex) {

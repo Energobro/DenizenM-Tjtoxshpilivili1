@@ -55,7 +55,7 @@ public class RemoveCommand extends AbstractCommand {
     //
     // @Usage
     // Use to remove all dropped items in the world called cookies.
-    // - remove dropped_item world:cookies
+    // - remove item world:cookies
     // -->
 
     @Override

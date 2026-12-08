@@ -56,7 +56,7 @@ public class MaterialNote implements Property {
         // @mechanism MaterialTag.note
         // @group properties
         // @description
-        // Returns the tone of note played from this note block, as a letter from A to F, sometimes with a # to indicate sharp.
+        // Returns the tone of note played from this note block, as a letter from A to G, sometimes with a # to indicate sharp.
         // Like A or A#.
         // -->
         PropertyParser.registerStaticTag(MaterialNote.class, ElementTag.class, "note_tone", (attribute, material) -> {

@@ -47,8 +47,8 @@ public class InventoryScriptContainer extends ScriptContainer {
     //
     //     type: inventory
     //
-    //     # Must be a valid inventory type.
-    //     # Valid inventory types: ANVIL, BREWING, CHEST, DISPENSER, ENCHANTING, ENDER_CHEST, HOPPER, WORKBENCH
+    //     # Must be a valid Bukkit InventoryType (excluding PLAYER), e.g. CHEST, DISPENSER, DROPPER, FURNACE, WORKBENCH, ENCHANTING, BREWING, ENDER_CHEST, ANVIL, SMITHING, BEACON, HOPPER, SHULKER_BOX, BARREL, BLAST_FURNACE, SMOKER, LOOM, CARTOGRAPHY, GRINDSTONE, STONECUTTER, CRAFTER.
+    //     # Full list: https://jd.papermc.io/paper/org/bukkit/event/inventory/InventoryType.html
     //     # | All inventory scripts MUST have this key!
     //     inventory: inventory type
     //

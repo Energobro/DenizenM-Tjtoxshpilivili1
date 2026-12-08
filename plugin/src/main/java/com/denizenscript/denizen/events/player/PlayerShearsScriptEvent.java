@@ -5,7 +5,6 @@ import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
 import com.denizenscript.denizen.events.BukkitScriptEvent;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.scripts.ScriptEntryData;
-import com.denizenscript.denizencore.utilities.CoreUtilities;
 import org.bukkit.DyeColor;
 import org.bukkit.entity.Sheep;
 import org.bukkit.event.EventHandler;
@@ -47,7 +46,12 @@ public class PlayerShearsScriptEvent extends BukkitScriptEvent implements Listen
         if (!super.couldMatch(path)) {
             return false;
         }
-        if (!couldMatchEntity(path.eventArgLowerAt(2)) && !couldMatchEnum(path.eventArgLowerAt(2), DyeColor.values())) {
+        if (path.eventArgLowerAt(3).equals("sheep")) {
+            if (!couldMatchEnum(path.eventArgLowerAt(2), DyeColor.values())) {
+                return false;
+            }
+        }
+        else if (!couldMatchEntity(path.eventArgLowerAt(2))) {
             return false;
         }
         return true;
@@ -57,12 +61,12 @@ public class PlayerShearsScriptEvent extends BukkitScriptEvent implements Listen
     public boolean matches(ScriptPath path) {
         String ent = path.eventArgLowerAt(3).equals("sheep") ? "sheep" : path.eventArgLowerAt(2);
 
-        if (!ent.equals("sheep") && !entity.tryAdvancedMatcher(ent, path.context)) {
+        if (!entity.tryAdvancedMatcher(ent, path.context)) {
             return false;
         }
 
         String color = path.eventArgLowerAt(3).equals("sheep") ? path.eventArgLowerAt(2) : "";
-        if (color.length() > 0 && !color.equals(CoreUtilities.toLowerCase(((Sheep) entity.getBukkitEntity()).getColor().name()))) {
+        if (!color.isEmpty() && (!(entity.getBukkitEntity() instanceof Sheep sheep) || sheep.getColor() == null || !runGenericCheck(color, sheep.getColor().name()))) {
             return false;
         }
 

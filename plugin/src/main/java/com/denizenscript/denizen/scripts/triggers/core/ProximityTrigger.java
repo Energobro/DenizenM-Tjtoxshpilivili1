@@ -70,17 +70,6 @@ public class ProximityTrigger extends AbstractTrigger implements Listener {
     // None
     //
     // -->
-    // Technically defined in TriggerTrait, but placing here instead.
-    // <--[action]
-    // @Actions
-    // proximity
-    //
-    // @Triggers when a player moves inside the NPC's proximity trigger's radius.
-    //
-    // @Context
-    // None
-    //
-    // -->
     int taskID = -1;
 
     @Override

@@ -93,6 +93,9 @@ public class FakeBlock {
     }
 
     public static void showFakeBlockTo(List<PlayerTag> players, LocationTag location, MaterialTag material, DurationTag duration, boolean sendNow) {
+        if (location == null || location.getWorld() == null) {
+            return;
+        }
         NetworkInterceptHelper.enable();
         for (PlayerTag player : players) {
             if (!player.isOnline() || !player.isValid()) {
@@ -145,9 +148,12 @@ public class FakeBlock {
             }
         }
         if (player.isOnline()) {
-            scheduleChunkRefresh(location.getWorld(), chunkCoord);
-            if (!NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
-                player.getPlayerEntity().sendBlockChange(location, location.getBlock().getBlockData());
+            World world = location.getWorld();
+            if (world != null) {
+                scheduleChunkRefresh(world, chunkCoord);
+                if (!NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
+                    player.getPlayerEntity().sendBlockChange(location, location.getBlock().getBlockData());
+                }
             }
         }
     }
@@ -157,11 +163,12 @@ public class FakeBlock {
             currentTask.cancel();
         }
         this.material = material;
-        if (player.hasChunkLoaded(location.getChunk())) {
+        World world = location.getWorld();
+        if (world != null && player.hasChunkLoaded(location.getChunk())) {
             if (sendNow || !NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
                 player.getPlayerEntity().sendBlockChange(location, material.getModernData());
             }
-            scheduleChunkRefresh(location.getWorld(), chunkCoord);
+            scheduleChunkRefresh(world, chunkCoord);
         }
         if (duration != null && duration.getTicks() > 0) {
             currentTask = new BukkitRunnable() {

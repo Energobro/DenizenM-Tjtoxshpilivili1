@@ -222,6 +222,12 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         List<ObjectTag> data = new ArrayList<>(CoreUtilities.objectToList(value, mechanism.context));
         ItemMeta meta = getItemMeta();
         if (meta instanceof PotionMeta potionMeta) {
+            if (data.isEmpty()) {
+                potionMeta.setBasePotionType(null);
+                potionMeta.clearCustomEffects();
+                setItemMeta(meta);
+                return;
+            }
             if (applyBasePotionData(potionMeta, data.remove(0), mechanism)) {
                 return;
             }
@@ -291,7 +297,7 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         //
         // Each following item in the list are potion effects, which must be a MapTag in <@link language Potion Effect Format>.
         //
-        // A very short full default potion item would be: potion[potion_effects=[base_type=regeneration]
+        // A very short full default potion item would be: potion[potion_effects=[base_type=regeneration]]
         // A (relatively) short full potion item would be: potion[potion_effects=<list[[base_type=regeneration]|[effect=speed;duration=10s]]>]
         // (Note the list constructor to force data format interpretation, as potion formats can be given multiple ways and the system will get confused without a constructor)
         //
@@ -389,7 +395,8 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         PropertyParser.registerTag(ItemPotion.class, ElementTag.class, "potion_effect", (attribute, object) -> {
             BukkitImplDeprecations.oldPotionEffects.warn(attribute.context);
             int potN = attribute.hasParam() ? attribute.getIntParam() - 1 : 0;
-            if (potN < 0 || potN > object.getCustomEffects().size()) {
+            List<PotionEffect> customEffects = object.getCustomEffects();
+            if (potN < 0 || (attribute.hasParam() && potN >= customEffects.size())) {
                 return null;
             }
             if (attribute.startsWith("is_splash", 2)) {
@@ -412,27 +419,45 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
             }
             if (attribute.startsWith("is_ambient", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).isAmbient());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).isAmbient());
             }
             if (attribute.startsWith("icon", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).hasIcon());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).hasIcon());
             }
             if (attribute.startsWith("has_particles", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).hasParticles());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).hasParticles());
             }
             if (attribute.startsWith("duration", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).getDuration());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).getDuration());
             }
             if (attribute.startsWith("amplifier", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).getAmplifier());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).getAmplifier());
             }
             if (attribute.startsWith("type", 2)) {
                 attribute.fulfill(1);
-                return new ElementTag(object.getCustomEffects().get(potN).getType().getName());
+                if (potN >= customEffects.size()) {
+                    return null;
+                }
+                return new ElementTag(customEffects.get(potN).getType().getName());
             }
             if (attribute.startsWith("data", 2)) {
                 attribute.fulfill(1);

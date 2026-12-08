@@ -76,7 +76,7 @@ public class PlayerDragsInInvScriptEvent extends BukkitScriptEvent implements Li
         if (!inv.equals("") && !dInv.tryAdvancedMatcher(inv, path.context)) {
             return false;
         }
-        if (!arg2.equals("in") && !item.tryAdvancedMatcher(arg2, path.context)) {
+        if (!arg2.isEmpty() && !arg2.equals("in") && !item.tryAdvancedMatcher(arg2, path.context)) {
             return false;
         }
         if (!runInCheck(path, entity.getLocation(), "in_area")) {

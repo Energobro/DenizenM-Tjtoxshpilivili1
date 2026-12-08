@@ -19,6 +19,7 @@ public class HiddenEntitiesPacketHandlers {
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundSetEntityDataPacket.class, HiddenEntitiesPacketHandlers::processHiddenEntitiesForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundSetEntityMotionPacket.class, HiddenEntitiesPacketHandlers::processHiddenEntitiesForPacket);
         DenizenNetworkManagerImpl.registerPacketHandler(ClientboundTeleportEntityPacket.class, HiddenEntitiesPacketHandlers::processHiddenEntitiesForPacket);
+        DenizenNetworkManagerImpl.registerPacketHandler(ClientboundEntityPositionSyncPacket.class, HiddenEntitiesPacketHandlers::processHiddenEntitiesForPacket);
     }
 
     public static boolean isHidden(ServerPlayer player, Entity entity) {
@@ -51,6 +52,9 @@ public class HiddenEntitiesPacketHandlers {
             }
             else if (packet instanceof ClientboundTeleportEntityPacket) {
                 ider = ((ClientboundTeleportEntityPacket) packet).id();
+            }
+            else if (packet instanceof ClientboundEntityPositionSyncPacket) {
+                ider = ((ClientboundEntityPositionSyncPacket) packet).id();
             }
             if (e == null && ider != -1) {
                 e = networkManager.player.level().getEntity(ider);

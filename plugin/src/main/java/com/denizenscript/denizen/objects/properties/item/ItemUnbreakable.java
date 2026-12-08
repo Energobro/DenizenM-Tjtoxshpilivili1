@@ -78,6 +78,9 @@ public class ItemUnbreakable implements Property {
         // -->
         if (mechanism.matches("unbreakable") && mechanism.requireBoolean()) {
             ItemMeta meta = item.getItemMeta();
+            if (meta == null) {
+                return;
+            }
             meta.setUnbreakable(mechanism.getValue().asBoolean());
             item.setItemMeta(meta);
         }

@@ -6,6 +6,7 @@ import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityEvent;
 import org.bukkit.event.entity.SlimeSplitEvent;
 
 public class SlimeSplitsScriptEvent extends BukkitScriptEvent implements Listener {
@@ -82,7 +83,7 @@ public class SlimeSplitsScriptEvent extends BukkitScriptEvent implements Listene
 
     @EventHandler
     public void onSlimeSplits(SlimeSplitEvent event) {
-        entity = new EntityTag(event.getEntity());
+        entity = new EntityTag(((EntityEvent) event).getEntity());
         this.event = event;
         fire(event);
     }

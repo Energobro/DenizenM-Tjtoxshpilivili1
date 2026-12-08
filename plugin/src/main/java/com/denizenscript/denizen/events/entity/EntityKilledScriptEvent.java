@@ -42,7 +42,7 @@ public class EntityKilledScriptEvent extends BukkitScriptEvent implements Listen
     // <context.final_damage> returns an ElementTag(Decimal) of the amount of damage dealt, after armor is calculated.
     // <context.damager> returns the EntityTag damaging the other entity.
     // <context.projectile> returns a EntityTag of the projectile shot by the damager, if any.
-    // <context.damage_type_map> returns a MapTag the damage dealt by a specific damage type with keys: BASE, HARD_HAT, BLOCKING, ARMOR, RESISTANCE, MAGIC, ABSORPTION.
+    // <context.damage_type_map> returns a MapTag of the damage dealt by a specific damage type with keys: BASE, INVULNERABILITY_REDUCTION, FREEZING, HARD_HAT, BLOCKING, ARMOR, RESISTANCE, MAGIC, ABSORPTION.
     //
     // @Determine
     // ElementTag(Decimal) to set the amount of damage the entity receives, instead of dying.

@@ -54,7 +54,7 @@ public class AnimateCommand extends AbstractCommand {
     // These EntityEffect options can optionally be played only for specific players with the "for:" argument input.
     //
     // In addition, Denizen adds a few new entity animations:
-    // SKELETON_START_SWING_ARM, SKELETON_STOP_SWING_ARM,
+    // SKELETON_START_ARM_SWING, SKELETON_STOP_ARM_SWING,
     // POLAR_BEAR_START_STANDING, POLAR_BEAR_STOP_STANDING,
     // HORSE_BUCK, HORSE_START_STANDING, HORSE_STOP_STANDING,
     // IRON_GOLEM_ATTACK,
@@ -92,11 +92,12 @@ public class AnimateCommand extends AbstractCommand {
                     && arg.matchesArgumentList(PlayerTag.class)) {
                 scriptEntry.addObject("for", arg.asType(ListTag.class).filter(PlayerTag.class, scriptEntry));
             }
-            if (!scriptEntry.hasObject("entities")
+            else if (!scriptEntry.hasObject("entities")
+                    && !arg.hasPrefix()
                     && arg.matchesArgumentList(EntityTag.class)) {
                 scriptEntry.addObject("entities", arg.asType(ListTag.class).filter(EntityTag.class, scriptEntry));
             }
-            if (!scriptEntry.hasObject("animation") &&
+            else if (!scriptEntry.hasObject("animation") &&
                     !scriptEntry.hasObject("effect") &&
                     !scriptEntry.hasObject("nms_animation")) {
                 if (arg.matchesEnum(PlayerAnimation.class)) {

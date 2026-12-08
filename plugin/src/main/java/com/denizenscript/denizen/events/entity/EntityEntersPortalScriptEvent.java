@@ -20,6 +20,8 @@ public class EntityEntersPortalScriptEvent extends BukkitScriptEvent implements 
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when an entity enters a portal. That is, when the entity touches a portal block.
     //
     // @Context

@@ -4,11 +4,11 @@ import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import com.google.common.base.Preconditions;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,18 +23,7 @@ public class EntityItemProjectileImpl extends ThrowableProjectile {
 
     public static MethodHandle setBukkitEntityMethod = ReflectionHelper.getFinalSetter(Entity.class, "bukkitEntity");
 
-    public static final EntityDataAccessor<ItemStack> ITEM;
-
-    static {
-        EntityDataAccessor<ItemStack> watcher = null;
-        try {
-            watcher = (EntityDataAccessor<ItemStack>) ReflectionHelper.getFields(ItemEntity.class).get("DATA_ITEM").get(null);
-        }
-        catch (Throwable ex) {
-            Debug.echoError(ex);
-        }
-        ITEM = watcher;
-    }
+    public static final EntityDataAccessor<ItemStack> ITEM = SynchedEntityData.defineId(EntityItemProjectileImpl.class, EntityDataSerializers.ITEM_STACK);
 
     public EntityItemProjectileImpl(Level world, Location location, ItemStack item) {
         super((net.minecraft.world.entity.EntityType) EntityTypes.ITEM, world);

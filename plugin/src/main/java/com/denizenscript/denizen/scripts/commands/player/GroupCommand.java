@@ -40,7 +40,7 @@ public class GroupCommand extends AbstractCommand {
     // @Tags
     // <PlayerTag.in_group[<group>]>
     // <PlayerTag.in_group[<group>].global>
-    // <PlayerTag.in_group[<group>].world>
+    // <PlayerTag.in_group[<group>].world[<world>]>
     // <PlayerTag.groups[(<world>)]>
     // <server.permission_groups>
     //

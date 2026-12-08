@@ -77,6 +77,7 @@ public class EquipCommand extends AbstractCommand {
         Map<String, ItemTag> equipment = new HashMap<>();
         for (Argument arg : scriptEntry) {
             if (!scriptEntry.hasObject("entities")
+                    && !arg.hasPrefix()
                     && arg.matchesArgumentList(EntityTag.class)) {
                 scriptEntry.addObject("entities", arg.asType(ListTag.class).filter(EntityTag.class, scriptEntry));
             }

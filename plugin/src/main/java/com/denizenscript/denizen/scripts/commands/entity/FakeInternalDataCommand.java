@@ -29,7 +29,7 @@ public class FakeInternalDataCommand extends AbstractCommand {
     // Denizen allows direct control over that data, as it can be useful for things like setting values that would usually be blocked.
     // Because this is such a direct control that's meant to impose less restriction, there's no limitations/verification on the values being set other than basic type checking.
     // Note as well that as these are raw internal values, they are liable to change between minecraft version updates, especially the numeric IDs.
-    // For all possible internal entity data values and their respective ids, see <@link url https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/blob/master/v26_3/src/main/java/com/denizenscript/denizen/nms/v26_3/helpers/EntityDataNameMapper.java#L86>.
+    // For all possible internal entity data values and their respective ids, see <@link url https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/blob/master/v26_4/src/main/java/com/denizenscript/denizen/nms/v26_4/helpers/EntityDataNameMapper.java#L86>.
     // Alternatively, you can use the number id directly instead of the names listed there.
     // For a list of all entity data ids and their values, see <@link url https://minecraft.wiki/w/Java_Edition_protocol/Entity_metadata>
     // (note that it documents the values that eventually get sent to the client, so the input this expects might be slightly different in some cases).
@@ -94,7 +94,8 @@ public class FakeInternalDataCommand extends AbstractCommand {
             }
         }
         else if (Utilities.entryHasPlayer(scriptEntry)) {
-            sendTo = List.of(Utilities.getEntryPlayer(scriptEntry).getPlayerEntity());
+            sendTo = new ArrayList<>(1);
+            sendTo.add(Utilities.getEntryPlayer(scriptEntry).getPlayerEntity());
         }
         else {
             throw new InvalidArgumentsRuntimeException("Must specify players to fake the internal data for.");
@@ -112,6 +113,7 @@ public class FakeInternalDataCommand extends AbstractCommand {
         DenizenCore.runAsync(() -> {
             long expectedTime = System.nanoTime();
             for (List<Object> frame : frames) {
+                sendTo.removeIf(p -> p == null || !p.isOnline());
                 if (sendTo.isEmpty()) {
                     break;
                 }

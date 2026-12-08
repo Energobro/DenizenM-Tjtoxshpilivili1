@@ -38,7 +38,7 @@ public class PlayerRightClicksEntityScriptEvent extends BukkitScriptEvent implem
     // <context.entity> returns the EntityTag the player is clicking on.
     // <context.item> returns the ItemTag the player is clicking with.
     // <context.hand> returns "offhand" or "mainhand" to indicate which hand was used to fire the event. Some events fire twice - once for each hand.
-    // <context.click_position> returns a LocationTag of the click position (as a world-less vector, relative to the entity's center). This is only available when clicking armor stands.
+    // <context.click_position> returns a LocationTag of the click position (as a world-less vector, relative to the entity's center), when provided by the interaction event.
     //
     // @Player Always.
     //

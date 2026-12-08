@@ -37,10 +37,10 @@ public class FishingHelperImpl implements FishingHelper {
                 ServerLevel nmsWorld = ((CraftWorld) fishHook.getWorld()).getHandle();
                 ItemStack nmsFishingRod = nmsHook.getPlayerOwner().getMainHandItem();
                 float f = nmsWorld.getRandom().nextFloat();
-                float i = EnchantmentHelper.getFishingTimeReduction(nmsWorld, nmsFishingRod, nmsHook.getPlayerOwner());
-                int j = EnchantmentHelper.getFishingLuckBonus(nmsWorld, nmsFishingRod, nmsHook.getPlayerOwner());
-                float f1 = 0.1F - i * 0.025F - (float) j * 0.01F;
-                float f2 = 0.05F + i * 0.01F - (float) j * 0.01F;
+                int luck = EnchantmentHelper.getFishingLuckBonus(nmsWorld, nmsFishingRod, nmsHook.getPlayerOwner());
+                float lure = EnchantmentHelper.getFishingTimeReduction(nmsWorld, nmsFishingRod, nmsHook.getPlayerOwner()) / 5.0F;
+                float f1 = 0.1F - luck * 0.025F - lure * 0.01F;
+                float f2 = 0.05F + luck * 0.01F - lure * 0.01F;
 
                 f1 = Mth.clamp(f1, 0.0F, 1.0F);
                 f2 = Mth.clamp(f2, 0.0F, 1.0F);

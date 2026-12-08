@@ -40,11 +40,11 @@ public class CooldownCommand extends AbstractCommand {
     //
     // To cooldown non-interact scripts automatically, consider <@link command ratelimit>.
     //
-    // Cooldown periods are persistent through a server restart as they are saved in the 'saves.yml'.
+    // Cooldown periods are persistent through a server restart as they are stored in server/player flags.
     //
     // @Tags
-    // <ScriptTag.cooled_down[player]>
-    // <ScriptTag.cooldown>
+    // <ScriptTag.cooled_down[(<player>)]>
+    // <ScriptTag.cooldown[(<player>)]>
     //
     // @Usage
     // Use to keep the current interact script from meeting requirements.

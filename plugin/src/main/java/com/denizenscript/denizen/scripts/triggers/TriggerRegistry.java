@@ -89,17 +89,21 @@ public class TriggerRegistry {
     }
 
     public void setCooldown(NPC npc, PlayerTag player, AbstractTrigger triggerClass, double seconds) {
-        Map<String, Long> triggerMap = new HashMap<>();
-        boolean noCooldown = seconds <= 0;
-        if (playerCooldown.containsKey(player.getName() + "/" + npc.getId())) {
-            triggerMap = playerCooldown.get(player.getName() + "/" + npc.getId());
+        String key = player.getName() + "/" + npc.getId();
+        Map<String, Long> triggerMap = playerCooldown.get(key);
+        if (seconds <= 0) {
+            if (triggerMap != null) {
+                triggerMap.remove(triggerClass.name);
+                if (triggerMap.isEmpty()) {
+                    playerCooldown.remove(key);
+                }
+            }
+            return;
         }
-        if (noCooldown && playerCooldown.containsKey(player.getName() + "/" + npc.getId())) {
-            triggerMap.remove(player.getName() + "/" + npc.getId());
+        if (triggerMap == null) {
+            triggerMap = new HashMap<>();
+            playerCooldown.put(key, triggerMap);
         }
-        else {
-            triggerMap.put(triggerClass.name, CoreUtilities.monotonicMillis() + (long) (seconds * 1000));
-        }
-        playerCooldown.put(player.getName() + "/" + npc.getId(), triggerMap);
+        triggerMap.put(triggerClass.name, CoreUtilities.monotonicMillis() + (long) (seconds * 1000));
     }
 }

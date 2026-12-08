@@ -5,8 +5,11 @@ import com.denizenscript.denizencore.exceptions.Unreachable;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
+import com.denizenscript.denizencore.utilities.debugging.Debug;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.*;
+
+import java.lang.reflect.Method;
 
 public class MaterialBlockType extends MaterialProperty<ElementTag> {
 
@@ -23,6 +26,18 @@ public class MaterialBlockType extends MaterialProperty<ElementTag> {
     // For cave vines, input is NORMAL or BERRIES.
     // For scaffolding, input is NORMAL or BOTTOM.
     // -->
+
+    public static final Method DRIPSTONE_GET_THICKNESS = findDripstoneMethod("getThickness", 0);
+    public static final Method DRIPSTONE_SET_THICKNESS = findDripstoneMethod("setThickness", 1);
+
+    public static Method findDripstoneMethod(String name, int parameterCount) {
+        for (Method method : PointedDripstone.class.getMethods()) {
+            if (method.getName().equals(name) && method.getParameterCount() == parameterCount) {
+                return method;
+            }
+        }
+        return null;
+    }
 
     public static boolean describes(MaterialTag material) {
         BlockData data = material.getModernData();
@@ -47,8 +62,16 @@ public class MaterialBlockType extends MaterialProperty<ElementTag> {
         else if (data instanceof Campfire campfire) {
             campfire.setSignalFire(CoreUtilities.equalsIgnoreCase(mechanism.getValue().asString(), "signal"));
         }
-        else if (data instanceof PointedDripstone dripstone && mechanism.requireEnum(PointedDripstone.Thickness.class)) {
-            dripstone.setThickness(val.asEnum(PointedDripstone.Thickness.class));
+        else if (data instanceof PointedDripstone dripstone) {
+            Class<? extends Enum> thicknessType = (Class<? extends Enum>) DRIPSTONE_SET_THICKNESS.getParameterTypes()[0];
+            if (mechanism.requireEnum(thicknessType)) {
+                try {
+                    DRIPSTONE_SET_THICKNESS.invoke(dripstone, val.asEnum(thicknessType));
+                }
+                catch (Throwable ex) {
+                    Debug.echoError(ex);
+                }
+            }
         }
         else if (data instanceof CaveVinesPlant vines) {
             vines.setBerries(CoreUtilities.equalsIgnoreCase(val.asString(), "berries"));
@@ -79,7 +102,13 @@ public class MaterialBlockType extends MaterialProperty<ElementTag> {
             return campfire.isSignalFire()  ? "SIGNAL" : "NORMAL";
         }
         else if (data instanceof PointedDripstone dripstone) {
-            return dripstone.getThickness().name();
+            try {
+                return ((Enum<?>) DRIPSTONE_GET_THICKNESS.invoke(dripstone)).name();
+            }
+            catch (Throwable ex) {
+                Debug.echoError(ex);
+                return null;
+            }
         }
         else if (data instanceof CaveVinesPlant vines) {
             return vines.isBerries() ? "BERRIES" : "NORMAL";

@@ -71,7 +71,8 @@ public class EntityGravity implements Property {
             if (dentity.isCitizensNPC()) {
                 boolean gravityBlocked = dentity.getDenizenNPC().getCitizen().hasTrait(Gravity.class)
                         && !dentity.getDenizenNPC().getCitizen().getOrAddTrait(Gravity.class).hasGravity();
-                return new ElementTag(!gravityBlocked);
+                return new ElementTag(!gravityBlocked)
+                        .getObjectAttribute(attribute.fulfill(1));
             }
             return new ElementTag(dentity.getBukkitEntity().hasGravity())
                     .getObjectAttribute(attribute.fulfill(1));

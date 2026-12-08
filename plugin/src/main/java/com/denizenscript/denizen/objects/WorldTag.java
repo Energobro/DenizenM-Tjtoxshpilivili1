@@ -1306,7 +1306,7 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
         // @description
         // Sets the in-game time on the server.
         // @tags
-        // <WorldTag.time.full>
+        // <WorldTag.time_full>
         // -->
         tagProcessor.registerMechanism("full_time", false, ElementTag.class, (object, mechanism, input) -> {
             if (mechanism.requireInteger()) {

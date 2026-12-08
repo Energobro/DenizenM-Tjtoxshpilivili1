@@ -59,7 +59,7 @@ public class WalkCommand extends AbstractCommand implements Holdable {
     // ('Radius' does not apply to non-NPC entities).
     //
     // Optionally, specify "lookat:<location>" to cause the NPCs to stare at a specific location while walking (as opposed to straight ahead).
-    // ('Radius' does not apply to non-NPC entities).
+    // ('Lookat' does not apply to non-NPC entities).
     //
     // The walk command is ~waitable. Refer to <@link language ~waitable>.
     //

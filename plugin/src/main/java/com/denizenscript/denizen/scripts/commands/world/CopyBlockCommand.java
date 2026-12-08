@@ -12,6 +12,7 @@ import com.denizenscript.denizencore.utilities.debugging.Debug;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.*;
+import org.bukkit.block.data.Rotatable;
 import org.bukkit.block.sign.Side;
 import org.bukkit.inventory.InventoryHolder;
 
@@ -116,10 +117,13 @@ public class CopyBlockCommand extends AbstractCommand {
                     PaperAPITools.instance.setSignBackLine(((Sign) updateState), n++, line);
                 }
             }
-            else if (sourceState instanceof Skull) {
-                ((Skull) updateState).setSkullType(((Skull) sourceState).getSkullType());
-                ((Skull) updateState).setOwner(((Skull) sourceState).getOwner());
-                ((Skull) updateState).setRotation(((Skull) sourceState).getRotation());
+            else if (sourceState instanceof Skull sourceSkull && updateState instanceof Skull updateSkull) {
+                if (sourceSkull.getOwnerProfile() != null) {
+                    updateSkull.setOwnerProfile(sourceSkull.getOwnerProfile());
+                }
+                if (updateSkull.getBlockData() instanceof Rotatable) {
+                    updateSkull.setRotation(sourceSkull.getRotation());
+                }
             }
             else if (sourceState instanceof Jukebox) {
                 ((Jukebox) updateState).setPlaying(((Jukebox) sourceState).getPlaying());

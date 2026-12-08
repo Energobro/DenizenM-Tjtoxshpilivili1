@@ -72,6 +72,13 @@ public class TablistUpdateEventPacketHandlers {
                         break;
                     case INITIALIZE_CHAT:
                         mode = mode.isEmpty() ? "initialize_chat" : mode + "|initialize_chat";
+                        break;
+                    case UPDATE_LIST_ORDER:
+                        mode = mode.isEmpty() ? "update_list_order" : mode + "|update_list_order";
+                        break;
+                    case UPDATE_HAT:
+                        mode = mode.isEmpty() ? "update_hat" : mode + "|update_hat";
+                        break;
                     default:
                         break;
                 }
@@ -87,13 +94,15 @@ public class TablistUpdateEventPacketHandlers {
             for (ClientboundPlayerInfoUpdatePacket.Entry update : infoPacket.entries()) {
                 GameProfile profile = update.profile();
                 String texture = null, signature = null;
-                if (profile.properties().containsKey("textures")) {
+                if (profile != null && profile.properties().containsKey("textures")) {
                     Property property = profile.properties().get("textures").stream().findFirst().get();
                     texture = property.value();
                     signature = property.signature();
                 }
                 String modeText = update.gameMode() == null ? null : update.gameMode().name();
-                PlayerReceivesTablistUpdateScriptEvent.TabPacketData data = new PlayerReceivesTablistUpdateScriptEvent.TabPacketData(mode, profile.id(), update.listed(), profile.name(),
+                UUID profileId = profile != null ? profile.id() : update.profileId();
+                String profileName = profile != null ? profile.name() : null;
+                PlayerReceivesTablistUpdateScriptEvent.TabPacketData data = new PlayerReceivesTablistUpdateScriptEvent.TabPacketData(mode, profileId, update.listed(), profileName,
                         update.displayName() == null ? null : Handler.stringifyNMSComponent(update.displayName()), modeText, texture, signature, update.latency());
                 PlayerReceivesTablistUpdateScriptEvent.fire(networkManager.player.getBukkitEntity(), data);
                 if (data.modified) {
@@ -107,8 +116,8 @@ public class TablistUpdateEventPacketHandlers {
                         }
                     }
                     if (!data.cancelled) {
-                        GameProfile newProfile = ProfileEditorImpl.createGameProfile(data.id, data.name, data.texture, data.signature);
-                        ClientboundPlayerInfoUpdatePacket.Entry entry = new ClientboundPlayerInfoUpdatePacket.Entry(newProfile.id(), newProfile, data.isListed, data.latency, data.gamemode == null ? null : GameType.byName(CoreUtilities.toLowerCase(data.gamemode)),
+                        GameProfile newProfile = (profile != null || data.name != null) ? ProfileEditorImpl.createGameProfile(data.id, data.name, data.texture, data.signature) : null;
+                        ClientboundPlayerInfoUpdatePacket.Entry entry = new ClientboundPlayerInfoUpdatePacket.Entry(data.id, newProfile, data.isListed, data.latency, data.gamemode == null ? null : GameType.byName(CoreUtilities.toLowerCase(data.gamemode)),
                                 data.display == null ? null : Handler.parseNMSComponent(data.display, PaperAPITools.BaseColor.WHITE), update.showHat(), update.listOrder(), update.chatSession());
                         networkManager.oldManager.send(ProfileEditorImpl.createInfoPacket(infoPacket.actions(), Collections.singletonList(entry)));
                     }

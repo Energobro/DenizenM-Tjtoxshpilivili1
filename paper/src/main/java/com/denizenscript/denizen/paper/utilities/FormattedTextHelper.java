@@ -570,7 +570,7 @@ public class FormattedTextHelper {
                     nextText = getCleanRef();
                     lastStart = firstChar + 2;
                 }
-                else if (c == 'X' || c == 'x' && firstChar + 13 < str.length()) {
+                else if ((c == 'X' || c == 'x') && firstChar + 13 < str.length()) {
                     StringBuilder color = new StringBuilder(12);
                     color.append("#");
                     for (int i = 1; i <= 6; i++) {
@@ -924,9 +924,7 @@ public class FormattedTextHelper {
                             }
                             TextComponent.Builder hoverableText = Component.text();
                             HoverEvent.Action<?> action = ElementTag.asEnum(HoverEvent.Action.class, innardBase.get(1));
-                            if (HoverFormatHelper.processHoverInput(action == null ? HoverEvent.Action.SHOW_TEXT : action, hoverableText, innardParts.get(0))) {
-                                continue;
-                            }
+                            HoverFormatHelper.processHoverInput(action == null ? HoverEvent.Action.SHOW_TEXT : action, hoverableText, innardParts.get(0));
                             hoverableText.append(parseInternal(str.substring(endBracket + 1, endIndex), baseColor, false, optimize));
                             lastText.append(hoverableText);
                             endBracket = endIndex + "&[/hover".length();

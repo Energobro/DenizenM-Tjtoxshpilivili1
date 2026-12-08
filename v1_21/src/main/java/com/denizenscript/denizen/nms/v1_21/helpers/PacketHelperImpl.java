@@ -242,7 +242,7 @@ public class PacketHelperImpl implements PacketHelper {
                 return;
             }
             List<SynchedEntityData.DataValue<?>> list = List.of(
-                    createEntityData(ENTITY_DATA_ACCESSOR_CUSTOM_NAME, Optional.of(Handler.parseNMSComponent(name, PaperAPITools.BaseColor.WHITE))),
+                    createEntityData(ENTITY_DATA_ACCESSOR_CUSTOM_NAME, Optional.ofNullable(Handler.parseNMSComponent(name, PaperAPITools.BaseColor.WHITE))),
                     createEntityData(ENTITY_DATA_ACCESSOR_CUSTOM_NAME_VISIBLE, true)
             );
             send(player, new ClientboundSetEntityDataPacket(entity.getEntityId(), list));
@@ -405,11 +405,8 @@ public class PacketHelperImpl implements PacketHelper {
     @Override
     public void sendEntityDataPacket(List<Player> players, Entity entity, List<Object> data) {
         ClientboundSetEntityDataPacket setEntityDataPacket = new ClientboundSetEntityDataPacket(entity.getEntityId(), (List<SynchedEntityData.DataValue<?>>) (Object) data);
-        Iterator<Player> playerIterator = players.iterator();
-        while (playerIterator.hasNext()) {
-            Player player = playerIterator.next();
+        for (Player player : players) {
             if (!DenizenNetworkManagerImpl.getConnection(player).isConnected()) {
-                playerIterator.remove();
                 continue;
             }
             sendAsyncSafe(player, setEntityDataPacket);

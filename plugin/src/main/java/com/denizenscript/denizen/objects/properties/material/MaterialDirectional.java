@@ -10,6 +10,7 @@ import com.denizenscript.denizencore.objects.properties.Property;
 import com.denizenscript.denizencore.objects.properties.PropertyParser;
 import org.bukkit.Axis;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.Orientation;
 import org.bukkit.block.data.*;
 import org.bukkit.block.data.type.PointedDripstone;
 import org.bukkit.block.data.type.Jigsaw;
@@ -98,7 +99,7 @@ public class MaterialDirectional implements Property {
                 }
             }
             else if (material.isJigsaw()) {
-                for (Jigsaw.Orientation orientation : Jigsaw.Orientation.values()) {
+                for (Orientation orientation : Orientation.values()) {
                     toReturn.add(orientation.name());
                 }
             }
@@ -278,35 +279,64 @@ public class MaterialDirectional implements Property {
             else {
                 axis = Axis.Z;
             }
+            if (!getOrientable().getAxes().contains(axis)) {
+                Debug.echoError("Unsupported axis '" + axis + "' for " + material.getMaterial().name() + ".");
+                return;
+            }
             getOrientable().setAxis(axis);
         }
         else if (isRotatable()) {
+            if (face == BlockFace.UP || face == BlockFace.DOWN || face == BlockFace.SELF) {
+                Debug.echoError("Unsupported rotation '" + face + "' for " + material.getMaterial().name() + ".");
+                return;
+            }
             getRotatable().setRotation(face);
         }
         else if (isRail()) {
+            Rail.Shape shape;
             switch (face) {
                 case EAST:
                 case WEST:
-                    getRail().setShape(Rail.Shape.EAST_WEST);
+                    shape = Rail.Shape.EAST_WEST;
+                    break;
                 case NORTH:
                 case SOUTH:
-                    getRail().setShape(Rail.Shape.NORTH_SOUTH);
+                    shape = Rail.Shape.NORTH_SOUTH;
+                    break;
                 case NORTH_EAST:
-                    getRail().setShape(Rail.Shape.NORTH_EAST);
+                    shape = Rail.Shape.NORTH_EAST;
+                    break;
                 case NORTH_WEST:
-                    getRail().setShape(Rail.Shape.NORTH_WEST);
+                    shape = Rail.Shape.NORTH_WEST;
+                    break;
                 case SOUTH_EAST:
-                    getRail().setShape(Rail.Shape.SOUTH_EAST);
+                    shape = Rail.Shape.SOUTH_EAST;
+                    break;
                 case SOUTH_WEST:
-                    getRail().setShape(Rail.Shape.SOUTH_WEST);
+                    shape = Rail.Shape.SOUTH_WEST;
+                    break;
                 default:
                     Debug.echoError("Unsupported rail direction '" + face + "'.");
+                    return;
             }
+            if (!getRail().getShapes().contains(shape)) {
+                Debug.echoError("Unsupported rail direction '" + face + "' for " + material.getMaterial().name() + ".");
+                return;
+            }
+            getRail().setShape(shape);
         }
         else if (isDirectional()) {
+            if (!getDirectional().getFaces().contains(face)) {
+                Debug.echoError("Unsupported direction '" + face + "' for " + material.getMaterial().name() + ".");
+                return;
+            }
             getDirectional().setFacing(face);
         }
         else if (isDripstone()) {
+            if (!getDripstone().getVerticalDirections().contains(face)) {
+                Debug.echoError("Unsupported vertical direction '" + face + "' for " + material.getMaterial().name() + ".");
+                return;
+            }
             getDripstone().setVerticalDirection(face);
         }
     }
@@ -335,20 +365,52 @@ public class MaterialDirectional implements Property {
         // <MaterialTag.valid_directions>
         // -->
         if (mechanism.matches("direction")) {
-            if (isOrientable() && mechanism.requireEnum(Axis.class)) {
-                getOrientable().setAxis(Axis.valueOf(mechanism.getValue().asString().toUpperCase()));
+            if (!mechanism.hasValue()) {
+                mechanism.echoError("MaterialTag.Direction mechanism requires a value.");
+                return;
             }
-            else if (isRail() && mechanism.requireEnum(Rail.Shape.class)) {
-                getRail().setShape(Rail.Shape.valueOf(mechanism.getValue().asString().toUpperCase()));
+            ElementTag val = mechanism.getValue();
+            if (isOrientable()) {
+                Axis axis = val.asEnum(Axis.class);
+                if (axis != null) {
+                    if (!getOrientable().getAxes().contains(axis)) {
+                        mechanism.echoError("Unsupported axis '" + axis + "' for " + material.getMaterial().name() + ".");
+                        return;
+                    }
+                    getOrientable().setAxis(axis);
+                    return;
+                }
+                BlockFace face = val.asEnum(BlockFace.class);
+                if (face != null) {
+                    setFacing(face);
+                    return;
+                }
+                mechanism.echoError("MaterialTag.Direction mechanism has bad input: directional value '" + val.asString() + "' is invalid.");
             }
-            else if (isJigsaw() && mechanism.requireEnum(Jigsaw.Orientation.class)) {
-                getJigsaw().setOrientation(Jigsaw.Orientation.valueOf(mechanism.getValue().asString().toUpperCase()));
+            else if (isRail()) {
+                Rail.Shape shape = val.asEnum(Rail.Shape.class);
+                if (shape != null) {
+                    if (!getRail().getShapes().contains(shape)) {
+                        mechanism.echoError("Unsupported rail shape '" + shape + "' for " + material.getMaterial().name() + ".");
+                        return;
+                    }
+                    getRail().setShape(shape);
+                    return;
+                }
+                BlockFace face = val.asEnum(BlockFace.class);
+                if (face != null) {
+                    setFacing(face);
+                    return;
+                }
+                mechanism.echoError("MaterialTag.Direction mechanism has bad input: directional value '" + val.asString() + "' is invalid.");
             }
-            else if (!isJigsaw() && mechanism.requireEnum(BlockFace.class)) {
-                setFacing(BlockFace.valueOf(mechanism.getValue().asString().toUpperCase()));
+            else if (isJigsaw()) {
+                if (mechanism.requireEnum(Orientation.class)) {
+                    getJigsaw().setOrientation(val.asEnum(Orientation.class));
+                }
             }
-            else {
-                mechanism.echoError("MaterialTag.Direction mechanism has bad input: directional value '" + mechanism.getValue().asString() + "' is invalid.");
+            else if (mechanism.requireEnum(BlockFace.class)) {
+                setFacing(val.asEnum(BlockFace.class));
             }
         }
     }

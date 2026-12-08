@@ -96,6 +96,9 @@ public abstract class NMSHandler {
         return true;
     }
 
+    public void registerVersionFeatures() {
+    }
+
     public abstract void disableAsyncCatcher();
 
     public abstract void undisableAsyncCatcher();

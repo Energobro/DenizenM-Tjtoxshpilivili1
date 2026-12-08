@@ -36,7 +36,7 @@ public class CrafterCraftsScriptEvent extends BukkitScriptEvent implements Liste
     public CrafterCraftsScriptEvent() {
         registerCouldMatcher("crafter crafts <item>");
         this.<CrafterCraftsScriptEvent, ItemTag>registerDetermination("item", ItemTag.class, (evt, context, result) -> {
-            event.setResult(result.getItemStack());
+            evt.event.setResult(result.getItemStack());
         });
     }
 

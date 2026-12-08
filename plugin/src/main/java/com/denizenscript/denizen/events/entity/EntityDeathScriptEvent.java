@@ -11,7 +11,6 @@ import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.scripts.ScriptEntryData;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -158,7 +157,12 @@ public class EntityDeathScriptEvent extends BukkitScriptEvent implements Listene
             case "entity": return entity.getDenizenObject();
             case "projectile": return projectile == null ? null : projectile.getDenizenObject();
             case "damager": return damager == null ? null : damager.getDenizenObject();
-            case "message": return event instanceof PlayerDeathEvent playerEvent ? new ElementTag(PaperAPITools.instance.getDeathMessage(playerEvent)) : null;
+            case "message":
+                if (event instanceof PlayerDeathEvent playerEvent) {
+                    String msg = PaperAPITools.instance.getDeathMessage(playerEvent);
+                    return msg != null ? new ElementTag(msg, true) : null;
+                }
+                return null;
             case "cause": return cause;
             case "xp": return new ElementTag(event.getDroppedExp());
             case "keep_inventory": return event instanceof PlayerDeathEvent playerEvent ? new ElementTag(playerEvent.getKeepInventory()) : null;
@@ -194,7 +198,7 @@ public class EntityDeathScriptEvent extends BukkitScriptEvent implements Listene
             if (lastDamage instanceof EntityDamageByEntityEvent byEntEvent) {
                 damager = new EntityTag(byEntEvent.getDamager());
                 EntityTag shooter = damager.getShooter();
-                if (damager instanceof Projectile) {
+                if (damager.isProjectile()) {
                     projectile = damager;
                 }
                 if (shooter != null) {

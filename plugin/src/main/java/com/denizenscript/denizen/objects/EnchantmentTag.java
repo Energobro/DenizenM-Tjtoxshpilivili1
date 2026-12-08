@@ -317,7 +317,6 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         // <--[tag]
         // @attribute <EnchantmentTag.is_curse>
         // @returns ElementTag(Boolean)
-        // @warning Currently unimplemented in DenizenM (Minecraft enchantment rework) and will throw UnsupportedOperationException.
         // @description
         // Returns whether this enchantment is only considered to be a curse. Curses are removed at grindstones, and spread from crafting table repairs.
         // @example
@@ -329,7 +328,7 @@ public class EnchantmentTag implements ObjectTag, FlaggableObject {
         //     - narrate "Phew, this enchantment is not a curse!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_curse", (attribute, object) -> {
-            return new ElementTag(NMSHandler.enchantmentHelper.isCurse(object.enchantment));
+            return new ElementTag(object.enchantment.isCursed());
         });
 
         // <--[tag]

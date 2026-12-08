@@ -9,6 +9,8 @@ import com.denizenscript.denizen.utilities.packets.NetworkInterceptHelper;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.core.ListTag;
+import io.papermc.paper.world.WeatheringCopperState;
+import io.papermc.paper.world.flag.FeatureDependant;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -236,12 +238,9 @@ public class PaperAPITools {
         return meta.hasCustomName();
     }
 
-    /**
-     * Whether the material is enabled by the world's feature flags.
-     * Spigot asks the material; Paper dropped that method and asks the world instead, so the Paper implementation overrides this.
-     */
     public boolean isEnabledByFeature(Material material, World world) {
-        return material.isEnabledByFeature(world);
+        FeatureDependant dependant = material.isItem() ? material.asItemType() : material.asBlockType();
+        return world.isEnabled(dependant);
     }
 
     public void setMaterialTags(Material type, Set<NamespacedKey> tags) {
@@ -339,12 +338,12 @@ public class PaperAPITools {
     }
 
     public String getCopperGolemState(CopperGolem copperGolem) {
-        return copperGolem.getWeatherState().name();
+        return copperGolem.getWeatheringState().name();
     }
 
     public void setCopperGolemState(ElementTag variant, CopperGolem copperGolem, Mechanism mechanism) {
-        if (mechanism.requireEnum(CopperGolem.CopperWeatherState.class)) {
-            copperGolem.setWeatherState(variant.asEnum(CopperGolem.CopperWeatherState.class));
+        if (mechanism.requireEnum(WeatheringCopperState.class)) {
+            copperGolem.setWeatheringState(variant.asEnum(WeatheringCopperState.class));
         }
     }
 

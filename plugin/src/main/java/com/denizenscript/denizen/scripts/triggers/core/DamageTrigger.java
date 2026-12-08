@@ -14,6 +14,7 @@ import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.objects.core.ScriptTag;
+import com.denizenscript.denizencore.tags.TagContext;
 import com.denizenscript.denizencore.tags.TagManager;
 import net.citizensnpcs.api.CitizensAPI;
 import org.bukkit.Bukkit;
@@ -118,17 +119,20 @@ public class DamageTrigger extends AbstractTrigger implements Listener {
                 event.setCancelled(true);
                 return;
             }
-            List<InteractScriptContainer> scripts = InteractScriptHelper.getInteractScripts(npc, dplayer, true, ClickTrigger.class);
+            List<InteractScriptContainer> scripts = InteractScriptHelper.getInteractScripts(npc, dplayer, true, DamageTrigger.class);
             boolean any = false;
             if (scripts != null) {
                 for (InteractScriptContainer script : scripts) {
                     String id = null;
-                    Map<String, String> idMap = script.getIdMapFor(ClickTrigger.class, dplayer);
+                    Map<String, String> idMap = script.getIdMapFor(DamageTrigger.class, dplayer);
                     if (!idMap.isEmpty()) {
+                        ItemTag heldItem = new ItemTag(dplayer.getPlayerEntity().getEquipment().getItemInMainHand());
+                        TagContext tagContext = new BukkitTagContext(dplayer, npc, null, false, new ScriptTag(script));
                         for (Map.Entry<String, String> entry : idMap.entrySet()) {
-                            String entry_value = TagManager.tag(entry.getValue(), new BukkitTagContext(dplayer, npc, null, false, new ScriptTag(script)));
-                            if (ItemTag.valueOf(entry_value, script).comparesTo(dplayer.getPlayerEntity().getEquipment().getItemInMainHand()) >= 0) {
+                            String entry_value = TagManager.tag(entry.getValue(), tagContext);
+                            if (entry_value.isEmpty() || heldItem.tryAdvancedMatcher(entry_value, tagContext)) {
                                 id = entry.getKey();
+                                break;
                             }
                         }
                     }

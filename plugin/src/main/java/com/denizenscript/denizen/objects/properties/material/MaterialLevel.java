@@ -6,6 +6,7 @@ import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.properties.PropertyParser;
+import org.bukkit.Material;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Brushable;
 import org.bukkit.block.data.Levelled;
@@ -18,12 +19,12 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
     // @name level
     // @input ElementTag(Number)
     // @description
-    // Controls the current level for a Levelled material, cake, beehives, snow, farmland, or brushable blocks.
-    // "Levelled" materials include: water, lava, cauldrons, composters, light blocks, brushable blocks, and any other future Levelled implementing types.
+    // Controls the current level for a Levelled material, cake, beehives, snow, farmland, brushable blocks, or dried ghasts.
+    // "Levelled" materials include: water, lava, cauldrons, composters, light blocks, and any other future Levelled implementing types.
     // For light blocks, this is the brightness of the light.
     // For water/lava this is the height of the liquid block.
     // For cauldrons, this is the amount of liquid contained.
-    // For cake, this is the number of bites left.
+    // For cake, this is the number of bites taken (0 is uneaten).
     // For beehives/bee nests, this is the amount of honey contained.
     // For snow, this is the number of partial layers, or the height, of a snow block.
     // For farmland, this is the moisture level.
@@ -115,7 +116,7 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         // @returns ElementTag(Number)
         // @group properties
         // @description
-        // Returns the maximum level for a Levelled material (like water, lava, and cauldrons), cake, beehives, snow, or farmland.
+        // Returns the maximum level for a Levelled material (like water, lava, cauldrons, composters, and light blocks), cake, beehives, snow, farmland, brushable blocks, or dried ghasts.
         // -->
         PropertyParser.registerStaticTag(MaterialLevel.class, ElementTag.class, "maximum_level", (attribute, material) -> {
             return new ElementTag(material.getMax());
@@ -127,7 +128,7 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         // @group properties
         // @description
         // Returns the minimum level for a Levelled material (like water, lava, and cauldrons), cake, beehives, snow, or farmland.
-        // This will return 0 for all valid materials aside from snow.
+        // This will return 0 for all valid materials aside from snow, water cauldrons and powder snow cauldrons.
         // -->
         PropertyParser.registerStaticTag(MaterialLevel.class, ElementTag.class, "minimum_level", (attribute, material) -> {
             return new ElementTag(material.getMin());
@@ -164,6 +165,9 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
     public int getMin() {
         if (getBlockData() instanceof Snow snow) {
             return snow.getMinimumLayers();
+        }
+        if (getBlockData().getMaterial() == Material.WATER_CAULDRON || getBlockData().getMaterial() == Material.POWDER_SNOW_CAULDRON) {
+            return 1;
         }
         return 0;
     }

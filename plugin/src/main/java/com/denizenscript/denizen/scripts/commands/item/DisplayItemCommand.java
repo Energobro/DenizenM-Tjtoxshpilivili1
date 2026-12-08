@@ -130,6 +130,7 @@ public class DisplayItemCommand extends AbstractCommand implements Listener {
         }
     }
 
+    @EventHandler
     public void onItemDespawn(ItemDespawnEvent event) {
         if (protectedEntities.contains(event.getEntity().getUniqueId())) {
             event.setCancelled(true);

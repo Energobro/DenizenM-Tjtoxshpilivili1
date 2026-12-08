@@ -14,7 +14,6 @@ import com.denizenscript.denizencore.utilities.CoreUtilities;
 import org.bukkit.block.Block;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByBlockEvent;
@@ -58,7 +57,7 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
     // <context.damage> returns an ElementTag(Decimal) of the amount of damage dealt.
     // <context.final_damage> returns an ElementTag(Decimal) of the amount of damage dealt, after armor is calculated.
     // <context.projectile> returns a EntityTag of the projectile, if one caused the event.
-    // <context.damage_type_map> returns a MapTag the damage dealt by a specific damage type with keys: BASE, HARD_HAT, BLOCKING, ARMOR, RESISTANCE, MAGIC, ABSORPTION.
+    // <context.damage_type_map> returns a MapTag of the damage dealt by a specific damage type with keys: BASE, INVULNERABILITY_REDUCTION, FREEZING, HARD_HAT, BLOCKING, ARMOR, RESISTANCE, MAGIC, ABSORPTION.
     // <context.was_critical> returns 'true' if the damage was a critical hit. (Warning: this value is calculated and not guaranteed to be correct if the event is altered).
     //
     // @Determine
@@ -93,7 +92,7 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
         registerCouldMatcher("<entity> damaged (by <'cause'>)");
         registerCouldMatcher("<entity> damaged by <entity>");
         registerCouldMatcher("<entity> damages <entity>");
-        registerSwitches("with", "type", "blocker");
+        registerSwitches("with", "type", "block");
     }
 
 
@@ -280,7 +279,7 @@ public class EntityDamagedScriptEvent extends BukkitScriptEvent implements Liste
         if (event instanceof EntityDamageByEntityEvent) {
             damager = new EntityTag(((EntityDamageByEntityEvent) event).getDamager());
             EntityTag shooter = damager.getShooter();
-            if (damager instanceof Projectile) {
+            if (damager.isProjectile()) {
                 projectile = damager;
             }
             if (shooter != null) {

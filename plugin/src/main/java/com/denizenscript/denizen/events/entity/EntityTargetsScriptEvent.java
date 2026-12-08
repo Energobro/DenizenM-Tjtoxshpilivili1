@@ -70,8 +70,12 @@ public class EntityTargetsScriptEvent extends BukkitScriptEvent implements Liste
     public boolean applyDetermination(ScriptPath path, ObjectTag determinationObj) {
         String determination = determinationObj.toString();
         if (EntityTag.matches(determination)) {
-            target = EntityTag.valueOf(determination, getTagContext(path));
-            return true;
+            EntityTag newTarget = determinationObj.asType(EntityTag.class, getTagContext(path));
+            if (newTarget != null && newTarget.getBukkitEntity() != null) {
+                target = newTarget;
+                event.setTarget(target.getBukkitEntity());
+                return true;
+            }
         }
         return super.applyDetermination(path, determinationObj);
     }

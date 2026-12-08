@@ -78,9 +78,9 @@ public class ItemSkullskin implements Property {
         // @mechanism ItemTag.skull_skin
         // @group properties
         // @description
-        // Returns the UUID of the player whose skin a skull item uses.
+        // Returns the UUID (or player name, if no UUID is present) of the player whose skin a skull item uses.
         // Note: Item must be a 'player_head' with a skin.
-        // In format: UUID|Texture|Name.
+        // For the full UUID|Texture|Name format, use <@link tag ItemTag.skull_skin>.
         // See also <@link language Player Entity Skins (Skin Blobs)>.
         // -->
         if (attribute.startsWith("skin")) {

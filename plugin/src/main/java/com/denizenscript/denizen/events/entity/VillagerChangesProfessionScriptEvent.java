@@ -74,7 +74,7 @@ public class VillagerChangesProfessionScriptEvent extends BukkitScriptEvent impl
             case "reason":
                 return new ElementTag(event.getReason());
             case "profession":
-                return new ElementTag(String.valueOf(event.getProfession()), true);
+                return new ElementTag(Utilities.namespacedKeyToString(event.getProfession().getKey()), true);
         }
         return super.getContext(name);
     }

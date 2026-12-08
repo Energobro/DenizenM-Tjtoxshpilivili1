@@ -33,6 +33,7 @@ import net.minecraft.world.attribute.AmbientAdditionsSettings;
 import net.minecraft.world.attribute.AmbientMoodSettings;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.AmbientSounds;
+import net.minecraft.world.attribute.AttributeTypes;
 import net.minecraft.world.attribute.BackgroundMusic;
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttribute;
@@ -83,7 +84,7 @@ public class BiomeNMSImpl extends BiomeNMS {
                     field.setAccessible(true);
                     EnvironmentAttribute<?> attribute = (EnvironmentAttribute<?>) field.get(null);
                     if (attribute != null) {
-                        ATTRIBUTE_CACHE.put(field.getName().toUpperCase(), attribute);
+                        ATTRIBUTE_CACHE.put(field.getName().toUpperCase(Locale.ROOT), attribute);
                     }
                 }
             }
@@ -210,7 +211,7 @@ public class BiomeNMSImpl extends BiomeNMS {
 
     @Override
     public void setAttribute(BiomeNMS biomeNMS, String name, ObjectTag value) {
-        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase());
+        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase(Locale.ROOT));
         if (attribute == null) {
             Debug.echoError("Environment attribute '" + name + "' does not exist.");
             return;
@@ -275,7 +276,7 @@ public class BiomeNMSImpl extends BiomeNMS {
 
     @Override
     public ObjectTag getAttribute(BiomeNMS biomeNMS, String name) {
-        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase());
+        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase(Locale.ROOT));
         if (attribute == null) {
             return null;
         }
@@ -286,7 +287,7 @@ public class BiomeNMSImpl extends BiomeNMS {
         }
 
         return switch (value) {
-            case Integer integer -> ColorTag.fromARGB(integer);
+            case Integer integer -> attribute.type() == AttributeTypes.RGB_COLOR ? ColorTag.fromARGB(0xFF000000 | integer) : ColorTag.fromARGB(integer);
             case Float f -> new ElementTag(f);
             case Boolean b -> new ElementTag(b);
             case AmbientSounds sounds -> ambientSoundsToTag(sounds);

@@ -29,6 +29,8 @@ public class ListPingScriptEvent extends BukkitScriptEvent implements Listener {
     //
     // @Group Server
     //
+    // @Cancellable true
+    //
     // @Triggers when the server is pinged for a client's server list.
     //
     // @Context

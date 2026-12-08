@@ -30,9 +30,9 @@ public class PlayerChangesUncheckedSignScriptEvent extends BukkitScriptEvent imp
     //
     // @Cancellable true
     //
-    // @Triggers when a player sends sign text for a sign the server does not believe they are editing - for example one that was broken or replaced
-    // while the edit screen was open, or one they never opened at all. <@link event player changes sign> does not fire for these, so this is the event
-    // to use for catching sign edits that arrive outside the normal flow.
+    // @Triggers when a client sends a sign edit packet, before the server checks whether a real sign exists at the edited location (including normal sign edits,
+    // virtual signs, and signs that were broken or never opened). Unlike <@link event player changes sign>, this fires before sign validation and even when no real
+    // sign exists at the location.
     //
     // @Context
     // <context.location> returns the LocationTag of the sign being edited.

@@ -16,6 +16,9 @@ public class BukkitTagContext extends TagContext {
 
     public BukkitTagContext(BukkitTagContext copyFrom) {
         this(copyFrom.player, copyFrom.npc, copyFrom.entry, copyFrom.debug, copyFrom.script);
+        this.showErrors = copyFrom.showErrors;
+        this.definitionProvider = copyFrom.definitionProvider;
+        this.contextSource = copyFrom.contextSource;
     }
 
     public BukkitTagContext(EntityTag entity, ScriptTag script) {

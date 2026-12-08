@@ -160,7 +160,6 @@ public class InventoryContents extends ObjectProperty<InventoryTag, ListTag> {
                     return null;
                 }
                 String lore = attribute.getParam();
-                attribute.fulfill(1);
 
                 // <--[tag]
                 // @attribute <InventoryTag.list_contents.with_lore[<element>].simple>

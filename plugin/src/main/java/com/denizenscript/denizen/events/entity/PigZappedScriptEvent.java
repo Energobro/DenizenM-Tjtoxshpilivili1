@@ -31,6 +31,8 @@ public class PigZappedScriptEvent extends BukkitScriptEvent implements Listener 
     // <context.pig_zombie> returns the EntityTag of the pig zombie.
     // <context.lightning> returns the EntityTag of the lightning.
     //
+    // @NPC when the pig being zapped is an NPC.
+    //
     // -->
 
     public PigZappedScriptEvent() {

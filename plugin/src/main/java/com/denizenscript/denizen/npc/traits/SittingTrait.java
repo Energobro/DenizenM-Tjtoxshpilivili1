@@ -120,7 +120,9 @@ public class SittingTrait extends Trait implements Listener {
 
     private void standInternal() {
         sitting = false;
-        safetyCleanup(chairLocation.clone());
+        if (chairLocation != null) {
+            safetyCleanup(chairLocation.clone());
+        }
         if (!npc.isSpawned()) {
             return;
         }

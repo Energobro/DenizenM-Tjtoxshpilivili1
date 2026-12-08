@@ -221,7 +221,7 @@ public class FakeBlockHelper {
             public void run() {
                 try {
                     if (!isPaperReady(originalPacket)) {
-                        if (System.nanoTime() < deadlineNanos) {
+                        if (System.nanoTime() - deadlineNanos < 0) {
                             AntiXrayExecutorHolder.INSTANCE.schedule(this, 1, TimeUnit.MILLISECONDS);
                             return;
                         }

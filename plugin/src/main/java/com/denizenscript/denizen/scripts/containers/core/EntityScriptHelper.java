@@ -85,6 +85,7 @@ public class EntityScriptHelper implements Listener {
         ScriptTag scriptObj = ScriptTag.valueOf(script, CoreUtilities.basicContext);
         if (scriptObj == null) {
             Debug.echoError("Can't set entity script to '" + script + "': not a valid script!");
+            return;
         }
         DataPersistenceHelper.setDenizenKey(ent, "entity_script", scriptObj);
         return;

@@ -107,15 +107,8 @@ public class ItemHelperImpl extends ItemHelper {
         return ((CraftServer) Bukkit.getServer()).getServer().getRecipeManager().byKey(nmsKey).orElse(null);
     }
 
-    public static final MethodHandle CRAFT_ITEM_STACK_AS_TEMPLATE = Handler.reflectPaperRenamed(CraftItemStack.class, "asNMSTemplate", "asTemplate", ItemStack.class);
-
     public static ItemStackTemplate asNMSTemplate(ItemStack item) {
-        try {
-            return (ItemStackTemplate) CRAFT_ITEM_STACK_AS_TEMPLATE.invokeExact(item);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return CraftItemStack.asTemplate(item);
     }
 
     public static final Field RecipeManager_featureFlagSet = ReflectionHelper.getFields(RecipeManager.class).getFirstOfType(FeatureFlagSet.class);
@@ -141,37 +134,16 @@ public class ItemHelperImpl extends ItemHelper {
         }
     }
 
-    public static final MethodHandle CRAFT_ITEM_STACK_AS_MIRROR = Handler.reflectPaperRenamed(CraftItemStack.class, "asCraftMirror", "asBukkitMirror", net.minecraft.world.item.ItemStack.class);
-
     public static ItemStack asBukkitMirror(net.minecraft.world.item.ItemStack nmsItem) {
-        try {
-            return (ItemStack) CRAFT_ITEM_STACK_AS_MIRROR.invoke(nmsItem);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return CraftItemStack.asBukkitMirror(nmsItem);
     }
-
-    public static final MethodHandle CRAFT_BLOCK_DATA_CREATE = Handler.reflectPaperRenamed(CraftBlockData.class, "fromData", "createData", BlockState.class);
 
     public static CraftBlockData createBlockData(BlockState state) {
-        try {
-            return (CraftBlockData) CRAFT_BLOCK_DATA_CREATE.invoke(state);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return CraftBlockData.createData(state);
     }
 
-    public static final MethodHandle CRAFT_RECIPE_TO_CHOICE = Handler.reflectPaperRenamed(CraftRecipe.class, "toBukkit", "toChoice", Ingredient.class);
-
     public static RecipeChoice toRecipeChoice(Ingredient ingredient) {
-        try {
-            return (RecipeChoice) CRAFT_RECIPE_TO_CHOICE.invoke(ingredient);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return CraftRecipe.toChoice(ingredient);
     }
 
     public static RecipeManager getRecipeManager() {
@@ -302,15 +274,13 @@ public class ItemHelperImpl extends ItemHelper {
     @Override
     public void registerSmithingRecipe(String keyName, ItemStack result, ItemStack[] baseItem, boolean baseExact, ItemStack[] upgradeItem, boolean upgradeExact, ItemStack[] templateItem, boolean templateExact) {
         ResourceKey<Recipe<?>> key = createRecipeKey(keyName);
-        Ingredient templateItemRecipe = templateItem.length == 0 ? null : itemArrayToRecipe(templateItem, templateExact);
+        Ingredient templateItemRecipe = templateItem == null || templateItem.length == 0 || (templateItem.length == 1 && templateItem[0].getType().isAir()) ? null : itemArrayToRecipe(templateItem, templateExact);
         Ingredient baseItemRecipe = itemArrayToRecipe(baseItem, baseExact);
         Ingredient upgradeItemRecipe = itemArrayToRecipe(upgradeItem, upgradeExact);
         SmithingTransformRecipe recipe = new SmithingTransformRecipe(BASE_RECIPE_INFO, Optional.ofNullable(templateItemRecipe), baseItemRecipe, Optional.of(upgradeItemRecipe), asNMSTemplate(result));
         RecipeHolder<SmithingTransformRecipe> holder = new RecipeHolder<>(key, recipe);
         getRecipeManager().addRecipe(holder);
     }
-
-    public static final MethodHandle CRAFT_RECIPE_ADD_TO_MANAGER = Handler.reflectPaperRenamed(CraftRecipe.class, "addToCraftingManager", "addToRecipeManager");
 
     @Override
     public void registerShapelessRecipe(String keyName, String group, ItemStack result, List<ItemStack[]> ingredients, boolean[] exact, String category) {
@@ -368,12 +338,7 @@ public class ItemHelperImpl extends ItemHelper {
             }
             toAdd = CraftTransmuteRecipe.fromBukkitRecipe((TransmuteRecipe)recipe);
         }
-        try {
-            CRAFT_RECIPE_ADD_TO_MANAGER.invokeExact(toAdd);
-        }
-        catch (Throwable e) {
-            Debug.echoError(e);
-        }
+        toAdd.addToRecipeManager();
     }
 
     @Override
@@ -599,9 +564,20 @@ public class ItemHelperImpl extends ItemHelper {
             nmsItemStack.remove(nmsComponent);
             return asBukkitCopy(nmsItemStack);
         }
-        BlockPredicate nmsPredicate = new BlockPredicate(Optional.of(
-                HolderSet.direct(material -> BuiltInRegistries.BLOCK.get(CraftNamespacedKey.toMinecraft(material.getKey())).orElseThrow(), materials)
-        ), Optional.empty(), Optional.empty(), DataComponentMatchers.ANY);
+        List<Holder<Block>> blocks = new ArrayList<>(materials.size());
+        for (Material material : materials) {
+            if (material != null && material.isBlock()) {
+                BuiltInRegistries.BLOCK.get(CraftNamespacedKey.toMinecraft(material.getKey())).ifPresent(blocks::add);
+            }
+        }
+        if (blocks.isEmpty()) {
+            if (nmsAdventurePredicate == null) {
+                return item;
+            }
+            nmsItemStack.remove(nmsComponent);
+            return asBukkitCopy(nmsItemStack);
+        }
+        BlockPredicate nmsPredicate = new BlockPredicate(Optional.of(HolderSet.direct(blocks)), Optional.empty(), Optional.empty(), DataComponentMatchers.ANY);
         nmsItemStack.set(nmsComponent, new AdventureModePredicate(List.of(nmsPredicate)));
         return asBukkitCopy(nmsItemStack);
     }

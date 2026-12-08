@@ -27,7 +27,7 @@ public class PistonRetractsScriptEvent extends BukkitScriptEvent implements List
     //
     // @Context
     // <context.location> returns the LocationTag of the piston.
-    // <context.retract_location> returns the new LocationTag of the block that will be moved by the piston if it is sticky.
+    // <context.retract_location> returns the pre-retraction LocationTag of the block that will be moved by the piston if it is sticky.
     // <context.blocks> returns a ListTag of all block locations about to be moved.
     // <context.material> returns the MaterialTag of the piston.
     // <context.sticky> returns an ElementTag of whether the piston is sticky.

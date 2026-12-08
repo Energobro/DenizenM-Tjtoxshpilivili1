@@ -48,15 +48,17 @@ public class ScoreboardHelper {
             for (String viewer : viewerList) {
                 if (PlayerTag.matches(viewer)) {
                     PlayerTag player = PlayerTag.valueOf(viewer, CoreUtilities.basicContext);
-                    viewerMap.put(player.getUUID(), id);
-                    if (player.isOnline()) {
-                        player.getPlayerEntity().setScoreboard(board);
+                    if (player != null) {
+                        viewerMap.put(player.getUUID(), id);
+                        if (player.isOnline()) {
+                            player.getPlayerEntity().setScoreboard(board);
+                        }
                     }
                 }
             }
             ConfigurationSection objSection = rootSection.getConfigurationSection(id + ".Objectives");
             if (objSection == null) {
-                return;
+                continue;
             }
             for (String obj : objSection.getKeys(false)) {
                 String displaySlot = objSection.getString(obj + ".Display slot");
@@ -183,8 +185,11 @@ public class ScoreboardHelper {
             clearScoreboard(getMain());
         }
         else {
-            clearScoreboard(getScoreboard(id));
-            scoreboardMap.remove(id.toUpperCase());
+            Scoreboard board = scoreboardMap.remove(id.toUpperCase());
+            if (board != null) {
+                clearScoreboard(board);
+            }
+            viewerMap.values().removeIf(val -> id.equalsIgnoreCase(val));
         }
     }
 
@@ -204,6 +209,9 @@ public class ScoreboardHelper {
     }
 
     public static void removePlayer(String id, String name) {
-        scoreboardMap.get(id.toUpperCase()).resetScores(name);
+        Scoreboard board = id.equalsIgnoreCase("main") ? getMain() : scoreboardMap.get(id.toUpperCase());
+        if (board != null) {
+            board.resetScores(name);
+        }
     }
 }

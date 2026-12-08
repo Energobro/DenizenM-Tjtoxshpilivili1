@@ -77,10 +77,11 @@ public class TextFormattingTags {
         // @Plugin Paper
         // @description
         // Returns a special chat code that makes the following text execute the input command line value when clicked.
-        // To execute a command "/" should be used at the start. Otherwise, it will display as chat.
+        // To execute a command, "/" should be used at the start.
+        // For activating interact script chat triggers (<@link language Chat Triggers>), use "/denizenclickable chat SOME MESSAGE HERE" (requires permission "denizen.clickable") or <@link tag ElementTag.click_chat>.
         // This tag must be followed by an <&end_click> tag.
-        // For example: - narrate "You can <&click[wow]>click here<&end_click> to say wow!"
         // For example: - narrate "You can <&click[/help]>click here<&end_click> for help!"
+        // For example: - narrate "You can <&click[/denizenclickable chat hello]>click here<&end_click> to say hello to an NPC's interact script!"
         // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
         // -->
         TagManager.registerTagHandler(ElementTag.class, "&click", (attribute) -> { // Cannot be static due to hacked sub-tag
@@ -291,7 +292,7 @@ public class TextFormattingTags {
             else if (colorName.startsWith("co@") || colorName.lastIndexOf(',') > colorName.indexOf(',')) {
                 ColorTag color = ColorTag.valueOf(colorName, attribute.context);
                 if (color == null) {
-                    if (TagManager.isStaticParsing) {
+                    if (TagManager.isStaticParsing()) {
                         return null;
                     }
                 }

@@ -12,10 +12,10 @@ public class PlayerQuitsScriptEventPaperImpl extends PlayerQuitsScriptEvent {
     public PlayerQuitsScriptEventPaperImpl() {
         registerSwitches("cause");
         this.<PlayerQuitsScriptEventPaperImpl>registerTextDetermination("none", (evt) -> {
-            event.quitMessage(null);
+            evt.event.quitMessage(null);
         });
         this.<PlayerQuitsScriptEventPaperImpl, ElementTag>registerDetermination(null, ElementTag.class, (evt, context, determination) -> {
-            event.quitMessage(FormattedTextHelper.parse(determination.asString(), NamedTextColor.WHITE));
+            evt.event.quitMessage(FormattedTextHelper.parse(determination.asString(), NamedTextColor.WHITE));
         });
     }
 
@@ -30,7 +30,10 @@ public class PlayerQuitsScriptEventPaperImpl extends PlayerQuitsScriptEvent {
     @Override
     public ObjectTag getContext(String name) {
         return switch (name) {
-            case "message" -> new ElementTag(FormattedTextHelper.stringify(event.quitMessage()), true);
+            case "message" -> {
+                String msg = FormattedTextHelper.stringify(event.quitMessage());
+                yield msg != null ? new ElementTag(msg, true) : null;
+            }
             case "cause" -> new ElementTag(event.getReason());
             default -> super.getContext(name);
         };

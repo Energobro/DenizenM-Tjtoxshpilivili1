@@ -19,7 +19,6 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.inventory.meta.BundleMeta;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -80,7 +79,13 @@ public class ItemInventoryContents extends ItemProperty<ListTag> {
             setItemMeta(blockStateMeta);
         }
         else {
-            editMeta(BundleMeta.class, bundleMeta -> bundleMeta.setItems(items));
+            List<ItemStack> bundleItems = new ArrayList<>(items.size());
+            for (ItemStack item : items) {
+                if (item != null && !item.getType().isAir() && item.getAmount() > 0) {
+                    bundleItems.add(item);
+                }
+            }
+            editMeta(BundleMeta.class, bundleMeta -> bundleMeta.setItems(bundleItems));
         }
     }
 
@@ -129,7 +134,13 @@ public class ItemInventoryContents extends ItemProperty<ListTag> {
                 prop.setItemMeta(blockStateMeta);
             }
             else {
-                prop.editMeta(BundleMeta.class, bundleMeta -> bundleMeta.setItems(Arrays.asList(itemArray)));
+                List<ItemStack> bundleItems = new ArrayList<>(itemArray.length);
+                for (ItemStack item : itemArray) {
+                    if (item != null && !item.getType().isAir() && item.getAmount() > 0) {
+                        bundleItems.add(item);
+                    }
+                }
+                prop.editMeta(BundleMeta.class, bundleMeta -> bundleMeta.setItems(bundleItems));
             }
         });
     }

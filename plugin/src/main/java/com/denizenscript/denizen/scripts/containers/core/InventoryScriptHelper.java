@@ -48,7 +48,7 @@ public class InventoryScriptHelper implements Listener {
             if (player.modified) {
                 player.saveToFile();
             }
-            if (player.timeLastLoaded + Settings.worldPlayerDataMaxCacheTicks < DenizenCore.currentTimeMonotonicMillis) {
+            if (player.timeLastLoaded + Settings.worldPlayerDataMaxCacheTicks * 50L < DenizenCore.currentTimeMonotonicMillis) {
                 toClearOfflinePlayers.add(player.player);
             }
         }

@@ -106,8 +106,8 @@ public class PlayerChangesSignScriptEvent extends BukkitScriptEvent implements L
             case "new":
                 return new ListTag(Arrays.asList(event.getLines()), true);
             case "old":
-                if (event.getBlock().getState() instanceof Sign) {
-                    return new ListTag(Arrays.asList(((Sign) event.getBlock().getState()).getLines()), true);
+                if (event.getBlock().getState() instanceof Sign sign) {
+                    return new ListTag(Arrays.asList(sign.getSide(event.getSide()).getLines()), true);
                 }
                 else {
                     return null;

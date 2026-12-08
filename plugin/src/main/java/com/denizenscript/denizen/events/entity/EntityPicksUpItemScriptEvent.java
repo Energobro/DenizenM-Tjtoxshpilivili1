@@ -22,7 +22,7 @@ public class EntityPicksUpItemScriptEvent extends BukkitScriptEvent implements L
     // <entity> picks up <item>
     // <entity> takes <item>
     //
-    // @Group Player
+    // @Group Entity
     //
     // @Location true
     //
@@ -49,7 +49,7 @@ public class EntityPicksUpItemScriptEvent extends BukkitScriptEvent implements L
         registerCouldMatcher("<entity> picks up <item>");
         registerCouldMatcher("<entity> takes <item>");
         this.<EntityPicksUpItemScriptEvent, ItemTag>registerDetermination("item", ItemTag.class, (evt, context, item) -> {
-            editedItems.add(event.getItem().getUniqueId());
+            editedItems.add(evt.event.getItem().getUniqueId());
             evt.event.getItem().setItemStack(item.getItemStack());
             evt.event.setCancelled(true);
         });

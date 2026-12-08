@@ -22,6 +22,8 @@ public class PlayerRiptideScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when a player activates the riptide effect.
     //
     // @Context

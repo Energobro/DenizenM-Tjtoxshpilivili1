@@ -57,7 +57,7 @@ public class EntityJumpStrength implements Property {
 
         // <--[tag]
         // @attribute <EntityTag.jump_strength>
-        // @returns ElementTag(Number)
+        // @returns ElementTag(Decimal)
         // @mechanism EntityTag.jump_strength
         // @group properties
         // @synonyms EntityTag.horse_jump_height
@@ -79,7 +79,7 @@ public class EntityJumpStrength implements Property {
         // <--[mechanism]
         // @object EntityTag
         // @name jump_strength
-        // @input ElementTag(Number)
+        // @input ElementTag(Decimal)
         // @synonyms EntityTag.horse_jump_height
         // @description
         // Sets the power of the horse's jump.

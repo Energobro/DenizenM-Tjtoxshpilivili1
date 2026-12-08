@@ -24,6 +24,8 @@ public class HorseJumpsScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Cancellable true
     //
+    // @Warning Since MC 1.9 moved horse jumping client-side, both cancelling this event and setting jump power are deprecated in Bukkit/Paper and have no effect on the client jump.
+    //
     // @Triggers when a horse jumps.
     //
     // @Context
@@ -32,7 +34,7 @@ public class HorseJumpsScriptEvent extends BukkitScriptEvent implements Listener
     // <context.power> returns an ElementTag(Decimal) of the jump's power.
     //
     // @Determine
-    // ElementTag(Decimal) to set the power of the jump.
+    // ElementTag(Decimal) to set the power of the jump (deprecated since MC 1.9; has no effect on modern Paper).
     //
     // -->
 

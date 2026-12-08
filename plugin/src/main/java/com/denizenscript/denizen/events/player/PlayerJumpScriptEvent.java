@@ -21,6 +21,8 @@ public class PlayerJumpScriptEvent extends BukkitScriptEvent implements Listener
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when a player jumps.
     //
     // @Context

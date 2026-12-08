@@ -125,8 +125,10 @@ public class ItemDisplayname implements Property {
         if (mechanism.matches("display")) {
             if (!mechanism.hasValue()) {
                 ItemMeta meta = item.getItemMeta();
-                meta.setDisplayName(null);
-                item.setItemMeta(meta);
+                if (meta != null) {
+                    meta.setDisplayName(null);
+                    item.setItemMeta(meta);
+                }
             }
             else {
                 NMSHandler.itemHelper.setDisplayName(item, mechanism.getValue().asString());
@@ -135,8 +137,10 @@ public class ItemDisplayname implements Property {
         else if (mechanism.matches("display_name")) {
             BukkitImplDeprecations.itemDisplayNameMechanism.warn(mechanism.context);
             ItemMeta meta = item.getItemMeta();
-            meta.setDisplayName(mechanism.hasValue() ? CoreUtilities.clearNBSPs(EscapeTagUtil.unEscape(mechanism.getValue().asString())) : null);
-            item.setItemMeta(meta);
+            if (meta != null) {
+                meta.setDisplayName(mechanism.hasValue() ? CoreUtilities.clearNBSPs(EscapeTagUtil.unEscape(mechanism.getValue().asString())) : null);
+                item.setItemMeta(meta);
+            }
         }
     }
 }

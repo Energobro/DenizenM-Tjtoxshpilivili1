@@ -171,7 +171,12 @@ public class ItemHelperImpl extends ItemHelper {
 
     @Override
     public Integer burnTime(Material material) {
-        return MinecraftServer.getServer().fuelValues().burnDuration(new net.minecraft.world.item.ItemStack(CraftMagicNumbers.getItem(material)));
+        Item item = CraftMagicNumbers.getItem(material);
+        if (item == null) {
+            return null;
+        }
+        int duration = MinecraftServer.getServer().fuelValues().burnDuration(item.getDefaultInstance());
+        return duration > 0 ? duration : null;
     }
 
     @Override
@@ -237,7 +242,7 @@ public class ItemHelperImpl extends ItemHelper {
     @Override
     public void registerSmithingRecipe(String keyName, ItemStack result, ItemStack[] baseItem, boolean baseExact, ItemStack[] upgradeItem, boolean upgradeExact, ItemStack[] templateItem, boolean templateExact) {
         ResourceKey<Recipe<?>> key = createRecipeKey(keyName);
-        Ingredient templateItemRecipe = itemArrayToRecipe(templateItem, templateExact);
+        Ingredient templateItemRecipe = templateItem == null || templateItem.length == 0 || (templateItem.length == 1 && templateItem[0].getType().isAir()) ? null : itemArrayToRecipe(templateItem, templateExact);
         Ingredient baseItemRecipe = itemArrayToRecipe(baseItem, baseExact);
         Ingredient upgradeItemRecipe = itemArrayToRecipe(upgradeItem, upgradeExact);
         net.minecraft.world.item.ItemStack nmsCopy = CraftItemStack.asNMSCopy(result);
@@ -529,9 +534,20 @@ public class ItemHelperImpl extends ItemHelper {
             nmsItemStack.remove(nmsComponent);
             return CraftItemStack.asBukkitCopy(nmsItemStack);
         }
-        BlockPredicate nmsPredicate = new BlockPredicate(Optional.of(
-                HolderSet.direct(material -> BuiltInRegistries.BLOCK.get(CraftNamespacedKey.toMinecraft(material.getKey())).orElseThrow(), materials)
-        ), Optional.empty(), Optional.empty(), DataComponentMatchers.ANY);
+        List<Holder<Block>> blocks = new ArrayList<>(materials.size());
+        for (Material material : materials) {
+            if (material != null && material.isBlock()) {
+                BuiltInRegistries.BLOCK.get(CraftNamespacedKey.toMinecraft(material.getKey())).ifPresent(blocks::add);
+            }
+        }
+        if (blocks.isEmpty()) {
+            if (nmsAdventurePredicate == null) {
+                return item;
+            }
+            nmsItemStack.remove(nmsComponent);
+            return CraftItemStack.asBukkitCopy(nmsItemStack);
+        }
+        BlockPredicate nmsPredicate = new BlockPredicate(Optional.of(HolderSet.direct(blocks)), Optional.empty(), Optional.empty(), DataComponentMatchers.ANY);
         nmsItemStack.set(nmsComponent, new AdventureModePredicate(List.of(nmsPredicate)));
         return CraftItemStack.asBukkitCopy(nmsItemStack);
     }

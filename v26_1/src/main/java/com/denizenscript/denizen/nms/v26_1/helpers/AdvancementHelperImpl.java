@@ -55,20 +55,33 @@ public class AdvancementHelperImpl extends AdvancementHelper {
             explicitPositions.remove(nmsAdvancementHolder.id());
         }
         Map<Identifier, AdvancementHolder> nmsAdvancements = getNMSAdvancementManager().advancements;
-        ImmutableMap.Builder<Identifier, AdvancementHolder> mapBuilder = ImmutableMap.builderWithExpectedSize(nmsAdvancements.size() + 1);
+        boolean existed = nmsAdvancements.containsKey(nmsAdvancementHolder.id());
+        ImmutableMap.Builder<Identifier, AdvancementHolder> mapBuilder = ImmutableMap.builderWithExpectedSize(nmsAdvancements.size() + (existed ? 0 : 1));
         mapBuilder.putAll(nmsAdvancements);
         mapBuilder.put(nmsAdvancementHolder.id(), nmsAdvancementHolder);
-        getNMSAdvancementManager().advancements = mapBuilder.build();
+        getNMSAdvancementManager().advancements = mapBuilder.buildKeepingLast();
 
         AdvancementTree tree = getNMSAdvancementManager().tree();
-        tree.addAll(List.of(nmsAdvancementHolder));
-        // recalculate advancement tree from this advancement's root
-        AdvancementNode node = tree.get(nmsAdvancementHolder.id());
-        if (node != null) {
-            AdvancementNode root = node.root();
-            if (root.holder().value().display().isPresent()) {
-                TreeNodePosition.run(root);
-                applyExplicitPositions(root);
+        if (existed) {
+            tree.clear();
+            tree.addAll(getNMSAdvancementManager().advancements.values());
+            for (AdvancementNode root : tree.roots()) {
+                if (root.holder().value().display().isPresent()) {
+                    TreeNodePosition.run(root);
+                    applyExplicitPositions(root);
+                }
+            }
+        }
+        else {
+            tree.addAll(List.of(nmsAdvancementHolder));
+            // recalculate advancement tree from this advancement's root
+            AdvancementNode node = tree.get(nmsAdvancementHolder.id());
+            if (node != null) {
+                AdvancementNode root = node.root();
+                if (root.holder().value().display().isPresent()) {
+                    TreeNodePosition.run(root);
+                    applyExplicitPositions(root);
+                }
             }
         }
         advancement.registered = true;
@@ -106,7 +119,7 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         if (advancement.temporary) {
             AdvancementHolder nmsAdvancement = asNMSCopy(advancement);
             AdvancementProgress progress = new AdvancementProgress();
-            progress.update(new AdvancementRequirements(IMPOSSIBLE_REQUIREMENTS));
+            progress.update(nmsAdvancement.value().requirements());
             for (int i = 0; i < len; i++) {
                 progress.grantProgress(IMPOSSIBLE_KEY + i); // complete impossible criteria
             }
@@ -114,6 +127,9 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         }
         else {
             AdvancementHolder nmsAdvancement = getNMSAdvancementManager().advancements.get(CraftNamespacedKey.toMinecraft(advancement.key));
+            if (nmsAdvancement == null) {
+                return;
+            }
             for (int i = 0; i < len; i++) {
                 ((CraftPlayer) player).getHandle().getAdvancements().award(nmsAdvancement, IMPOSSIBLE_KEY + i);
             }
@@ -135,6 +151,9 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         }
         else {
             AdvancementHolder nmsAdvancement = getNMSAdvancementManager().advancements.get(CraftNamespacedKey.toMinecraft(advancement.key));
+            if (nmsAdvancement == null) {
+                return;
+            }
             ((CraftPlayer) player).getHandle().getAdvancements().award(nmsAdvancement, IMPOSSIBLE_KEY);
         }
     }
@@ -148,7 +167,7 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         if (advancement.temporary) {
             AdvancementHolder nmsAdvancement = asNMSCopy(advancement);
             AdvancementProgress progress = new AdvancementProgress();
-            progress.update(new AdvancementRequirements(IMPOSSIBLE_REQUIREMENTS));
+            progress.update(nmsAdvancement.value().requirements());
             for (int i = 0; i < len; i++) {
                 progress.grantProgress(IMPOSSIBLE_KEY + i); // complete impossible criteria
             }
@@ -156,6 +175,9 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         }
         else {
             AdvancementHolder nmsAdvancement = getNMSAdvancementManager().advancements.get(CraftNamespacedKey.toMinecraft(advancement.key));
+            if (nmsAdvancement == null) {
+                return;
+            }
             PlayerAdvancements advancements = ((CraftPlayer) player).getHandle().getAdvancements();
             for (int i = len; i < advancement.length; i++) {
                 advancements.revoke(nmsAdvancement, IMPOSSIBLE_KEY + i);
@@ -170,6 +192,9 @@ public class AdvancementHelperImpl extends AdvancementHelper {
         }
         else {
             AdvancementHolder nmsAdvancement = getNMSAdvancementManager().advancements.get(CraftNamespacedKey.toMinecraft(advancement.key));
+            if (nmsAdvancement == null) {
+                return;
+            }
             PlayerAdvancements advancements = ((CraftPlayer) player).getHandle().getAdvancements();
             for (String criterion : nmsAdvancement.value().criteria().keySet()) {
                 advancements.revoke(nmsAdvancement, criterion);

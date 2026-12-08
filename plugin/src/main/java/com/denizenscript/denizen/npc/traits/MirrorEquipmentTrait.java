@@ -3,7 +3,6 @@ package com.denizenscript.denizen.npc.traits;
 import com.denizenscript.denizen.nms.NMSHandler;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.scripts.commands.entity.FakeEquipCommand;
-import com.denizenscript.denizen.scripts.commands.entity.RenameCommand;
 import com.denizenscript.denizen.utilities.packets.NetworkInterceptHelper;
 import net.citizensnpcs.api.persistence.Persist;
 import net.citizensnpcs.api.trait.Trait;
@@ -98,6 +97,7 @@ public class MirrorEquipmentTrait extends Trait {
         mirroredUUID = npc.getEntity().getUniqueId();
         HashMap<UUID, FakeEquipCommand.EquipmentOverride> mapping = FakeEquipCommand.overrides.computeIfAbsent(null, k -> new HashMap<>());
         mapping.put(mirroredUUID, overrideInstance);
+        FakeEquipCommand.updateGlobalOverrideFlag();
     }
 
     public void mirrorOff() {
@@ -108,8 +108,14 @@ public class MirrorEquipmentTrait extends Trait {
         if (mapping == null) {
             return;
         }
-        if (mapping.remove(mirroredUUID) != null && npc.isSpawned()) {
-            resend();
+        if (mapping.remove(mirroredUUID) != null) {
+            if (mapping.isEmpty()) {
+                FakeEquipCommand.overrides.remove(null);
+            }
+            FakeEquipCommand.updateGlobalOverrideFlag();
+            if (npc.isSpawned()) {
+                resend();
+            }
         }
     }
 
@@ -124,9 +130,6 @@ public class MirrorEquipmentTrait extends Trait {
     public void disableMirror() {
         mirror = false;
         mirrorOff();
-        if (RenameCommand.customNames.remove(mirroredUUID) != null && npc.isSpawned()) {
-            resend();
-        }
     }
 
     @Override

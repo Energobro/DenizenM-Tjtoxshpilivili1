@@ -30,11 +30,11 @@ public class BlockDestroyedByExplosionEvent extends BukkitScriptEvent implements
     //
     // @Triggers when a block is destroyed by an explosion (caused by either an entity or a block exploding).
     //
-    // @Switch source_entity:<matcher> to only fire the event if the source is an entity that matches the given type. Note that "Primed_Tnt" is an entity, not a block.
+    // @Switch source_entity:<matcher> to only fire the event if the source is an entity that matches the given type. Note that "tnt" is an entity, not a block.
     // @Switch source_block:<matcher> to only fire the event if the source is a block that matches the given type.
     //
     // @Context
-    // <context.block> returns the block that exploded.
+    // <context.block> returns the LocationTag of the block being destroyed by the explosion.
     // <context.source_location> returns the location of the source block or entity.
     // <context.source_entity> returns the entity that exploded, if any.
     // <context.strength> returns an ElementTag(Decimal) of the strength of the explosion.
@@ -81,11 +81,12 @@ public class BlockDestroyedByExplosionEvent extends BukkitScriptEvent implements
 
     @Override
     public void cancellationChanged() {
-        if (cancelled && rawList.contains(location.getBlock())) {
-            rawList.remove(location.getBlock());
+        Block block = location.getBlock();
+        if (cancelled) {
+            rawList.remove(block);
         }
-        else if (!rawList.contains(location.getBlock())) {
-            rawList.add(location.getBlock());
+        else if (!rawList.contains(block)) {
+            rawList.add(block);
         }
     }
 

@@ -67,7 +67,7 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
         if (string.contains("@")) {
             return null;
         }
-        if (!TagManager.isStaticParsing) {
+        if (!TagManager.isStaticParsing()) {
             Notable noted = NoteManager.getSavedObject(string);
             if (noted instanceof EllipsoidTag) {
                 return (EllipsoidTag) noted;
@@ -82,8 +82,8 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
             if (i != 3 && !ArgumentHelper.matchesDouble(split.get(i))) {
                 if (context == null || context.showErrors()) {
                     Debug.echoError("EllipsoidTag input is not a valid decimal number: " + split.get(i));
-                    return null;
                 }
+                return null;
             }
         }
         LocationTag location = new LocationTag(Double.parseDouble(split.get(0)), Double.parseDouble(split.get(1)), Double.parseDouble(split.get(2)), worldName);
@@ -225,24 +225,9 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
         int xMin = chunk.getX() * 16;
         int zMin = chunk.getZ() * 16;
         LocationTag locTest = chunk.getCenter();
-        // This mess gets a position within the chunk that is as closes as possible to the ellipsoid's center
         locTest.setY(center.getY());
-        if (center.getX() > xMin) {
-            if (center.getX() < xMin + 16) {
-                locTest.setX(center.getX());
-            }
-            else {
-                locTest.setX(center.getX());
-            }
-        }
-        if (center.getZ() > zMin) {
-            if (center.getZ() < zMin + 16) {
-                locTest.setZ(center.getZ());
-            }
-            else {
-                locTest.setZ(center.getZ());
-            }
-        }
+        locTest.setX(Math.max(xMin, Math.min(xMin + 16, center.getX())));
+        locTest.setZ(Math.max(zMin, Math.min(zMin + 16, center.getZ())));
         return contains(locTest);
     }
 
@@ -514,15 +499,19 @@ public class EllipsoidTag implements ObjectTag, Notable, Cloneable, AreaContainm
                 return null;
             }
             LocationTag target = attribute.paramAsType(LocationTag.class);
+            if (target == null || target.getWorldName() == null || !target.getWorldName().equals(object.center.getWorldName())) {
+                attribute.echoError("ellipsoid.include[...] location must be in the same world as the ellipsoid.");
+                return null;
+            }
             if (object.contains(target)) {
                 return object;
             }
             LocationTag size = object.size.clone();
             Vector relative = target.toVector().subtract(object.center.toVector());
             // Cuboid minimum expansion
-            size.setX(Math.max(size.getX(), Math.abs(relative.getX())));
-            size.setY(Math.max(size.getY(), Math.abs(relative.getY())));
-            size.setZ(Math.max(size.getZ(), Math.abs(relative.getZ())));
+            size.setX(Math.max(Math.max(size.getX(), Math.abs(relative.getX())), 0.0001));
+            size.setY(Math.max(Math.max(size.getY(), Math.abs(relative.getY())), 0.0001));
+            size.setZ(Math.max(Math.max(size.getZ(), Math.abs(relative.getZ())), 0.0001));
             EllipsoidTag result = new EllipsoidTag(object.center.clone(), new LocationTag(size));
             if (result.contains(target)) {
                 return result;

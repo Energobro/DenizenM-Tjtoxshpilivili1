@@ -15,7 +15,7 @@ public class EntityDisplay extends EntityProperty<ElementTag> {
     // @synonyms EntityTag.display_transform, EntityTag.text_alignment
     // @description
     // For an item display entity this is the model transform it will display, can be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/ItemDisplay.ItemDisplayTransform.html>.
-    // For a text display entity this is its text alignment, can be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/TextDisplay.html>.
+    // For a text display entity this is its text alignment, can be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/TextDisplay.TextAlignment.html>.
     // -->
 
     public static boolean describes(EntityTag entity) {

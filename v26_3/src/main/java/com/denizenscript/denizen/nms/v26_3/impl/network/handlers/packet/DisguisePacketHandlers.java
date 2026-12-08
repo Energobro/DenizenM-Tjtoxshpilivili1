@@ -32,6 +32,7 @@ public class DisguisePacketHandlers {
         registerPacketHandler(ClientboundUpdateAttributesPacket.class, ClientboundUpdateAttributesPacket::getEntityId, DisguisePacketHandlers::processAttributesPacket);
         registerPacketHandler(ClientboundAddEntityPacket.class, ClientboundAddEntityPacket::getId, DisguisePacketHandlers::sendDisguiseForPacket);
         registerPacketHandler(ClientboundTeleportEntityPacket.class, ClientboundTeleportEntityPacket::id, DisguisePacketHandlers::processTeleportPacket);
+        registerPacketHandler(ClientboundEntityPositionSyncPacket.class, ClientboundEntityPositionSyncPacket::id, DisguisePacketHandlers::processPositionSyncPacket);
         registerPacketHandler(ClientboundMoveEntityPacket.Rot.class, ClientboundMoveEntityPacket::getEntity, DisguisePacketHandlers::processMoveEntityRotPacket);
         registerPacketHandler(ClientboundMoveEntityPacket.PosRot.class, ClientboundMoveEntityPacket::getEntity, DisguisePacketHandlers::processMoveEntityPosRotPacket);
     }
@@ -97,7 +98,7 @@ public class DisguisePacketHandlers {
                 }
             }
         }
-        else {
+        else if (disguise.toOthers != null) {
             List<SynchedEntityData.DataValue<?>> data = ((CraftEntity) disguise.toOthers.entity.entity).getHandle().getEntityData().getNonDefaultValues();
             return data != null ? new ClientboundSetEntityDataPacket(entityDataPacket.id(), data) : null;
         }
@@ -120,6 +121,19 @@ public class DisguisePacketHandlers {
             );
         }
         return sendDisguiseForPacket(networkManager, teleportEntityPacket, disguise);
+    }
+
+    public static ClientboundEntityPositionSyncPacket processPositionSyncPacket(DenizenNetworkManagerImpl networkManager, ClientboundEntityPositionSyncPacket positionSyncPacket, DisguiseCommand.TrackedDisguise disguise) {
+        if (disguise.as.getBukkitEntityType() == EntityType.ENDER_DRAGON) {
+            return new ClientboundEntityPositionSyncPacket(
+                    positionSyncPacket.id(),
+                    positionSyncPacket.position(),
+                    EntityAttachmentHelper.normalizeAngle(positionSyncPacket.yRot() + 180),
+                    positionSyncPacket.xRot(),
+                    positionSyncPacket.onGround()
+            );
+        }
+        return positionSyncPacket;
     }
 
 

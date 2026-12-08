@@ -11,8 +11,8 @@ import com.denizenscript.denizencore.tags.Attribute;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 // TODO: this should be deprecated in favor of a new property that properly represents the underlying data
 public class ItemCanDestroy implements Property {
@@ -115,9 +115,24 @@ public class ItemCanDestroy implements Property {
             ItemStack itemStack = item.getItemStack();
 
             if (mechanism.hasValue()) {
-                List<Material> materials = mechanism.valueAsType(ListTag.class).filter(MaterialTag.class, mechanism.context)
-                        .stream().map(MaterialTag::getMaterial).collect(Collectors.toList());
-                itemStack = NMSHandler.itemHelper.setCanBreak(itemStack, materials);
+                ListTag rawList = mechanism.valueAsType(ListTag.class);
+                if (rawList.isEmpty()) {
+                    itemStack = NMSHandler.itemHelper.setCanBreak(itemStack, null);
+                }
+                else {
+                    List<Material> materials = new ArrayList<>();
+                    for (MaterialTag mat : rawList.filter(MaterialTag.class, mechanism.context)) {
+                        if (!mat.getMaterial().isBlock()) {
+                            mechanism.echoError("Invalid non-block material '" + mat + "' for 'can_destroy' mechanism.");
+                            continue;
+                        }
+                        materials.add(mat.getMaterial());
+                    }
+                    if (materials.isEmpty()) {
+                        return;
+                    }
+                    itemStack = NMSHandler.itemHelper.setCanBreak(itemStack, materials);
+                }
             }
             else {
                 itemStack = NMSHandler.itemHelper.setCanBreak(itemStack, null);

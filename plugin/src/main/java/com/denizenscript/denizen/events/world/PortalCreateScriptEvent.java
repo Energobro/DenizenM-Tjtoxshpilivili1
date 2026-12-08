@@ -12,6 +12,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.PortalCreateEvent;
 
+import java.util.List;
+
 public class PortalCreateScriptEvent extends BukkitScriptEvent implements Listener {
 
     // <--[event]
@@ -46,7 +48,8 @@ public class PortalCreateScriptEvent extends BukkitScriptEvent implements Listen
         if (path.eventArgLowerAt(2).equals("because") && !runGenericCheck(path.eventArgLowerAt(3), reason.asString())) {
             return false;
         }
-        if (!runInCheck(path, event.getBlocks().get(0).getLocation())) {
+        List<BlockState> blocks = event.getBlocks();
+        if (!runInCheck(path, blocks.isEmpty() ? null : blocks.get(0).getLocation())) {
             return false;
         }
         return super.matches(path);

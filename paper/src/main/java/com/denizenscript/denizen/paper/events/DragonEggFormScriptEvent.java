@@ -22,6 +22,8 @@ public class DragonEggFormScriptEvent extends BukkitScriptEvent implements Liste
     //
     // @Location true
     //
+    // @Cancellable true
+    //
     // @Triggers when the ender dragon is defeated and the dragon egg forms.
     //
     // @Context

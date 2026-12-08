@@ -412,14 +412,18 @@ public class PlayerHelperImpl extends PlayerHelper {
 
     @Override
     public boolean getSpawnForced(Player player) {
-        return ((CraftPlayer) player).getHandle().getRespawnConfig().forced();
+        ServerPlayer.RespawnConfig config = ((CraftPlayer) player).getHandle().getRespawnConfig();
+        return config != null && config.forced();
     }
 
     @Override
     public void setSpawnForced(Player player, boolean forced) {
         ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer.RespawnConfig config = nmsPlayer.getRespawnConfig();
+        if (config == null) {
+            return;
+        }
         try {
-            ServerPlayer.RespawnConfig config = nmsPlayer.getRespawnConfig();
             config = new ServerPlayer.RespawnConfig(config.respawnData(), forced);
             PLAYER_RESPAWNCONFIG_SETTER.invoke(nmsPlayer, config);
         }

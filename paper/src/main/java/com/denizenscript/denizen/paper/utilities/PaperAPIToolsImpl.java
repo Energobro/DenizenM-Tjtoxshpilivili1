@@ -22,14 +22,12 @@ import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
 import io.papermc.paper.entity.TeleportFlag;
 import io.papermc.paper.potion.PotionMix;
-import io.papermc.paper.world.WeatheringCopperState;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;
-import io.papermc.paper.world.flag.FeatureDependant;
 import org.bukkit.*;
 import org.bukkit.block.Sign;
 import org.bukkit.block.sign.Side;
@@ -579,25 +577,5 @@ public class PaperAPIToolsImpl extends PaperAPITools {
     @Override
     public double[] getRecentTps() {
         return Bukkit.getTPS();
-    }
-
-    @Override
-    public String getCopperGolemState(CopperGolem copperGolem) {
-        return copperGolem.getWeatheringState().name();
-    }
-
-    @Override
-    public void setCopperGolemState(ElementTag variant, CopperGolem copperGolem, Mechanism mechanism) {
-        if (mechanism.requireEnum(WeatheringCopperState.class)) {
-            copperGolem.setWeatheringState(variant.asEnum(WeatheringCopperState.class));
-        }
-    }
-
-    @Override
-    public boolean isEnabledByFeature(Material material, World world) {
-        // Paper has no Material.isEnabledByFeature - the world holds the feature flags and is asked instead.
-        // A material that isn't an item (fire, water, piston heads, ...) only has a block form to ask about, so pick whichever it has.
-        FeatureDependant dependant = material.isItem() ? material.asItemType() : material.asBlockType();
-        return world.isEnabled(dependant);
     }
 }

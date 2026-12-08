@@ -60,7 +60,7 @@ public class ToastCommand extends AbstractCommand {
     //
     // @Usage
     // Sends the player an advancement toast with a custom icon.
-    // - toast "Diggy Diggy Hole" icon:iron_spade
+    // - toast "Diggy Diggy Hole" icon:iron_shovel
     //
     // @Usage
     // Sends the player a "Challenge Complete!" type advancement toast.

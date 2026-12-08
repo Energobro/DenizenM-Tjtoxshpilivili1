@@ -22,7 +22,7 @@ public class BookScriptContainer extends ScriptContainer {
     // Book script containers are similar to item script containers, except they are specifically
     // for the book items. They work with the ItemTag object, and can be fetched
     // with the Object Fetcher by using the ItemTag constructor book_script_name
-    // Example: - give <player> my_book
+    // Example: - give my_book
     //
     // <code>
     // Book_Script_Name:

@@ -136,14 +136,14 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
         if (string.contains("@")) {
             return null;
         }
-        if (!TagManager.isStaticParsing) {
+        if (!TagManager.isStaticParsing()) {
             Notable saved = NoteManager.getSavedObject(string);
             if (saved instanceof PolygonTag) {
                 return (PolygonTag) saved;
             }
         }
         List<String> parts = CoreUtilities.split(string, ',');
-        if (parts.size() < 3) {
+        if (parts.size() < 3 || parts.size() % 2 == 0) {
             return null;
         }
         WorldTag world = new WorldTag(parts.get(0));
@@ -724,7 +724,7 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
         // @example
         // # Notes a new polygon with a new corner added.
         // # If the new corner has a location of "10,66,-2", and "my_polygon" has corners "0.0,0.0", "7.0,7.0", and "-5.0,6.0",
-        // # then "my_new_polygon" will have corners  "0.0,0.0", "7.0,7.0", "-5.0,6.0", and "10.0,-2.0".
+        // # then "my_new_polygon" will have corners "0.0,0.0", "7.0,7.0", "-5.0,6.0", and "10.0,-2.0".
         // - note <polygon[my_polygon].with_corner[10,66,-2]> as:my_new_polygon
         // -->
         tagProcessor.registerTag(PolygonTag.class, "with_corner", (attribute, polygon) -> {
@@ -736,7 +736,12 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
             PolygonTag toReturn = polygon.clone();
             Corner added = new Corner(corner.getX(), corner.getZ());
             toReturn.corners.add(added);
-            toReturn.recalculateToFit(added);
+            if (toReturn.corners.size() == 1) {
+                toReturn.recalculateBox();
+            }
+            else {
+                toReturn.recalculateToFit(added);
+            }
             return toReturn;
         });
 
@@ -766,7 +771,7 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
         // @description
         // Returns a copy of the polygon, with the specified maximum-Y value.
         // @example
-        // # Notes a new polygon from "my_polygon" with the maximum-Y value being 10.
+        // # Notes a new polygon from "my_polygon" with the maximum-Y value being 70.
         // # For example, if "my_polygon" had a maximum-Y of 50 and a minimum-Y of 30, then "my_new_polygon" will have a maximum-Y of 70 and a minimum-Y of 30.
         // - note <polygon[my_polygon].with_y_max[70]> as:my_new_polygon
         // -->
@@ -848,7 +853,7 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
         // @example
         // # Adjusts the polygon to have a new corner added.
         // # If the new corner has a location of "10,66,-2", and "my_polygon" has corners "0.0,0.0", "7.0,7.0", and "-5.0,6.0",
-        // # then "my_new_polygon" will have corners  "0.0,0.0", "7.0,7.0", "-5.0,6.0", and "10.0,-2.0".
+        // # then "my_polygon" will have corners "0.0,0.0", "7.0,7.0", "-5.0,6.0", and "10.0,-2.0".
         // - adjust <polygon[my_polygon]> add_corner:10,66,-2
         // -->
         tagProcessor.registerMechanism("add_corner", false, LocationTag.class, (object, mechanism, location) -> {
@@ -857,7 +862,12 @@ public class PolygonTag implements ObjectTag, Cloneable, Notable, Adjustable, Ar
             }
             Corner newCorner = new Corner(location.getX(), location.getZ());
             object.corners.add(newCorner);
-            object.recalculateToFit(newCorner);
+            if (object.corners.size() == 1) {
+                object.recalculateBox();
+            }
+            else {
+                object.recalculateToFit(newCorner);
+            }
             if (object.noteName != null) {
                 NotedAreaTracker.add(object);
             }

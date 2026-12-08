@@ -47,15 +47,13 @@ public class AnnounceCommand extends AbstractCommand {
     //
     // @Description
     // Announce sends a raw message to players.
-    // Simply using announce with text will send the message to all online players using the Bukkit broadcast system.
+    // Simply using announce with text will send the message directly to all online players.
     // Specifying the 'to_ops' argument will narrow down the players in which the message is sent to ops only.
     // Alternatively, using the 'to_permission' argument will send the message to only players that have the specified permission node.
     // Or, using the 'to_flagged' argument will send the message to only players that have the specified flag.
     // You can also use the 'to_console' argument to make it so it only shows in the server console.
     //
     // You can format the announcement with <@link language Format Script Containers> using the 'format' argument, or with the "announce" format type (see <@link language Script Formats>).
-    //
-    // Note that the default announce mode (that shows for all players) relies on the Bukkit broadcast system, which requires the permission "bukkit.broadcast.user" to see broadcasts.
     //
     // @Tags
     // None

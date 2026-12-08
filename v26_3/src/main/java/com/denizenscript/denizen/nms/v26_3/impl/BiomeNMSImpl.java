@@ -72,7 +72,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class BiomeNMSImpl extends BiomeNMS {
 
-    public static final MethodHandle CHUNK_SET_NOISE_BIOME = Handler.reflectPaperRenamed(ChunkAccess.class, "setBiome", "setNoiseBiome", int.class, int.class, int.class, Holder.class);
     public static final MethodHandle BIOME_CLIMATESETTINGS_CONSTRUCTOR = ReflectionHelper.getConstructor(Biome.ClimateSettings.class, boolean.class, float.class, Biome.TemperatureModifier.class, float.class);
     public static final MethodHandle MAPPED_REGISTRY_REGISTRATION_INFOS = ReflectionHelper.getFields(MappedRegistry.class).getGetter("registrationInfos");
     public static final MethodHandle BIOME_ATTRIBUTES_SETTER = ReflectionHelper.getFields(Biome.class).getSetter("attributes");
@@ -87,7 +86,7 @@ public class BiomeNMSImpl extends BiomeNMS {
                     field.setAccessible(true);
                     EnvironmentAttribute<?> attribute = (EnvironmentAttribute<?>) field.get(null);
                     if (attribute != null) {
-                        ATTRIBUTE_CACHE.put(field.getName().toUpperCase(), attribute);
+                        ATTRIBUTE_CACHE.put(field.getName().toUpperCase(Locale.ROOT), attribute);
                     }
                 }
             }
@@ -214,7 +213,7 @@ public class BiomeNMSImpl extends BiomeNMS {
 
     @Override
     public void setAttribute(BiomeNMS biomeNMS, String name, ObjectTag value) {
-        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase());
+        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase(Locale.ROOT));
         if (attribute == null) {
             Debug.echoError("Environment attribute '" + name + "' does not exist.");
             return;
@@ -292,7 +291,7 @@ public class BiomeNMSImpl extends BiomeNMS {
 
     @Override
     public ObjectTag getAttribute(BiomeNMS biomeNMS, String name) {
-        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase());
+        EnvironmentAttribute<?> attribute = ATTRIBUTE_CACHE.get(name.toUpperCase(Locale.ROOT));
         if (attribute == null) {
             return null;
         }
@@ -690,12 +689,7 @@ public class BiomeNMSImpl extends BiomeNMS {
     }
 
     public static void setNoiseBiome(ChunkAccess chunk, int x, int y, int z, Holder<Biome> biome) {
-        try {
-            CHUNK_SET_NOISE_BIOME.invoke(chunk, x, y, z, biome);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        chunk.setNoiseBiome(x, y, z, biome);
     }
 
     @Override

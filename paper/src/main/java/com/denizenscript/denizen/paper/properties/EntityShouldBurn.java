@@ -14,15 +14,13 @@ public class EntityShouldBurn extends EntityProperty<ElementTag> {
     // @input ElementTag(Boolean)
     // @plugin Paper
     // @description
-    // If the entity is a Zombie, Skeleton, Stray, Bogged, or Phantom, controls whether it should burn in daylight.
+    // If the entity is a Zombie, AbstractSkeleton (Skeleton, Stray, Bogged, WitherSkeleton, Parched), or Phantom, controls whether it should burn in daylight.
     // -->
 
     public static boolean describes(EntityTag entity) {
         return entity.getBukkitEntity() instanceof Zombie
                 || entity.getBukkitEntity() instanceof Phantom
-                || entity.getBukkitEntity() instanceof Skeleton
-                || entity.getBukkitEntity() instanceof Stray
-                || entity.getBukkitEntity() instanceof Bogged;
+                || entity.getBukkitEntity() instanceof AbstractSkeleton;
     }
 
     @Override
@@ -33,14 +31,8 @@ public class EntityShouldBurn extends EntityProperty<ElementTag> {
         else if (getEntity() instanceof Phantom phantom) {
             return new ElementTag(phantom.shouldBurnInDay());
         }
-        else if (getEntity() instanceof Skeleton skeleton) {
-            return new ElementTag(skeleton.shouldBurnInDay());
-        }
-        else if (getEntity() instanceof Bogged bogged) {
-            return new ElementTag(bogged.shouldBurnInDay());
-        }
-        else { // stray
-            return new ElementTag(as(Stray.class).shouldBurnInDay());
+        else {
+            return new ElementTag(as(AbstractSkeleton.class).shouldBurnInDay());
         }
     }
 
@@ -58,14 +50,8 @@ public class EntityShouldBurn extends EntityProperty<ElementTag> {
             else if (getEntity() instanceof Phantom phantom) {
                 phantom.setShouldBurnInDay(param.asBoolean());
             }
-            else if (getEntity() instanceof Skeleton skeleton) {
-                skeleton.setShouldBurnInDay(param.asBoolean());
-            }
-            else if (getEntity() instanceof Bogged bogged) {
-                bogged.setShouldBurnInDay(param.asBoolean());
-            }
-            else { // stray
-                as(Stray.class).setShouldBurnInDay(param.asBoolean());
+            else {
+                as(AbstractSkeleton.class).setShouldBurnInDay(param.asBoolean());
             }
         }
     }

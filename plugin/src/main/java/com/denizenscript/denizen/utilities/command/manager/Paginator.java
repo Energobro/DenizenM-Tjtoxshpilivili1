@@ -22,7 +22,7 @@ public class Paginator {
 
     public boolean sendPage(CommandSender sender, int page) {
         int pages = (int) ((lines.size() / LINES_PER_PAGE == 0) ? 1 : Math.ceil((double) lines.size() / LINES_PER_PAGE));
-        if (page < 0 || page > pages) {
+        if (page < 1 || page > pages) {
             return false;
         }
 

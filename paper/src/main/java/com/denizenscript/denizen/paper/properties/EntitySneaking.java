@@ -21,7 +21,7 @@ public class EntitySneaking extends EntityProperty<ElementTag> {
     // -->
 
     public static boolean describes(EntityTag entity) {
-        return true;
+        return entity.getBukkitEntity() != null;
     }
 
     @Override

@@ -268,7 +268,7 @@ public class EntityAttributeModifiers implements Property {
         // @group properties
         // @description
         // Returns a map of all attribute modifiers on the entity, with key as the attribute name and value as a list of modifiers,
-        // where each modifier is a MapTag containing keys 'name', 'amount', 'slot', 'operation', and 'id'.
+        // where each modifier is a MapTag containing keys 'key', 'name', 'amount', 'slot', 'operation', and 'id'.
         // This is formatted in a way that can be sent back into the 'attribute_modifiers' mechanism.
         // See also <@link language attribute modifiers>.
         // -->

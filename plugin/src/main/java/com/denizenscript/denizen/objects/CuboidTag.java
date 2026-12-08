@@ -95,7 +95,7 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         if (CoreUtilities.toLowerCase(string).startsWith("cu@")) {
             string = string.substring("cu@".length());
         }
-        if (!TagManager.isStaticParsing) {
+        if (!TagManager.isStaticParsing()) {
             Notable noted = NoteManager.getSavedObject(string);
             if (noted instanceof CuboidTag) {
                 return (CuboidTag) noted;
@@ -125,13 +125,13 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
                     LocationTag pos_1 = LocationTag.valueOf(positions.get(i), context);
                     LocationTag pos_2 = LocationTag.valueOf(positions.get(i + 1), context);
                     if (pos_1 == null || pos_2 == null) {
-                        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+                        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
                             Debug.echoError("valueOf in CuboidTag returning null (null locations): '" + string + "'.");
                         }
                         return null;
                     }
                     if (pos_1.getWorldName() == null || pos_2.getWorldName() == null) {
-                        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+                        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
                             Debug.echoError("valueOf in CuboidTag returning null (null worlds): '" + string + "'.");
                         }
                         return null;
@@ -146,7 +146,7 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         else if (CoreUtilities.contains(string, ',')) {
             List<String> subStrs = CoreUtilities.split(string, ',');
             if (subStrs.size() < 7 || (subStrs.size() - 1) % 6 != 0) {
-                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
                     Debug.echoError("valueOf CuboidTag returning null (Improper number of commas): '" + string + "'.");
                 }
                 return null;
@@ -166,7 +166,7 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
                 }
             }
             catch (NumberFormatException ex) {
-                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+                if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
                     Debug.echoError("valueOf CuboidTag returning null (Improper number value inputs): '" + ex.getMessage() + "'.");
                 }
                 return null;
@@ -175,7 +175,7 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
                 return toReturn;
             }
         }
-        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing) {
+        if ((context == null || context.showErrors()) && !TagManager.isStaticParsing()) {
             Debug.echoError("Minor: valueOf CuboidTag returning null: " + string);
         }
         return null;
@@ -1043,8 +1043,8 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
             if (member < 1) {
                 member = 1;
             }
-            if (member > cuboid.pairs.size() + 1) {
-                member = cuboid.pairs.size() + 1;
+            if (member > cuboid.pairs.size()) {
+                member = cuboid.pairs.size();
             }
             cuboid.pairs.remove(member - 1);
             if (cuboid.pairs.isEmpty()) {
@@ -1553,19 +1553,22 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
         tagProcessor.registerTag(ListTag.class, "chunks", (attribute, cuboid) -> {
             ListTag chunks = new ListTag();
             for (LocationPair pair : cuboid.pairs) {
-                int minY = pair.low.getBlockY();
                 ChunkTag minChunk = new ChunkTag(pair.low);
                 int minX = minChunk.getX();
                 int minZ = minChunk.getZ();
-                if (!cuboid.isInsideCuboid(new Location(cuboid.getWorld().getWorld(), minChunk.getX() * 16, minY, minChunk.getZ() * 16))) {
+                if (pair.low.getBlockX() > minX * 16) {
                     minX++;
+                }
+                if (pair.low.getBlockZ() > minZ * 16) {
                     minZ++;
                 }
                 ChunkTag maxChunk = new ChunkTag(pair.high);
                 int maxX = maxChunk.getX();
                 int maxZ = maxChunk.getZ();
-                if (cuboid.isInsideCuboid(new Location(cuboid.getWorld().getWorld(), maxChunk.getX() * 16 + 15, minY, maxChunk.getZ() * 16 + 15))) {
+                if (pair.high.getBlockX() >= maxX * 16 + 15) {
                     maxX++;
+                }
+                if (pair.high.getBlockZ() >= maxZ * 16 + 15) {
                     maxZ++;
                 }
                 for (int x = minX; x < maxX; x++) {

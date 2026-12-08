@@ -50,7 +50,7 @@ public class ZapCommand extends AbstractCommand implements Listener {
     // If used elsewhere, but there is a linked NPC with an assignment and interact, that NPC's interact script will be used.
     // For anywhere else, you must specify the script by name.
     //
-    // Optionally specify a duration. When the duration is up, the script will zap back to the step it was previously on.
+    // Optionally specify a duration. When the duration is up, the script will revert to the default step.
     // If any zap commands are used during the duration, that duration will be discarded.
     //
     // The command's name was inspired by a command in the language "ZZT-OOP", from a 1991 DOS game enjoyed by the original developer of Denizen.

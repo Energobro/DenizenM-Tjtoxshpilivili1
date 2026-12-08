@@ -25,6 +25,7 @@ public class TextWidthHelper {
         for (int i = 0; i < 128; i++) {
             asciiWidthMap[i] = 6;
         }
+        setWidth(0, "\n");
         // Covers all symbols in the default ascii.png texture file
         setWidth(2, "!,.:;|i'");
         setWidth(3, "l`");
@@ -73,13 +74,14 @@ public class TextWidthHelper {
                 i++;
                 continue;
             }
-            total += getWidth(c) + (bold ? 1 : 0);
             if (c == '\n') {
                 if (total > maxWidth) {
                     maxWidth = total;
                 }
                 total = 0;
+                continue;
             }
+            total += getWidth(c) + (bold ? 1 : 0);
         }
         return Math.max(total, maxWidth);
     }

@@ -51,7 +51,7 @@ public class EntityStrength implements Property {
 
         // <--[tag]
         // @attribute <EntityTag.strength>
-        // @returns ElementTag
+        // @returns ElementTag(Number)
         // @mechanism EntityTag.strength
         // @group properties
         // @description
@@ -69,7 +69,7 @@ public class EntityStrength implements Property {
         // <--[mechanism]
         // @object EntityTag
         // @name strength
-        // @input ElementTag(Boolean)
+        // @input ElementTag(Number)
         // @description
         // Sets the strength of a Llama. A llama's inventory contains (strength times three) slots.
         // Can be from 1 to 5 (inclusive).

@@ -210,7 +210,7 @@ public class PaperEntityExtensions {
         // <--[mechanism]
         // @object EntityTag
         // @name shear
-        // @input None
+        // @input ElementTag
         // @Plugin Paper
         // @group paper
         // @description
