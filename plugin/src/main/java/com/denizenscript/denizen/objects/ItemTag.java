@@ -31,7 +31,6 @@ import com.denizenscript.denizencore.utilities.PropertyMatchHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import com.denizenscript.denizencore.utilities.debugging.Debuggable;
 import net.kyori.adventure.nbt.StringBinaryTag;
-import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -734,7 +733,7 @@ public class ItemTag implements ObjectTag, Adjustable, FlaggableObject {
                 list.add(recipe.toString());
             };
             if (type == null || !type.equals("brewing")) {
-                for (Recipe recipe : Bukkit.getRecipesFor(object.getItemStack())) {
+                for (Recipe recipe : Utilities.getRecipesFor(object.getItemStack())) {
                     if (recipe instanceof Keyed keyedRecipe && Utilities.isRecipeOfType(recipe, type)) {
                         addRecipe.accept(keyedRecipe.getKey());
                     }

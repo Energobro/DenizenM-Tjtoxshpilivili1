@@ -210,7 +210,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             String type = attribute.hasParam() ? CoreUtilities.toLowerCase(attribute.getParam()) : null;
             ListTag recipeIds = new ListTag();
             if (type == null || !type.equals("brewing")) {
-                Bukkit.recipeIterator().forEachRemaining(recipe -> {
+                Utilities.forEachRecipe(recipe -> {
                     if (recipe instanceof Keyed keyedRecipe && Utilities.isRecipeOfType(recipe, type)) {
                         recipeIds.add(keyedRecipe.getKey().toString());
                     }

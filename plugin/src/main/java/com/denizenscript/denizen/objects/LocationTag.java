@@ -5697,6 +5697,12 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             else {
                 Campfire fire = (Campfire) state;
                 List<ItemTag> list = mechanism.valueAsType(ListTag.class).filter(ItemTag.class, mechanism.context);
+                List<CampfireRecipe> campfireRecipes = new ArrayList<>();
+                Utilities.forEachRecipe(recipe -> {
+                    if (recipe instanceof CampfireRecipe campfireRecipe) {
+                        campfireRecipes.add(campfireRecipe);
+                    }
+                });
                 for (int i = 0; i < list.size(); i++) {
                     if (i >= fire.getSize()) {
                         mechanism.echoError("Cannot add item for index " + (i + 1) + " as the campfire can only hold " + fire.getSize() + " items.");
@@ -5705,14 +5711,10 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
                     ItemStack item = list.get(i).getItemStack();
                     fire.setCookTime(i, 0);
                     fire.setCookTimeTotal(i, 0);
-                    Iterator<Recipe> recipeIterator = Bukkit.recipeIterator();
-                    while (recipeIterator.hasNext()) {
-                        Recipe recipe = recipeIterator.next();
-                        if (recipe instanceof CampfireRecipe) {
-                            if (((CampfireRecipe) recipe).getInputChoice().test(item)) {
-                                fire.setCookTimeTotal(i, ((CampfireRecipe) recipe).getCookingTime());
-                                break;
-                            }
+                    for (CampfireRecipe recipe : campfireRecipes) {
+                        if (recipe.getInputChoice().test(item)) {
+                            fire.setCookTimeTotal(i, recipe.getCookingTime());
+                            break;
                         }
                     }
                     fire.setItem(i, item);

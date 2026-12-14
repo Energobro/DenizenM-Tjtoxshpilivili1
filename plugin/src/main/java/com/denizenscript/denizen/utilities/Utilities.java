@@ -42,6 +42,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.*;
+import java.util.function.Consumer;
 
 /**
  * This class has utility methods for various tasks.
@@ -137,6 +138,31 @@ public class Utilities {
         }
         Debug.echoError("Failed to determine recipe type for " + recipe.getClass().getName() + ": " + recipe);
         return null;
+    }
+
+    public static void forEachRecipe(Consumer<Recipe> action) {
+        Iterator<Recipe> recipes = Bukkit.recipeIterator();
+        while (recipes.hasNext()) {
+            Recipe recipe;
+            try {
+                recipe = recipes.next();
+            }
+            catch (RuntimeException ex) {
+                continue;
+            }
+            action.accept(recipe);
+        }
+    }
+
+    public static List<Recipe> getRecipesFor(ItemStack result) {
+        List<Recipe> recipes = new ArrayList<>();
+        forEachRecipe(recipe -> {
+            ItemStack stack = recipe.getResult();
+            if (stack.getType() == result.getType() && (result.getDurability() == -1 || result.getDurability() == stack.getDurability())) {
+                recipes.add(recipe);
+            }
+        });
+        return recipes;
     }
 
     public static boolean isRecipeOfType(Recipe recipe, String type) {

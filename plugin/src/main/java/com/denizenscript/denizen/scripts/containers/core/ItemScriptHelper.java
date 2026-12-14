@@ -88,19 +88,24 @@ public class ItemScriptHelper implements Listener {
     public static void removeDenizenRecipes() {
         smithingRetain.clear();
         recipeCache.clear();
+        LinkedHashSet<NamespacedKey> keys = new LinkedHashSet<>();
+        for (String id : recipeIdToItemScript.keySet()) {
+            NamespacedKey key = NamespacedKey.fromString(id);
+            if (key != null) {
+                keys.add(key);
+            }
+        }
         recipeIdToItemScript.clear();
-        Iterator<Recipe> recipeIterator = Bukkit.recipeIterator();
-        ArrayList<NamespacedKey> keys = new ArrayList<>();
-        while (recipeIterator.hasNext()) {
+        Utilities.forEachRecipe(recipe -> {
             try {
-                if (recipeIterator.next() instanceof Keyed keyed && keyed.getKey().getNamespace().equals("denizen")) {
+                if (recipe instanceof Keyed keyed && keyed.getKey().getNamespace().equals("denizen")) {
                     keys.add(keyed.getKey());
                 }
             }
             catch (AbstractMethodError ignored) {}
-        }
+        });
         if (!keys.isEmpty()) {
-            NMSHandler.itemHelper.removeRecipes(keys);
+            NMSHandler.itemHelper.removeRecipes(new ArrayList<>(keys));
         }
         PaperAPITools.instance.clearBrewingRecipes();
     }
@@ -576,7 +581,7 @@ public class ItemScriptHelper implements Listener {
 
     public static Collection<Recipe> getRecipesFor(Material item) {
         return recipeCache.computeIfAbsent(item, (i) -> {
-            return Bukkit.getRecipesFor(new ItemStack(i));
+            return Utilities.getRecipesFor(new ItemStack(i));
         });
     }
 
