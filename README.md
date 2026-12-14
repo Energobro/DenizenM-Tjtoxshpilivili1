@@ -25,6 +25,11 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
         * `<context.slot>` – The name of the equipment slot.
         * `<context.new_item>` / `<context.old_item>` – The current and previous **ItemTag** in the slot.
         * `<context.is_swap>` – Whether one item was swapped for another (both old and new items are not air).
+    * Added the Paper event `on player custom click`, fired when a player clicks text with a `CUSTOM` click action (see Text & Formatting).
+        * `id:<matcher>` switch – Only process clicks whose namespaced id matches, like `shop:buy` or `shop:*`.
+        * `<context.id>` – The namespaced id of the click.
+        * `<context.payload>` – The text payload of the click, if it has one.
+        * A modified client can send any id and payload, so check the payload in the script like you would check command input.
 * **BiomeTag (by `isnsest`):**
     * Added `BiomeTag.attribute` mechanism and tag to get or set vanilla environment attributes of a biome, accepts a `MapTag`.
     * Note: Specify only the attribute name directly (e.g. `SKY_COLOR`, not `visuals/SKY_COLOR`).
@@ -56,6 +61,11 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
          * Only Face Texture (without surface pixels) - `<&head[!Tjtoxshpilivili1]>`
          * Head tag also accepts `<PlayerTag.skin_blob>`, `UUID` and `base64` skin textures.
     * Added `.shadow_color`, `.shadow_gradient` and `.dual_gradient` tags to `ElementTag`.
+    * Added the `CUSTOM` click type to `<ElementTag.on_click[...]>` and `<&click[...]>`. The input is a namespaced id, optionally followed by a space and a text payload. Nothing has to be registered, so these clicks keep working after restarts (books, item lore, old chat lines).
+      * Usage example - `<element[Buy a sword].on_click[shop:buy iron_sword].type[CUSTOM]>`, handled by `on player custom click id:shop:buy:`
+* **Clickables:**
+    * Clickable text from the `clickable` command no longer shows the client's "Confirm Command Execution" screen on 1.21.6+. Clicks are sent as custom click actions, scripts need no changes.
+    * Clickables work for every player by default: the `denizen.clickable` permission now defaults to `true`. Deny it with a permissions plugin to block them.
 * **New Tags & Utilities:**
   * **List Operations:**
     * `<ListTag.activation[<type>]>` – Applies activation functions (e.g., RELU, SIGMOID, TANH) directly to list elements.
@@ -89,6 +99,8 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
         - define sorted <server.flag[scores].sort_by_value>
       - narrate "Top: <[sorted].keys.last>"
       ```
+* **More Async-Safe Tags:**
+  * About 180 more tags can be read inside `async` blocks without a trip to the main thread: around 100 entity property tags, player `client_options` and `view_distance`, world `gamerule`, `gamerule_map` and `spawn_location`, server `plugins` and `worlds`, chunk height map tags, most cuboid tags, and location `biome`, `highest`, `switched`, `skull_type` and `is_liquid`.
 * **New Configuration Settings:**
   * Added `Scripts.Async` section: `Allow`, `Main thread wait timeout`, `Shutdown timeout`, `Main thread task budget ms`, `Main thread wait linger us`, `Warn at queue count`, and `Max queue count`.
 * **Documentation:**
@@ -101,6 +113,14 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
   * Usage examples:
     * Async teleport - `teleport <object> <location> async`
     * Waitable async teleport - `~teleport <object> <location> async`
+* **Look / Teleport and vehicles:**
+  * By default `look` and `teleport` change only the target: turning a text display that rides a player no longer turns the player, and a teleported passenger is dismounted and moves alone.
+  * New `with_vehicle` argument turns or moves the vehicle together with the target and puts the target back on it (the newer upstream behaviour, here opt-in). Works with `duration:` and `async`.
+  * Usage examples:
+    * Turn the vehicle too - `look <entity> yaw:90 with_vehicle`
+    * Move the vehicle too - `teleport <entity> <location> with_vehicle`
+* **Showfake:**
+  * `showfake cancel` and fake block expiry no longer freeze the server with many blocks (16,000 blocks took 1.2 seconds, now almost instant).
 * **Playeffect:**
   * Migrated to Paper's modern `ParticleBuilder` API, fixing a vanilla limitation where particles wouldn't render beyond 32 blocks from the player.
   * Added automatic handling for the `forced` parameter. Previously, even if you specified a high visibility radius (e.g., visibility:100) for a particle spawned 50 blocks away, it wouldn't display. Forcing the particle now ensures it correctly renders at extended distances.
@@ -158,6 +178,8 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
 * **Tags Modification:**
     * Added new sub-tag `.unsorted` to tag `.find_entities[<#.#>].within[<#.#>]` to bypass distance-based sorting. Use this for better performance when the order of entities in the list is not required.
     * Optimized the `.distance` tag by replacing `Math.pow` with direct multiplication. This reduces computational overhead and results in faster distance calculations across the script.
+* **Flags:** Entity and chunk flags are parsed once and cached. `<entity.flag[...]>` is about 40% faster, deep `has_flag` about 78% faster, and flags inside big maps up to 94% faster.
+* **Map inputs:** Tags with a constant map input parse it once instead of on every call, `ray_trace[...]` is about 40% faster.
 * **Removals:**
     * The `.scriptname` tag has been removed from all objects.
     * `Denizen ASAP Strong Warning` has been fully removed.
@@ -171,6 +193,7 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
 * **Hover text:** a hover with an air item no longer removes the text it is attached to.
 * **Minecraft 26.2/26.3:** entity data names, item cooldowns, game time, connection handling and fake block chunk data fixed.
 * **Math:** `div` and long math chains are fast and exact again.
+* **Minecraft 26.4:** legacy particle names no longer crash (`ITEM_SNOWBALL` was removed by Paper), and `reload` no longer fails with `Recipe cannot have an empty result` when another plugin has a recipe that 26.4 rejects.
 * Hundreds of smaller fixes in commands, tags, mechanisms and events. See the release notes of each version for the full list.
 
 **Learn about Denizen from the Beginner's guide:** https://guide.denizenscript.com/guides/background/index.html
