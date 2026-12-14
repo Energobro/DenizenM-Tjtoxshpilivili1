@@ -29,6 +29,9 @@ commands:
     permission: denizen.ex
 
 permissions:
+  denizen.clickable:
+    description: Allows using clickable text made by the clickable command and clickable chat triggers
+    default: true
   denizen.*:
     description: Gives access to Denizen commands
     default: op

@@ -68,7 +68,7 @@ public class ClickableCommand extends BracedCommand {
     //
     // This internally generates a command of the form "/denizenclickable <generated_id>".
     //
-    // Players will need the permission "denizen.clickable" to be able to use this.
+    // Players need the permission "denizen.clickable" to use this. Every player has it by default; deny it with a permissions plugin to block clickables.
     //
     // You can cancel a clickable at any time via "cancel:<id>", where ID is the generated ID from saving the initial generated command.
     //
