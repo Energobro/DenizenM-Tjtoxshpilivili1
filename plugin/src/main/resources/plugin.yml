@@ -29,11 +29,15 @@ commands:
     permission: denizen.ex
 
 permissions:
+  denizen.clickable:
+    description: Allows players to use Denizen clickable commands.
+    default: true
   denizen.*:
     description: Gives access to Denizen commands
     default: op
     children:
       denizen.basic: true
+      denizen.clickable: true
       denizen.dscript: true
       denizen.ex: true
       denizen.debug: true
