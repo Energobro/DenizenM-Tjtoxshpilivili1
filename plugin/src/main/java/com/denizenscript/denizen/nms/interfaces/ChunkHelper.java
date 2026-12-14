@@ -12,6 +12,14 @@ public interface ChunkHelper {
 
     int[] getHeightMap(Chunk chunk);
 
+    int[] getHeightMapIfLoaded(World world, int chunkX, int chunkZ);
+
+    long getInhabitedTimeIfLoaded(World world, int chunkX, int chunkZ);
+
+    boolean isSlimeChunk(World world, int chunkX, int chunkZ);
+
+    int getHighestBlockYIfLoaded(World world, int x, int z);
+
     default void changeChunkServerThread(World world) {
         // Do nothing by default.
     }

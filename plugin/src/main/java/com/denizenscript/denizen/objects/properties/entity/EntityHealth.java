@@ -56,16 +56,20 @@ public class EntityHealth implements Property {
         if (maxHealth == null) {
             maxHealth = entity.getLivingEntity().getMaxHealth();
         }
-        if ((float) entity.getLivingEntity().getHealth() / maxHealth < .10) {
+        return getHealthFormatted(entity.getLivingEntity().getHealth(), maxHealth);
+    }
+
+    public static ElementTag getHealthFormatted(double health, double maxHealth) {
+        if ((float) health / maxHealth < .10) {
             return new ElementTag("dying");
         }
-        else if ((float) entity.getLivingEntity().getHealth() / maxHealth < .40) {
+        else if ((float) health / maxHealth < .40) {
             return new ElementTag("seriously wounded");
         }
-        else if ((float) entity.getLivingEntity().getHealth() / maxHealth < .75) {
+        else if ((float) health / maxHealth < .75) {
             return new ElementTag("injured");
         }
-        else if ((float) entity.getLivingEntity().getHealth() / maxHealth < 1) {
+        else if ((float) health / maxHealth < 1) {
             return new ElementTag("scraped");
         }
         else {

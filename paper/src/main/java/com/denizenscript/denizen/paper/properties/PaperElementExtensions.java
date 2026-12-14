@@ -203,7 +203,9 @@ public class PaperElementExtensions {
             // @group text manipulation
             // @description
             // Adds a click command to the element, which makes the element execute the input command when clicked.
-            // Available command types: OPEN_URL, OPEN_FILE, RUN_COMMAND, SUGGEST_COMMAND, COPY_TO_CLIPBOARD, or CHANGE_PAGE.
+            // Available command types: OPEN_URL, OPEN_FILE, RUN_COMMAND, SUGGEST_COMMAND, COPY_TO_CLIPBOARD, CHANGE_PAGE, or CUSTOM.
+            // For CUSTOM, the input is a namespaced id optionally followed by a space and a text payload, like "shop:buy iron_sword".
+            // Clicking it fires <@link event player custom click> with that id and payload, and needs no registration, so it keeps working after a restart.
             // For example: - narrate "You can <element[click here].on_click[https://denizenscript.com].type[OPEN_URL]> to learn about Denizen!"
             // Note that this is a magic Denizen tool - refer to <@link language Denizen Text Formatting>.
             // For run_command, prefer <@link tag ElementTag.on_click>

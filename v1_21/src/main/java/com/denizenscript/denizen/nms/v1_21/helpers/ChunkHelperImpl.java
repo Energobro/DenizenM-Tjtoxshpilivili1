@@ -14,6 +14,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -86,7 +87,34 @@ public class ChunkHelperImpl implements ChunkHelper {
 
     @Override
     public int[] getHeightMap(Chunk chunk) {
-        Heightmap map = ((CraftChunk) chunk).getHandle(ChunkStatus.FEATURES).heightmaps.get(Heightmap.Types.MOTION_BLOCKING);
+        return readHeightMap(((CraftChunk) chunk).getHandle(ChunkStatus.FEATURES));
+    }
+
+    @Override
+    public int[] getHeightMapIfLoaded(World world, int chunkX, int chunkZ) {
+        LevelChunk chunk = ((CraftWorld) world).getHandle().getChunkIfLoaded(chunkX, chunkZ);
+        return chunk == null ? null : readHeightMap(chunk);
+    }
+
+    @Override
+    public long getInhabitedTimeIfLoaded(World world, int chunkX, int chunkZ) {
+        LevelChunk chunk = ((CraftWorld) world).getHandle().getChunkIfLoaded(chunkX, chunkZ);
+        return chunk == null ? -1 : chunk.getInhabitedTime();
+    }
+
+    @Override
+    public boolean isSlimeChunk(World world, int chunkX, int chunkZ) {
+        return new CraftChunk(((CraftWorld) world).getHandle(), chunkX, chunkZ).isSlimeChunk();
+    }
+
+    @Override
+    public int getHighestBlockYIfLoaded(World world, int x, int z) {
+        LevelChunk chunk = ((CraftWorld) world).getHandle().getChunkIfLoaded(x >> 4, z >> 4);
+        return chunk == null ? Integer.MIN_VALUE : chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+    }
+
+    private static int[] readHeightMap(ChunkAccess chunk) {
+        Heightmap map = chunk.heightmaps.get(Heightmap.Types.MOTION_BLOCKING);
         int[] outputMap = new int[256];
         for (int x = 0; x < 16; x++) {
             for (int y = 0; y < 16; y++) {

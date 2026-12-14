@@ -4,6 +4,7 @@ import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.nms.NMSHandler;
 import com.denizenscript.denizen.utilities.DataPersistenceHelper;
 import com.denizenscript.denizencore.flags.MapTagBasedFlagTracker;
+import com.denizenscript.denizencore.objects.ObjectFetcher;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
 import com.denizenscript.denizencore.utilities.AsciiMatcher;
@@ -13,6 +14,9 @@ import org.bukkit.persistence.PersistentDataHolder;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class DataPersistenceFlagTracker extends MapTagBasedFlagTracker {
 
@@ -35,9 +39,57 @@ public class DataPersistenceFlagTracker extends MapTagBasedFlagTracker {
         return allowedKeyText.trimToMatches(CoreUtilities.toLowerCase(input));
     }
 
+    private static final int PARSED_ROOT_MAPS_LIMIT = 4096;
+
+    private static final long PARSED_ROOT_MAPS_CHARS_LIMIT = 4_000_000;
+
+    private static final ConcurrentHashMap<String, MapTag> parsedRootMaps = new ConcurrentHashMap<>();
+
+    private static final AtomicLong parsedRootMapsChars = new AtomicLong();
+
     @Override
     public MapTag getRootMap(String key) {
-        return (MapTag) DataPersistenceHelper.getDenizenKey(holder, keyPrefix + cleanKeyName(key));
+        String keyName = keyPrefix + cleanKeyName(key);
+        String raw;
+        try {
+            raw = NMSHandler.instance.containerGetString(holder.getPersistentDataContainer(), "denizen:" + keyName);
+        }
+        catch (IllegalArgumentException ex) {
+            return (MapTag) DataPersistenceHelper.getDenizenKey(holder, keyName);
+        }
+        if (raw == null) {
+            return null;
+        }
+        MapTag cached = parsedRootMaps.get(raw);
+        if (cached != null) {
+            return cached;
+        }
+        ObjectTag parsed;
+        try {
+            parsed = ObjectFetcher.pickObjectFor(raw, CoreUtilities.noDebugContext);
+        }
+        catch (IllegalArgumentException ex) {
+            return (MapTag) DataPersistenceHelper.getDenizenKey(holder, keyName);
+        }
+        if (!(parsed instanceof MapTag map)) {
+            return (MapTag) parsed;
+        }
+        if (parsedRootMaps.size() >= PARSED_ROOT_MAPS_LIMIT || parsedRootMapsChars.addAndGet(raw.length()) > PARSED_ROOT_MAPS_CHARS_LIMIT) {
+            parsedRootMaps.clear();
+            parsedRootMapsChars.set(raw.length());
+        }
+        parsedRootMaps.put(raw, map);
+        return map;
+    }
+
+    @Override
+    public boolean setDeepFlagInPlace(FlagPath path, MapTag resultMap) {
+        return false;
+    }
+
+    @Override
+    public boolean setDeepFlagInPlace(List<String> splitKey, MapTag resultMap) {
+        return false;
     }
 
     @Override

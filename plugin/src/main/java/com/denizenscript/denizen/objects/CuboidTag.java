@@ -1282,10 +1282,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
             }
             double x = attribute.getDoubleParam();
             if (x < cuboid.pairs.get(0).low.getX()) {
-                cuboid.pairs.get(0).low = new LocationTag(cuboid.pairs.get(0).low.getWorld(), x, cuboid.pairs.get(0).low.getY(), cuboid.pairs.get(0).low.getZ());
+                cuboid.pairs.get(0).low = new LocationTag(x, cuboid.pairs.get(0).low.getY(), cuboid.pairs.get(0).low.getZ(), cuboid.pairs.get(0).low.getWorldName());
             }
             if (x > cuboid.pairs.get(0).high.getX()) {
-                cuboid.pairs.get(0).high = new LocationTag(cuboid.pairs.get(0).high.getWorld(), x, cuboid.pairs.get(0).high.getY(), cuboid.pairs.get(0).high.getZ());
+                cuboid.pairs.get(0).high = new LocationTag(x, cuboid.pairs.get(0).high.getY(), cuboid.pairs.get(0).high.getZ(), cuboid.pairs.get(0).high.getWorldName());
             }
             return cuboid;
         });
@@ -1307,10 +1307,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
             }
             double y = attribute.getDoubleParam();
             if (y < cuboid.pairs.get(0).low.getY()) {
-                cuboid.pairs.get(0).low = new LocationTag(cuboid.pairs.get(0).low.getWorld(), cuboid.pairs.get(0).low.getX(), y, cuboid.pairs.get(0).low.getZ());
+                cuboid.pairs.get(0).low = new LocationTag(cuboid.pairs.get(0).low.getX(), y, cuboid.pairs.get(0).low.getZ(), cuboid.pairs.get(0).low.getWorldName());
             }
             if (y > cuboid.pairs.get(0).high.getY()) {
-                cuboid.pairs.get(0).high = new LocationTag(cuboid.pairs.get(0).high.getWorld(), cuboid.pairs.get(0).high.getX(), y, cuboid.pairs.get(0).high.getZ());
+                cuboid.pairs.get(0).high = new LocationTag(cuboid.pairs.get(0).high.getX(), y, cuboid.pairs.get(0).high.getZ(), cuboid.pairs.get(0).high.getWorldName());
             }
             return cuboid;
         });
@@ -1332,10 +1332,10 @@ public class CuboidTag implements ObjectTag, Cloneable, Notable, Adjustable, Are
             }
             double z = attribute.getDoubleParam();
             if (z < cuboid.pairs.get(0).low.getZ()) {
-                cuboid.pairs.get(0).low = new LocationTag(cuboid.pairs.get(0).low.getWorld(), cuboid.pairs.get(0).low.getX(), cuboid.pairs.get(0).low.getY(), z);
+                cuboid.pairs.get(0).low = new LocationTag(cuboid.pairs.get(0).low.getX(), cuboid.pairs.get(0).low.getY(), z, cuboid.pairs.get(0).low.getWorldName());
             }
             if (z > cuboid.pairs.get(0).high.getZ()) {
-                cuboid.pairs.get(0).high = new LocationTag(cuboid.pairs.get(0).high.getWorld(), cuboid.pairs.get(0).high.getX(), cuboid.pairs.get(0).high.getY(), z);
+                cuboid.pairs.get(0).high = new LocationTag(cuboid.pairs.get(0).high.getX(), cuboid.pairs.get(0).high.getY(), z, cuboid.pairs.get(0).high.getWorldName());
             }
             return cuboid;
         });

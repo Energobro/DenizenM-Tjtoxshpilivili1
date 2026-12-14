@@ -111,9 +111,7 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         NMSHandler.chunkHelper.changeChunkServerThread(getBukkitWorld());
         try {
             if (!isLoaded()) {
-                if (!attribute.hasAlternative()) {
-                    Debug.echoError("Cannot get chunk at " + chunkX + ", " + chunkZ + ": Chunk is not loaded. Use the 'chunkload' command to ensure the chunk is loaded.");
-                }
+                echoNotLoaded(attribute);
                 return null;
             }
             return getChunk();
@@ -121,6 +119,25 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         finally {
             NMSHandler.chunkHelper.restoreServerThread(getBukkitWorld());
         }
+    }
+
+    private void echoNotLoaded(Attribute attribute) {
+        if (!attribute.hasAlternative()) {
+            Debug.echoError("Cannot get chunk at " + chunkX + ", " + chunkZ + ": Chunk is not loaded. Use the 'chunkload' command to ensure the chunk is loaded.");
+        }
+    }
+
+    private int[] getHeightMapForTag(Attribute attribute) {
+        if (DenizenCore.isMainThread()) {
+            Chunk chunk = getChunkForTag(attribute);
+            return chunk == null ? null : NMSHandler.chunkHelper.getHeightMap(chunk);
+        }
+        World bukkitWorld = getBukkitWorld();
+        int[] heightMap = bukkitWorld == null ? null : NMSHandler.chunkHelper.getHeightMapIfLoaded(bukkitWorld, chunkX, chunkZ);
+        if (heightMap == null) {
+            echoNotLoaded(attribute);
+        }
+        return heightMap;
     }
 
     public Chunk getChunk() {
@@ -624,11 +641,10 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "The block with the tallest height has a height of <player.location.chunk.height_map.highest>!"
         // -->
         tagProcessor.registerTag(ListTag.class, "height_map", (attribute, object) -> {
-            Chunk chunk = object.getChunkForTag(attribute);
-            if (chunk == null) {
+            int[] heightMap = object.getHeightMapForTag(attribute);
+            if (heightMap == null) {
                 return null;
             }
-            int[] heightMap = NMSHandler.chunkHelper.getHeightMap(chunk);
             List<String> height_map = new ArrayList<>(heightMap.length);
             for (int i : heightMap) {
                 height_map.add(String.valueOf(i));
@@ -646,11 +662,10 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "The average height of blocks in this chunk is <player.location.chunk.average_height.round>!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "average_height", (attribute, object) -> {
-            Chunk chunk = object.getChunkForTag(attribute);
-            if (chunk == null) {
+            int[] heightMap = object.getHeightMapForTag(attribute);
+            if (heightMap == null) {
                 return null;
             }
-            int[] heightMap = NMSHandler.chunkHelper.getHeightMap(chunk);
             int sum = 0;
             for (int i : heightMap) {
                 sum += i;
@@ -677,11 +692,10 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         //     - narrate "This chunk's blocks do not meet the criteria of being flat."
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_flat", (attribute, object) -> {
-            Chunk chunk = object.getChunkForTag(attribute);
-            if (chunk == null) {
+            int[] heightMap = object.getHeightMapForTag(attribute);
+            if (heightMap == null) {
                 return null;
             }
-            int[] heightMap = NMSHandler.chunkHelper.getHeightMap(chunk);
             int tolerance = 2;
             if (attribute.hasParam() && ArgumentHelper.matchesInteger(attribute.getParam())) {
                 tolerance = attribute.getIntParam();
@@ -756,6 +770,13 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         //     - narrate "No slimes can spawn here! You are safe for now!"
         // -->
         tagProcessor.registerTag(ElementTag.class, "spawn_slimes", (attribute, object) -> {
+            if (!DenizenCore.isMainThread()) {
+                if (!object.isLoaded()) {
+                    object.echoNotLoaded(attribute);
+                    return null;
+                }
+                return new ElementTag(NMSHandler.chunkHelper.isSlimeChunk(object.getBukkitWorld(), object.chunkX, object.chunkZ));
+            }
             Chunk chunk = object.getChunkForTag(attribute);
             if (chunk == null) {
                 return null;
@@ -776,6 +797,15 @@ public class ChunkTag implements ObjectTag, Adjustable, FlaggableObject {
         // - narrate "You have been in this chunk for a total of <player.location.chunk.inhabited_time.formatted_words>!"
         // -->
         tagProcessor.registerTag(DurationTag.class, "inhabited_time", (attribute, object) -> {
+            if (!DenizenCore.isMainThread()) {
+                World bukkitWorld = object.getBukkitWorld();
+                long inhabited = bukkitWorld == null ? -1 : NMSHandler.chunkHelper.getInhabitedTimeIfLoaded(bukkitWorld, object.chunkX, object.chunkZ);
+                if (inhabited < 0) {
+                    object.echoNotLoaded(attribute);
+                    return null;
+                }
+                return new DurationTag(inhabited);
+            }
             Chunk chunk = object.getChunkForTag(attribute);
             if (chunk == null) {
                 return null;

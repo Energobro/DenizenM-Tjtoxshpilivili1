@@ -58,6 +58,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -330,6 +331,18 @@ public class Handler extends NMSHandler {
         // Based on CraftWorld source
         ServerLevel level = ((CraftWorld) block.getWorld()).getHandle();
         Holder<Biome> biome = level.getBiome(block.getX(), block.getY(), block.getZ());
+        Identifier key = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome.value());
+        return new BiomeNMSImpl(level, CraftNamespacedKey.fromMinecraft(key));
+    }
+
+    @Override
+    public BiomeNMS getBiomeAtIfLoaded(World world, int x, int y, int z) {
+        ServerLevel level = ((CraftWorld) world).getHandle();
+        LevelChunk chunk = level.getChunkIfLoaded(x >> 4, z >> 4);
+        if (chunk == null) {
+            return null;
+        }
+        Holder<Biome> biome = chunk.getBiome(x, y, z);
         Identifier key = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome.value());
         return new BiomeNMSImpl(level, CraftNamespacedKey.fromMinecraft(key));
     }

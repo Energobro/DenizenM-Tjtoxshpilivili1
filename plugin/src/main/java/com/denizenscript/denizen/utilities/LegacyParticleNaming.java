@@ -10,7 +10,11 @@ public class LegacyParticleNaming {
     public static final Map<String, Particle> legacyParticleNames = new HashMap<>();
 
     public static void registerLegacyName(String name, String particle) {
-        legacyParticleNames.put(name, Particle.valueOf(particle));
+        try {
+            legacyParticleNames.put(name, Particle.valueOf(particle));
+        }
+        catch (IllegalArgumentException ignored) {
+        }
     }
     
     static {

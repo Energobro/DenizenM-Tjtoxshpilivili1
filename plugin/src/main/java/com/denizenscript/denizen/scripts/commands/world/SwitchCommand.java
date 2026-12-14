@@ -152,7 +152,11 @@ public class SwitchCommand extends AbstractCommand {
     }
 
     public static boolean switchState(Block b) {
-        MaterialSwitchable switchable = MaterialSwitchable.getFrom(new MaterialTag(b.getBlockData()));
+        return switchState(b.getBlockData());
+    }
+
+    public static boolean switchState(BlockData data) {
+        MaterialSwitchable switchable = MaterialSwitchable.getFrom(new MaterialTag(data));
         if (switchable == null) {
             return false;
         }

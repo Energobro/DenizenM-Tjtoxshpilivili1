@@ -26,6 +26,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.util.Consumer;
 import org.bukkit.util.Vector;
 
 import java.util.Arrays;
@@ -35,17 +36,17 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
 
     public TeleportCommand() {
         setName("teleport");
-        setSyntax("teleport (<entity>|...) [<location>] (cause:<cause>) (entity_options:<option>|...) (relative) (relative_axes:<axis>|...) (offthread_repeat:<#>) (offthread_yaw) (offthread_pitch) (async)");
-        setRequiredArguments(1, 9);
+        setSyntax("teleport (<entity>|...) [<location>] (cause:<cause>) (entity_options:<option>|...) (relative) (relative_axes:<axis>|...) (offthread_repeat:<#>) (offthread_yaw) (offthread_pitch) (async) (with_vehicle)");
+        setRequiredArguments(1, 10);
         isProcedural = false;
         autoCompile();
     }
 
     // <--[command]
     // @Name Teleport
-    // @Syntax teleport (<entity>|...) [<location>] (cause:<cause>) (entity_options:<option>|...) (relative) (relative_axes:<axis>|...) (offthread_repeat:<#>) (offthread_yaw) (offthread_pitch) (async)
+    // @Syntax teleport (<entity>|...) [<location>] (cause:<cause>) (entity_options:<option>|...) (relative) (relative_axes:<axis>|...) (offthread_repeat:<#>) (offthread_yaw) (offthread_pitch) (async) (with_vehicle)
     // @Required 1
-    // @Maximum 9
+    // @Maximum 10
     // @Short Teleports the entity(s) to a new location.
     // @Synonyms tp
     // @Group entity
@@ -65,6 +66,10 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
     //
     // Optionally, specify "async" to use asynchronous teleportation. This is useful for cross-world teleports to avoid blocking the main thread.
     // The 'async' argument is ~waitable. Refer to <@link language ~waitable>.
+    //
+    // By default only the given entities are teleported: an entity riding another entity is dismounted and teleported alone.
+    // Optionally, specify "with_vehicle" to teleport the vehicle each entity is riding to the same location,
+    // and mount the entity back onto it on the next tick.
     //
     // Optionally, specify additional teleport options using the 'entity_options:' argument.
     // This allows things like retaining an open inventory when teleporting - see the links below for more information.
@@ -101,6 +106,10 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
     // @Usage
     // Use to teleport the player without closing their currently open inventory.
     // - teleport <player> <player.location.below[5]> entity_options:retain_open_inventory
+    //
+    // @Usage
+    // Use to teleport a player along with the horse they are riding.
+    // - teleport <player> <player.location.above[20]> with_vehicle
     // -->
 
     @Override
@@ -123,7 +132,8 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
                                    @ArgName("relative") boolean relative,
                                    @ArgName("offthread_repeat") @ArgDefaultNull @ArgPrefixed ElementTag offthreadRepeats,
                                    @ArgName("offthread_yaw") boolean offthreadYaw,
-                                   @ArgName("offthread_pitch") boolean offthreadPitch) {
+                                   @ArgName("offthread_pitch") boolean offthreadPitch,
+                                   @ArgName("with_vehicle") boolean withVehicle) {
         if (locationRaw == null) { // Compensate for legacy "- teleport <loc>" default fill
             locationRaw = entityList;
             entityList = Utilities.entryDefaultEntity(scriptEntry, true);
@@ -167,7 +177,7 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
                 continue;
             }
             Entity bukkitEntity = entity.getBukkitEntity();
-            Entity vehicle = bukkitEntity.getVehicle();
+            Entity vehicle = withVehicle && bukkitEntity != null ? bukkitEntity.getVehicle() : null;
             if (vehicle != null) {
                 bukkitEntity.leaveVehicle();
             }
@@ -221,17 +231,24 @@ public class TeleportCommand extends AbstractCommand implements Holdable {
                 continue;
             }
             if (async) {
-                if (scriptEntry.shouldWaitFor()) {
+                boolean waits = scriptEntry.shouldWaitFor();
+                if (waits) {
                     asyncCounter[0]++;
-                    PaperAPITools.instance.teleportAsync(entity.getBukkitEntity(), location, cause, entityOptions, relativeAxes, success -> {
-                        if (--asyncCounter[0] == 0) {
-                            scriptEntry.setFinished(true);
+                }
+                Consumer<Boolean> callback = !waits && vehicle == null ? null : success -> {
+                    if (vehicle != null) {
+                        if (success) {
+                            handleVehicle(vehicle, bukkitEntity, location, cause);
                         }
-                    }, scriptEntry);
-                }
-                else {
-                    PaperAPITools.instance.teleportAsync(entity.getBukkitEntity(), location, cause, entityOptions, relativeAxes, null, scriptEntry);
-                }
+                        else if (vehicle.isValid() && bukkitEntity.isValid()) {
+                            vehicle.addPassenger(bukkitEntity);
+                        }
+                    }
+                    if (waits && --asyncCounter[0] == 0) {
+                        scriptEntry.setFinished(true);
+                    }
+                };
+                PaperAPITools.instance.teleportAsync(bukkitEntity, location, cause, entityOptions, relativeAxes, callback, scriptEntry);
                 continue;
             }
             if (entityOptions != null || relativeAxes != null) {

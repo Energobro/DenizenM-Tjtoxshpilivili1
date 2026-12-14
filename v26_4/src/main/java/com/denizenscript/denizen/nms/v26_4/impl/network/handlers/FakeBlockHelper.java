@@ -8,13 +8,18 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientboundBundlePacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
+import net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData;
+import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -23,6 +28,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.Strategy;
 import org.bukkit.World;
@@ -61,19 +67,80 @@ public class FakeBlockHelper {
 
     public static long antiXrayTimeoutNanos = TimeUnit.SECONDS.toNanos(5);
 
+    public static final BlockState LIGHT_TOGGLE = Blocks.LIGHT.defaultBlockState();
+    public static final BlockState AIR = Blocks.AIR.defaultBlockState();
+    public static final byte[] FULL_LIGHT_LAYER = new DataLayer(15).getData();
+    public static final byte[] EMPTY_LIGHT_LAYER = new byte[DataLayer.SIZE];
+
     public static BlockState getNMSState(FakeBlock block) {
         return ((CraftBlockData) block.material.getModernData()).getState();
     }
 
-    public static boolean anyBlocksInSection(List<FakeBlockEntry> entries, int y) {
-        int minY = y << 4;
-        int maxY = (y << 4) + 16;
-        for (FakeBlockEntry entry : entries) {
-            if (entry.y >= minY && entry.y < maxY) {
+    public static boolean hasLight(DataLayer layer) {
+        if (layer == null || layer.isEmpty()) {
+            return false;
+        }
+        for (byte value : layer.getData()) {
+            if (value != 0) {
                 return true;
             }
         }
         return false;
+    }
+
+    public static DataLayer readLightLayer(BitSet mask, List<byte[]> updates, int index) {
+        return mask.get(index) ? new DataLayer(updates.get(mask.get(0, index).cardinality())) : null;
+    }
+
+    public static void removeLightLayer(BitSet mask, BitSet emptyMask, List<byte[]> updates, int index) {
+        if (mask.get(index)) {
+            updates.remove(mask.get(0, index).cardinality());
+            mask.clear(index);
+        }
+        emptyMask.clear(index);
+    }
+
+    public static void stripSectionLight(ClientboundLightUpdatePacketData light, int index, boolean naturalLoad, boolean skyLit) {
+        removeLightLayer(light.blockYMask(), light.emptyBlockYMask(), light.blockUpdates(), index);
+        removeLightLayer(light.skyYMask(), light.emptySkyYMask(), light.skyUpdates(), index);
+        if (naturalLoad) {
+            light.skyYMask().set(index);
+            light.skyUpdates().add(light.skyYMask().get(0, index).cardinality(), skyLit ? FULL_LIGHT_LAYER : EMPTY_LIGHT_LAYER);
+        }
+    }
+
+    public static ClientboundLightUpdatePacketData copyLightData(ClientboundLightUpdatePacketData light) {
+        return new ClientboundLightUpdatePacketData((BitSet) light.skyYMask().clone(), (BitSet) light.blockYMask().clone(), (BitSet) light.emptySkyYMask().clone(),
+                (BitSet) light.emptyBlockYMask().clone(), new ArrayList<>(light.skyUpdates()), new ArrayList<>(light.blockUpdates()));
+    }
+
+    public static ClientboundSectionBlocksUpdatePacket buildSectionPatch(SectionPos sectionPos, PalettedContainer<BlockState> states, boolean[] fakeOffsets, DataLayer blockLight, boolean lit) {
+        short[] offsets = new short[4096];
+        int count = 0;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                boolean solidBelow = false;
+                for (int y = 0; y < 16; y++) {
+                    int offset = x << 8 | z << 4 | y;
+                    BlockState state = states.get(x, y, z);
+                    boolean air = state.isAir();
+                    if (fakeOffsets[offset] || (lit && (air ? solidBelow : blockLight != null && blockLight.get(x, y, z) != 0 && !state.hasBlockEntity()))) {
+                        offsets[count++] = (short) offset;
+                    }
+                    solidBelow = !air;
+                }
+            }
+        }
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer(16 + count * 8));
+        buf.writeLong(sectionPos.asLong());
+        buf.writeVarInt(count * 2);
+        for (int i = 0; i < count; i++) {
+            int offset = offsets[i];
+            BlockState state = states.get(offset >> 8, offset & 15, offset >> 4 & 15);
+            buf.writeVarLong((long) Block.getId(state.getLightEmission() == 0 ? LIGHT_TOGGLE : AIR) << 12 | offset);
+            buf.writeVarLong((long) Block.getId(state) << 12 | offset);
+        }
+        return ClientboundSectionBlocksUpdatePacket.STREAM_CODEC.decode(buf);
     }
 
     public static boolean setPaperReady(ClientboundLevelChunkWithLightPacket packet, boolean ready) {
@@ -97,21 +164,74 @@ public class FakeBlockHelper {
         return false;
     }
 
-    public static void copyFilteredExtraPackets(ClientboundLevelChunkPacketData originalData, ClientboundLevelChunkPacketData modifiedData, List<FakeBlockEntry> entries) {
-        List<Packet<?>> modifiedExtra = modifiedData.getExtraPackets();
-        for (Packet<?> extra : originalData.getExtraPackets()) {
+    public static List<Packet<?>> getPaperExtraPackets(ClientboundLevelChunkPacketData data) {
+        return data.getExtraPackets();
+    }
+
+    public static void addFilteredExtraPackets(ClientboundLevelChunkPacketData originalData, List into, List<FakeBlockEntry> entries) {
+        List<Packet<?>> originalExtra = getPaperExtraPackets(originalData);
+        if (originalExtra == null) {
+            return;
+        }
+        for (Packet<?> extra : originalExtra) {
             if (extra instanceof ClientboundBlockEntityDataPacket bePacket && isOverriddenByFakeBlock(bePacket.getPos(), entries)) {
                 continue;
             }
-            modifiedExtra.add(extra);
+            into.add(extra);
         }
     }
 
-    public static byte[] rewriteChunkSections(ClientboundLevelChunkPacketData originalData, int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries) throws Throwable {
+    public static void copyFilteredExtraPackets(ClientboundLevelChunkPacketData originalData, ClientboundLevelChunkPacketData modifiedData, List<FakeBlockEntry> entries) {
+        List<Packet<?>> modifiedExtra = getPaperExtraPackets(modifiedData);
+        if (modifiedExtra != null) {
+            addFilteredExtraPackets(originalData, modifiedExtra, entries);
+        }
+    }
+
+    public static Packet<ClientGamePacketListener> bundleWithPatches(ClientboundLevelChunkWithLightPacket chunkPacket, ClientboundLevelChunkPacketData originalData, ClientboundLevelChunkPacketData modifiedData,
+                                                                     List<FakeBlockEntry> entries, List<Packet<? super ClientGamePacketListener>> patches) {
+        if (patches.isEmpty()) {
+            copyFilteredExtraPackets(originalData, modifiedData, entries);
+            return chunkPacket;
+        }
+        List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>(patches.size() + 1);
+        packets.add(chunkPacket);
+        addFilteredExtraPackets(originalData, packets, entries);
+        packets.addAll(patches);
+        return new ClientboundBundlePacket(packets);
+    }
+
+    public static byte[] rewriteChunkSections(ClientboundLevelChunkPacketData originalData, int chunkX, int chunkZ, int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries,
+                                              ClientboundLightUpdatePacketData light, boolean naturalLoad, List<Packet<? super ClientGamePacketListener>> patches) throws Throwable {
         FriendlyByteBuf serial = originalData.getReadBuffer();
         FriendlyByteBuf outputSerial = new FriendlyByteBuf(Unpooled.buffer(serial.readableBytes()));
         int minChunkY = worldMinY >> 4;
         int maxChunkY = worldMaxY >> 4;
+        int sectionCount = maxChunkY - minChunkY;
+        boolean[] fakeSections = new boolean[sectionCount];
+        for (FakeBlockEntry entry : entries) {
+            int section = (entry.y >> 4) - minChunkY;
+            if (section >= 0 && section < sectionCount) {
+                fakeSections[section] = true;
+            }
+        }
+        DataLayer[] blockLight = new DataLayer[sectionCount];
+        boolean[] skyLit = new boolean[sectionCount];
+        boolean[] litSections = new boolean[sectionCount];
+        if (light != null) {
+            boolean hadSkyLight = false;
+            for (int section = 0; section < sectionCount; section++) {
+                if (fakeSections[section]) {
+                    blockLight[section] = readLightLayer(light.blockYMask(), light.blockUpdates(), section + 1);
+                    boolean sky = hasLight(readLightLayer(light.skyYMask(), light.skyUpdates(), section + 1));
+                    hadSkyLight |= sky;
+                    skyLit[section] = naturalLoad ? hadSkyLight : sky;
+                    litSections[section] = skyLit[section] || hasLight(blockLight[section]);
+                }
+            }
+        }
+        boolean[] fakeOffsets = new boolean[4096];
+        List<Packet<? super ClientGamePacketListener>> sectionPatches = new ArrayList<>();
         for (int y = minChunkY; y < maxChunkY; y++) {
             int blockCount = serial.readShort();
             int fluidCount = serial.readShort();
@@ -119,7 +239,9 @@ public class FakeBlockHelper {
             states.read(serial);
             PalettedContainer<Holder<Biome>> biomes = new PalettedContainer<>(biomeRegistry.getOrThrow(Biomes.PLAINS), Strategy.createForBiomes(biomeRegistry.asHolderIdMap()));
             biomes.read(serial);
-            if (anyBlocksInSection(entries, y)) {
+            int section = y - minChunkY;
+            if (fakeSections[section]) {
+                Arrays.fill(fakeOffsets, false);
                 int minY = y << 4;
                 int maxY = (y << 4) + 16;
                 for (FakeBlockEntry entry : entries) {
@@ -143,13 +265,25 @@ public class FakeBlockHelper {
                             fluidCount--;
                         }
                         states.set(blockX, blockY, blockZ, newState);
+                        fakeOffsets[blockX << 8 | blockZ << 4 | blockY] = true;
                     }
+                }
+                if (light != null) {
+                    sectionPatches.add(buildSectionPatch(SectionPos.of(chunkX, y, chunkZ), states, fakeOffsets, blockLight[section], litSections[section]));
                 }
             }
             outputSerial.writeShort(blockCount);
             outputSerial.writeShort(fluidCount);
             states.write(outputSerial);
             biomes.write(outputSerial);
+        }
+        if (light != null) {
+            for (int section = 0; section < sectionCount; section++) {
+                if (fakeSections[section]) {
+                    stripSectionLight(light, section + 1, naturalLoad, skyLit[section]);
+                }
+            }
+            patches.addAll(sectionPatches);
         }
         return Arrays.copyOf(outputSerial.array(), outputSerial.writerIndex());
     }
@@ -162,7 +296,8 @@ public class FakeBlockHelper {
     }
 
     public static void scheduleAsyncChunkRewrite(ClientboundLevelChunkWithLightPacket originalPacket, ClientboundLevelChunkPacketData modifiedChunkData, ClientboundLevelChunkWithLightPacket modifiedPacket,
-                                                 int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries, long deadlineNanos) {
+                                                 int chunkX, int chunkZ, int worldMinY, int worldMaxY, Registry<Biome> biomeRegistry, List<FakeBlockEntry> entries,
+                                                 ClientboundLightUpdatePacketData light, boolean naturalLoad, List<Packet<? super ClientGamePacketListener>> patches, long deadlineNanos) {
         Runnable task = new Runnable() {
             @Override
             public void run() {
@@ -176,7 +311,7 @@ public class FakeBlockHelper {
                         setPaperReady(modifiedPacket, true);
                         return;
                     }
-                    byte[] outputBytes = rewriteChunkSections(originalPacket.chunkData(), worldMinY, worldMaxY, biomeRegistry, entries);
+                    byte[] outputBytes = rewriteChunkSections(originalPacket.chunkData(), chunkX, chunkZ, worldMinY, worldMaxY, biomeRegistry, entries, light, naturalLoad, patches);
                     CHUNKDATA_BUFFER_SETTER.invoke(modifiedChunkData, outputBytes);
                     setPaperReady(modifiedPacket, true);
                 }
@@ -194,7 +329,7 @@ public class FakeBlockHelper {
         AntiXrayExecutorHolder.INSTANCE.execute(task);
     }
 
-    public static ClientboundLevelChunkWithLightPacket handleMapChunkPacket(World world, ClientboundLevelChunkWithLightPacket originalPacket, int chunkX, int chunkZ, List<FakeBlock> blocks) {
+    public static Packet<ClientGamePacketListener> handleMapChunkPacket(World world, ClientboundLevelChunkWithLightPacket originalPacket, int chunkX, int chunkZ, List<FakeBlock> blocks, boolean naturalLoad) {
         try {
             int worldMinY = world.getMinHeight();
             int worldMaxY = world.getMaxHeight();
@@ -237,22 +372,28 @@ public class FakeBlockHelper {
                 }
             }
             Registry<Biome> biomeRegistry = ((CraftWorld) world).getHandle().registryAccess().lookupOrThrow(Registries.BIOME);
+            ClientboundLightUpdatePacketData light = copyLightData(originalPacket.lightData());
+            List<Packet<? super ClientGamePacketListener>> patches = new ArrayList<>();
             if (!isPaperReady(originalPacket)) {
                 ClientboundLevelChunkPacketData modifiedChunkData = (ClientboundLevelChunkPacketData) CHUNKDATA_CONSTRUCTOR.invokeExact(originalPacket.chunkData().getHeightmaps(), new byte[0], blockEntities);
                 copyFilteredExtraPackets(originalPacket.chunkData(), modifiedChunkData, entries);
-                ClientboundLevelChunkWithLightPacket duplicateCorePacket = new ClientboundLevelChunkWithLightPacket(chunkX, chunkZ, modifiedChunkData, originalPacket.lightData());
+                List<Packet<?>> extraPackets = getPaperExtraPackets(modifiedChunkData);
+                if (extraPackets != null) {
+                    extraPackets.add(new ClientboundBundlePacket(patches));
+                }
+                ClientboundLevelChunkWithLightPacket duplicateCorePacket = new ClientboundLevelChunkWithLightPacket(chunkX, chunkZ, modifiedChunkData, light);
                 if (!setPaperReady(duplicateCorePacket, false)) {
                     return originalPacket;
                 }
-                scheduleAsyncChunkRewrite(originalPacket, modifiedChunkData, duplicateCorePacket, worldMinY, worldMaxY, biomeRegistry, entries, System.nanoTime() + antiXrayTimeoutNanos);
+                scheduleAsyncChunkRewrite(originalPacket, modifiedChunkData, duplicateCorePacket, chunkX, chunkZ, worldMinY, worldMaxY, biomeRegistry, entries,
+                        extraPackets == null ? null : light, naturalLoad, patches, System.nanoTime() + antiXrayTimeoutNanos);
                 return duplicateCorePacket;
             }
-            byte[] outputBytes = rewriteChunkSections(originalPacket.chunkData(), worldMinY, worldMaxY, biomeRegistry, entries);
+            byte[] outputBytes = rewriteChunkSections(originalPacket.chunkData(), chunkX, chunkZ, worldMinY, worldMaxY, biomeRegistry, entries, light, naturalLoad, patches);
             ClientboundLevelChunkPacketData modifiedChunkData = (ClientboundLevelChunkPacketData) CHUNKDATA_CONSTRUCTOR.invokeExact(originalPacket.chunkData().getHeightmaps(), outputBytes, blockEntities);
-            copyFilteredExtraPackets(originalPacket.chunkData(), modifiedChunkData, entries);
-            ClientboundLevelChunkWithLightPacket duplicateCorePacket = new ClientboundLevelChunkWithLightPacket(chunkX, chunkZ, modifiedChunkData, originalPacket.lightData());
+            ClientboundLevelChunkWithLightPacket duplicateCorePacket = new ClientboundLevelChunkWithLightPacket(chunkX, chunkZ, modifiedChunkData, light);
             setPaperReady(duplicateCorePacket, true);
-            return duplicateCorePacket;
+            return bundleWithPatches(duplicateCorePacket, originalPacket.chunkData(), modifiedChunkData, entries, patches);
         }
         catch (Throwable ex) {
             Debug.echoError(ex);

@@ -47,6 +47,7 @@ import org.bukkit.craftbukkit.block.CraftBlock;
 import org.bukkit.craftbukkit.block.CraftBlockEntityState;
 import org.bukkit.craftbukkit.block.CraftCreatureSpawner;
 import org.bukkit.craftbukkit.block.CraftSkull;
+import org.bukkit.craftbukkit.block.data.CraftBlockData;
 import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.craftbukkit.util.CraftMagicNumbers;
@@ -88,6 +89,11 @@ public class BlockHelperImpl implements BlockHelper {
             return ItemHelperImpl.createBlockData(Blocks.VOID_AIR.defaultBlockState());
         }
         return ItemHelperImpl.createBlockData(chunk.getBlockState(pos));
+    }
+
+    @Override
+    public boolean isLiquid(BlockData data) {
+        return ((CraftBlockData) data).getState().liquid();
     }
 
     @Override

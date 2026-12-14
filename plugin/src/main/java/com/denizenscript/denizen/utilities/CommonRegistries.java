@@ -154,8 +154,24 @@ public class CommonRegistries {
             "experience", "fuse_ticks", "dragon_phase", "is_in_block", "pickup_delay", "pickupdelay", "breeding", "is_breeding", "can_breed", "tameable",
             "is_tameable", "ageable", "is_ageable", "colorable", "is_colorable", "is_trading", "trading_with", "fish_hook_state",
             "fish_hook_lure_time", "fish_hook_min_lure_time", "fish_hook_max_lure_time", "fish_hook_hooked_entity", "fish_hook_apply_lure",
-            "fish_hook_in_open_water", "attack_cooldown_duration", "attack_cooldown_max_duration", "attack_cooldown_percent", "skin_layers",
-            "is_disguised", "disguised_type", "disguise_to_others", "attached_to", "attached_offset", "attached_entities" };
+            "fish_hook_in_open_water", "attack_cooldown_duration", "skin_layers",
+            "is_disguised", "disguised_type", "disguise_to_others", "attached_to", "attached_offset", "attached_entities",
+            "silent", "invulnerable", "custom_name", "custom_name_visible", "is_small", "marker", "sitting", "is_tamed", "villager_level",
+            "villager_experience", "painting", "painting_width", "painting_height", "pickup_status", "is_showing_bottom", "fixed", "can_tick",
+            "auto_expire", "carrying_egg", "has_nectar", "has_stung", "flower", "hive", "is_patrol_leader", "patrol_target", "playing_dead",
+            "shivering", "shot_at_angle", "dark_duration", "trap_time", "trapped", "invulnerable_duration", "potion_drink_duration",
+            "max_fuse_ticks", "in_water_duration", "freeze_duration", "max_freeze_duration", "conversion_duration", "is_converting",
+            "firework_lifetime", "critical", "from_spawner", "spawn_reason", "spawn_location", "xp_spawn_reason", "is_baby",
+            "strength", "horns", "visible", "rotation", "rotation_vector", "framed_item_rotation", "has_friction", "armor_pose_map",
+            "beam_target", "ender_eye_target_location", "direction", "explosion_radius", "explosion_fire", "powered", "radius", "duration",
+            "wait_time", "reapplication_delay", "is_player", "loot_table_id", "body_arrows", "immune", "player_created", "is_using_riptide",
+            "age", "age_locked", "aggressive", "anger", "angry", "arms", "awake", "background_color", "base_plate", "boat_type", "body_stingers",
+            "brightness", "can_break_doors", "can_join_raid", "cannot_enter_hive", "carries_chest", "charged", "color", "damage",
+            "default_background", "display", "drops_item", "egg_lay_time", "equipment_drop_chance", "glow_color", "has_ai", "height",
+            "interpolation_duration", "interpolation_start", "is_aware", "left_handed", "left_rotation", "line_width", "material", "max_temper",
+            "on_back", "opacity", "pierce_level", "pivot", "potion_type", "profession", "right_rotation", "rolling", "scale", "see_through",
+            "shadow_radius", "shadow_strength", "sheared", "should_burn", "size", "sneezing", "spell", "state", "teleport_duration", "temper",
+            "text", "text_shadowed", "translation", "variant", "view_range", "visual_fire", "width" };
 
     public static final String[] PLAYER_ASYNC_SAFE_TAGS = new String[] {
             "uuid", "is_online", "name", "is_player", "is_op", "whitelisted", "is_whitelisted", "chat_history", "chat_history_list", "is_banned",
@@ -164,10 +180,10 @@ public class CommonRegistries {
             "disguise_to_self", "sidebar_lines", "sidebar_title", "sidebar_scores", "food_level", "formatted_food_level", "is_blocking",
             "is_flying", "is_sprinting", "ping", "locale", "client_brand", "main_hand", "time", "weather", "time_asleep", "held_item_slot",
             "compass_target", "display_name", "list_name", "ip", "ip_address", "host_name", "spectator_target", "last_action_time", "fish_hook",
-            "entity", "health", "health_max", "health_is_scaled", "health_scale", "health_percentage", "formatted_health", "oxygen", "max_oxygen",
+            "entity", "health", "health_is_scaled", "health_scale", "oxygen", "max_oxygen",
             "xp", "xp_level", "xp_total", "xp_to_next_level", "calculate_xp", "gamemode", "can_fly", "allowed_flight", "fly_speed", "walk_speed",
             "saturation", "exhaustion", "spawn_forced", "location", "world",
-            "nameplate", "skin_blob", "skull_skin" };
+            "nameplate", "skin_blob", "skull_skin", "client_options", "view_distance", "flying_fall_damage", "affects_monster_spawning" };
 
     /**
      * World tags that read a plain field off the level rather than going and gathering anything, so they are safe off the main thread.
@@ -184,10 +200,8 @@ public class CommonRegistries {
      * that freed ChunkTag.is_loaded, and the reason it does not apply to flags is that a flag holds what the script itself put there.
      * <p>
      * Left out, and each for its own reason: everything that gathers a collection (entities, living_entities, players, spawned_npcs, npcs,
-     * loaded_chunks, biomes) walks live server structures; the border family reads a border object that may be mid-lerp; gamerule and
-     * gamerule_map go into the level's rule store; the dragon family (ender_dragon, dragon_portal_location, gateway_locations,
-     * first_dragon_killed) touches the end fight's live state; enough_sleeping and enough_deep_sleeping count players; and spawn_location
-     * is left alone because it hands back a LocationTag, which is judged by its own type marking anyway.
+     * loaded_chunks, biomes) walks live server structures; the border family reads a border object that may be mid-lerp; the dragon family (ender_dragon, dragon_portal_location, gateway_locations,
+     * first_dragon_killed) touches the end fight's live state; enough_sleeping and enough_deep_sleeping count players.
      */
     public static final String[] WORLD_ASYNC_SAFE_TAGS = new String[] {
             "name", "seed", "environment", "world_type", "sea_level", "max_height", "min_height", "hardcore", "can_generate_structures",
@@ -195,7 +209,8 @@ public class CommonRegistries {
             "ambient_spawn_limit", "animal_spawn_limit", "monster_spawn_limit", "water_animal_spawn_limit",
             "ticks_per_animal_spawn", "ticks_per_monster_spawn", "difficulty", "view_distance", "simulation_distance",
             "time", "time_duration", "time_full", "time_period", "moon_phase", "duration_since_created",
-            "has_storm", "thundering", "thunder_duration", "weather_duration", "is_day", "is_night", "sky_darkness" };
+            "has_storm", "thundering", "thunder_duration", "weather_duration", "is_day", "is_night", "sky_darkness",
+            "gamerule", "gamerule_map", "spawn_location" };
     public static final String[] SERVER_STATIC_DATA_TAGS = new String[] {
             "art_types", "nbt_attribute_types", "damage_causes", "teleport_causes", "particle_types", "effect_types", "pattern_types",
             "potion_types", "tree_types", "map_cursor_types", "world_types", "entity_types", "material_types", "sound_keys", "statistic_types",
@@ -204,7 +219,7 @@ public class CommonRegistries {
             "offline_players", "online_ops", "offline_ops", "online_players", "online_players_flagged", "ops", "has_whitelist",
             "whitelisted_players", "banned_players", "banned_addresses", "is_banned", "match_player", "match_offline_player", "potion_effect_types",
             "vanilla_entity_tags", "vanilla_tagged_entities", "vanilla_material_tags", "vanilla_tagged_materials", "slot_id", "parse_bukkit_item",
-            "area_notes_debug" };
+            "area_notes_debug", "plugins", "worlds" };
 
     // ===================================================================================================
     // ASYNC TAG SAFETY MAP - generated from the markings in registerAsyncTagSafety() below. Machine-readable.
@@ -213,24 +228,38 @@ public class CommonRegistries {
     // Constants used by the markings (FLAG_TAGS, PLAYER_ASYNC_SAFE_TAGS, WORLD_ASYNC_SAFE_TAGS) are expanded here.
     // These are OBJECT TYPE markings, ie they apply however the object arrived (<[def].x>, <context.entity.uuid>, ...).
     // ===================================================================================================
-    // @asyncsave ChunkTag: add, cuboid, is_loaded, simple, sub, world, x, xz, z
-    // @asyncsave CuboidTag: approximate_overlap_areas, center, contained_cuboids, contains, contains_cuboid, contains_location, corners, flag,
-    //   flag_expiration, flag_map, get_outline, has_flag, intersecting_cuboids, intersects, is_within, list_flags, max, min, notable_name,
-    //   note_name, outline, outline_2d, shell, shift, size, volume, walls, with_max, with_min
+    // @asyncsave ChunkTag: add, average_height, cuboid, height_map, inhabited_time, is_flat, is_loaded, simple, spawn_slimes, sub, world, x, xz, z
+    // @asyncsave CuboidTag: add_member, approximate_overlap_areas, center, chunks, contained_cuboids, contains, contains_cuboid, contains_location,
+    //   corners, expand, expand_one_side, flag, flag_expiration, flag_map, get, get_member, get_outline, has_flag, include, include_x, include_y,
+    //   include_z, intersecting_cuboids, intersection, intersects, is_within, list_chunks, list_flags, list_members, list_partial_chunks, max,
+    //   member, members_size, min, notable_name, note_name, outline, outline_2d, partial_chunks, random, remove_member, set, shell, shift,
+    //   shrink_one_side, size, volume, walls, with_max, with_min
     // @asyncsave EllipsoidTag: add, approximate_overlap_areas, bounding_box, chunks, contains, contains_location, flag, flag_expiration, flag_map,
     //   has_flag, include, is_within, list_flags, location, notable_name, note_name, random, shell, size, with_location, with_size, world
-    // @asyncsave EntityTag: absorption_health, ageable, attached_entities, attached_offset, attached_to, attack_cooldown_duration,
-    //   attack_cooldown_max_duration, attack_cooldown_percent, body_yaw, bounding_box, breeding, can_breed, can_pickup_items, colorable,
-    //   disguise_to_others, disguised_type, dragon_phase, eid, empty, entity_type, experience, eye_height, eye_location, fall_distance, fallingblock_material,
-    //   fire_time, fish_hook_apply_lure, fish_hook_hooked_entity, fish_hook_in_open_water, fish_hook_lure_time, fish_hook_max_lure_time,
-    //   fish_hook_min_lure_time, fish_hook_state, force_no_persist, fuse_ticks, get_leash_holder, get_passenger, get_passengers, get_shooter,
-    //   get_vehicle, gliding, glowing, has_passenger, inside_vehicle, is_ageable, is_breeding, is_colorable, is_disguised, is_empty, is_enemy,
-    //   is_hand_raised, is_in_block, is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_persistent,
-    //   is_projectile, is_sleeping, is_sneaking, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed, location, max_oxygen, name,
-    //   on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, remove_when_far, script, shooter, skin_layers,
-    //   standing_on, swimming, tameable, target, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle, velocity,
-    //   visual_pose, world
-    // @asyncsave InventoryTag: id_type, inventory_type, note_name
+    // @asyncsave EntityTag: absorption_health, age, age_locked, ageable, aggressive, anger, angry, armor_pose_map, arms, attached_entities,
+    //   attached_offset, attached_to, attack_cooldown_duration, auto_expire, awake, background_color, base_plate, beam_target, boat_type,
+    //   body_arrows, body_stingers, body_yaw, bounding_box, breeding, brightness, can_break_doors, can_breed, can_join_raid, can_pickup_items,
+    //   can_tick, cannot_enter_hive, carries_chest, carrying_egg, charged, color, colorable, conversion_duration, critical, custom_name,
+    //   custom_name_visible, damage, dark_duration, default_background, direction, disguise_to_others, disguised_type, display, dragon_phase,
+    //   drops_item, duration, egg_lay_time, eid, empty, ender_eye_target_location, entity_type, equipment_drop_chance, experience, explosion_fire,
+    //   explosion_radius, eye_height, eye_location, fall_distance, fallingblock_material, fire_time, firework_lifetime, fish_hook_apply_lure,
+    //   fish_hook_hooked_entity, fish_hook_in_open_water, fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state,
+    //   fixed, flower, force_no_persist, framed_item_rotation, freeze_duration, from_spawner, fuse_ticks, get_leash_holder, get_passenger,
+    //   get_passengers, get_shooter, get_vehicle, gliding, glow_color, glowing, has_ai, has_friction, has_nectar, has_passenger, has_stung, height,
+    //   hive, horns, immune, in_water_duration, inside_vehicle, interpolation_duration, interpolation_start, invulnerable, invulnerable_duration,
+    //   is_ageable, is_aware, is_baby, is_breeding, is_colorable, is_converting, is_disguised, is_empty, is_enemy, is_hand_raised, is_in_block,
+    //   is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_patrol_leader, is_persistent, is_player,
+    //   is_projectile, is_showing_bottom, is_sleeping, is_small, is_sneaking, is_spawned, is_tameable, is_tamed, is_trading, is_using_riptide,
+    //   killer, last_damage, leash_holder, leashed, left_handed, left_rotation, line_width, location, loot_table_id, marker, material,
+    //   max_freeze_duration, max_fuse_ticks, max_oxygen, max_temper, name, on_back, on_fire, on_ground, opacity, oxygen, painting, painting_height,
+    //   painting_width, passenger, passengers, patrol_target, persistent, pickup_delay, pickup_status, pickupdelay, pierce_level, pivot,
+    //   player_created, playing_dead, potion_drink_duration, potion_type, powered, profession, radius, reapplication_delay, remove_when_far,
+    //   right_rotation, rolling, rotation, rotation_vector, scale, script, see_through, shadow_radius, shadow_strength, sheared, shivering, shooter,
+    //   shot_at_angle, should_burn, silent, sitting, size, skin_layers, sneezing, spawn_location, spawn_reason, spell, standing_on, state, strength,
+    //   swimming, tameable, target, teleport_duration, temper, text, text_shadowed, time_lived, trading_with, translated_name, translation,
+    //   trap_time, trapped, type, uuid, vanilla_tags, variant, vehicle, velocity, view_range, villager_experience, villager_level, visible,
+    //   visual_fire, visual_pose, wait_time, width, world, xp_spawn_reason
+    // @asyncsave InventoryTag: id_holder, id_type, inventory_type, note_name, script, size, title
     // @asyncsave ItemTag: all_raw_nbt, armor_pose, attribute_modifiers, base_color, block_material, book, book_author, book_generation, book_map,
     //   book_pages, book_title, bukkit_serial, can_destroy, can_place_on, charged_projectiles, color, components_patch, custom_data,
     //   default_attribute_modifiers, display, durability, effects_data, enchantment_map, enchantment_types, enchantments, firework, firework_data,
@@ -241,47 +270,76 @@ public class CommonRegistries {
     //   placed_material, potion_base, potion_base_type, potion_effect, potion_effects, qty, quantity, raw_nbt, repair_cost, repairable, script,
     //   sign_back_contents, sign_contents, simple, skin, skull_skin, spawner_count, spawner_max_nearby_entities, spawner_maximum_spawn_delay,
     //   spawner_minimum_spawn_delay, spawner_player_range, spawner_range, spawner_spawn_delay, spawner_type, trim, unbreakable, with_flag
-    // @asyncsave LocationTag: above, add, areas, backward, backward_flat, below, block, block_facing, center, chunk, collision_boxes, cuboids, distance, distance_squared,
-    //   div, down, ellipsoids, face, find_blocks, format, formatted, forward, forward_flat, get_chunk, left, material, mul, normalize, notable_name, note_name,
-    //   other_block, pitch, points_around_x, points_around_y, points_around_z, points_between, polygons, quaternion_between_vectors, random_offset,
-    //   raw, relative, right, rotate_around_x, rotate_around_y, rotate_around_z, rotate_pitch, rotate_yaw, round, round_down, round_to,
-    //   round_to_precision, round_up, simple, simplex_3d, sub, to_axis_angle_quaternion, to_cuboid, to_ellipsoid, tree_distance, up, vector_length,
-    //   vector_length_squared, vector_to_face, with_facing_direction, with_pitch, with_x, with_y, with_yaw, with_z, world, x, xyz, y, yaw, z
-    // @asyncsave NPCTag: absorption_health, ageable, attached_entities, attached_offset, attached_to, attack_cooldown_duration, attack_cooldown_max_duration, attack_cooldown_percent, body_yaw,
-    //   bounding_box, breeding, can_breed, can_pickup_items, colorable, disguise_to_others, disguised_type, dragon_phase, eid, empty, entity_type, experience,
-    //   eye_height, fall_distance, fallingblock_material, fire_time, fish_hook_apply_lure, fish_hook_hooked_entity, fish_hook_in_open_water,
-    //   fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state, force_no_persist, fuse_ticks, get_leash_holder,
-    //   get_passenger, get_passengers, get_shooter, get_vehicle, gliding, glowing, has_passenger, id, inside_vehicle, is_ageable, is_breeding,
-    //   is_colorable, is_disguised, is_empty, is_enemy, is_hand_raised, is_in_block, is_inside_vehicle, is_leashed, is_living, is_mob, is_monster,
-    //   is_npc, is_on_ground, is_persistent, is_projectile, is_sneaking, is_spawned, is_tameable, is_trading, killer, last_damage, leash_holder, leashed,
-    //   max_oxygen, name, on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, remove_when_far, shooter,
-    //   skin_layers, standing_on, swimming, tameable, target, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle,
-    //   velocity, visual_pose, world
-    // @asyncsave PlayerTag: absorption_health, ageable, allowed_flight, attached_entities, attached_offset, attached_to, attack_cooldown_duration,
-    //   attack_cooldown_max_duration, attack_cooldown_percent, ban_created, ban_created_time, ban_expiration, ban_expiration_time, ban_info,
-    //   ban_reason, ban_source, body_yaw, bounding_box, breeding, calculate_xp, can_breed, can_fly, can_pickup_items, chat_history, chat_history_list,
-    //   client_brand, colorable, compass_target, disguise_to_others, disguise_to_self, disguised_type, display_name, dragon_phase, eid, empty,
-    //   entity, entity_type, exhaustion, experience, eye_height, eye_location, fake_block, fake_block_locations, fake_entities, fall_distance,
-    //   fallingblock_material, fire_time, first_played, first_played_time, fish_hook, fish_hook_apply_lure, fish_hook_hooked_entity,
-    //   fish_hook_in_open_water, fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state, flag, flag_expiration,
-    //   flag_map, fly_speed, food_level, force_no_persist, formatted_food_level, formatted_health, fuse_ticks, gamemode, get_leash_holder,
-    //   get_passenger, get_passengers, get_shooter, get_vehicle, gliding, glowing, has_flag, has_passenger, has_played_before, health,
-    //   health_is_scaled, health_max, health_percentage, health_scale, held_item_slot, host_name, inside_vehicle, ip, ip_address, is_ageable,
-    //   is_banned, is_blocking, is_breeding, is_colorable, is_disguised, is_empty, is_enemy, is_flying, is_hand_raised, is_in_block,
-    //   is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_online, is_op, is_persistent, is_player,
-    //   is_projectile, is_sleeping, is_sneaking, is_spawned, is_sprinting, is_tameable, is_trading, is_whitelisted, killer, last_action_time, last_damage,
-    //   last_played, last_played_time, leash_holder, leashed, list_flags, list_name, locale, location, main_hand, max_oxygen, name, nameplate,
-    //   on_fire, on_ground, oxygen, passenger, passengers, persistent, pickup_delay, pickupdelay, ping, remove_when_far, saturation, script,
-    //   shooter, sidebar_lines, sidebar_scores, sidebar_title, skin_blob, skin_layers, skull_skin, spawn_forced, spectator_target, standing_on,
-    //   swimming, tameable, time, time_asleep, time_lived, trading_with, translated_name, type, uuid, vanilla_tags, vehicle, velocity,
-    //   visual_pose, walk_speed, weather, whitelisted, world, xp, xp_level, xp_to_next_level, xp_total
+    // @asyncsave LocationTag: above, add, areas, backward, backward_flat, below, biome, block, block_facing, center, chunk, collision_boxes,
+    //   cuboids, distance, distance_squared, div, down, downfall_type, ellipsoids, face, find_blocks, format, formatted, forward, forward_flat,
+    //   get_chunk, highest, is_liquid, is_within, left, material, mul, normalize, notable_name, note_name, other_block, pitch, points_around_x,
+    //   points_around_y, points_around_z, points_between, polygons, quaternion_between_vectors, random_offset, raw, relative, right,
+    //   rotate_around_x, rotate_around_y, rotate_around_z, rotate_pitch, rotate_yaw, round, round_down, round_to, round_to_precision, round_up,
+    //   simple, simplex_3d, skull_type, sub, switched, temperature, to_axis_angle_quaternion, to_cuboid, to_ellipsoid, tree_distance, up,
+    //   vector_length, vector_length_squared, vector_to_face, with_facing_direction, with_pitch, with_world, with_x, with_y, with_yaw, with_z,
+    //   world, x, xyz, y, yaw, z
+    // @asyncsave NPCTag: absorption_health, age, age_locked, ageable, aggressive, anger, angry, armor_pose_map, arms, attached_entities,
+    //   attached_offset, attached_to, attack_cooldown_duration, auto_expire, awake, background_color, base_plate, beam_target, boat_type,
+    //   body_arrows, body_stingers, body_yaw, bounding_box, breeding, brightness, can_break_doors, can_breed, can_join_raid, can_pickup_items,
+    //   can_tick, cannot_enter_hive, carries_chest, carrying_egg, charged, color, colorable, conversion_duration, critical, custom_name,
+    //   custom_name_visible, damage, dark_duration, default_background, direction, disguise_to_others, disguised_type, display, dragon_phase,
+    //   drops_item, duration, egg_lay_time, eid, empty, ender_eye_target_location, entity_type, equipment_drop_chance, experience, explosion_fire,
+    //   explosion_radius, eye_height, fall_distance, fallingblock_material, fire_time, firework_lifetime, fish_hook_apply_lure,
+    //   fish_hook_hooked_entity, fish_hook_in_open_water, fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state,
+    //   fixed, flower, force_no_persist, framed_item_rotation, freeze_duration, from_spawner, fuse_ticks, get_leash_holder, get_passenger,
+    //   get_passengers, get_shooter, get_vehicle, gliding, glow_color, glowing, has_ai, has_friction, has_nectar, has_passenger, has_stung, height,
+    //   hive, horns, id, immune, in_water_duration, inside_vehicle, interpolation_duration, interpolation_start, invulnerable_duration, is_ageable,
+    //   is_aware, is_baby, is_breeding, is_colorable, is_converting, is_disguised, is_empty, is_enemy, is_hand_raised, is_in_block,
+    //   is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_patrol_leader, is_persistent, is_player,
+    //   is_projectile, is_showing_bottom, is_small, is_sneaking, is_spawned, is_tameable, is_tamed, is_trading, is_using_riptide, killer,
+    //   last_damage, leash_holder, leashed, left_handed, left_rotation, line_width, loot_table_id, marker, material, max_freeze_duration,
+    //   max_fuse_ticks, max_oxygen, max_temper, name, on_back, on_fire, on_ground, opacity, oxygen, painting, painting_height, painting_width,
+    //   passenger, passengers, patrol_target, persistent, pickup_delay, pickup_status, pickupdelay, pierce_level, pivot, player_created,
+    //   playing_dead, potion_drink_duration, potion_type, powered, profession, radius, reapplication_delay, remove_when_far, right_rotation,
+    //   rolling, rotation, rotation_vector, scale, see_through, shadow_radius, shadow_strength, sheared, shivering, shooter, shot_at_angle,
+    //   should_burn, silent, sitting, size, skin_layers, sneezing, spawn_location, spawn_reason, spell, standing_on, state, strength, swimming,
+    //   tameable, target, teleport_duration, temper, text, text_shadowed, time_lived, trading_with, translated_name, translation, trap_time,
+    //   trapped, type, uuid, vanilla_tags, variant, vehicle, velocity, view_range, villager_experience, villager_level, visible, visual_fire,
+    //   visual_pose, wait_time, width, world, xp_spawn_reason
+    // @asyncsave PlayerTag: absorption_health, affects_monster_spawning, age, age_locked, ageable, aggressive, allowed_flight, anger, angry,
+    //   armor_pose_map, arms, attached_entities, attached_offset, attached_to, attack_cooldown_duration, auto_expire, awake, background_color,
+    //   ban_created, ban_created_time, ban_expiration, ban_expiration_time, ban_info, ban_reason, ban_source, base_plate, beam_target, boat_type,
+    //   body_arrows, body_stingers, body_yaw, bounding_box, breeding, brightness, calculate_xp, can_break_doors, can_breed, can_fly, can_join_raid,
+    //   can_pickup_items, can_tick, cannot_enter_hive, carries_chest, carrying_egg, charged, chat_history, chat_history_list, client_brand,
+    //   client_options, color, colorable, compass_target, conversion_duration, critical, custom_name, custom_name_visible, damage, dark_duration,
+    //   default_background, direction, disguise_to_others, disguise_to_self, disguised_type, display, display_name, dragon_phase, drops_item,
+    //   duration, egg_lay_time, eid, empty, ender_eye_target_location, entity, entity_type, equipment_drop_chance, exhaustion, experience,
+    //   explosion_fire, explosion_radius, eye_height, eye_location, fake_block, fake_block_locations, fake_entities, fall_distance,
+    //   fallingblock_material, fire_time, firework_lifetime, first_played, first_played_time, fish_hook, fish_hook_apply_lure,
+    //   fish_hook_hooked_entity, fish_hook_in_open_water, fish_hook_lure_time, fish_hook_max_lure_time, fish_hook_min_lure_time, fish_hook_state,
+    //   fixed, flag, flag_expiration, flag_map, flower, fly_speed, flying_fall_damage, food_level, force_no_persist, formatted_food_level,
+    //   framed_item_rotation, freeze_duration, from_spawner, fuse_ticks, gamemode, get_leash_holder, get_passenger, get_passengers, get_shooter,
+    //   get_vehicle, gliding, glow_color, glowing, has_ai, has_flag, has_friction, has_nectar, has_passenger, has_played_before, has_stung, health,
+    //   health_is_scaled, health_scale, height, held_item_slot, hive, horns, host_name, immune, in_water_duration, inside_vehicle,
+    //   interpolation_duration, interpolation_start, invulnerable, invulnerable_duration, ip, ip_address, is_ageable, is_aware, is_baby, is_banned,
+    //   is_blocking, is_breeding, is_colorable, is_converting, is_disguised, is_empty, is_enemy, is_flying, is_hand_raised, is_in_block,
+    //   is_inside_vehicle, is_leashed, is_living, is_mob, is_monster, is_npc, is_on_ground, is_online, is_op, is_patrol_leader, is_persistent,
+    //   is_player, is_projectile, is_showing_bottom, is_sleeping, is_small, is_sneaking, is_spawned, is_sprinting, is_tameable, is_tamed,
+    //   is_trading, is_using_riptide, is_whitelisted, killer, last_action_time, last_damage, last_played, last_played_time, leash_holder, leashed,
+    //   left_handed, left_rotation, line_width, list_flags, list_name, locale, location, loot_table_id, main_hand, marker, material,
+    //   max_freeze_duration, max_fuse_ticks, max_oxygen, max_temper, name, nameplate, on_back, on_fire, on_ground, opacity, oxygen, painting,
+    //   painting_height, painting_width, passenger, passengers, patrol_target, persistent, pickup_delay, pickup_status, pickupdelay, pierce_level,
+    //   ping, pivot, player_created, playing_dead, potion_drink_duration, potion_type, powered, profession, radius, reapplication_delay,
+    //   remove_when_far, right_rotation, rolling, rotation, rotation_vector, saturation, scale, script, see_through, shadow_radius, shadow_strength,
+    //   sheared, shivering, shooter, shot_at_angle, should_burn, sidebar_lines, sidebar_scores, sidebar_title, silent, sitting, size, skin_blob,
+    //   skin_layers, skull_skin, sneezing, spawn_forced, spawn_location, spawn_reason, spectator_target, spell, standing_on, state, strength,
+    //   swimming, tameable, teleport_duration, temper, text, text_shadowed, time, time_asleep, time_lived, trading_with, translated_name,
+    //   translation, trap_time, trapped, type, uuid, vanilla_tags, variant, vehicle, velocity, view_distance, view_range, villager_experience,
+    //   villager_level, visible, visual_fire, visual_pose, wait_time, walk_speed, weather, whitelisted, width, world, xp, xp_level, xp_spawn_reason,
+    //   xp_to_next_level, xp_total
     // @asyncsave PolygonTag: approximate_overlap_areas, bounding_box, contains, contains_inclusive, contains_location, corners, flag,
     //   flag_expiration, flag_map, has_flag, include_y, is_within, list_flags, max_y, min_y, notable_name, note_name, outline, outline_2d, shell,
     //   shell_inclusive, shift, with_corner, with_y_max, with_y_min, world
     // @asyncsave WorldTag: allows_animals, allows_monsters, allows_pvp, ambient_spawn_limit, animal_spawn_limit, auto_save, can_generate_structures,
-    //   difficulty, duration_since_created, environment, hardcore, has_storm, is_day, is_night, keep_spawn, max_height, min_height, monster_spawn_limit,
-    //   moon_phase, name, sea_level, seed, simulation_distance, sky_darkness, thunder_duration, thundering, ticks_per_animal_spawn,
-    //   ticks_per_monster_spawn, time, time_duration, time_full, time_period, view_distance, water_animal_spawn_limit, weather_duration, world_type
+    //   difficulty, duration_since_created, environment, gamerule, gamerule_map, hardcore, has_storm, is_day, is_night, keep_spawn, max_height,
+    //   min_height, monster_spawn_limit, moon_phase, name, sea_level, seed, simulation_distance, sky_darkness, spawn_location, thunder_duration,
+    //   thundering, ticks_per_animal_spawn, ticks_per_monster_spawn, time, time_duration, time_full, time_period, view_distance,
+    //   water_animal_spawn_limit, weather_duration, world_type
     // @asyncsave BiomeTag: (everything)
     // @asyncsave EnchantmentTag: (everything)
     // @asyncsave MaterialTag: (everything)
@@ -365,7 +423,7 @@ public class CommonRegistries {
         // The same types again, but marked on the object type rather than the tag base.
         // This is what covers an object reaching a tag without going through its own base, eg "<[my_entity].flag[x]>" or "<context.entity.location>".
         // InventoryTag is what is left in it: an inventory is a window onto live contents, and every tag on it reads through that window.
-        TagManager.markObjectTypeMainThreadOnly(InventoryTag.class, "id_type", "inventory_type", "note_name");
+        TagManager.markObjectTypeMainThreadOnly(InventoryTag.class, "id_type", "inventory_type", "note_name", "id_holder", "script", "size", "title");
         // PluginTag is deliberately not marked at all, the way BiomeTag below is not. All seven of its tags - name, version, description,
         // authors, depends, soft_depends, commands - read the PluginDescriptionFile, which is parsed out of plugin.yml when the plugin loads
         // and never touched again. Its flags are no exception: they redirect into the server flag map (a RedirectionFlagTracker over
@@ -433,7 +491,9 @@ public class CommonRegistries {
         TagManager.markObjectTypeMainThreadOnly(CuboidTag.class, withFlagTags(
                 "center", "size", "volume", "max", "min", "corners", "shift", "contains", "contains_location", "contains_cuboid", "intersects",
                 "is_within", "with_min", "with_max", "outline", "get_outline", "outline_2d", "walls", "shell", "note_name", "notable_name",
-                "approximate_overlap_areas", "contained_cuboids", "intersecting_cuboids"));
+                "approximate_overlap_areas", "contained_cuboids", "intersecting_cuboids", "add_member", "chunks", "list_chunks", "expand",
+                "expand_one_side", "get", "member", "get_member", "include", "include_x", "include_y", "include_z", "intersection", "list_members",
+                "members_size", "partial_chunks", "list_partial_chunks", "random", "remove_member", "set", "shrink_one_side"));
         // An ellipsoid is a center LocationTag plus a size LocationTag, so the same reasoning as the cuboid above applies: its own
         // geometry is arithmetic on stored coordinates, and only the tags that go and look at what is *inside* the area cost a hand-off.
         // 'contains' was freed the same way as the cuboid's, by comparing world names instead of resolving worlds (see EllipsoidTag.contains) -
@@ -505,7 +565,8 @@ public class CommonRegistries {
         // refuse it, it wraps it in CompletableFuture.supplyAsync(..., mainThreadProcessor).join() - so the script blocks on the main thread
         // anyway, through a hand-off Denizen never made and its counter cannot see. A tag like that reads as free while costing more than one
         // that admits it.
-        TagManager.markObjectTypeMainThreadOnly(ChunkTag.class, "x", "z", "xz", "world", "simple", "add", "sub", "cuboid", "is_loaded");
+        TagManager.markObjectTypeMainThreadOnly(ChunkTag.class, "x", "z", "xz", "world", "simple", "add", "sub", "cuboid", "is_loaded", "height_map",
+                "average_height", "is_flat", "spawn_slimes", "inhabited_time");
         // A world's name is a stored string, and the rest of WORLD_ASYNC_SAFE_TAGS reads a plain field off the level - see that list for
         // what is in it and, more usefully, for why each of the rest is not. Everything unlisted goes and gathers something live.
         TagManager.markObjectTypeMainThreadOnly(WorldTag.class, WORLD_ASYNC_SAFE_TAGS);
@@ -534,7 +595,8 @@ public class CommonRegistries {
                 "random_offset", "simplex_3d", "vector_to_face", "center", "block", "rotate_yaw", "rotate_pitch", "to_cuboid", "to_ellipsoid", "face", "xyz",
                 "normalize", "vector_length", "vector_length_squared", "to_axis_angle_quaternion", "quaternion_between_vectors", "format",
                 "formatted", "raw", "note_name", "notable_name", "areas", "cuboids", "ellipsoids", "polygons",
-                "material", "collision_boxes", "block_facing", "with_facing_direction", "tree_distance", "other_block", "find_blocks");
+                "material", "collision_boxes", "block_facing", "with_facing_direction", "tree_distance", "other_block", "find_blocks",
+                "with_world", "is_within", "is_liquid", "switched", "skull_type", "highest", "biome", "temperature", "downfall_type");
         // Note: no flag exception for entities and the rest - only player flags have thread-safe storage, everything else keeps its flags in live Bukkit data.
         // Two more get through here. 'uuid' is a stored field on the tag object and touches nothing at all - PlayerTag is only ever a UUID.
         // 'is_online' had to be earned: every route to it (PlayerTag.isOnline, CraftPlayer.isOnline, CraftOfflinePlayer.isOnline) ends at

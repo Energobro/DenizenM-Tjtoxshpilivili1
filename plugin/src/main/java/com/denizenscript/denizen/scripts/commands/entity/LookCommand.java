@@ -2,7 +2,6 @@ package com.denizenscript.denizen.scripts.commands.entity;
 
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.LocationTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
@@ -40,8 +39,8 @@ public class LookCommand extends AbstractCommand {
 
     public LookCommand() {
         setName("look");
-        setSyntax("look [<entity>|...] [<location>/cancel/yaw:<yaw> pitch:<pitch>] (duration:<duration>) (offthread_repeat:<#>)");
-        setRequiredArguments(1, 5); // 1 instead of 2 for due to deprecated optional entity input
+        setSyntax("look [<entity>|...] [<location>/cancel/yaw:<yaw> pitch:<pitch>] (duration:<duration>) (offthread_repeat:<#>) (with_vehicle)");
+        setRequiredArguments(1, 6); // 1 instead of 2 for due to deprecated optional entity input
         isProcedural = false;
         addRemappedPrefixes("duration", "d");
         autoCompile();
@@ -49,9 +48,9 @@ public class LookCommand extends AbstractCommand {
 
     // <--[command]
     // @Name Look
-    // @Syntax look [<entity>|...] [<location>/cancel/yaw:<yaw> pitch:<pitch>] (duration:<duration>) (offthread_repeat:<#>)
+    // @Syntax look [<entity>|...] [<location>/cancel/yaw:<yaw> pitch:<pitch>] (duration:<duration>) (offthread_repeat:<#>) (with_vehicle)
     // @Required 2
-    // @Maximum 5
+    // @Maximum 6
     // @Short Causes the NPC or other entity to look at a target location.
     // @Synonyms Turn,Face
     // @Group entity
@@ -69,6 +68,10 @@ public class LookCommand extends AbstractCommand {
     // Optionally, you can use the "offthread_repeat:" option alongside "yaw:" and "pitch:"
     // to cause a player's rotation to be smoothed out with a specified number of extra async rotation packets within a single tick.
     //
+    // By default only the given entities turn, even while they are riding another entity or have passengers.
+    // Optionally, specify "with_vehicle" to also turn the vehicle each entity is riding towards the same direction.
+    // The entity is dismounted for the turn and mounted back onto its vehicle on the next tick.
+    //
     // @Tags
     // <LocationTag.yaw>
     // <LocationTag.pitch>
@@ -80,6 +83,10 @@ public class LookCommand extends AbstractCommand {
     // @Usage
     // Use to force a player to stare at a spot for some time.
     // - look <player> <npc.location> duration:10s
+    //
+    // @Usage
+    // Use to turn a player along with the horse they are riding.
+    // - look <player> yaw:90 pitch:0 with_vehicle
     // -->
 
     public static HashMap<UUID, BukkitTask> lookTasks = new HashMap<>();
@@ -90,7 +97,8 @@ public class LookCommand extends AbstractCommand {
                                    @ArgName("duration") @ArgDefaultNull @ArgPrefixed DurationTag duration,
                                    @ArgName("yaw") @ArgDefaultNull @ArgPrefixed ElementTag yaw,
                                    @ArgName("pitch") @ArgDefaultNull @ArgPrefixed ElementTag pitch,
-                                   @ArgName("offthread_repeat") @ArgDefaultNull @ArgPrefixed ElementTag offthreadRepeats) {
+                                   @ArgName("offthread_repeat") @ArgDefaultNull @ArgPrefixed ElementTag offthreadRepeats,
+                                   @ArgName("with_vehicle") boolean withVehicle) {
         if (!(entitiesObj instanceof ListTag)) {
             String entStr = entitiesObj.asElement().asLowerString();
             if (entStr.equals("cancel") || entStr.startsWith("l@")) {
@@ -130,7 +138,7 @@ public class LookCommand extends AbstractCommand {
                 continue;
             }
             Entity bukkitEntity = entity.getBukkitEntity();
-            Entity vehicle = bukkitEntity.getVehicle();
+            Entity vehicle = withVehicle ? bukkitEntity.getVehicle() : null;
 
             if (vehicle != null) {
                 bukkitEntity.leaveVehicle();
@@ -211,7 +219,7 @@ public class LookCommand extends AbstractCommand {
                         }
                         if (entity.isSpawned()) {
                             Entity target = entity.getBukkitEntity();
-                            Entity vehicle = target.getVehicle();
+                            Entity vehicle = withVehicle ? target.getVehicle() : null;
 
                             if (loc != null) {
                                 NMSHandler.entityHelper.faceLocation(target, loc);

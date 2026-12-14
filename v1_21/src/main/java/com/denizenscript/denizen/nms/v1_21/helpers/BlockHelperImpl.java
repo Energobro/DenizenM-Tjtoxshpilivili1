@@ -90,6 +90,11 @@ public class BlockHelperImpl implements BlockHelper {
     }
 
     @Override
+    public boolean isLiquid(BlockData data) {
+        return ((CraftBlockData) data).getState().liquid();
+    }
+
+    @Override
     public List<BoundingBox> getCollisionBoxesIfLoaded(World world, int x, int y, int z) {
         ServerLevel level = ((CraftWorld) world).getHandle();
         LevelChunk chunk = level.getChunkIfLoaded(x >> 4, z >> 4);

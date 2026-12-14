@@ -391,39 +391,30 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
     }
 
     public BiomeNMS getBiomeForTag(Attribute attribute) {
-        NMSHandler.chunkHelper.changeChunkServerThread(getWorld());
-        try {
-            if (getWorld() == null) {
-                attribute.echoError("LocationTag trying to read block, but cannot because no world is specified.");
-                return null;
-            }
-            if (!isChunkLoaded()) {
-                attribute.echoError("LocationTag trying to read block, but cannot because the chunk is unloaded. Use the 'chunkload' command to ensure the chunk is loaded.");
-                return null;
-            }
-            return getBiome();
+        World world = getWorld();
+        if (world == null) {
+            attribute.echoError("LocationTag trying to read block, but cannot because no world is specified.");
+            return null;
         }
-        finally {
-            NMSHandler.chunkHelper.restoreServerThread(getWorld());
+        BiomeNMS biome = NMSHandler.instance.getBiomeAtIfLoaded(world, getBlockX(), getBlockY(), getBlockZ());
+        if (biome == null) {
+            attribute.echoError("LocationTag trying to read block, but cannot because the chunk is unloaded. Use the 'chunkload' command to ensure the chunk is loaded.");
         }
+        return biome;
     }
 
     public Location getHighestBlockForTag(Attribute attribute) {
-        NMSHandler.chunkHelper.changeChunkServerThread(getWorld());
-        try {
-            if (getWorld() == null) {
-                attribute.echoError("LocationTag trying to read block, but cannot because no world is specified.");
-                return null;
-            }
-            if (!isChunkLoaded()) {
-                attribute.echoError("LocationTag trying to read block, but cannot because the chunk is unloaded. Use the 'chunkload' command to ensure the chunk is loaded.");
-                return null;
-            }
-            return getWorld().getHighestBlockAt(this).getLocation();
+        World world = getWorld();
+        if (world == null) {
+            attribute.echoError("LocationTag trying to read block, but cannot because no world is specified.");
+            return null;
         }
-        finally {
-            NMSHandler.chunkHelper.restoreServerThread(getWorld());
+        int y = NMSHandler.chunkHelper.getHighestBlockYIfLoaded(world, getBlockX(), getBlockZ());
+        if (y == Integer.MIN_VALUE) {
+            attribute.echoError("LocationTag trying to read block, but cannot because the chunk is unloaded. Use the 'chunkload' command to ensure the chunk is loaded.");
+            return null;
         }
+        return new Location(world, getBlockX(), y, getBlockZ());
     }
 
     public Collection<ItemStack> getDropsForTag(Attribute attribute, ItemStack item) {
@@ -1293,7 +1284,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // To change this, see <@link command Switch>
         // -->
         tagProcessor.registerTag(ElementTag.class, "switched", (attribute, object) -> {
-            return new ElementTag(SwitchCommand.switchState(object.getBlockForTag(attribute)));
+            BlockData data = object.getBlockDataForTag(attribute);
+            return data == null ? null : new ElementTag(SwitchCommand.switchState(data));
         });
 
         // <--[tag]
@@ -1565,12 +1557,21 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns the type of the skull.
         // -->
         tagProcessor.registerTag(ElementTag.class, "skull_type", (attribute, object) -> {
-            BlockState blockState = object.getBlockStateForTag(attribute);
-            if (blockState instanceof Skull) {
-                String t = ((Skull) blockState).getSkullType().name();
-                return new ElementTag(t);
+            BlockData data = object.getBlockDataForTag(attribute);
+            if (data == null) {
+                return null;
             }
-            return null;
+            SkullType type = switch (data.getMaterial()) {
+                case SKELETON_SKULL, SKELETON_WALL_SKULL -> SkullType.SKELETON;
+                case WITHER_SKELETON_SKULL, WITHER_SKELETON_WALL_SKULL -> SkullType.WITHER;
+                case ZOMBIE_HEAD, ZOMBIE_WALL_HEAD -> SkullType.ZOMBIE;
+                case PIGLIN_HEAD, PIGLIN_WALL_HEAD -> SkullType.PIGLIN;
+                case PLAYER_HEAD, PLAYER_WALL_HEAD -> SkullType.PLAYER;
+                case CREEPER_HEAD, CREEPER_WALL_HEAD -> SkullType.CREEPER;
+                case DRAGON_HEAD, DRAGON_WALL_HEAD -> SkullType.DRAGON;
+                default -> null;
+            };
+            return type == null ? null : new ElementTag(type.name());
         });
 
         // <--[tag]
@@ -3669,17 +3670,8 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // Returns whether the block at the location is a liquid.
         // -->
         tagProcessor.registerTag(ElementTag.class, "is_liquid", (attribute, object) -> {
-            Block b = object.getBlockForTag(attribute);
-            if (b != null) {
-                try {
-                    NMSHandler.chunkHelper.changeChunkServerThread(object.getWorld());
-                    return new ElementTag(b.isLiquid());
-                }
-                finally {
-                    NMSHandler.chunkHelper.restoreServerThread(object.getWorld());
-                }
-            }
-            return null;
+            BlockData data = object.getBlockDataForTag(attribute);
+            return data == null ? null : new ElementTag(NMSHandler.blockHelper.isLiquid(data));
         });
 
         // <--[tag]

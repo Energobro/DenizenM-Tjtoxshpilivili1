@@ -1006,7 +1006,8 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns whether the player's health bar is currently being scaled.
         // -->
         registerOfflineTag(ElementTag.class, "health_is_scaled", (attribute, object) -> {
-            return new ElementTag(object.getPlayerEntity().isHealthScaled());
+            Player player = object.getPlayerEntity();
+            return new ElementTag(player != null && player.isHealthScaled());
         });
 
         // <--[tag]
@@ -1017,21 +1018,19 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Returns the current scale for the player's health bar.
         // -->
         registerOfflineTag(ElementTag.class, "health_scale", (attribute, object) -> {
-            return new ElementTag(object.getPlayerEntity().getHealthScale());
+            Player player = object.getPlayerEntity();
+            return new ElementTag(player != null ? player.getHealthScale() : 20.0);
         });
 
         // Handle EntityTag health tags here to allow getting them when the player is offline
         registerOfflineTag(ElementTag.class, "formatted_health", (attribute, object) -> {
-            Double maxHealth = attribute.hasParam() ? attribute.getDoubleParam() : null;
-            return EntityHealth.getHealthFormatted(new EntityTag(object.getPlayerEntity()), maxHealth);
+            double maxHealth = attribute.hasParam() ? attribute.getDoubleParam() : object.getMaxHealth();
+            return EntityHealth.getHealthFormatted(object.getHealth(), maxHealth);
         });
 
         registerOfflineTag(ElementTag.class, "health_percentage", (attribute, object) -> {
-            double maxHealth = object.getPlayerEntity().getMaxHealth();
-            if (attribute.hasParam()) {
-                maxHealth = attribute.getIntParam();
-            }
-            return new ElementTag((object.getPlayerEntity().getHealth() / maxHealth) * 100);
+            double maxHealth = attribute.hasParam() ? attribute.getIntParam() : object.getMaxHealth();
+            return new ElementTag((object.getHealth() / maxHealth) * 100);
         });
 
         registerOfflineTag(ElementTag.class, "health_max", (attribute, object) -> {

@@ -11,6 +11,7 @@ import com.denizenscript.denizencore.utilities.CoreConfiguration;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.nbt.api.BinaryTagHolder;
 import net.kyori.adventure.text.*;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -22,6 +23,7 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class FormattedTextHelper {
@@ -51,6 +53,129 @@ public class FormattedTextHelper {
 
     public static AsciiMatcher needsEscapeMatcher = new AsciiMatcher("&;[]");
     public static final char LEGACY_SECTION = LegacyComponentSerializer.SECTION_CHAR;
+
+    private static final Key CLICKABLE_KEY = Key.key("denizen", "clickable");
+    private static final String CLICKABLE_COMMAND_PREFIX = "/denizenclickable ";
+    private static final int CLICKABLE_MAX_LENGTH = 256;
+
+    private static ClickEvent runCommandClick(String command) {
+        if (command.length() > CLICKABLE_COMMAND_PREFIX.length() && command.regionMatches(true, 0, CLICKABLE_COMMAND_PREFIX, 0, CLICKABLE_COMMAND_PREFIX.length())) {
+            byte[] args = command.substring(CLICKABLE_COMMAND_PREFIX.length()).getBytes(StandardCharsets.UTF_8);
+            return ClickEvent.custom(CLICKABLE_KEY, BinaryTagHolder.binaryTagHolder('"' + HexFormat.of().formatHex(args) + '"'));
+        }
+        return ClickEvent.runCommand(command);
+    }
+
+    private static ClickEvent customClick(String value) {
+        int space = value.indexOf(' ');
+        String id = CoreUtilities.toLowerCase(space == -1 ? value : value.substring(0, space));
+        if (!Key.parseable(id)) {
+            Debug.echoError("Invalid CUSTOM click id: '" + id + "'.");
+            return null;
+        }
+        return ClickEvent.custom(Key.key(id), BinaryTagHolder.binaryTagHolder(snbtString(space == -1 ? "" : value.substring(space + 1))));
+    }
+
+    private static String snbtString(String text) {
+        StringBuilder builder = new StringBuilder(text.length() + 2).append('"');
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            switch (c) {
+                case '\\' -> builder.append("\\\\");
+                case '"' -> builder.append("\\\"");
+                case '\b' -> builder.append("\\b");
+                case '\t' -> builder.append("\\t");
+                case '\n' -> builder.append("\\n");
+                case '\f' -> builder.append("\\f");
+                case '\r' -> builder.append("\\r");
+                default -> {
+                    if (c < ' ') {
+                        builder.append("\\x").append(HEX_LOWER[c >> 4]).append(HEX_LOWER[c & 15]);
+                    }
+                    else {
+                        builder.append(c);
+                    }
+                }
+            }
+        }
+        return builder.append('"').toString();
+    }
+
+    public static String snbtStringValue(String snbt) {
+        int last = snbt.length() - 1;
+        if (last < 1 || (snbt.charAt(0) != '"' && snbt.charAt(0) != '\'') || snbt.charAt(last) != snbt.charAt(0)) {
+            return null;
+        }
+        StringBuilder builder = new StringBuilder(last);
+        for (int i = 1; i < last; i++) {
+            char c = snbt.charAt(i);
+            if (c != '\\' || i + 1 >= last) {
+                builder.append(c);
+                continue;
+            }
+            char escape = snbt.charAt(++i);
+            int digits = switch (escape) {
+                case 'x' -> 2;
+                case 'u' -> 4;
+                case 'U' -> 8;
+                default -> 0;
+            };
+            if (digits > 0) {
+                if (i + digits >= last) {
+                    return null;
+                }
+                try {
+                    builder.appendCodePoint(Integer.parseInt(snbt, i + 1, i + 1 + digits, 16));
+                }
+                catch (IllegalArgumentException ex) {
+                    return null;
+                }
+                i += digits;
+                continue;
+            }
+            builder.append(switch (escape) {
+                case 'b' -> '\b';
+                case 's' -> ' ';
+                case 't' -> '\t';
+                case 'n' -> '\n';
+                case 'f' -> '\f';
+                case 'r' -> '\r';
+                default -> escape;
+            });
+        }
+        return builder.toString();
+    }
+
+    public static String clickableArgs(Key key, BinaryTagHolder payload) {
+        if (payload == null || !CLICKABLE_KEY.namespace().equals(key.namespace()) || !CLICKABLE_KEY.value().equals(key.value())) {
+            return null;
+        }
+        String snbt = payload.string();
+        StringBuilder hex = new StringBuilder(snbt.length());
+        for (int i = 0; i < snbt.length(); i++) {
+            char c = snbt.charAt(i);
+            if (c != '"' && c != '\'' && c != '\\') {
+                hex.append(c);
+            }
+        }
+        String args;
+        try {
+            args = new String(HexFormat.of().parseHex(hex), StandardCharsets.UTF_8);
+        }
+        catch (IllegalArgumentException ex) {
+            return null;
+        }
+        if (args.isEmpty() || args.length() > CLICKABLE_MAX_LENGTH) {
+            return null;
+        }
+        for (int i = 0; i < args.length(); i++) {
+            char c = args.charAt(i);
+            if (c < ' ' || c == 127 || c == LEGACY_SECTION) {
+                return null;
+            }
+        }
+        return args;
+    }
 
     public enum LegacyColor {
         BLACK('0', NamedTextColor.BLACK),
@@ -319,8 +444,23 @@ public class FormattedTextHelper {
         boolean hasClick = component.clickEvent() != null;
         if (hasClick) {
             ClickEvent click = component.clickEvent();
-            // TODO modern click events
-            builder.append(LEGACY_SECTION).append("[click=").append(click.action().name()).append(";").append(escape(clickEventValue(click))).append("]");
+            String clickableArgs = click.payload() instanceof ClickEvent.Payload.Custom custom ? clickableArgs(custom.key(), custom.nbt()) : null;
+            if (clickableArgs != null) {
+                builder.append(LEGACY_SECTION).append("[click=RUN_COMMAND;").append(escape(CLICKABLE_COMMAND_PREFIX + clickableArgs)).append("]");
+            }
+            else if (click.payload() instanceof ClickEvent.Payload.Custom custom) {
+                String value = custom.key().asString();
+                BinaryTagHolder nbt = custom.nbt();
+                String text = nbt == null ? null : snbtStringValue(nbt.string());
+                if (nbt != null && (text == null || !text.isEmpty())) {
+                    value += " " + (text == null ? nbt.string() : text);
+                }
+                builder.append(LEGACY_SECTION).append("[click=CUSTOM;").append(escape(value)).append("]");
+            }
+            else {
+                // TODO modern click events
+                builder.append(LEGACY_SECTION).append("[click=").append(click.action().name()).append(";").append(escape(clickEventValue(click))).append("]");
+            }
         }
         if (component instanceof TextComponent textComponent) {
             builder.append(textComponent.content());
@@ -894,10 +1034,11 @@ public class FormattedTextHelper {
                             String actionStr = innardBase.size() > 1 ? innardBase.get(1) : "SUGGEST_COMMAND";
                             String clickValue = unescape(innardParts.get(0));
                             ClickEvent clickEvent = switch (actionStr.toUpperCase()) {
-                                case "RUN_COMMAND" -> ClickEvent.runCommand(clickValue);
+                                case "RUN_COMMAND" -> runCommandClick(clickValue);
                                 case "OPEN_URL" -> ClickEvent.openUrl(clickValue);
                                 case "OPEN_FILE" -> ClickEvent.openFile(clickValue);
                                 case "COPY_TO_CLIPBOARD" -> ClickEvent.copyToClipboard(clickValue);
+                                case "CUSTOM" -> customClick(clickValue);
                                 case "CHANGE_PAGE" -> {
                                     try {
                                         yield ClickEvent.changePage(Integer.parseInt(clickValue));

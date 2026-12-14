@@ -10,7 +10,6 @@ import com.denizenscript.denizen.utilities.packets.NetworkInterceptHelper;
 import com.denizenscript.denizencore.objects.core.DurationTag;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
@@ -42,6 +41,7 @@ public class FakeBlock {
             block = new FakeBlock(player, location);
             byLocation.put(location, block);
             List<FakeBlock> chunkBlocks = byChunk.computeIfAbsent(block.chunkCoord, k -> new ArrayList<>());
+            block.chunkIndex = chunkBlocks.size();
             chunkBlocks.add(block);
             return block;
         }
@@ -50,7 +50,18 @@ public class FakeBlock {
             if (byLocation.remove(block.location) != null) {
                 List<FakeBlock> chunkBlocks = byChunk.get(block.chunkCoord);
                 if (chunkBlocks != null) {
-                    chunkBlocks.remove(block);
+                    int last = chunkBlocks.size() - 1;
+                    int index = block.chunkIndex;
+                    if (index <= last && chunkBlocks.get(index) == block) {
+                        FakeBlock moved = chunkBlocks.remove(last);
+                        if (index != last) {
+                            chunkBlocks.set(index, moved);
+                            moved.chunkIndex = index;
+                        }
+                    }
+                    else {
+                        chunkBlocks.remove(block);
+                    }
                     if (chunkBlocks.isEmpty()) {
                         byChunk.remove(block.chunkCoord);
                     }
@@ -84,7 +95,9 @@ public class FakeBlock {
     // Volatile because <player.fake_block[...]> hands this field straight back off the main thread, and updateBlock writes it *after* the
     // block has already been published into byLocation - without it a reader could find the block and still see the previous material, or null.
     public volatile MaterialTag material;
-    public BukkitTask currentTask = null;
+    private final long order = nextOrder++;
+    private long expiresAt = 0;
+    private int chunkIndex;
 
     private FakeBlock(PlayerTag player, LocationTag location) {
         this.player = player;
@@ -123,22 +136,55 @@ public class FakeBlock {
     // Main thread only: written from cancelBlock/updateBlock and from the scheduled task itself, which the Bukkit scheduler runs on the main thread.
     public static HashMap<ChunkCoordinate, BukkitTask> scheduled = new HashMap<>();
 
+    private static final TreeSet<FakeBlock> expiring = new TreeSet<>(Comparator.comparingLong((FakeBlock block) -> block.expiresAt).thenComparingLong(block -> block.order));
+    private static BukkitTask expiryTask = null;
+    private static long nextOrder = 0;
+
     public static void scheduleChunkRefresh(World world, ChunkCoordinate coord) {
         BukkitTask task = scheduled.get(coord);
         if (task != null && !task.isCancelled()) {
             return;
         }
         scheduled.put(coord, Bukkit.getScheduler().runTaskLater(Denizen.getInstance(), () -> {
-            scheduled.remove(coord);
-            world.refreshChunk(coord.x, coord.z);
+            try {
+                world.refreshChunk(coord.x, coord.z);
+            }
+            finally {
+                scheduled.remove(coord);
+            }
         }, 1));
     }
 
-    public void cancelBlock() {
-        if (currentTask != null) {
-            currentTask.cancel();
-            currentTask = null;
+    private static void expireBlocks() {
+        long now = Bukkit.getCurrentTick();
+        while (!expiring.isEmpty() && expiring.first().expiresAt <= now) {
+            FakeBlock block = expiring.pollFirst();
+            block.expiresAt = 0;
+            block.cancelBlock();
         }
+        if (expiring.isEmpty()) {
+            expiryTask.cancel();
+            expiryTask = null;
+        }
+    }
+
+    private void clearExpiry() {
+        if (expiresAt != 0) {
+            expiring.remove(this);
+            expiresAt = 0;
+        }
+    }
+
+    private void scheduleExpiry(long ticks) {
+        expiresAt = Bukkit.getCurrentTick() + ticks;
+        expiring.add(this);
+        if (expiryTask == null) {
+            expiryTask = Bukkit.getScheduler().runTaskTimer(Denizen.getInstance(), FakeBlock::expireBlocks, 1, 1);
+        }
+    }
+
+    public void cancelBlock() {
+        clearExpiry();
         material = null;
         FakeBlockMap mapping = blocks.get(player.getUUID());
         if (mapping != null) {
@@ -159,9 +205,7 @@ public class FakeBlock {
     }
 
     private void updateBlock(MaterialTag material, DurationTag duration, boolean sendNow) {
-        if (currentTask != null) {
-            currentTask.cancel();
-        }
+        clearExpiry();
         this.material = material;
         World world = location.getWorld();
         if (world != null && player.hasChunkLoaded(location.getChunk())) {
@@ -171,13 +215,7 @@ public class FakeBlock {
             scheduleChunkRefresh(world, chunkCoord);
         }
         if (duration != null && duration.getTicks() > 0) {
-            currentTask = new BukkitRunnable() {
-                @Override
-                public void run() {
-                    currentTask = null;
-                    cancelBlock();
-                }
-            }.runTaskLater(Denizen.getInstance(), duration.getTicks());
+            scheduleExpiry(duration.getTicks());
         }
     }
 }

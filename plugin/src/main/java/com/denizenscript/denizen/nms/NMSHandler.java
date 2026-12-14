@@ -123,6 +123,8 @@ public abstract class NMSHandler {
         return NMSHandler.instance.getBiomeNMS(block.getWorld(), block.getBiome().getKey());
     }
 
+    public abstract BiomeNMS getBiomeAtIfLoaded(World world, int x, int y, int z);
+
     public abstract double[] getRecentTps();
 
     public abstract String getTitle(Inventory inventory);
