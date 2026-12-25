@@ -195,10 +195,7 @@ public class EquipCommand extends AbstractCommand {
             else {
                 LivingEntity livingEntity = entity.getLivingEntity();
                 if (livingEntity != null) {
-                    if (equipment.get("body") != null) {
-                        livingEntity.getEquipment().setItem(EquipmentSlot.BODY, equipment.get("body").getItemStack());
-                    }
-                    else if (livingEntity instanceof AbstractHorse abstractHorse) {
+                    if (livingEntity instanceof AbstractHorse abstractHorse) {
                         if (equipment.get("saddle") != null) {
                             abstractHorse.getInventory().setSaddle(equipment.get("saddle").getItemStack());
                         }
@@ -213,25 +210,26 @@ public class EquipCommand extends AbstractCommand {
                             steerable.setSaddle(equipment.get("saddle").getBukkitMaterial() == Material.SADDLE);
                         }
                     }
-                    else {
-                        if (equipment.get("hand") != null) {
-                            livingEntity.getEquipment().setItemInMainHand(equipment.get("hand").getItemStack());
-                        }
-                        if (equipment.get("head") != null) {
-                            livingEntity.getEquipment().setHelmet(equipment.get("head").getItemStack());
-                        }
-                        if (equipment.get("chest") != null) {
-                            livingEntity.getEquipment().setChestplate(equipment.get("chest").getItemStack());
-                        }
-                        if (equipment.get("legs") != null) {
-                            livingEntity.getEquipment().setLeggings(equipment.get("legs").getItemStack());
-                        }
-                        if (equipment.get("boots") != null) {
-                            livingEntity.getEquipment().setBoots(equipment.get("boots").getItemStack());
-                        }
-                        if (equipment.get("offhand") != null) {
-                            livingEntity.getEquipment().setItemInOffHand(equipment.get("offhand").getItemStack());
-                        }
+                    if (equipment.get("hand") != null) {
+                        livingEntity.getEquipment().setItemInMainHand(equipment.get("hand").getItemStack());
+                    }
+                    if (equipment.get("head") != null) {
+                        livingEntity.getEquipment().setHelmet(equipment.get("head").getItemStack());
+                    }
+                    if (equipment.get("chest") != null) {
+                        livingEntity.getEquipment().setChestplate(equipment.get("chest").getItemStack());
+                    }
+                    if (equipment.get("legs") != null) {
+                        livingEntity.getEquipment().setLeggings(equipment.get("legs").getItemStack());
+                    }
+                    if (equipment.get("boots") != null) {
+                        livingEntity.getEquipment().setBoots(equipment.get("boots").getItemStack());
+                    }
+                    if (equipment.get("offhand") != null) {
+                        livingEntity.getEquipment().setItemInOffHand(equipment.get("offhand").getItemStack());
+                    }
+                    if (equipment.get("body") != null) {
+                        livingEntity.getEquipment().setItem(EquipmentSlot.BODY, equipment.get("body").getItemStack());
                     }
                 }
             }

@@ -30,6 +30,16 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
         * `<context.id>` – The namespaced id of the click.
         * `<context.payload>` – The text payload of the click, if it has one.
         * A modified client can send any id and payload, so check the payload in the script like you would check command input.
+    * Added nine more Paper events:
+        * `player loads world` – The player's loading screen is gone after joining or respawning (since 26.4 also after switching worlds). `<context.timeout>` tells whether the client never reported being done.
+        * `player picks <block>` and `player picks <entity>` – The player used the "pick block" key (middle mouse button).
+        * `player harvests <block>` – Something was picked without breaking the block, like sweet berries. Has `<context.items>`, `<context.material>` and `<context.hand>`.
+        * `player inserts <item> into lectern` – The player puts a book on a lectern.
+        * `player selects trade` – The player clicks a trade in a merchant's menu. Has `<context.trade>`, `<context.index>` and `<context.merchant>`.
+        * `player item cooldown starts` – An item goes on cooldown. Determine `COOLDOWN:<duration>` to change how long it is.
+        * `player fails to move` – The server refused a movement and put the player back. Has `<context.from>`, `<context.to>` and `<context.reason>`.
+        * `worldborder finishes moving` – A slowly changing world border reached its new size.
+    * Added `<context.damage_type>` to the entity damaged, killed and dies events. It is more exact than `<context.cause>` and includes damage types from datapacks.
 * **BiomeTag (by `isnsest`):**
     * Added `BiomeTag.attribute` mechanism and tag to get or set vanilla environment attributes of a biome, accepts a `MapTag`.
     * Note: Specify only the attribute name directly (e.g. `SKY_COLOR`, not `visuals/SKY_COLOR`).
@@ -63,6 +73,17 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
     * Added `.shadow_color`, `.shadow_gradient` and `.dual_gradient` tags to `ElementTag`.
     * Added the `CUSTOM` click type to `<ElementTag.on_click[...]>` and `<&click[...]>`. The input is a namespaced id, optionally followed by a space and a text payload. Nothing has to be registered, so these clicks keep working after restarts (books, item lore, old chat lines).
       * Usage example - `<element[Buy a sword].on_click[shop:buy iron_sword].type[CUSTOM]>`, handled by `on player custom click id:shop:buy:`
+* **Mannequins:**
+    * New `EntityTag` properties for the `mannequin` entity: `skin`, `skin_blob`, `skin_textures`, `description`, `immovable` and `main_hand`.
+    * Usage examples:
+      * With a player's skin - `spawn mannequin[skin=<player.name>] <player.location>`
+      * Stays in place, with its own text below the name - `spawn mannequin[immovable=true;description=Shopkeeper] <player.location>`
+      * With a texture from a resource pack - `adjust <[mannequin]> skin_textures:[body=my_pack:entity/guard;model=slim]`
+* **Locator Bar:**
+    * New `EntityTag` properties `waypoint_color` and `waypoint_style` change the icon of a player or mob on the locator bar.
+    * Usage examples:
+      * Mark a player in gold - `adjust <player> waypoint_color:#ffaa00`
+      * A villager that players can find from up to 500 blocks away - `spawn villager[attribute_base_values=[waypoint_transmit_range=500];waypoint_color=lime] <player.location>`
 * **Clickables:**
     * Clickable text from the `clickable` command no longer shows the client's "Confirm Command Execution" screen on 1.21.6+. Clicks are sent as custom click actions, scripts need no changes.
     * Clickables work for every player by default: the `denizen.clickable` permission now defaults to `true`. Deny it with a permissions plugin to block them.
@@ -71,6 +92,22 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
     * `<ListTag.activation[<type>]>` – Applies activation functions (e.g., RELU, SIGMOID, TANH) directly to list elements.
     * `<ListTag.matrix_mul[<list>]>` – Performs matrix multiplication.
     * `<ListTag.dot_product[<list>]>` – Calculates the dot product of two numerical lists.
+    * `<ListTag.standard_deviation>` – Returns how far the numbers in a list usually are from their average.
+  * **Players:**
+    * `<PlayerTag.input>` – The movement keys the player is holding right now, as a map of `forward`, `backward`, `left`, `right`, `jump`, `sneak` and `sprint`.
+    * `<PlayerTag.tablist_order>` (tag and mechanism) – The player's position in the tab list, higher values are shown first.
+    * `<PlayerTag.is_transferred>` – Whether the player was sent here from another server by a transfer.
+  * **Entities:**
+    * `<EntityTag.active_item>` and `<EntityTag.active_item_duration>` – The item the entity is using right now in either hand (food, bow, shield...), and for how long.
+    * `<EntityTag.last_damage.type>` – The damage type of the last damage taken, including types from datapacks.
+    * `<EntityTag.tracked_by>` – All players whose client knows that the entity exists.
+    * `<EntityTag.goals>` and the `remove_goals` mechanism – List and remove a mob's AI goals.
+      * Usage example - `adjust <[zombie]> remove_goals:zombie_attack|nearest_attackable`
+  * **Locations:**
+    * `<LocationTag.break_speed[<player>]>` – How much of the block that player breaks per tick with their tool and effects. `1` or more means instantly, `0` means not at all.
+    * `<LocationTag.structures>` – All structures the location is inside of.
+    * `<LocationTag.ray_trace[...]>` and `<LocationTag.ray_trace_target[...]>` accept `ignore_blocks=<matcher>|...`, blocks the trace passes through as if they were air.
+      * Usage example - `<player.eye_location.ray_trace[ignore_blocks=*glass*|*_pane|*leaves]>`
   * **Queue & Thread Diagnostics:**
     * `<QueueTag.is_async>` – Checks if a queue is running asynchronously.
     * `<QueueTag.async_stats>` – Returns performance statistics for async queues.
@@ -153,6 +190,18 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
     * Replace all effects - `posteffect set effects:minecraft:creeper targets:<server.online_players>`
     * Remove everything - `posteffect clear`
   * Based on upstream Denizen PR #2847.
+* **Cookie and server transfers:**
+  * New `PlayerTag.transfer` mechanism sends a player to another server without a proxy. That server needs `accepts-transfers=true` in its `server.properties`.
+  * New `cookie` command stores a small text (up to 5120 bytes) on the player's client, where the next server can read it. Players can change their cookies with a modified client, so never use them for money, ranks or permissions.
+  * Usage examples:
+    * Send the player away - `adjust <player> transfer:play.example.com:25566`
+    * Leave a note for the other server - `cookie set key:my_server:arena value:desert`
+    * Read it there - `~cookie get key:my_server:arena save:arena`, then `<entry[arena].value>`
+* **Hurt:**
+  * New `type:<type>` argument deals damage of any damage type, including types from datapacks.
+  * Usage example - `hurt 5 <player> type:magic`
+* **Equip:**
+  * All slots given in one command are applied. Before, `body:` made every other slot do nothing, and on horses, pigs and striders only their own slots like `saddle:` worked.
 
 ## 🧪 Items & Mechanics
 * **Attributes:**
@@ -180,16 +229,21 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
     * Optimized the `.distance` tag by replacing `Math.pow` with direct multiplication. This reduces computational overhead and results in faster distance calculations across the script.
 * **Flags:** Entity and chunk flags are parsed once and cached. `<entity.flag[...]>` is about 40% faster, deep `has_flag` about 78% faster, and flags inside big maps up to 94% faster.
 * **Map inputs:** Tags with a constant map input parse it once instead of on every call, `ray_trace[...]` is about 40% faster.
+* **Define math:** `define x:++`, `define x:+:<[y]>` and the other math actions no longer go through text. They are up to 3 times faster than before, and faster than the same math written with tags.
+* **Memory:** Reloading scripts no longer keeps old scripts and compiled tags in memory.
 * **Removals:**
     * The `.scriptname` tag has been removed from all objects.
     * `Denizen ASAP Strong Warning` has been fully removed.
     * Some very old, deprecated Denizen tags.
-    * **[WIP]** Cleaning up version checks for Minecraft versions older than 1.21.11. Some are still in the code, they have no effect on supported versions.
+    * All version checks for Minecraft versions older than 1.21.11 have been removed from the code.
 
 ## 🐛 Bug Fixes
 * **showfake:** Fixed an issue where the command would trigger an error message despite functioning correctly. Block entities (signs, chests) work with fake blocks again.
 * **fakeinternaldata:** Fixed a critical bug where the command was non-functional and threw an error.
-* **execute:** `as_server` returns the command output again (`<entry[name].output>`), including vanilla commands.
+* **execute:** `as_server` returns the command output again (`<entry[name].output>`), from vanilla commands, plugin commands and command scripts.
+* **fakeequip:** Using it on the player's own equipment no longer copies or loses hotbar items while scrolling.
+* **Entity properties:** `<EntityTag.color>` of villagers and zombie villagers returns the type name again, and `describe` no longer throws errors on mooshrooms.
+* **Cookies:** Plugins that read client cookies no longer get the player kicked while Denizen's packet interception is on.
 * **Hover text:** a hover with an air item no longer removes the text it is attached to.
 * **Minecraft 26.2/26.3:** entity data names, item cooldowns, game time, connection handling and fake block chunk data fixed.
 * **Math:** `div` and long math chains are fast and exact again.
