@@ -2,18 +2,32 @@ package com.denizenscript.denizen.paper.properties;
 
 import com.denizenscript.denizen.objects.EntityFormObject;
 import com.denizenscript.denizen.objects.EntityTag;
+import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.LocationTag;
+import com.denizenscript.denizen.objects.PlayerTag;
+import com.denizenscript.denizen.utilities.Utilities;
+import com.denizenscript.denizen.utilities.entity.HideEntitiesHelper;
+import com.denizenscript.denizencore.objects.core.DurationTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
+import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
+import com.destroystokyo.paper.entity.ai.Goal;
 import io.papermc.paper.entity.Shearable;
 import net.kyori.adventure.sound.Sound;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Goat;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Villager;
 import org.bukkit.inventory.EquipmentSlot;
 
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.UUID;
 
 public class PaperEntityExtensions {
@@ -175,6 +189,113 @@ public class PaperEntityExtensions {
                 return null;
             }
             return new ElementTag(entity.getBukkitEntity().collidesAt(location));
+        });
+
+        // <--[tag]
+        // @attribute <EntityTag.active_item>
+        // @returns ItemTag
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // Returns the item the entity is using right now, if any. For example, the food it eats, the bow it draws, or the shield it blocks with.
+        // The item can be in either hand. An item that is only held isn't being used, see <@link tag EntityTag.item_in_hand> and <@link tag EntityTag.item_in_offhand> for that.
+        // See also <@link tag EntityTag.is_hand_raised>.
+        // -->
+        EntityTag.registerSpawnedOnlyTag(ItemTag.class, "active_item", (attribute, entity) -> {
+            if (!(entity.getBukkitEntity() instanceof LivingEntity livingEntity)) {
+                attribute.echoError("Entity " + entity + " is not a living entity.");
+                return null;
+            }
+            return livingEntity.hasActiveItem() ? new ItemTag(livingEntity.getActiveItem().clone()) : null;
+        });
+
+        // <--[tag]
+        // @attribute <EntityTag.active_item_duration>
+        // @returns DurationTag
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // Returns how long the entity has been using its current item, if it is using one. See <@link tag EntityTag.active_item>.
+        // -->
+        EntityTag.registerSpawnedOnlyTag(DurationTag.class, "active_item_duration", (attribute, entity) -> {
+            if (!(entity.getBukkitEntity() instanceof LivingEntity livingEntity)) {
+                attribute.echoError("Entity " + entity + " is not a living entity.");
+                return null;
+            }
+            return livingEntity.hasActiveItem() ? new DurationTag((long) livingEntity.getActiveItemUsedTime()) : null;
+        });
+
+        // <--[tag]
+        // @attribute <EntityTag.tracked_by>
+        // @returns ListTag(PlayerTag)
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // Returns a list of all players that are currently tracking the entity, that is, all players whose client knows that the entity exists.
+        // Being tracked doesn't mean the player is looking at the entity, or that nothing blocks the view.
+        // Players the entity is hidden from aren't included, see for example <@link mechanism PlayerTag.hide_entity>.
+        // See also <@link event player tracks entity>.
+        // -->
+        EntityTag.registerSpawnedOnlyTag(ListTag.class, "tracked_by", (attribute, entity) -> {
+            Entity tracked = entity.getBukkitEntity();
+            return new ListTag(tracked.getTrackedBy(), player -> !HideEntitiesHelper.playerShouldHide(player.getUniqueId(), tracked), PlayerTag::new);
+        });
+
+        // <--[tag]
+        // @attribute <EntityTag.goals>
+        // @returns ListTag
+        // @mechanism EntityTag.remove_goals
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // If the entity is a mob, returns a list of the AI goals it currently has, for example "zombie_attack" or "float".
+        // Includes goals the mob isn't performing right now. Each goal name is only listed once, even if the mob has several goals with that name.
+        // Vanilla goal names can be found at <@link url https://jd.papermc.io/paper/com/destroystokyo/paper/entity/ai/VanillaGoal.html>.
+        // Note that mobs like villagers or wardens use a different AI system, so they have few goals or none at all.
+        // -->
+        EntityTag.registerSpawnedOnlyTag(ListTag.class, "goals", (attribute, entity) -> {
+            if (!(entity.getBukkitEntity() instanceof Mob mob)) {
+                attribute.echoError("Entity " + entity + " is not a mob, so it has no goals.");
+                return null;
+            }
+            LinkedHashSet<String> goals = new LinkedHashSet<>();
+            for (Goal<Mob> goal : Bukkit.getMobGoals().getAllGoals(mob)) {
+                goals.add(Utilities.namespacedKeyToString(goal.getKey().getNamespacedKey()));
+            }
+            return new ListTag(goals);
+        });
+
+        // <--[mechanism]
+        // @object EntityTag
+        // @name remove_goals
+        // @input ListTag
+        // @Plugin Paper
+        // @group paper
+        // @description
+        // Removes the specified AI goals from a mob. Goals the mob doesn't have are ignored.
+        // Goals aren't saved, so the mob has all of its usual goals again after it is unloaded and loaded back.
+        // Some mobs also add certain goals back on their own, for example a skeleton does when its held item changes.
+        // @tags
+        // <EntityTag.goals>
+        //
+        // @example
+        // # Makes the zombie you're looking at stop attacking.
+        // - adjust <player.target> remove_goals:zombie_attack|nearest_attackable
+        // -->
+        EntityTag.registerSpawnedOnlyMechanism("remove_goals", false, ListTag.class, (object, mechanism, input) -> {
+            if (!(object.getBukkitEntity() instanceof Mob mob)) {
+                mechanism.echoError("Entity " + object + " is not a mob, so it has no goals.");
+                return;
+            }
+            Set<NamespacedKey> keys = new HashSet<>();
+            for (String goal : input) {
+                keys.add(Utilities.parseNamespacedKey(goal));
+            }
+            for (Goal<Mob> goal : Bukkit.getMobGoals().getAllGoals(mob)) {
+                if (keys.contains(goal.getKey().getNamespacedKey())) {
+                    Bukkit.getMobGoals().removeGoal(mob, goal);
+                }
+            }
         });
 
         // <--[mechanism]

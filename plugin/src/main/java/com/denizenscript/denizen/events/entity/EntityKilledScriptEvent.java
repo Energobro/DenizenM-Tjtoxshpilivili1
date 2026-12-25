@@ -5,6 +5,7 @@ import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.NPCTag;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
+import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
 import com.denizenscript.denizencore.objects.ObjectTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -38,6 +39,7 @@ public class EntityKilledScriptEvent extends BukkitScriptEvent implements Listen
     // @Context
     // <context.entity> returns the EntityTag that was killed.
     // <context.cause> returns an ElementTag of reason the entity was damaged - see <@link language damage cause> for causes.
+    // <context.damage_type> returns an ElementTag of the damage type, like 'magic' or 'player_attack', including custom ones added by datapacks. See <@link url https://minecraft.wiki/w/Damage_type>.
     // <context.damage> returns an ElementTag(Decimal) of the amount of damage dealt.
     // <context.final_damage> returns an ElementTag(Decimal) of the amount of damage dealt, after armor is calculated.
     // <context.damager> returns the EntityTag damaging the other entity.
@@ -122,6 +124,7 @@ public class EntityKilledScriptEvent extends BukkitScriptEvent implements Listen
             case "damage": return new ElementTag(event.getDamage());
             case "final_damage": return final_damage;
             case "cause": return new ElementTag(event.getCause());
+            case "damage_type": return new ElementTag(Utilities.namespacedKeyToString(event.getDamageSource().getDamageType().getKey()), true);
             case "damager": return damager != null ? damager.getDenizenObject() : null;
             case "projectile": return  projectile != null ? projectile.getDenizenObject() : null;
             case "damage_type_map":

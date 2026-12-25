@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.PaperAPITools;
 import com.denizenscript.denizen.utilities.Utilities;
@@ -19,15 +17,9 @@ public class EntityVariant extends EntityProperty<ElementTag> {
     public static final MethodHandle COW_GET_VARIANT, COW_SET_VARIANT;
 
     static {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            Class<?> cowClass = ReflectionHelper.getClassOrThrow("org.bukkit.entity.Cow");
-            COW_GET_VARIANT = ReflectionHelper.getMethodHandle(cowClass, "getVariant");
-            COW_SET_VARIANT = ReflectionHelper.getMethodHandle(cowClass, "setVariant", Cow.Variant.class);
-        }
-        else {
-            COW_GET_VARIANT = null;
-            COW_SET_VARIANT = null;
-        }
+        Class<?> cowClass = ReflectionHelper.getClassOrThrow("org.bukkit.entity.Cow");
+        COW_GET_VARIANT = ReflectionHelper.getMethodHandle(cowClass, "getVariant");
+        COW_SET_VARIANT = ReflectionHelper.getMethodHandle(cowClass, "setVariant", Cow.Variant.class);
     }
 
     // <--[property]
@@ -47,11 +39,11 @@ public class EntityVariant extends EntityProperty<ElementTag> {
     public static boolean describes(EntityTag entityTag) {
         Entity entity = entityTag.getBukkitEntity();
         return entity instanceof Wolf
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && (entity instanceof Chicken
-                                                                        || entity instanceof CopperGolem
-                                                                        || entity instanceof Cow
-                                                                        || entity instanceof Pig
-                                                                        || entity instanceof ZombieNautilus));
+                || entity instanceof Chicken
+                || entity instanceof CopperGolem
+                || entity.getType() == EntityType.COW
+                || entity instanceof Pig
+                || entity instanceof ZombieNautilus;
     }
 
     @Override
@@ -59,28 +51,26 @@ public class EntityVariant extends EntityProperty<ElementTag> {
         if (getEntity() instanceof Wolf wolf) {
             return new ElementTag(Utilities.namespacedKeyToString(wolf.getVariant().getKey()), true);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            if (getEntity() instanceof Chicken chicken) {
-                return new ElementTag(Utilities.namespacedKeyToString(chicken.getVariant().getKey()), true);
+        else if (getEntity() instanceof Chicken chicken) {
+            return new ElementTag(Utilities.namespacedKeyToString(chicken.getVariant().getKey()), true);
+        }
+        else if (getEntity() instanceof CopperGolem copperGolem) {
+            return new ElementTag(PaperAPITools.instance.getCopperGolemState(copperGolem), true);
+        }
+        else if (getEntity() instanceof Cow cow) {
+            try {
+                return new ElementTag(Utilities.namespacedKeyToString(((Cow.Variant) COW_GET_VARIANT.invoke(cow)).getKey()), true);
             }
-            else if (getEntity() instanceof CopperGolem copperGolem) {
-                return new ElementTag(PaperAPITools.instance.getCopperGolemState(copperGolem), true);
+            catch (Throwable e) {
+                Debug.echoError(e);
+                return null;
             }
-            else if (COW_GET_VARIANT != null && getEntity() instanceof Cow cow) {
-                try {
-                    return new ElementTag(Utilities.namespacedKeyToString(((Cow.Variant) COW_GET_VARIANT.invoke(cow)).getKey()), true);
-                }
-                catch (Throwable e) {
-                    Debug.echoError(e);
-                    return null;
-                }
-            }
-            else if (getEntity() instanceof Pig pig) {
-                return new ElementTag(Utilities.namespacedKeyToString(pig.getVariant().getKey()), true);
-            }
-            else if (getEntity() instanceof ZombieNautilus zombieNautilus) {
-                return new ElementTag(Utilities.namespacedKeyToString(zombieNautilus.getVariant().getKey()), true);
-            }
+        }
+        else if (getEntity() instanceof Pig pig) {
+            return new ElementTag(Utilities.namespacedKeyToString(pig.getVariant().getKey()), true);
+        }
+        else if (getEntity() instanceof ZombieNautilus zombieNautilus) {
+            return new ElementTag(Utilities.namespacedKeyToString(zombieNautilus.getVariant().getKey()), true);
         }
         return null;
     }
@@ -93,38 +83,36 @@ public class EntityVariant extends EntityProperty<ElementTag> {
                 wolf.setVariant(wolfVariant);
             }
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            if (getEntity() instanceof Chicken chicken) {
-                Chicken.Variant chickenVariant = Utilities.elementToRequiredEnumLike(variant, Chicken.Variant.class, mechanism);
-                if (chickenVariant != null) {
-                    chicken.setVariant(chickenVariant);
+        else if (getEntity() instanceof Chicken chicken) {
+            Chicken.Variant chickenVariant = Utilities.elementToRequiredEnumLike(variant, Chicken.Variant.class, mechanism);
+            if (chickenVariant != null) {
+                chicken.setVariant(chickenVariant);
+            }
+        }
+        else if (getEntity() instanceof CopperGolem copperGolem) {
+            PaperAPITools.instance.setCopperGolemState(variant, copperGolem, mechanism);
+        }
+        else if (getEntity() instanceof Cow cow) {
+            Cow.Variant cowVariant = Utilities.elementToRequiredEnumLike(variant, Cow.Variant.class, mechanism);
+            if (cowVariant != null) {
+                try {
+                    COW_SET_VARIANT.invoke(cow, cowVariant);
+                }
+                catch (Throwable e) {
+                    Debug.echoError(e);
                 }
             }
-            else if (getEntity() instanceof CopperGolem copperGolem) {
-                PaperAPITools.instance.setCopperGolemState(variant, copperGolem, mechanism);
+        }
+        else if (getEntity() instanceof Pig pig) {
+            Pig.Variant pigVariant = Utilities.elementToRequiredEnumLike(variant, Pig.Variant.class, mechanism);
+            if (pigVariant != null) {
+                pig.setVariant(pigVariant);
             }
-            else if (COW_SET_VARIANT != null && getEntity() instanceof Cow cow) {
-                Cow.Variant cowVariant = Utilities.elementToRequiredEnumLike(variant, Cow.Variant.class, mechanism);
-                if (cowVariant != null) {
-                    try {
-                        COW_SET_VARIANT.invoke(cow, cowVariant);
-                    }
-                    catch (Throwable e) {
-                        Debug.echoError(e);
-                    }
-                }
-            }
-            else if (getEntity() instanceof Pig pig) {
-                Pig.Variant pigVariant = Utilities.elementToRequiredEnumLike(variant, Pig.Variant.class, mechanism);
-                if (pigVariant != null) {
-                    pig.setVariant(pigVariant);
-                }
-            }
-            else if (getEntity() instanceof ZombieNautilus zombieNautilus) {
-                ZombieNautilus.Variant zombieNautilusVariant = Utilities.elementToRequiredEnumLike(variant, ZombieNautilus.Variant.class, mechanism);
-                if (zombieNautilusVariant != null) {
-                    zombieNautilus.setVariant(zombieNautilusVariant);
-                }
+        }
+        else if (getEntity() instanceof ZombieNautilus zombieNautilus) {
+            ZombieNautilus.Variant zombieNautilusVariant = Utilities.elementToRequiredEnumLike(variant, ZombieNautilus.Variant.class, mechanism);
+            if (zombieNautilusVariant != null) {
+                zombieNautilus.setVariant(zombieNautilusVariant);
             }
         }
     }

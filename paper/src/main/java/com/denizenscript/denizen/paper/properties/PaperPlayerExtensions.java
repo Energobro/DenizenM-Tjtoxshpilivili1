@@ -29,6 +29,20 @@ public class PaperPlayerExtensions {
         });
 
         // <--[tag]
+        // @attribute <PlayerTag.tablist_order>
+        // @returns ElementTag(Number)
+        // @mechanism PlayerTag.tablist_order
+        // @group paper
+        // @Plugin Paper
+        // @description
+        // Returns the player's position value in the tab list. Players with a higher value are shown above players with a lower one.
+        // Defaults to 0.
+        // -->
+        PlayerTag.registerOnlineOnlyTag(ElementTag.class, "tablist_order", (attribute, object) -> {
+            return new ElementTag(object.getPlayerEntity().getPlayerListOrder());
+        });
+
+        // <--[tag]
         // @attribute <PlayerTag.client_options>
         // @returns MapTag
         // @group paper
@@ -231,6 +245,30 @@ public class PaperPlayerExtensions {
             if (mechanism.requireBoolean()) {
                 object.getPlayerEntity().setFlyingFallDamage(TriState.byBoolean(input.asBoolean()));
             }
+        });
+
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name tablist_order
+        // @input ElementTag(Number)
+        // @Plugin Paper
+        // @group paper
+        // @description
+        // Sets the player's position value in the tab list. Players with a higher value are shown above players with a lower one.
+        // Players with the same value are sorted the usual way: spectators last, then by team name, then by player name.
+        // Must be 0 or higher. Resets to 0 when the player leaves the server.
+        // @tags
+        // <PlayerTag.tablist_order>
+        // -->
+        PlayerTag.registerOnlineOnlyMechanism("tablist_order", ElementTag.class, (object, mechanism, input) -> {
+            if (!mechanism.requireInteger()) {
+                return;
+            }
+            if (input.asInt() < 0) {
+                mechanism.echoError("Invalid tab list order '" + input + "': must be 0 or higher.");
+                return;
+            }
+            object.getPlayerEntity().setPlayerListOrder(input.asInt());
         });
     }
 }

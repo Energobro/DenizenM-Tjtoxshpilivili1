@@ -34,6 +34,7 @@ import com.denizenscript.denizencore.tags.TagRunnable;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import com.denizenscript.denizencore.utilities.Deprecations;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
+import com.google.common.net.HostAndPort;
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.npc.NPC;
 import net.citizensnpcs.npc.NPCSelector;
@@ -1520,6 +1521,17 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         });
 
         // <--[tag]
+        // @attribute <PlayerTag.is_transferred>
+        // @returns ElementTag(Boolean)
+        // @description
+        // Returns whether the player was sent here from another server by a transfer, for example with <@link mechanism PlayerTag.transfer>.
+        // Servers can leave data for the server they send a player to, see <@link command cookie>.
+        // -->
+        registerOnlineOnlyTag(ElementTag.class, "is_transferred", (attribute, object) -> {
+            return new ElementTag(object.getPlayerEntity().isTransferred());
+        });
+
+        // <--[tag]
         // @attribute <PlayerTag.plugin_channels>
         // @returns ListTag
         // @description
@@ -2101,6 +2113,40 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // -->
         registerOnlineOnlyTag(ElementTag.class, "is_sprinting", (attribute, object) -> {
             return new ElementTag(object.getPlayerEntity().isSprinting());
+        });
+
+        // <--[tag]
+        // @attribute <PlayerTag.input>
+        // @returns MapTag
+        // @description
+        // Returns the player's current movement control input, as last reported by the client.
+        // The output map contains the following keys, all ElementTag(Boolean):
+        // - 'forward': whether the player is providing forwards movement input (normally this means they are pressing W).
+        // - 'backward': whether the player is providing backwards movement input (normally this means they are pressing S).
+        // - 'left': whether the player is providing left movement input (normally this means they are pressing A).
+        // - 'right': whether the player is providing right movement input (normally this means they are pressing D).
+        // - 'jump': whether the player is providing jump input (normally this means they are pressing SPACEBAR).
+        // - 'sneak': whether the player is providing sneak input (normally this means they are pressing SHIFT).
+        // - 'sprint': whether the player is providing sprint input (normally this means they are pressing CONTROL).
+        // Note that modified clients can report anything they want here.
+        // Inside of <@link event player input> this still returns the previous input, use the event's contexts for the new one.
+        // @example
+        // # Use to push the player up while they're holding the jump key.
+        // - while <player.input.get[jump]>:
+        //   - adjust <player> velocity:<player.velocity.with_y[0.4]>
+        //   - wait 1t
+        // -->
+        registerOnlineOnlyTag(MapTag.class, "input", (attribute, object) -> {
+            Input input = object.getPlayerEntity().getCurrentInput();
+            MapTag map = new MapTag();
+            map.putObject("forward", new ElementTag(input.isForward()));
+            map.putObject("backward", new ElementTag(input.isBackward()));
+            map.putObject("left", new ElementTag(input.isLeft()));
+            map.putObject("right", new ElementTag(input.isRight()));
+            map.putObject("jump", new ElementTag(input.isJump()));
+            map.putObject("sneak", new ElementTag(input.isSneak()));
+            map.putObject("sprint", new ElementTag(input.isSprint()));
+            return map;
         });
 
         // <--[tag]
@@ -4054,6 +4100,36 @@ public class PlayerTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // -->
         registerOnlineOnlyMechanism("send_to", ElementTag.class, (object, mechanism, input) -> {
             Depends.bungeeSendPlayer(object.getPlayerEntity(), input.asString());
+        });
+
+        // <--[mechanism]
+        // @object PlayerTag
+        // @name transfer
+        // @input ElementTag
+        // @description
+        // Sends the player to another server, in the format "host:port". The port can be left out, and defaults to 25565.
+        // The player's client leaves this server and connects to the other one by itself, so the address must be one that the player can connect to.
+        // The other server must have "accepts-transfers=true" in its "server.properties" file, or it will refuse the player.
+        // To pass data on to the other server, see <@link command cookie>.
+        // To move a player between servers of the same proxy, use <@link mechanism PlayerTag.send_to> instead.
+        // @tags
+        // <PlayerTag.is_transferred>
+        // @example
+        // - adjust <player> transfer:play.example.com:25566
+        // -->
+        registerOnlineOnlyMechanism("transfer", ElementTag.class, (object, mechanism, input) -> {
+            HostAndPort address;
+            try {
+                address = HostAndPort.fromString(input.asString()).requireBracketsForIPv6().withDefaultPort(25565);
+            }
+            catch (IllegalArgumentException ex) {
+                address = null;
+            }
+            if (address == null || address.getPort() == 0 || !address.getHost().matches("[^\\s/]+")) {
+                mechanism.echoError("Invalid server address '" + input + "': must be in the format 'host:port'.");
+                return;
+            }
+            object.getPlayerEntity().transfer(address.getHost(), address.getPort());
         });
 
         // <--[mechanism]

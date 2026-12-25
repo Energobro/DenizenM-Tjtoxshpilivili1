@@ -128,6 +128,7 @@ public class BukkitCommandRegistry {
         registerCommand(BlockCrackCommand.class);
         registerCommand(ClickableCommand.class);
         registerCommand(CompassCommand.class);
+        registerCommand(CookieCommand.class);
         registerCommand(DebugBlockCommand.class);
         registerCommand(DisguiseCommand.class);
         registerCommand(ExperienceCommand.class);

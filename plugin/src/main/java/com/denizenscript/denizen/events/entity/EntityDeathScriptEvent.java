@@ -3,6 +3,7 @@ package com.denizenscript.denizen.events.entity;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.utilities.PaperAPITools;
+import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
 import com.denizenscript.denizen.events.BukkitScriptEvent;
 import com.denizenscript.denizencore.objects.*;
@@ -43,6 +44,7 @@ public class EntityDeathScriptEvent extends BukkitScriptEvent implements Listene
     // <context.projectile> returns the EntityTag of a projectile used to kill the entity, if one was used.
     // <context.message> returns an ElementTag of a player's death message.
     // <context.cause> returns an ElementTag of the cause of the death. See <@link language damage cause> for a list of possible damage causes.
+    // <context.damage_type> returns an ElementTag of the damage type, like 'magic' or 'player_attack', including custom ones added by datapacks. See <@link url https://minecraft.wiki/w/Damage_type>.
     // <context.drops> returns a ListTag of all pending item drops.
     // <context.xp> returns an ElementTag of the amount of experience to be dropped.
     // <context.keep_inventory> returns true if the player dying is set to keep their inventory, false if not, or null if the dying entity is not a player.
@@ -164,6 +166,7 @@ public class EntityDeathScriptEvent extends BukkitScriptEvent implements Listene
                 }
                 return null;
             case "cause": return cause;
+            case "damage_type": return new ElementTag(Utilities.namespacedKeyToString(event.getDamageSource().getDamageType().getKey()), true);
             case "xp": return new ElementTag(event.getDroppedExp());
             case "keep_inventory": return event instanceof PlayerDeathEvent playerEvent ? new ElementTag(playerEvent.getKeepInventory()) : null;
             case "drops":

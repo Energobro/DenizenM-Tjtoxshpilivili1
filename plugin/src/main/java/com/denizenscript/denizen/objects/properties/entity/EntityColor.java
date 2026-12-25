@@ -265,8 +265,8 @@ public class EntityColor extends EntityProperty<ElementTag> {
                 yield panda.getMainGene().name() + "|" + panda.getHiddenGene().name();
             }
             // TODO This technically has registries on all supported versions
-            case VILLAGER -> String.valueOf(as(Villager.class).getVillagerType());
-            case ZOMBIE_VILLAGER -> String.valueOf(as(ZombieVillager.class).getVillagerType());
+            case VILLAGER -> Utilities.enumlikeToElement(as(Villager.class).getVillagerType()).asString();
+            case ZOMBIE_VILLAGER -> Utilities.enumlikeToElement(as(ZombieVillager.class).getVillagerType()).asString();
             case ARROW -> {
                 try {
                     yield BukkitColorExtensions.fromColor(as(Arrow.class).getColor()).identify();

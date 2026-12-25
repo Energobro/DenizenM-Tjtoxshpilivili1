@@ -41,6 +41,8 @@ public class AbstractListenerPlayInImpl extends ServerGamePacketListenerImpl {
 
     public static final Field ServerGamePacketListenerImpl_chunkSender = ReflectionHelper.getFields(ServerGamePacketListenerImpl.class).get("chunkSender");
 
+    public static final Field ServerGamePacketListenerImpl_playerGameConnection = ReflectionHelper.getFields(ServerGamePacketListenerImpl.class).get("playerGameConnection");
+
     public static final MethodHandle SERVER_COMMON_PACKET_LISTENER_IMPL_CREATE_COOKIE = ReflectionHelper.getMethodHandle(ServerCommonPacketListenerImpl.class, "createCookie", ClientInformation.class);
 
     public static CommonListenerCookie createCookie(ServerPlayer nmsPlayer) {
@@ -61,6 +63,7 @@ public class AbstractListenerPlayInImpl extends ServerGamePacketListenerImpl {
         this.denizenNetworkManager = networkManager;
         try {
             ServerGamePacketListenerImpl_chunkSender.set(this, oldListener.chunkSender);
+            ServerGamePacketListenerImpl_playerGameConnection.set(this, ServerGamePacketListenerImpl_playerGameConnection.get(oldListener));
         }
         catch (IllegalAccessException e) {
             Debug.echoError(e);

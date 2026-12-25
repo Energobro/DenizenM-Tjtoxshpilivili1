@@ -47,6 +47,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.ChiseledBookshelf;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.*;
 import org.bukkit.loot.LootTable;
@@ -2062,6 +2063,25 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
                 return new ElementTag(object.getBukkitEntity().getLastDamageCause().getCause());
             }
             // <--[tag]
+            // @attribute <EntityTag.last_damage.type>
+            // @returns ElementTag
+            // @group attributes
+            // @description
+            // Returns the damage type of the last damage taken by the entity, for example "player_attack" or "fall". Returns null if the entity wasn't damaged yet.
+            // This is more exact than <@link tag EntityTag.last_damage.cause>, and includes damage types added by data packs.
+            // @example
+            // # Use to tell the player what hurt them last.
+            // - narrate "You were hurt by: <player.last_damage.type||nothing>"
+            // -->
+            if (attribute.startsWith("type", 2)) {
+                attribute.fulfill(1);
+                EntityDamageEvent lastDamage = object.getBukkitEntity().getLastDamageCause();
+                if (lastDamage == null) {
+                    return null;
+                }
+                return new ElementTag(Utilities.namespacedKeyToString(lastDamage.getDamageSource().getDamageType().getKey()), true);
+            }
+            // <--[tag]
             // @attribute <EntityTag.last_damage.duration>
             // @returns DurationTag
             // @mechanism EntityTag.no_damage_duration
@@ -3241,7 +3261,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             else if (entity instanceof Creeper creeper) {
                 creeper.explode();
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && entity instanceof AbstractWindCharge windCharge) {
+            else if (entity instanceof AbstractWindCharge windCharge) {
                 windCharge.explode();
             }
             else {

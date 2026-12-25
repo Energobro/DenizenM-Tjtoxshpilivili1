@@ -46,6 +46,8 @@ import org.bukkit.block.structure.StructureRotation;
 import org.bukkit.block.structure.UsageMode;
 import org.bukkit.entity.*;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.generator.structure.GeneratedStructure;
+import org.bukkit.generator.structure.StructurePiece;
 import org.bukkit.inventory.*;
 import org.bukkit.loot.LootTable;
 import org.bukkit.loot.Lootable;
@@ -4655,6 +4657,72 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             }
             StructureSearchResult searchResult = object.getWorld().locateNearestStructure(object, structure, radius.asInt(), unexplored.asBoolean());
             return searchResult != null ? new LocationTag(searchResult.getLocation()) : null;
+        });
+
+        // <--[tag]
+        // @attribute <LocationTag.break_speed[<player>]>
+        // @returns ElementTag(Decimal)
+        // @group world
+        // @description
+        // Returns how fast the given player would currently break the block at the location, as the progress made per tick. The block breaks once the progress reaches 1.
+        // So "0.1" means the block breaks in 10 ticks, "1" or more means it breaks instantly, and "0" means the player can't break it, like bedrock or air.
+        // Considers the held tool with its enchantments, potion effects, being underwater, and being in the air. Doesn't consider creative mode.
+        // The player must be online. See also <@link tag MaterialTag.hardness>.
+        // @example
+        // # Use to tell a player how many ticks they need to break the block they are looking at.
+        // - define speed <player.cursor_on.break_speed[<player>]>
+        // - if <[speed]> > 0:
+        //   - narrate "This block takes you <element[1].div[<[speed]>].round_up> ticks to break."
+        // -->
+        tagProcessor.registerTag(ElementTag.class, PlayerTag.class, "break_speed", (attribute, object, player) -> {
+            if (!player.isOnline()) {
+                attribute.echoError("The player given to 'break_speed' must be online.");
+                return null;
+            }
+            Block block = object.getBlockForTag(attribute);
+            if (block == null) {
+                return null;
+            }
+            float speed = block.isEmpty() ? 0 : block.getBreakSpeed(player.getPlayerEntity());
+            return new ElementTag(Float.isInfinite(speed) ? 1 : speed);
+        });
+
+        // <--[tag]
+        // @attribute <LocationTag.structures>
+        // @returns ListTag
+        // @group world
+        // @description
+        // Returns a list of all structures the location is inside of, or an empty list if there are none.
+        // Only the actual pieces of a structure count, so the space between two houses of a village isn't inside of that village.
+        // The chunk at the location must be loaded.
+        // See <@link tag server.structures> for all structures currently available on the server, and <@link tag LocationTag.find_structure> for finding the closest one.
+        // @example
+        // # Use to check whether the player is inside of a nether fortress.
+        // - if <player.location.structures.contains[fortress]>:
+        //   - narrate "Watch out for blazes!"
+        // -->
+        tagProcessor.registerTag(ListTag.class, "structures", (attribute, object) -> {
+            Block block = object.getBlockForTag(attribute);
+            if (block == null) {
+                return null;
+            }
+            ListTag structures = new ListTag();
+            for (GeneratedStructure generated : block.getChunk().getStructures()) {
+                NamespacedKey key = Registry.STRUCTURE.getKey(generated.getStructure());
+                if (key == null || structures.contains(Utilities.namespacedKeyToString(key))) {
+                    continue;
+                }
+                for (StructurePiece piece : generated.getPieces()) {
+                    BoundingBox box = piece.getBoundingBox();
+                    if (block.getX() >= box.getMinX() && block.getX() <= box.getMaxX()
+                            && block.getY() >= box.getMinY() && block.getY() <= box.getMaxY()
+                            && block.getZ() >= box.getMinZ() && block.getZ() <= box.getMaxZ()) {
+                        structures.addObject(new ElementTag(Utilities.namespacedKeyToString(key), true));
+                        break;
+                    }
+                }
+            }
+            return structures;
         });
 
         // <--[tag]
