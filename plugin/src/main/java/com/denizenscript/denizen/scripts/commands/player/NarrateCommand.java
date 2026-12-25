@@ -4,6 +4,7 @@ import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.tags.BukkitTagContext;
 import com.denizenscript.denizen.utilities.PaperAPITools;
 import com.denizenscript.denizen.utilities.Utilities;
+import com.denizenscript.denizen.utilities.command.scripted.DenizenCommandSender;
 import com.denizenscript.denizencore.exceptions.InvalidArgumentsException;
 import com.denizenscript.denizencore.objects.Argument;
 import com.denizenscript.denizencore.objects.ArgumentHelper;
@@ -18,7 +19,6 @@ import com.denizenscript.denizencore.scripts.containers.ScriptContainer;
 import com.denizenscript.denizencore.scripts.containers.core.FormatScriptContainer;
 import com.denizenscript.denizencore.tags.TagManager;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;
@@ -181,7 +181,7 @@ public class NarrateCommand extends AbstractCommand {
             }
         }
         if (targets == null) {
-            PaperAPITools.instance.sendMessage(Bukkit.getServer().getConsoleSender(), formattedText.asString());
+            PaperAPITools.instance.sendMessage(DenizenCommandSender.getConsole(), formattedText.asString());
             return;
         }
         ScriptFormattingContext formattingContext = formattedText == null ? getFormattingContext(scriptEntry) : null;

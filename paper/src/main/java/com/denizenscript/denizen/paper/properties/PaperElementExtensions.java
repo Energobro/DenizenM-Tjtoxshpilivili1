@@ -37,6 +37,10 @@ public class PaperElementExtensions {
         // This will automatically translate translatable sections
         // -->
         ElementTag.tagProcessor.registerStaticTag(ElementTag.class, "strip_color", (attribute, object) -> {
+            String plain = FormattedTextHelper.stripSimpleColors(object.asString());
+            if (plain != null) {
+                return new ElementTag(plain, true);
+            }
             return new ElementTag(PlainTextComponentSerializer.plainText().serialize(FormattedTextHelper.parse(object.asString(), NamedTextColor.WHITE)), true);
         });
 
@@ -770,7 +774,7 @@ public class PaperElementExtensions {
                 i++;
                 continue;
             }
-            String hex;
+            int rgb;
             if (style == GradientStyle.RGB) {
                 // Based on https://stackoverflow.com/questions/22607043/color-gradient-algorithm/49321304#49321304
                 float newRed = r, newGreen = g, newBlue = b;
@@ -784,7 +788,7 @@ public class PaperElementExtensions {
                 newRed = ColorTag.toSRGB(newRed);
                 newGreen = ColorTag.toSRGB(newGreen);
                 newBlue = ColorTag.toSRGB(newBlue);
-                hex = Integer.toHexString((((int) newRed) << 16) | (((int) newGreen) << 8) | ((int) newBlue));
+                rgb = (((int) newRed) << 16) | (((int) newGreen) << 8) | ((int) newBlue);
                 x += xMove;
             }
             else {
@@ -792,9 +796,15 @@ public class PaperElementExtensions {
                 hsbHelper[1] = (int)g;
                 hsbHelper[2] = (int)b;
                 ColorTag currentColor = ColorTag.fromHSB(hsbHelper);
-                hex = Integer.toHexString(currentColor.asRGB());
+                rgb = currentColor.asRGB();
             }
-            output.append(FormattedTextHelper.stringifyRGBSpigot(hex)).append(addedFormat).append(str.charAt(i));
+            if ((rgb & 0xFF000000) == 0) {
+                FormattedTextHelper.appendRGBSpigot(output, rgb);
+            }
+            else {
+                output.append(FormattedTextHelper.stringifyRGBSpigot(Integer.toHexString(rgb)));
+            }
+            output.append(addedFormat).append(str.charAt(i));
             r += rMove;
             g += gMove;
             b += bMove;

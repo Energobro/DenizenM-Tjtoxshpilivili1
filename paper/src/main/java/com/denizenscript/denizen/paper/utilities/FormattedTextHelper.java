@@ -332,6 +332,13 @@ public class FormattedTextHelper {
         return cleanRedundantCodes(output);
     }
 
+    public static void appendRGBSpigot(StringBuilder builder, int rgb) {
+        builder.append(LEGACY_SECTION).append('x');
+        for (int shift = 20; shift >= 0; shift -= 4) {
+            builder.append(LEGACY_SECTION).append(HEX_LOWER[(rgb >> shift) & 0xF]);
+        }
+    }
+
     public static String stringifyRGBSpigot(String hex) {
         StringBuilder hexBuilder = new StringBuilder(7);
         hexBuilder.append('x');
@@ -688,6 +695,48 @@ public class FormattedTextHelper {
 
     public static TextComponent.Builder getCleanRef() {
         return Component.text().style(CLEAN_BASE_STYLE);
+    }
+
+    public static String stripSimpleColors(String str) {
+        str = CoreUtilities.clearNBSPs(str);
+        if (str.contains("://")) {
+            return null;
+        }
+        if (str.indexOf(LEGACY_SECTION) == -1) {
+            return str;
+        }
+        str = cleanRedundantCodes(str);
+        if (str.length() >= 512 || str.contains(LEGACY_SECTION + "[")) {
+            return null;
+        }
+        StringBuilder output = new StringBuilder(str.length());
+        int start = 0;
+        int code = str.indexOf(LEGACY_SECTION);
+        while (code != -1 && code + 1 < str.length()) {
+            char c = str.charAt(code + 1);
+            if ((c == 'x' || c == 'X') && code + 13 < str.length()) {
+                if (isHexColorCode(str, code)) {
+                    output.append(str, start, code);
+                    code += 12;
+                    start = code + 2;
+                }
+            }
+            else if (allowedCharCodes.isMatch(c)) {
+                output.append(str, start, code);
+                start = code + 2;
+            }
+            code = str.indexOf(LEGACY_SECTION, code + 1);
+        }
+        return output.append(str, Math.min(start, str.length()), str.length()).toString();
+    }
+
+    private static boolean isHexColorCode(String str, int start) {
+        for (int i = 1; i <= 6; i++) {
+            if (str.charAt(start + i * 2) != LEGACY_SECTION || !hexMatcher.isMatch(str.charAt(start + 1 + i * 2))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static Component parseSimpleColorsOnly(String str) {

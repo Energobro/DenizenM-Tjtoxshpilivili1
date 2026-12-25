@@ -173,7 +173,14 @@ public class DenizenCommand extends Command {
                 npc = new NPCTag(citizen);
             }
         }
-        script.runCommandScript(player, npc, context);
+        DenizenCommandSender outerSender = DenizenCommandSender.answeringScript;
+        DenizenCommandSender.answeringScript = commandSender instanceof DenizenCommandSender capturingSender ? capturingSender : null;
+        try {
+            script.runCommandScript(player, npc, context);
+        }
+        finally {
+            DenizenCommandSender.answeringScript = outerSender;
+        }
         return true;
     }
 

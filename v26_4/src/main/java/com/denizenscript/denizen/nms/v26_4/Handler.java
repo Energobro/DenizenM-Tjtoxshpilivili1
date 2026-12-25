@@ -37,6 +37,8 @@ import com.mojang.authlib.properties.Property;
 import com.mojang.serialization.DynamicOps;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.minecraft.SharedConstants;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Rotations;
@@ -66,11 +68,14 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.craftbukkit.CraftRegistry;
 import org.bukkit.craftbukkit.CraftServer;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.block.data.CraftBlockData;
 import org.bukkit.craftbukkit.boss.CraftBossBar;
+import org.bukkit.craftbukkit.command.ProxiedNativeCommandSender;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.craftbukkit.inventory.CraftInventory;
 import org.bukkit.craftbukkit.inventory.CraftInventoryCustom;
@@ -173,6 +178,38 @@ public class Handler extends NMSHandler {
             Debug.echoError(e);
             return null;
         }
+    }
+
+    @Override
+    public CommandSender getConsoleProxy(ConsoleCommandSender sender) {
+        MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
+        CommandSource source = new CommandSource() {
+            @Override
+            public void sendSystemMessage(Component message) {
+                sender.sendMessage(CraftChatMessage.fromComponent(message));
+            }
+
+            @Override
+            public boolean acceptsSuccess() {
+                return server.acceptsSuccess();
+            }
+
+            @Override
+            public boolean acceptsFailure() {
+                return server.acceptsFailure();
+            }
+
+            @Override
+            public boolean shouldInformAdmins() {
+                return server.shouldInformAdmins();
+            }
+
+            @Override
+            public CommandSender getBukkitSender(CommandSourceStack stack) {
+                return sender;
+            }
+        };
+        return new ProxiedNativeCommandSender(server.createCommandSourceStack().withSource(source), sender, sender);
     }
 
     @Override

@@ -9,6 +9,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
@@ -126,6 +128,10 @@ public abstract class NMSHandler {
     public abstract BiomeNMS getBiomeAtIfLoaded(World world, int x, int y, int z);
 
     public abstract double[] getRecentTps();
+
+    public CommandSender getConsoleProxy(ConsoleCommandSender sender) {
+        return sender;
+    }
 
     public abstract String getTitle(Inventory inventory);
 

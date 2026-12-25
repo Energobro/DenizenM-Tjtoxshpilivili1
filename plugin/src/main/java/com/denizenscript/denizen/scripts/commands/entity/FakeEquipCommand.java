@@ -17,6 +17,9 @@ import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.commands.AbstractCommand;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -209,6 +212,40 @@ public class FakeEquipCommand extends AbstractCommand {
         hasGlobalOverrides = globalMap != null && !globalMap.isEmpty();
     }
 
+    private static void resendEquipment(Player viewer, LivingEntity entity, EquipmentOverride changed, boolean ended) {
+        if (changed == null || !viewer.equals(entity)) {
+            NMSHandler.packetHelper.resetEquipment(viewer, entity);
+            return;
+        }
+        if (ended && changed.hand != null) {
+            viewer.updateInventory();
+            return;
+        }
+        EntityEquipment equipment = entity.getEquipment();
+        Map<EquipmentSlot, ItemStack> slots = new EnumMap<>(EquipmentSlot.class);
+        if (changed.hand != null) {
+            slots.put(EquipmentSlot.HAND, equipment.getItemInMainHand());
+        }
+        if (changed.offhand != null) {
+            slots.put(EquipmentSlot.OFF_HAND, equipment.getItemInOffHand());
+        }
+        if (changed.head != null) {
+            slots.put(EquipmentSlot.HEAD, equipment.getHelmet());
+        }
+        if (changed.chest != null) {
+            slots.put(EquipmentSlot.CHEST, equipment.getChestplate());
+        }
+        if (changed.legs != null) {
+            slots.put(EquipmentSlot.LEGS, equipment.getLeggings());
+        }
+        if (changed.boots != null) {
+            slots.put(EquipmentSlot.FEET, equipment.getBoots());
+        }
+        if (!slots.isEmpty()) {
+            viewer.sendEquipmentChange(entity, slots);
+        }
+    }
+
     @Override
     public void execute(ScriptEntry scriptEntry) {
         NetworkInterceptHelper.enable();
@@ -286,7 +323,7 @@ public class FakeEquipCommand extends AbstractCommand {
                                         }
                                         Player onlinePlayer = player.getPlayerEntity();
                                         if (onlinePlayer != null) {
-                                            NMSHandler.packetHelper.resetEquipment(onlinePlayer, livingEntity);
+                                            resendEquipment(onlinePlayer, livingEntity, entityData, true);
                                         }
                                     }
                                 }
@@ -296,7 +333,7 @@ public class FakeEquipCommand extends AbstractCommand {
                 }
                 Player onlinePlayer = player.getPlayerEntity();
                 if (onlinePlayer != null) {
-                    NMSHandler.packetHelper.resetEquipment(onlinePlayer, livingEntity);
+                    resendEquipment(onlinePlayer, livingEntity, entityData, isReset);
                 }
             }
         }

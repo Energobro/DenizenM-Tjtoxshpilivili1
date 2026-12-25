@@ -59,7 +59,7 @@ import org.bukkit.util.*;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.function.Function;
-import java.util.stream.Collectors;
+import java.util.function.Predicate;
 
 public class LocationTag extends org.bukkit.Location implements VectorObject, ObjectTag, Notable, Adjustable, FlaggableObject {
 
@@ -219,6 +219,20 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
             }
             return null;
         }
+    }
+
+    public static boolean isFixedText(String text) {
+        int commas = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == ',') {
+                commas++;
+            }
+            else if ((c < '0' || c > '9') && c != '.' && c != '-') {
+                return false;
+            }
+        }
+        return commas > 0;
     }
 
     public static boolean matches(String string) {
@@ -841,6 +855,83 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
     @Override
     public Object getJavaObject() {
         return clone();
+    }
+
+    private static final StringHolder RAY_RANGE = new StringHolder("range"), RAY_RETURN = new StringHolder("return"), RAY_DEFAULT = new StringHolder("default"),
+            RAY_FLUIDS = new StringHolder("fluids"), RAY_NONSOLIDS = new StringHolder("nonsolids"), RAY_ENTITIES = new StringHolder("entities"),
+            RAY_RAYSIZE = new StringHolder("raysize"), RAY_BLOCKS = new StringHolder("blocks"), RAY_IGNORE = new StringHolder("ignore"),
+            RAY_IGNORE_BLOCKS = new StringHolder("ignore_blocks");
+
+    private static double rayNumber(MapTag input, StringHolder key, double defaultValue) {
+        ObjectTag value = input.getObject(key);
+        return value == null ? defaultValue : value.asElement().asDouble();
+    }
+
+    private static boolean rayFlag(MapTag input, StringHolder key, boolean defaultValue) {
+        ObjectTag value = input.getObject(key);
+        return value == null ? defaultValue : value.asElement().asBoolean();
+    }
+
+    private static String rayText(MapTag input, StringHolder key, String defaultValue) {
+        ObjectTag value = input.getObject(key);
+        return value == null ? defaultValue : value.asElement().asString();
+    }
+
+    private static Set<UUID> rayIgnoredIds(MapTag input, TagContext context) {
+        ObjectTag value = input.getObject(RAY_IGNORE);
+        if (value == null) {
+            return Set.of();
+        }
+        ListTag ignore = value.asType(ListTag.class, context);
+        Set<UUID> result = new HashSet<>();
+        for (EntityTag entity : ignore.filter(EntityTag.class, context)) {
+            result.add(entity.getUUID());
+        }
+        return result;
+    }
+
+    private static Predicate<Block> ignoredBlocksFilter(ObjectTag input, TagContext context) {
+        EnumSet<Material> exact = EnumSet.noneOf(Material.class);
+        List<String> matchers = new ArrayList<>();
+        List<ObjectTag> entries = input instanceof ListTag ? ((ListTag) input).objectForms : Collections.singletonList(input);
+        for (ObjectTag entry : entries) {
+            if (entry instanceof MaterialTag) {
+                exact.add(((MaterialTag) entry).getMaterial());
+                continue;
+            }
+            String matcher = entry.toString();
+            if (matcher.regionMatches(true, 0, "m@", 0, 2)) {
+                matcher = matcher.substring(2);
+            }
+            if (matcher.isEmpty()) {
+                continue;
+            }
+            Material material = Material.getMaterial(CoreUtilities.toUpperCase(matcher));
+            if (material != null) {
+                exact.add(material);
+            }
+            else {
+                matchers.add(matcher);
+            }
+        }
+        if (exact.isEmpty() && matchers.isEmpty()) {
+            return null;
+        }
+        return (block) -> {
+            if (exact.contains(block.getType())) {
+                return false;
+            }
+            if (matchers.isEmpty()) {
+                return true;
+            }
+            MaterialTag material = new MaterialTag(block);
+            for (String matcher : matchers) {
+                if (material.tryAdvancedMatcher(matcher, context)) {
+                    return false;
+                }
+            }
+            return true;
+        };
     }
 
     public static void register() {
@@ -1782,7 +1873,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         });
 
         // <--[tag]
-        // @attribute <LocationTag.ray_trace[(range=<#.#>/{200});(return=<{precise}/block/normal>);(default=<{null}/air>);(fluids=<true/{false}>);(nonsolids=<true/{false}>);(entities=<matcher>);(ignore=<entity>|...);(raysize=<#.#>/{0})]>
+        // @attribute <LocationTag.ray_trace[(range=<#.#>/{200});(return=<{precise}/block/normal>);(default=<{null}/air>);(fluids=<true/{false}>);(nonsolids=<true/{false}>);(entities=<matcher>);(ignore=<entity>|...);(raysize=<#.#>/{0});(ignore_blocks=<matcher>|...)]>
         // @returns LocationTag
         // @synonyms LocationTag.raycast, LocationTag.raytrace, LocationTag.ray_cast
         // @group world
@@ -1806,6 +1897,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // entities: (defaults to none) specify an entity matcher for entities to count as blocking the trace, "*" for any entity counts, or leave off (or empty) to ignore entities.
         // ignore: (defaults to none) optional list of EntityTags to ignore even if they match the matcher.
         // raysize: (defaults to 0) sets the radius of the ray being used to trace entities (and NOT for blocks!).
+        // ignore_blocks: (defaults to none) a material matcher, or a list of material matchers, for blocks the trace passes through as if they were air, like "*glass*|*_pane|*leaves". A fluid inside such a block is passed through too.
         //
         // @example
         // # Destroys whatever solid block the player is looking at.
@@ -1823,28 +1915,44 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // - if <[hit]> != null:
         //     - playeffect effect:flame offset:0 at:<[hit].points_between[<[hit].forward[2]>].distance[0.2]>
         //
+        // @example
+        // # Finds the block the player is looking at, seeing through glass, glass panes and leaves.
+        // - define target <player.eye_location.ray_trace[return=block;ignore_blocks=*glass*|*_pane|*leaves]||null>
+        //
         // -->
         tagProcessor.registerTag(LocationTag.class, "ray_trace", (attribute, object) -> {
             if (object.getWorld() == null) {
                 return null;
             }
             MapTag input = attribute.inputParameterMap();
-            double range = input.getElement("range", "200").asDouble();
-            String returnMode = input.getElement("return", "precise").asString();
-            String defaultMode = input.getElement("default", "null").asString();
-            boolean fluids = input.getElement("fluids", "false").asBoolean();
-            boolean nonsolids = input.getElement("nonsolids", "false").asBoolean();
-            String entitiesMatcher = input.getElement("entities", "").asString();
-            double raySize = input.getElement("raysize", "0").asDouble();
-            List<EntityTag> ignore = input.getObjectAs("ignore", ListTag.class, attribute.context, ListTag::new).filter(EntityTag.class, attribute.context);
-            HashSet<UUID> ignoreIds = ignore.stream().map(EntityTag::getUUID).collect(Collectors.toCollection(HashSet::new));
+            double range = rayNumber(input, RAY_RANGE, 200);
+            String returnMode = rayText(input, RAY_RETURN, "precise");
+            String defaultMode = rayText(input, RAY_DEFAULT, "null");
+            boolean fluids = rayFlag(input, RAY_FLUIDS, false);
+            boolean nonsolids = rayFlag(input, RAY_NONSOLIDS, false);
+            String entitiesMatcher = rayText(input, RAY_ENTITIES, "");
+            double raySize = rayNumber(input, RAY_RAYSIZE, 0);
+            Set<UUID> ignoreIds = rayIgnoredIds(input, attribute.context);
+            ObjectTag ignoreBlocksInput = input.getObject(RAY_IGNORE_BLOCKS);
+            Predicate<Block> blockFilter = ignoreBlocksInput == null ? null : ignoredBlocksFilter(ignoreBlocksInput, attribute.context);
             Vector direction = object.getDirection();
             RayTraceResult traced;
             if (entitiesMatcher.isEmpty()) {
-                traced = object.getWorld().rayTraceBlocks(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids);
+                if (blockFilter == null) {
+                    traced = object.getWorld().rayTraceBlocks(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids);
+                }
+                else {
+                    traced = object.getWorld().rayTraceBlocks(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, blockFilter);
+                }
             }
             else {
-                traced = object.getWorld().rayTrace(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, raySize, (e) -> !ignoreIds.contains(e.getUniqueId()) && new EntityTag(e).tryAdvancedMatcher(entitiesMatcher, attribute.context));
+                Predicate<Entity> entityFilter = (e) -> !ignoreIds.contains(e.getUniqueId()) && new EntityTag(e).tryAdvancedMatcher(entitiesMatcher, attribute.context);
+                if (blockFilter == null) {
+                    traced = object.getWorld().rayTrace(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, raySize, entityFilter);
+                }
+                else {
+                    traced = object.getWorld().rayTrace(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, raySize, entityFilter, blockFilter);
+                }
             }
             if (traced != null) {
                 LocationTag result = null;
@@ -1878,7 +1986,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         });
 
         // <--[tag]
-        // @attribute <LocationTag.ray_trace_target[(range=<#.#>/{200});(blocks=<{true}/false>);(fluids=<true/{false}>);(nonsolids=<true/{false}>);(entities=<matcher>);(ignore=<entity>|...);(raysize=<#.#>/{0})]>
+        // @attribute <LocationTag.ray_trace_target[(range=<#.#>/{200});(blocks=<{true}/false>);(fluids=<true/{false}>);(nonsolids=<true/{false}>);(entities=<matcher>);(ignore=<entity>|...);(raysize=<#.#>/{0});(ignore_blocks=<matcher>|...)]>
         // @returns EntityTag
         // @synonyms LocationTag.raycast_target, LocationTag.raytrace_target, LocationTag.ray_cast_target
         // @group world
@@ -1894,6 +2002,7 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // entities: (defaults to none) specify an entity matcher for entities to ray trace for. Any non-matching entities along the way are ignored. Leave blank to match any entity.
         // ignore: (defaults to none) optional list of EntityTags to ignore even if they match the matcher.
         // raysize: (defaults to 0) sets the radius of the ray being used to trace entities.
+        // ignore_blocks: (defaults to none) a material matcher, or a list of material matchers, for blocks the trace passes through as if they were air, like "*glass*|*_pane|*leaves". A fluid inside such a block is passed through too.
         //
         // @example
         // # Removes the entity a player is looking at.
@@ -1911,29 +2020,38 @@ public class LocationTag extends org.bukkit.Location implements VectorObject, Ob
         // - if <[target]> != null:
         //     - adjust <[target]> glowing:true
         //
+        // @example
+        // # Returns any player the NPC can see, including through glass and leaves.
+        // - define target <npc.eye_location.ray_trace_target[entities=player;ignore_blocks=*glass*|*_pane|*leaves]||null>
+        //
         // -->
         tagProcessor.registerTag(EntityTag.class, "ray_trace_target", (attribute, object) -> {
             if (object.getWorld() == null) {
                 return null;
             }
             MapTag input = attribute.inputParameterMap();
-            double range = input.getElement("range", "200").asDouble();
-            boolean blocks = input.getElement("blocks", "true").asBoolean();
-            boolean fluids = input.getElement("fluids", "false").asBoolean();
-            boolean nonsolids = input.getElement("nonsolids", "false").asBoolean();
-            String entitiesMatcher = input.getElement("entities", "").asString();
-            double raySize = input.getElement("raysize", "0").asDouble();
-            List<EntityTag> ignore = input.getObjectAs("ignore", ListTag.class, attribute.context, ListTag::new).filter(EntityTag.class, attribute.context);
-            HashSet<UUID> ignoreIds = ignore.stream().map(EntityTag::getUUID).collect(Collectors.toCollection(HashSet::new));
+            double range = rayNumber(input, RAY_RANGE, 200);
+            boolean blocks = rayFlag(input, RAY_BLOCKS, true);
+            boolean fluids = rayFlag(input, RAY_FLUIDS, false);
+            boolean nonsolids = rayFlag(input, RAY_NONSOLIDS, false);
+            String entitiesMatcher = rayText(input, RAY_ENTITIES, "");
+            double raySize = rayNumber(input, RAY_RAYSIZE, 0);
+            Set<UUID> ignoreIds = rayIgnoredIds(input, attribute.context);
+            ObjectTag ignoreBlocksInput = blocks ? input.getObject(RAY_IGNORE_BLOCKS) : null;
+            Predicate<Block> blockFilter = ignoreBlocksInput == null ? null : ignoredBlocksFilter(ignoreBlocksInput, attribute.context);
             Vector direction = object.getDirection();
             RayTraceResult traced;
             if (!blocks) {
                 traced = object.getWorld().rayTraceEntities(object, direction, range, raySize,
                         (e) -> !ignoreIds.contains(e.getUniqueId()) && (entitiesMatcher.isEmpty() || new EntityTag(e).tryAdvancedMatcher(entitiesMatcher, attribute.context)));
             }
-            else {
+            else if (blockFilter == null) {
                 traced = object.getWorld().rayTrace(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, raySize,
                         (e) -> !ignoreIds.contains(e.getUniqueId()) && (entitiesMatcher.isEmpty() || new EntityTag(e).tryAdvancedMatcher(entitiesMatcher, attribute.context)));
+            }
+            else {
+                traced = object.getWorld().rayTrace(object, direction, range, fluids ? FluidCollisionMode.ALWAYS : FluidCollisionMode.NEVER, !nonsolids, raySize,
+                        (e) -> !ignoreIds.contains(e.getUniqueId()) && (entitiesMatcher.isEmpty() || new EntityTag(e).tryAdvancedMatcher(entitiesMatcher, attribute.context)), blockFilter);
             }
             if (traced != null && traced.getHitEntity() != null) {
                 return new EntityTag(traced.getHitEntity());

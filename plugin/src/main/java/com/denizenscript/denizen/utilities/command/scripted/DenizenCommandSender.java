@@ -1,9 +1,12 @@
 package com.denizenscript.denizen.utilities.command.scripted;
 
+import com.denizenscript.denizencore.objects.core.ListTag;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.md_5.bungee.api.chat.BaseComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
+import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.conversations.Conversation;
 import org.bukkit.conversations.ConversationAbandonedEvent;
@@ -22,21 +25,64 @@ import java.util.UUID;
  */
 public class DenizenCommandSender implements ConsoleCommandSender {
 
+    static DenizenCommandSender answeringScript = null;
+
+    public static CommandSender getConsole() {
+        DenizenCommandSender sender = answeringScript;
+        return sender != null && Bukkit.isPrimaryThread() ? sender : Bukkit.getConsoleSender();
+    }
+
     private ArrayList<String> output = new ArrayList<>();
 
     public boolean silent = false;
+
+    private final Spigot spigot = new Spigot() {
+        @Override
+        public void sendMessage(BaseComponent component) {
+            DenizenCommandSender.this.sendMessage(BaseComponent.toLegacyText(component));
+        }
+
+        @Override
+        public void sendMessage(BaseComponent... components) {
+            DenizenCommandSender.this.sendMessage(BaseComponent.toLegacyText(components));
+        }
+
+        @Override
+        public void sendMessage(UUID sender, BaseComponent component) {
+            sendMessage(component);
+        }
+
+        @Override
+        public void sendMessage(UUID sender, BaseComponent... components) {
+            sendMessage(components);
+        }
+    };
 
     public ArrayList<String> getOutput() {
         return output;
     }
 
+    public ListTag getOutputList() {
+        synchronized (output) {
+            return new ListTag(output);
+        }
+    }
+
     public void clearOutput() {
-        output.clear();
+        synchronized (output) {
+            output.clear();
+        }
+    }
+
+    private void capture(String text) {
+        synchronized (output) {
+            output.add(text);
+        }
     }
 
     @Override
     public void sendMessage(String s) {
-        output.add(s);
+        capture(s);
         if (!silent) {
             Bukkit.getServer().getConsoleSender().sendMessage(s);
         }
@@ -51,7 +97,7 @@ public class DenizenCommandSender implements ConsoleCommandSender {
 
     @Override
     public void sendMessage(UUID uuid, String s) {
-        output.add(s);
+        capture(s);
         if (!silent) {
             Bukkit.getServer().getConsoleSender().sendMessage(uuid, s);
         }
@@ -59,7 +105,9 @@ public class DenizenCommandSender implements ConsoleCommandSender {
 
     @Override
     public void sendMessage(UUID uuid, String[] strings) {
-        output.addAll(Arrays.asList(strings));
+        synchronized (output) {
+            output.addAll(Arrays.asList(strings));
+        }
         if (!silent) {
             Bukkit.getServer().getConsoleSender().sendMessage(uuid, strings);
         }
@@ -72,7 +120,7 @@ public class DenizenCommandSender implements ConsoleCommandSender {
 
     @Override
     public void sendMessage(Component message) {
-        output.add(LegacyComponentSerializer.legacySection().serialize(message));
+        capture(LegacyComponentSerializer.legacySection().serialize(message));
         if (!silent) {
             Bukkit.getServer().getConsoleSender().sendMessage(message);
         }
@@ -90,7 +138,7 @@ public class DenizenCommandSender implements ConsoleCommandSender {
 
     @Override
     public Spigot spigot() {
-        return Bukkit.getServer().getConsoleSender().spigot();
+        return spigot;
     }
 
     @Override

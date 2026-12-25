@@ -2,11 +2,23 @@ package com.denizenscript.denizen.utilities.flags;
 
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.nms.NMSHandler;
+import com.denizenscript.denizen.objects.ItemTag;
+import com.denizenscript.denizen.objects.LocationTag;
+import com.denizenscript.denizen.objects.MaterialTag;
+import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.utilities.DataPersistenceHelper;
 import com.denizenscript.denizencore.flags.MapTagBasedFlagTracker;
 import com.denizenscript.denizencore.objects.ObjectFetcher;
 import com.denizenscript.denizencore.objects.ObjectTag;
+import com.denizenscript.denizencore.objects.core.BinaryTag;
+import com.denizenscript.denizencore.objects.core.ColorTag;
+import com.denizenscript.denizencore.objects.core.DurationTag;
+import com.denizenscript.denizencore.objects.core.ElementTag;
+import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.objects.core.MapTag;
+import com.denizenscript.denizencore.objects.core.QuaternionTag;
+import com.denizenscript.denizencore.objects.core.TimeTag;
+import com.denizenscript.denizencore.objects.notable.NoteManager;
 import com.denizenscript.denizencore.utilities.AsciiMatcher;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
 import org.bukkit.NamespacedKey;
@@ -47,6 +59,33 @@ public class DataPersistenceFlagTracker extends MapTagBasedFlagTracker {
 
     private static final AtomicLong parsedRootMapsChars = new AtomicLong();
 
+    private static boolean isSelfContained(ObjectTag value) {
+        if (value instanceof ElementTag element) {
+            return !CoreUtilities.contains(element.asString(), '@');
+        }
+        if (value instanceof MapTag map) {
+            for (ObjectTag entry : map.values()) {
+                if (!isSelfContained(entry)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (value instanceof ListTag list) {
+            for (ObjectTag entry : list.objectForms) {
+                if (!isSelfContained(entry)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (value instanceof LocationTag location) {
+            return NoteManager.getSavedId(location) == null;
+        }
+        return value instanceof TimeTag || value instanceof DurationTag || value instanceof ItemTag || value instanceof MaterialTag
+                || value instanceof PlayerTag || value instanceof ColorTag || value instanceof QuaternionTag || value instanceof BinaryTag;
+    }
+
     @Override
     public MapTag getRootMap(String key) {
         String keyName = keyPrefix + cleanKeyName(key);
@@ -73,6 +112,9 @@ public class DataPersistenceFlagTracker extends MapTagBasedFlagTracker {
         }
         if (!(parsed instanceof MapTag map)) {
             return (MapTag) parsed;
+        }
+        if (!isSelfContained(map)) {
+            return map;
         }
         if (parsedRootMaps.size() >= PARSED_ROOT_MAPS_LIMIT || parsedRootMapsChars.addAndGet(raw.length()) > PARSED_ROOT_MAPS_CHARS_LIMIT) {
             parsedRootMaps.clear();

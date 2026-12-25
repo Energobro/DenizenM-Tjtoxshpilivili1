@@ -9,7 +9,6 @@ import com.denizenscript.denizen.utilities.packets.NetworkInterceptHelper;
 import com.denizenscript.denizencore.exceptions.InvalidArgumentsException;
 import com.denizenscript.denizencore.objects.Argument;
 import com.denizenscript.denizencore.objects.core.ElementTag;
-import com.denizenscript.denizencore.objects.core.ListTag;
 import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.commands.AbstractCommand;
 import com.denizenscript.denizencore.utilities.CoreUtilities;
@@ -62,7 +61,7 @@ public class ExecuteCommand extends AbstractCommand {
     // Usually the 'execute' command should be reserved for interacting with external plugins.
     //
     // @Tags
-    // <entry[saveName].output> returns the output to an as_server sender.
+    // <entry[saveName].output> returns the output to an as_server sender. Only contains what the command answered right away, not what it answers later on.
     //
     // @Usage
     // Use to execute the save-all command as the server.
@@ -79,18 +78,13 @@ public class ExecuteCommand extends AbstractCommand {
 
     public static final Class<?> VANILLA_COMMAND_WRAPPER = ReflectionHelper.getClassOrThrow("org.bukkit.craftbukkit.command.VanillaCommandWrapper");
 
-    private CommandSender feedbackSender;
-
-    private CommandSender getServerSenderFor(String commandLine) {
+    private static CommandSender getServerSenderFor(DenizenCommandSender sender, String commandLine) {
         int space = commandLine.indexOf(' ');
         Command command = Bukkit.getCommandMap().getCommand(space == -1 ? commandLine : commandLine.substring(0, space));
         if (!VANILLA_COMMAND_WRAPPER.isInstance(command)) {
-            return dcs;
+            return NMSHandler.instance.getConsoleProxy(sender);
         }
-        if (feedbackSender == null) {
-            feedbackSender = Bukkit.createCommandSender(message -> dcs.sendMessage(message));
-        }
-        return feedbackSender;
+        return Bukkit.createCommandSender(message -> sender.sendMessage(message));
     }
     // Copy-on-write, as the chat packet handler reads this on whatever thread sent the message - which an async script's own thread now can be -
     // while this command adds and removes on the main thread. Silencing is rare and reading is not, which is exactly what this list type is for.
@@ -245,14 +239,15 @@ public class ExecuteCommand extends AbstractCommand {
                 }
                 break;
             case AS_SERVER:
-                dcs.clearOutput();
-                dcs.silent = silent;
-                ServerCommandEvent sce = new ServerCommandEvent(dcs, command);
+                DenizenCommandSender sender = new DenizenCommandSender();
+                sender.silent = silent;
+                dcs = sender;
+                ServerCommandEvent sce = new ServerCommandEvent(sender, command);
                 Bukkit.getPluginManager().callEvent(sce);
                 if (!sce.isCancelled()) {
-                    Denizen.getInstance().getServer().dispatchCommand(getServerSenderFor(sce.getCommand()), sce.getCommand());
+                    Denizen.getInstance().getServer().dispatchCommand(getServerSenderFor(sender, sce.getCommand()), sce.getCommand());
                 }
-                scriptEntry.saveObject("output", new ListTag(dcs.getOutput()));
+                scriptEntry.saveObject("output", sender.getOutputList());
                 break;
         }
     }

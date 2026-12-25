@@ -802,7 +802,7 @@ public class CommonRegistries {
         // Returns a location object constructed from the input value.
         // Refer to <@link objecttype LocationTag>.
         // -->
-        TYPE_LOCATION = ObjectFetcher.registerWithObjectFetcher(LocationTag.class, LocationTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().generateBaseTag(); // l@
+        TYPE_LOCATION = ObjectFetcher.registerWithObjectFetcher(LocationTag.class, LocationTag.tagProcessor).setAsNOtherCode().setCanConvertStatic().setRepeatableText(LocationTag::isFixedText, LocationTag::clone).generateBaseTag(); // l@
 
         // <--[tag]
         // @attribute <material[<material>]>
