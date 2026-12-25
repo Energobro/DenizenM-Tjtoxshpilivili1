@@ -173,7 +173,7 @@ An implementation of the Denizen Scripting Language for Paper servers, with stro
   * Added `source:<entity>` parameter to play sound directly from an entity, causing the audio to follow its movement and automatically stop if the entity dies.
   * Added `targets:<player>|...` parameter to specify which players hear the sound, which also offloads execution from the main server thread.
   * Usage examples:
-    * Sound following an entity - `playsound <location> sound:<sound> source:<entity>`
+    * Sound following an entity - `playsound sound:<sound> source:<entity>`
     * Targeted off-thread play - `playsound <location> sound:<sound> targets:<player>`
 * **Run / Runlater:**
   * Added `async` argument to run the scheduled script in its own asynchronous queue when executed.
