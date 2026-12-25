@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.scripts.commands.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.exceptions.InvalidArgumentsRuntimeException;
@@ -125,8 +123,7 @@ public class CastCommand extends AbstractCommand {
         remove = remove || cancel;
         PotionEffect potion = null;
         if (!remove) {
-            // 32,780+ ticks shows up as infinite before 1.19
-            int ticks = duration.getSeconds() != 0d ? duration.getTicksAsInt() : NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) ? PotionEffect.INFINITE_DURATION : Integer.MAX_VALUE;
+            int ticks = duration.getSeconds() != 0d ? duration.getTicksAsInt() : PotionEffect.INFINITE_DURATION;
             potion = new PotionEffect(effectType, ticks, amplifier.asInt(), !noAmbient, !hideParticles, !noIcon);
         }
         for (EntityTag entity : entities) {

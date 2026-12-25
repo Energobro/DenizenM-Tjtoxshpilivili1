@@ -1,8 +1,6 @@
 package com.denizenscript.denizen.utilities.blocks;
 
 import com.denizenscript.denizen.Denizen;
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.LocationTag;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizen.objects.PlayerTag;
@@ -197,9 +195,6 @@ public class FakeBlock {
             World world = location.getWorld();
             if (world != null) {
                 scheduleChunkRefresh(world, chunkCoord);
-                if (!NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
-                    player.getPlayerEntity().sendBlockChange(location, location.getBlock().getBlockData());
-                }
             }
         }
     }
@@ -209,7 +204,7 @@ public class FakeBlock {
         this.material = material;
         World world = location.getWorld();
         if (world != null && player.hasChunkLoaded(location.getChunk())) {
-            if (sendNow || !NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
+            if (sendNow) {
                 player.getPlayerEntity().sendBlockChange(location, material.getModernData());
             }
             scheduleChunkRefresh(world, chunkCoord);

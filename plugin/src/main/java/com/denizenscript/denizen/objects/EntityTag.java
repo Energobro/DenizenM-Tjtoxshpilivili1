@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.objects;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.nms.abstracts.ProfileEditor;
 import com.denizenscript.denizen.nms.interfaces.EntityAnimation;
 import com.denizenscript.denizen.nms.interfaces.FakePlayer;
@@ -319,7 +318,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         String typeStr = data.get(0);
         // Handle custom DenizenEntityTypes
         DenizenEntityType type = DenizenEntityType.getByName(typeStr);
-        if (type == null && Settings.cache_legacySpigotNamesSupport && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
+        if (type == null && Settings.cache_legacySpigotNamesSupport) {
             String updatedTypeStr = NMSHandler.updateLegacyNameCached(EntityType.class, typeStr);
             if (!CoreUtilities.equalsIgnoreCase(typeStr, updatedTypeStr)) {
                 BukkitImplDeprecations.oldSpigotNames.warn(context);
@@ -1446,9 +1445,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         // Deprecated in favor of <@link tag EntityTag.equipment_map> with the 'body' key.
         // -->
         registerSpawnedOnlyTag(ItemTag.class, "horse_armor", (attribute, object) -> {
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.horseArmorTag.warn();
-            }
+            BukkitImplDeprecations.horseArmorTag.warn();
             if (object.getLivingEntity() instanceof Horse horse) {
                 return new ItemTag(horse.getInventory().getArmor());
             }
@@ -2953,240 +2950,237 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             return new ElementTag(humanEntity.isHandRaised());
         });
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
+        // <--[tag]
+        // @attribute <EntityTag.last_attack>
+        // @returns MapTag
+        // @description
+        // Returns an interaction entity's last attack interaction, if any.
+        // The returned map contains:
+        // - 'player' (PlayerTag): the player who interacted
+        // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
+        // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
+        // -->
+        registerSpawnedOnlyTag(MapTag.class, "last_attack", (attribute, object) -> {
+            if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
+                attribute.echoError("'EntityTag.last_attack' is only valid for interaction entities.");
+                return null;
+            }
+            return MultiVersionHelper1_19.interactionToMap(interaction.getLastAttack(), interaction.getWorld());
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.last_attack>
-            // @returns MapTag
-            // @description
-            // Returns an interaction entity's last attack interaction, if any.
-            // The returned map contains:
-            // - 'player' (PlayerTag): the player who interacted
-            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
-            // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
-            // -->
-            registerSpawnedOnlyTag(MapTag.class, "last_attack", (attribute, object) -> {
-                if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
-                    attribute.echoError("'EntityTag.last_attack' is only valid for interaction entities.");
-                    return null;
-                }
-                return MultiVersionHelper1_19.interactionToMap(interaction.getLastAttack(), interaction.getWorld());
-            });
+        // <--[tag]
+        // @attribute <EntityTag.last_interaction>
+        // @returns MapTag
+        // @description
+        // Returns an interaction entity's last right click interaction, if any.
+        // The returned map contains:
+        // - 'player' (PlayerTag): the player who interacted
+        // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
+        // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
+        // -->
+        registerSpawnedOnlyTag(MapTag.class, "last_interaction", (attribute, object) -> {
+            if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
+                attribute.echoError("'EntityTag.last_interaction' is only valid for interaction entities.");
+                return null;
+            }
+            return MultiVersionHelper1_19.interactionToMap(interaction.getLastInteraction(), interaction.getWorld());
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.last_interaction>
-            // @returns MapTag
-            // @description
-            // Returns an interaction entity's last right click interaction, if any.
-            // The returned map contains:
-            // - 'player' (PlayerTag): the player who interacted
-            // - 'duration' (DurationTag): the amount of time since the interaction. Note that this is a delta time (same limitations as <@link event delta time>), and may become inaccurate if the interaction entity changes worlds.
-            // - 'raw_game_time' (ElementTag(Number)): the raw game time the interaction occurred at, used to calculate the time above.
-            // -->
-            registerSpawnedOnlyTag(MapTag.class, "last_interaction", (attribute, object) -> {
-                if (!(object.getBukkitEntity() instanceof Interaction interaction)) {
-                    attribute.echoError("'EntityTag.last_interaction' is only valid for interaction entities.");
-                    return null;
-                }
-                return MultiVersionHelper1_19.interactionToMap(interaction.getLastInteraction(), interaction.getWorld());
-            });
+        // <--[tag]
+        // @attribute <EntityTag.highest_anger>
+        // @returns ElementTag(Number)
+        // @description
+        // Returns a warden's anger level at its current target, or its highest anger level.
+        // @example
+        // # Use to heal a warden if its highest anger level is above 80.
+        // - if <[warden].highest_anger> > 80:
+        //   - heal <[warden]>
+        // -->
+        tagProcessor.registerTag(ElementTag.class, "highest_anger", (attribute, object) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                return null;
+            }
+            return new ElementTag(warden.getAnger());
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.highest_anger>
-            // @returns ElementTag(Number)
-            // @description
-            // Returns a warden's anger level at its current target, or its highest anger level.
-            // @example
-            // # Use to heal a warden if its highest anger level is above 80.
-            // - if <[warden].highest_anger> > 80:
-            //   - heal <[warden]>
-            // -->
-            tagProcessor.registerTag(ElementTag.class, "highest_anger", (attribute, object) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    return null;
-                }
-                return new ElementTag(warden.getAnger());
-            });
+        // <--[tag]
+        // @attribute <EntityTag.anger_at[<entity>]>
+        // @returns ElementTag(Number)
+        // @mechanism EntityTag.anger_at
+        // @description
+        // Returns a warden's anger level at a specific entity.
+        // @example
+        // # Use to tell the linked player if a warden's anger at them is above 100.
+        // - if <[warden].anger_at[<player>]> > 100:
+        //   - narrate "The warden is angry!"
+        // -->
+        tagProcessor.registerTag(ElementTag.class, EntityTag.class, "anger_at", (attribute, object, param) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                return null;
+            }
+            Entity entity = param.getBukkitEntity();
+            if (entity == null) {
+                attribute.echoError("Invalid entity '" + param.debuggable() + "<W>' specified: must be spawned.");
+                return null;
+            }
+            return new ElementTag(warden.getAnger(entity));
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.anger_at[<entity>]>
-            // @returns ElementTag(Number)
-            // @mechanism EntityTag.anger_at
-            // @description
-            // Returns a warden's anger level at a specific entity.
-            // @example
-            // # Use to tell the linked player if a warden's anger at them is above 100.
-            // - if <[warden].anger_at[<player>]> > 100:
-            //   - narrate "The warden is angry!"
-            // -->
-            tagProcessor.registerTag(ElementTag.class, EntityTag.class, "anger_at", (attribute, object, param) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    return null;
-                }
-                Entity entity = param.getBukkitEntity();
-                if (entity == null) {
-                    attribute.echoError("Invalid entity '" + param.debuggable() + "<W>' specified: must be spawned.");
-                    return null;
-                }
-                return new ElementTag(warden.getAnger(entity));
-            });
+        // <--[tag]
+        // @attribute <EntityTag.anger_level>
+        // @returns ElementTag
+        // @description
+        // Returns a warden's current anger level, which will be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/Warden.AngerLevel.html>.
+        // @example
+        // # Use to get a warden's anger level and narrate it.
+        // - narrate "The warden is <[warden].anger_level.to_lowercase>!"
+        // -->
+        tagProcessor.registerTag(ElementTag.class, "anger_level", (attribute, object) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                return null;
+            }
+            return MultiVersionHelper1_19.getWardenAngerLevel(warden);
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.anger_level>
-            // @returns ElementTag
-            // @description
-            // Returns a warden's current anger level, which will be any of <@link url https://jd.papermc.io/paper/org/bukkit/entity/Warden.AngerLevel.html>.
-            // @example
-            // # Use to get a warden's anger level and narrate it.
-            // - narrate "The warden is <[warden].anger_level.to_lowercase>!"
-            // -->
-            tagProcessor.registerTag(ElementTag.class, "anger_level", (attribute, object) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    return null;
-                }
-                return MultiVersionHelper1_19.getWardenAngerLevel(warden);
-            });
+        // <--[tag]
+        // @attribute <EntityTag.angry_at>
+        // @returns EntityTag
+        // @description
+        // Returns the entity a warden is the most angry at, if any.
+        // @example
+        // # Use to kill the entity a warden is the most angry at.
+        // - kill <[warden].angry_at>
+        // -->
+        tagProcessor.registerTag(EntityFormObject.class, "angry_at", (attribute, object) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                return null;
+            }
+            Entity angryAt = warden.getEntityAngryAt();
+            return angryAt != null ? new EntityTag(angryAt).getDenizenObject() : null;
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.angry_at>
-            // @returns EntityTag
-            // @description
-            // Returns the entity a warden is the most angry at, if any.
-            // @example
-            // # Use to kill the entity a warden is the most angry at.
-            // - kill <[warden].angry_at>
-            // -->
-            tagProcessor.registerTag(EntityFormObject.class, "angry_at", (attribute, object) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    return null;
-                }
-                Entity angryAt = warden.getEntityAngryAt();
-                return angryAt != null ? new EntityTag(angryAt).getDenizenObject() : null;
-            });
+        // <--[mechanism]
+        // @object EntityTag
+        // @name clear_anger
+        // @input EntityTag
+        // @description
+        // Clears a warden's anger towards the input entity.
+        // @tags
+        // <EntityTag.anger_at[<entity>]>
+        // @example
+        // # Use to clear a warden's anger towards a specific entity.
+        // - adjust <[warden]> clear_anger:<[entity]>
+        // -->
+        tagProcessor.registerMechanism("clear_anger", false, EntityTag.class, (object, mechanism, input) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
+                return;
+            }
+            Entity entity = input.getBukkitEntity();
+            if (entity == null) {
+                mechanism.echoError("Invalid entity '" + input.debuggable() + "<W>' specified: must be spawned.");
+                return;
+            }
+            warden.clearAnger(entity);
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name clear_anger
-            // @input EntityTag
-            // @description
-            // Clears a warden's anger towards the input entity.
-            // @tags
-            // <EntityTag.anger_at[<entity>]>
-            // @example
-            // # Use to clear a warden's anger towards a specific entity.
-            // - adjust <[warden]> clear_anger:<[entity]>
-            // -->
-            tagProcessor.registerMechanism("clear_anger", false, EntityTag.class, (object, mechanism, input) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
-                    return;
-                }
-                Entity entity = input.getBukkitEntity();
-                if (entity == null) {
-                    mechanism.echoError("Invalid entity '" + input.debuggable() + "<W>' specified: must be spawned.");
-                    return;
-                }
-                warden.clearAnger(entity);
-            });
+        // <--[mechanism]
+        // @object EntityTag
+        // @name anger_at
+        // @input MapTag
+        // @description
+        // Sets a warden's anger towards a specific entity.
+        // The input map needs to have the following keys:
+        // - "entity", the entity to set anger for.
+        // - "anger", the amount of anger.
+        // See <@link mechanism EntityTag.clear_anger> for clearing anger.
+        // See <@link mechanism EntityTag.increase_anger> for increasing it.
+        // @tags
+        // <EntityTag.anger_at[<entity>]>
+        // @example
+        // # Use to set a warden's anger at a specific entity to 20.
+        // - adjust <[warden]> anger_at:[entity=<[entity]>;anger=20]
+        // -->
+        tagProcessor.registerMechanism("anger_at", false, MapTag.class, (object, mechanism, input) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
+                return;
+            }
+            ElementTag anger = input.getElement("anger");
+            EntityTag inputEntity = input.getObjectAs("entity", EntityTag.class, mechanism.context);
+            if (anger == null || inputEntity == null) {
+                mechanism.echoError("Invalid map input '" + input.debuggable() + "<W>' specified: must have 'anger' and 'entity' keys.");
+                return;
+            }
+            if (!anger.isInt()) {
+                mechanism.echoError("Invalid anger '" + anger + "' specified: must be a number.");
+                return;
+            }
+            Entity entity = inputEntity.getBukkitEntity();
+            if (entity == null) {
+                mechanism.echoError("Invalid entity '" + inputEntity.debuggable() + "<W>' specified: must be spawned.");
+                return;
+            }
+            warden.setAnger(entity, anger.asInt());
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name anger_at
-            // @input MapTag
-            // @description
-            // Sets a warden's anger towards a specific entity.
-            // The input map needs to have the following keys:
-            // - "entity", the entity to set anger for.
-            // - "anger", the amount of anger.
-            // See <@link mechanism EntityTag.clear_anger> for clearing anger.
-            // See <@link mechanism EntityTag.increase_anger> for increasing it.
-            // @tags
-            // <EntityTag.anger_at[<entity>]>
-            // @example
-            // # Use to set a warden's anger at a specific entity to 20.
-            // - adjust <[warden]> anger_at:[entity=<[entity]>;anger=20]
-            // -->
-            tagProcessor.registerMechanism("anger_at", false, MapTag.class, (object, mechanism, input) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
-                    return;
-                }
-                ElementTag anger = input.getElement("anger");
-                EntityTag inputEntity = input.getObjectAs("entity", EntityTag.class, mechanism.context);
-                if (anger == null || inputEntity == null) {
-                    mechanism.echoError("Invalid map input '" + input.debuggable() + "<W>' specified: must have 'anger' and 'entity' keys.");
-                    return;
-                }
-                if (!anger.isInt()) {
-                    mechanism.echoError("Invalid anger '" + anger + "' specified: must be a number.");
-                    return;
-                }
-                Entity entity = inputEntity.getBukkitEntity();
-                if (entity == null) {
-                    mechanism.echoError("Invalid entity '" + inputEntity.debuggable() + "<W>' specified: must be spawned.");
-                    return;
-                }
-                warden.setAnger(entity, anger.asInt());
-            });
+        // <--[mechanism]
+        // @object EntityTag
+        // @name increase_anger
+        // @input MapTag
+        // @description
+        // Increases a warden's anger towards a specific entity.
+        // The input map needs to have the following keys:
+        // - "entity", the entity to increase anger for.
+        // - "anger", the amount of anger to add.
+        // See <@link mechanism EntityTag.clear_anger> for clearing anger.
+        // See <@link mechanism EntityTag.anger_at> for setting it.
+        // @tags
+        // <EntityTag.anger_at[<entity>]>
+        // @example
+        // # Use to increase a warden's anger at a specific entity by 20.
+        // - adjust <[warden]> increase_anger:[entity=<[entity]>;anger=20]
+        // -->
+        tagProcessor.registerMechanism("increase_anger", false, MapTag.class, (object, mechanism, input) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
+                return;
+            }
+            ElementTag anger = input.getElement("anger");
+            EntityTag inputEntity = input.getObjectAs("entity", EntityTag.class, mechanism.context);
+            if (anger == null || inputEntity == null) {
+                mechanism.echoError("Invalid map input '" + input.debuggable() + "<W>' specified: must have 'anger' and 'entity' keys.");
+                return;
+            }
+            if (!anger.isInt()) {
+                mechanism.echoError("Invalid anger '" + anger + "' specified: must be a number.");
+                return;
+            }
+            Entity entity = inputEntity.getBukkitEntity();
+            if (entity == null) {
+                mechanism.echoError("Invalid entity '" + inputEntity.debuggable() + "<W>' specified: must be spawned.");
+                return;
+            }
+            warden.increaseAnger(entity, anger.asInt());
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name increase_anger
-            // @input MapTag
-            // @description
-            // Increases a warden's anger towards a specific entity.
-            // The input map needs to have the following keys:
-            // - "entity", the entity to increase anger for.
-            // - "anger", the amount of anger to add.
-            // See <@link mechanism EntityTag.clear_anger> for clearing anger.
-            // See <@link mechanism EntityTag.anger_at> for setting it.
-            // @tags
-            // <EntityTag.anger_at[<entity>]>
-            // @example
-            // # Use to increase a warden's anger at a specific entity by 20.
-            // - adjust <[warden]> increase_anger:[entity=<[entity]>;anger=20]
-            // -->
-            tagProcessor.registerMechanism("increase_anger", false, MapTag.class, (object, mechanism, input) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
-                    return;
-                }
-                ElementTag anger = input.getElement("anger");
-                EntityTag inputEntity = input.getObjectAs("entity", EntityTag.class, mechanism.context);
-                if (anger == null || inputEntity == null) {
-                    mechanism.echoError("Invalid map input '" + input.debuggable() + "<W>' specified: must have 'anger' and 'entity' keys.");
-                    return;
-                }
-                if (!anger.isInt()) {
-                    mechanism.echoError("Invalid anger '" + anger + "' specified: must be a number.");
-                    return;
-                }
-                Entity entity = inputEntity.getBukkitEntity();
-                if (entity == null) {
-                    mechanism.echoError("Invalid entity '" + inputEntity.debuggable() + "<W>' specified: must be spawned.");
-                    return;
-                }
-                warden.increaseAnger(entity, anger.asInt());
-            });
-
-            // <--[mechanism]
-            // @object EntityTag
-            // @name sense_disturbance
-            // @input LocationTag
-            // @description
-            // Makes a warden sense a disturbance at the input location.
-            // @example
-            // # Use to make a warden sense a disturbance at the linked player's location.
-            // - adjust <[warden]> sense_disturbance:<player.location>
-            // -->
-            registerSpawnedOnlyMechanism("sense_disturbance", false, LocationTag.class, (object, mechanism, input) -> {
-                if (!(object.getBukkitEntity() instanceof Warden warden)) {
-                    mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
-                    return;
-                }
-                warden.setDisturbanceLocation(input);
-            });
-        }
+        // <--[mechanism]
+        // @object EntityTag
+        // @name sense_disturbance
+        // @input LocationTag
+        // @description
+        // Makes a warden sense a disturbance at the input location.
+        // @example
+        // # Use to make a warden sense a disturbance at the linked player's location.
+        // - adjust <[warden]> sense_disturbance:<player.location>
+        // -->
+        registerSpawnedOnlyMechanism("sense_disturbance", false, LocationTag.class, (object, mechanism, input) -> {
+            if (!(object.getBukkitEntity() instanceof Warden warden)) {
+                mechanism.echoError("Cannot adjust '" + object.debuggable() + "<W>': must be a warden.");
+                return;
+            }
+            warden.setDisturbanceLocation(input);
+        });
 
         // <--[mechanism]
         // @object EntityTag
@@ -3269,133 +3263,130 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
             }
         });
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
+        // <--[mechanism]
+        // @object EntityTag
+        // @name start_using_hand
+        // @input ElementTag
+        // @description
+        // Forces an entity to start using one of its hands.
+        // Input is either HAND or OFF_HAND, defaults to HAND.
+        // -->
+        tagProcessor.registerMechanism("start_using_hand", false, (object, mechanism) -> {
+            if (!object.isLivingEntity()) {
+                mechanism.echoError("The 'start_using_hand' mechanism only works for living entities!");
+                return;
+            }
+            EquipmentSlot hand = mechanism.hasValue() ? mechanism.getValue().asEnum(EquipmentSlot.class) : EquipmentSlot.HAND;
+            if (hand != EquipmentSlot.HAND && hand != EquipmentSlot.OFF_HAND) {
+                mechanism.echoError("Invalid equipment slot '" + mechanism.getValue() + "' specified: must be HAND or OFF_HAND.");
+                return;
+            }
+            NMSHandler.entityHelper.startUsingItem(object.getLivingEntity(), hand);
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name start_using_hand
-            // @input ElementTag
-            // @description
-            // Forces an entity to start using one of its hands.
-            // Input is either HAND or OFF_HAND, defaults to HAND.
-            // -->
-            tagProcessor.registerMechanism("start_using_hand", false, (object, mechanism) -> {
+        // <--[mechanism]
+        // @object EntityTag
+        // @name stop_using_hand
+        // @input None
+        // @description
+        // Forces an entity to stop using either hand.
+        // -->
+        tagProcessor.registerMechanism("stop_using_hand", false, (object, mechanism) -> {
+            if (!object.isLivingEntity()) {
+                mechanism.echoError("The 'stop_using_hand' mechanism only works for living entities!");
+                return;
+            }
+            NMSHandler.entityHelper.stopUsingItem(object.getLivingEntity());
+        });
+
+        // <--[mechanism]
+        // @object EntityTag
+        // @name play_hurt_animation
+        // @input ElementTag(Decimal)
+        // @description
+        // Plays a hurt animation that makes the living entity flash red. When the entity is a player, you can change the direction the camera rotates.
+        // Damage direction is relative to the player, where 0 is in front, 90 is to the right, 180 is behind, and 270 is to the left.
+        // @example
+        // # The player's camera will rotate as if the player took damage from the right and the player will flash red.
+        // - adjust <player> play_hurt_animation:90
+        // @example
+        // # This will flash the entity red as if it took damage.
+        // - adjust <[entity]> play_hurt_animation:0
+        // -->
+        registerSpawnedOnlyMechanism("play_hurt_animation", false, ElementTag.class, (object, mechanism, value) -> {
+            if (mechanism.requireFloat()) {
                 if (!object.isLivingEntity()) {
-                    mechanism.echoError("The 'start_using_hand' mechanism only works for living entities!");
+                    mechanism.echoError("The 'play_hurt_animation' mechanism only works for living entities!");
                     return;
                 }
-                EquipmentSlot hand = mechanism.hasValue() ? mechanism.getValue().asEnum(EquipmentSlot.class) : EquipmentSlot.HAND;
-                if (hand != EquipmentSlot.HAND && hand != EquipmentSlot.OFF_HAND) {
-                    mechanism.echoError("Invalid equipment slot '" + mechanism.getValue() + "' specified: must be HAND or OFF_HAND.");
-                    return;
-                }
-                NMSHandler.entityHelper.startUsingItem(object.getLivingEntity(), hand);
-            });
+                object.getLivingEntity().playHurtAnimation(value.asFloat());
+            }
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name stop_using_hand
-            // @input None
-            // @description
-            // Forces an entity to stop using either hand.
-            // -->
-            tagProcessor.registerMechanism("stop_using_hand", false, (object, mechanism) -> {
-                if (!object.isLivingEntity()) {
-                    mechanism.echoError("The 'stop_using_hand' mechanism only works for living entities!");
-                    return;
-                }
-                NMSHandler.entityHelper.stopUsingItem(object.getLivingEntity());
-            });
+        // <--[mechanism]
+        // @object EntityTag
+        // @name internal_data
+        // @input MapTag
+        // @description
+        // Modifies an entity's internal entity data as a map of data name to value.
+        // You should almost always prefer using the appropriate mechanism/property instead of this, other than very specific special cases.
+        // See <@link language Internal Entity Data> for more information on the input.
+        // -->
+        tagProcessor.registerMechanism("internal_data", false, MapTag.class, (object, mechanism, input) -> {
+            NMSHandler.entityHelper.modifyInternalEntityData(object.getBukkitEntity(), input);
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name play_hurt_animation
-            // @input ElementTag(Decimal)
-            // @description
-            // Plays a hurt animation that makes the living entity flash red. When the entity is a player, you can change the direction the camera rotates.
-            // Damage direction is relative to the player, where 0 is in front, 90 is to the right, 180 is behind, and 270 is to the left.
-            // @example
-            // # The player's camera will rotate as if the player took damage from the right and the player will flash red.
-            // - adjust <player> play_hurt_animation:90
-            // @example
-            // # This will flash the entity red as if it took damage.
-            // - adjust <[entity]> play_hurt_animation:0
-            // -->
-            registerSpawnedOnlyMechanism("play_hurt_animation", false, ElementTag.class, (object, mechanism, value) -> {
-                if (mechanism.requireFloat()) {
-                    if (!object.isLivingEntity()) {
-                        mechanism.echoError("The 'play_hurt_animation' mechanism only works for living entities!");
-                        return;
-                    }
-                    object.getLivingEntity().playHurtAnimation(value.asFloat());
-                }
-            });
+        // <--[tag]
+        // @attribute <EntityTag.bookshelf_slot>
+        // @returns ElementTag(Number)
+        // @description
+        // Returns the Chiseled Bookshelf slot that the entity is looking at, if any.
+        // See also <@link tag LocationTag.slot>
+        // -->
+        registerSpawnedOnlyTag(ElementTag.class, "bookshelf_slot", (attribute, object) -> {
+            if (!object.isLivingEntity()) {
+                return null;
+            }
+            RayTraceResult result = object.getLivingEntity().rayTraceBlocks(4.5);
+            if (result == null || result.getHitBlock().getType() != Material.CHISELED_BOOKSHELF) {
+                attribute.echoError("'EntityTag.bookshelf_slot' requires the entity to look at a Chiseled Bookshelf block.");
+                return null;
+            }
+            ChiseledBookshelf bookshelfState = (ChiseledBookshelf) result.getHitBlock().getState();
+            Vector vector = result.getHitPosition().subtract(result.getHitBlock().getLocation().toVector());
+            return new ElementTag(bookshelfState.getSlot(vector) + 1);
+        });
 
-            // <--[mechanism]
-            // @object EntityTag
-            // @name internal_data
-            // @input MapTag
-            // @description
-            // Modifies an entity's internal entity data as a map of data name to value.
-            // You should almost always prefer using the appropriate mechanism/property instead of this, other than very specific special cases.
-            // See <@link language Internal Entity Data> for more information on the input.
-            // -->
-            tagProcessor.registerMechanism("internal_data", false, MapTag.class, (object, mechanism, input) -> {
-                NMSHandler.entityHelper.modifyInternalEntityData(object.getBukkitEntity(), input);
-            });
+        // <--[tag]
+        // @attribute <EntityTag.all_raw_nbt>
+        // @returns MapTag
+        // @mechanism EntityTag.raw_nbt
+        // @description
+        // Returns the entity's entire raw NBT data as a MapTag.
+        // See <@link language Raw NBT Encoding> for more information.
+        // -->
+        registerSpawnedOnlyTag(MapTag.class, "all_raw_nbt", (attribute, object) -> {
+            CompoundBinaryTag tag = NMSHandler.entityHelper.getRawNBT(object.getBukkitEntity());
+            return (MapTag) ItemRawNBT.nbtTagToObject(tag);
+        });
 
-            // <--[tag]
-            // @attribute <EntityTag.bookshelf_slot>
-            // @returns ElementTag(Number)
-            // @description
-            // Returns the Chiseled Bookshelf slot that the entity is looking at, if any.
-            // See also <@link tag LocationTag.slot>
-            // -->
-            registerSpawnedOnlyTag(ElementTag.class, "bookshelf_slot", (attribute, object) -> {
-                if (!object.isLivingEntity()) {
-                    return null;
-                }
-                RayTraceResult result = object.getLivingEntity().rayTraceBlocks(4.5);
-                if (result == null || result.getHitBlock().getType() != Material.CHISELED_BOOKSHELF) {
-                    attribute.echoError("'EntityTag.bookshelf_slot' requires the entity to look at a Chiseled Bookshelf block.");
-                    return null;
-                }
-                ChiseledBookshelf bookshelfState = (ChiseledBookshelf) result.getHitBlock().getState();
-                Vector vector = result.getHitPosition().subtract(result.getHitBlock().getLocation().toVector());
-                return new ElementTag(bookshelfState.getSlot(vector) + 1);
-            });
-
-            // <--[tag]
-            // @attribute <EntityTag.all_raw_nbt>
-            // @returns MapTag
-            // @mechanism EntityTag.raw_nbt
-            // @description
-            // Returns the entity's entire raw NBT data as a MapTag.
-            // See <@link language Raw NBT Encoding> for more information.
-            // -->
-            registerSpawnedOnlyTag(MapTag.class, "all_raw_nbt", (attribute, object) -> {
-                CompoundBinaryTag tag = NMSHandler.entityHelper.getRawNBT(object.getBukkitEntity());
-                return (MapTag) ItemRawNBT.nbtTagToObject(tag);
-            });
-
-            // <--[mechanism]
-            // @object EntityTag
-            // @name raw_nbt
-            // @input MapTag
-            // @description
-            // Modifies an entity's raw NBT data based on the input MapTag.
-            // The input MapTag must be in MapTag NBT format (<@link language Raw NBT Encoding>), and needs to be strictly perfect.
-            // This doesn't override all the entity's data, only the values specified in the input map are set.
-            // @tags
-            // <EntityTag.all_raw_nbt>
-            // -->
-            tagProcessor.registerMechanism("raw_nbt", false, MapTag.class, (object, mechanism, input) -> {
-                CompoundBinaryTag tag = (CompoundBinaryTag) ItemRawNBT.convertObjectToNbt(input, mechanism.context, "(entity).");
-                if (tag != null) {
-                    NMSHandler.entityHelper.modifyRawNBT(object.getBukkitEntity(), tag);
-                }
-            });
-        }
+        // <--[mechanism]
+        // @object EntityTag
+        // @name raw_nbt
+        // @input MapTag
+        // @description
+        // Modifies an entity's raw NBT data based on the input MapTag.
+        // The input MapTag must be in MapTag NBT format (<@link language Raw NBT Encoding>), and needs to be strictly perfect.
+        // This doesn't override all the entity's data, only the values specified in the input map are set.
+        // @tags
+        // <EntityTag.all_raw_nbt>
+        // -->
+        tagProcessor.registerMechanism("raw_nbt", false, MapTag.class, (object, mechanism, input) -> {
+            CompoundBinaryTag tag = (CompoundBinaryTag) ItemRawNBT.convertObjectToNbt(input, mechanism.context, "(entity).");
+            if (tag != null) {
+                NMSHandler.entityHelper.modifyRawNBT(object.getBukkitEntity(), tag);
+            }
+        });
     }
 
     public EntityTag describe(TagContext context) {
@@ -4698,7 +4689,7 @@ public class EntityTag implements ObjectTag, Adjustable, EntityFormObject, Flagg
         if (matcher.doesMatch(getEntityType().getLowercaseName(), this::tryExactMatcher)) {
             return true;
         }
-        if (Settings.cache_legacySpigotNamesSupport && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
+        if (Settings.cache_legacySpigotNamesSupport) {
             String updatedType = legacyEntityNames.get(text);
             if (updatedType == null) {
                 String resolved = NMSHandler.updateLegacyNameCached(EntityType.class, text);

@@ -3,7 +3,6 @@ package com.denizenscript.denizen.tags.core;
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.events.BukkitScriptEvent;
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.nms.interfaces.ItemHelper;
 import com.denizenscript.denizen.npc.traits.AssignmentTrait;
 import com.denizenscript.denizen.objects.*;
@@ -61,7 +60,6 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.loot.LootContext;
 import org.bukkit.loot.LootTable;
-import org.bukkit.map.MapCursor;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.Plugin;
@@ -216,7 +214,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
                     }
                 });
             }
-            if (Denizen.supportsPaper && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && (type == null || type.equals("brewing"))) {
+            if (Denizen.supportsPaper && (type == null || type.equals("brewing"))) {
                 for (NamespacedKey brewingRecipe : NMSHandler.itemHelper.getCustomBrewingRecipes().keySet()) {
                     recipeIds.add(brewingRecipe.toString());
                 }
@@ -240,7 +238,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         tagProcessor.registerTag(ListTag.class, ElementTag.class, "recipe_items", (attribute, object, input) -> {
             NamespacedKey recipeKey = Utilities.parseNamespacedKey(input.asString());
             Recipe recipe = Bukkit.getRecipe(recipeKey);
-            ItemHelper.BrewingRecipe brewingRecipe = Denizen.supportsPaper && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) ? NMSHandler.itemHelper.getCustomBrewingRecipes().get(recipeKey) : null;
+            ItemHelper.BrewingRecipe brewingRecipe = Denizen.supportsPaper ? NMSHandler.itemHelper.getCustomBrewingRecipes().get(recipeKey) : null;
             if (recipe == null && brewingRecipe == null) {
                 return null;
             }
@@ -326,7 +324,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             if (recipe != null) {
                 return new ElementTag(Utilities.getRecipeType(recipe));
             }
-            if (Denizen.supportsPaper && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && NMSHandler.itemHelper.getCustomBrewingRecipes().containsKey(recipeKey)) {
+            if (Denizen.supportsPaper && NMSHandler.itemHelper.getCustomBrewingRecipes().containsKey(recipeKey)) {
                 return new ElementTag("brewing");
             }
             return null;
@@ -345,7 +343,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             if (recipe != null) {
                 return new ItemTag(recipe.getResult());
             }
-            if (Denizen.supportsPaper && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
+            if (Denizen.supportsPaper) {
                 ItemHelper.BrewingRecipe brewingRecipe = NMSHandler.itemHelper.getCustomBrewingRecipes().get(recipeKey);
                 if (brewingRecipe != null) {
                     return new ItemTag(brewingRecipe.result());
@@ -788,16 +786,7 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "entity_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                return Utilities.registryKeys(Registry.ENTITY_TYPE);
-            }
-            ListTag entityTypes = new ListTag();
-            for (EntityType entityType : EntityType.values()) {
-                if (entityType != EntityType.UNKNOWN) {
-                    entityTypes.add(entityType.name());
-                }
-            }
-            return entityTypes;
+            return Utilities.registryKeys(Registry.ENTITY_TYPE);
         }, "list_entity_types");
 
         // <--[tag]
@@ -827,24 +816,19 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // -->
         tagProcessor.registerStaticTag(ListTag.class, "sound_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-                BukkitImplDeprecations.oldSpigotNames.warn(attribute.context);
-            }
+            BukkitImplDeprecations.oldSpigotNames.warn(attribute.context);
             return Utilities.listLegacyTypes(Sound.class);
         }, "list_sounds");
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-
-            // <--[tag]
-            // @attribute <server.sound_keys>
-            // @returns ListTag
-            // @description
-            // Returns a list of the keys/names of all sounds known to the server.
-            // -->
-            tagProcessor.registerStaticTag(ListTag.class, "sound_keys", (attribute, object) -> {
-                return Utilities.registryKeys(Registry.SOUNDS);
-            });
-        }
+        // <--[tag]
+        // @attribute <server.sound_keys>
+        // @returns ListTag
+        // @description
+        // Returns a list of the keys/names of all sounds known to the server.
+        // -->
+        tagProcessor.registerStaticTag(ListTag.class, "sound_keys", (attribute, object) -> {
+            return Utilities.registryKeys(Registry.SOUNDS);
+        });
 
         // <--[tag]
         // @attribute <server.particle_types>
@@ -930,16 +914,10 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // Generally used with <@link command map> and <@link language Map Script Containers>.
         // For the default ("vanilla") map cursor types, see the "Text ID" column in <@link url https://minecraft.wiki/w/Map#Map_icons>.
         // -->
-        // TODO once 1.20 is the minimum supported version, replace with direct registry-based handling
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-            tagProcessor.registerStaticTag(ListTag.class, "map_cursor_types", (attribute, object) -> {
-                listDeprecateWarn(attribute);
-                return Utilities.registryKeys(Registry.MAP_DECORATION_TYPE);
-            }, "list_map_cursor_types");
-        }
-        else {
-            registerEnumListTag("map_cursor_types", MapCursor.Type.class, "list_map_cursor_types");
-        }
+        tagProcessor.registerStaticTag(ListTag.class, "map_cursor_types", (attribute, object) -> {
+            listDeprecateWarn(attribute);
+            return Utilities.registryKeys(Registry.MAP_DECORATION_TYPE);
+        }, "list_map_cursor_types");
 
         // <--[tag]
         // @attribute <server.world_types>
@@ -982,26 +960,21 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
         // -->
         tagProcessor.registerTag(ListTag.class, "structure_types", (attribute, object) -> {
             listDeprecateWarn(attribute);
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
-                BukkitImplDeprecations.oldStructureTypes.warn(attribute.context);
-            }
+            BukkitImplDeprecations.oldStructureTypes.warn(attribute.context);
             return new ListTag(StructureType.getStructureTypes().keySet());
         }, "list_structure_types");
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
-
-            // <--[tag]
-            // @attribute <server.structures>
-            // @returns ListTag
-            // @description
-            // Returns a list of all structures known to the server, including custom ones added by datapacks.
-            // For more information and a list of default structures, see <@link url https://minecraft.wiki/w/Structure>.
-            // For locating specific structures, see <@link language Structure lookups>.
-            // -->
-            tagProcessor.registerTag(ListTag.class, "structures", (attribute, object) -> {
-                return Utilities.registryKeys(Registry.STRUCTURE);
-            });
-        }
+        // <--[tag]
+        // @attribute <server.structures>
+        // @returns ListTag
+        // @description
+        // Returns a list of all structures known to the server, including custom ones added by datapacks.
+        // For more information and a list of default structures, see <@link url https://minecraft.wiki/w/Structure>.
+        // For locating specific structures, see <@link language Structure lookups>.
+        // -->
+        tagProcessor.registerTag(ListTag.class, "structures", (attribute, object) -> {
+            return Utilities.registryKeys(Registry.STRUCTURE);
+        });
 
         // <--[tag]
         // @attribute <server.statistic_type[<statistic>]>
@@ -2020,31 +1993,28 @@ public class ServerTagBase extends PseudoObjectTagBase<ServerTagBase> {
             }
         });
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
+        // <--[mechanism]
+        // @object server
+        // @name links
+        // @input ListTag(MapTag)
+        // @description
+        // Sets the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
+        // Generally prefer <@link mechanism server.add_links>.
+        // -->
+        tagProcessor.registerMechanism("links", false, ListTag.class, (object, mechanism, input) -> {
+            Utilities.replaceServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
+        });
 
-            // <--[mechanism]
-            // @object server
-            // @name links
-            // @input ListTag(MapTag)
-            // @description
-            // Sets the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
-            // Generally prefer <@link mechanism server.add_links>.
-            // -->
-            tagProcessor.registerMechanism("links", false, ListTag.class, (object, mechanism, input) -> {
-                Utilities.replaceServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
-            });
-
-            // <--[mechanism]
-            // @object server
-            // @name add_links
-            // @input ListTag(MapTag)
-            // @description
-            // Adds links to the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
-            // -->
-            tagProcessor.registerMechanism("add_links", false, ListTag.class, (object, mechanism, input) -> {
-                Utilities.fillServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
-            });
-        }
+        // <--[mechanism]
+        // @object server
+        // @name add_links
+        // @input ListTag(MapTag)
+        // @description
+        // Adds links to the default server links. Each item in the list must be a MapTag in <@link language Server Links Format>.
+        // -->
+        tagProcessor.registerMechanism("add_links", false, ListTag.class, (object, mechanism, input) -> {
+            Utilities.fillServerLinks(Bukkit.getServerLinks(), input, mechanism.context);
+        });
 
         // <--[mechanism]
         // @object server

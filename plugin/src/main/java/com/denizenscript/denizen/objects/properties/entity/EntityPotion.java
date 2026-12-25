@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
@@ -37,12 +35,7 @@ public class EntityPotion extends EntityProperty<ItemTag> {
         else { // Tipped arrow
             ItemStack refItem = new ItemStack(Material.POTION);
             PotionMeta meta = (PotionMeta) refItem.getItemMeta();
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                meta.setBasePotionType(as(Arrow.class).getBasePotionType());
-            }
-            else {
-                meta.setBasePotionData(as(Arrow.class).getBasePotionData());
-            }
+            meta.setBasePotionType(as(Arrow.class).getBasePotionType());
             refItem.setItemMeta(meta);
             return new ItemTag(refItem);
         }
@@ -50,9 +43,6 @@ public class EntityPotion extends EntityProperty<ItemTag> {
 
     @Override
     public ItemTag getTagValue(Attribute attribute) {
-        if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
-            return super.getTagValue(attribute);
-        }
         if (getEntity() instanceof ThrownPotion) {
             BukkitImplDeprecations.splashPotionItem.warn(attribute.context);
         }
@@ -66,18 +56,11 @@ public class EntityPotion extends EntityProperty<ItemTag> {
     public void setPropertyValue(ItemTag value, Mechanism mechanism) {
         if (getEntity() instanceof ThrownPotion thrownPotion) {
             thrownPotion.setItem(value.getItemStack());
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.splashPotionItem.warn(mechanism.context);
-            }
+            BukkitImplDeprecations.splashPotionItem.warn(mechanism.context);
         }
         else { // Tipped arrow
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.arrowBasePotionType.warn(mechanism.context);
-                as(Arrow.class).setBasePotionType(((PotionMeta) value.getItemMeta()).getBasePotionType());
-            }
-            else {
-                as(Arrow.class).setBasePotionData(((PotionMeta) value.getItemMeta()).getBasePotionData());
-            }
+            BukkitImplDeprecations.arrowBasePotionType.warn(mechanism.context);
+            as(Arrow.class).setBasePotionType(((PotionMeta) value.getItemMeta()).getBasePotionType());
         }
     }
 

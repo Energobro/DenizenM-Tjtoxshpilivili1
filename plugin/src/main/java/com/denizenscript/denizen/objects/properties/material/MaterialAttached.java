@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.material;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.exceptions.Unreachable;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -32,7 +30,7 @@ public class MaterialAttached extends MaterialProperty<ElementTag> {
     public static boolean describes(MaterialTag material) {
         BlockData data = material.getModernData();
         return data instanceof Gate || data instanceof Lantern || data instanceof Attachable
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && data instanceof Hangable);
+                || data instanceof Hangable;
     }
 
     @Override
@@ -56,7 +54,7 @@ public class MaterialAttached extends MaterialProperty<ElementTag> {
         else if (data instanceof Attachable attachable) {
             attachable.setAttached(attach);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && data instanceof Hangable hangable) {
+        else if (data instanceof Hangable hangable) {
             hangable.setHanging(attach);
         }
     }
@@ -81,7 +79,7 @@ public class MaterialAttached extends MaterialProperty<ElementTag> {
         else if (data instanceof Attachable attachable) {
             return attachable.isAttached();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && data instanceof Hangable hangable) {
+        else if (data instanceof Hangable hangable) {
             return hangable.isHanging();
         }
         throw new Unreachable();

@@ -2,8 +2,6 @@ package com.denizenscript.denizen.events.server;
 
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.events.BukkitScriptEvent;
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.objects.ArgumentHelper;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -122,7 +120,7 @@ public class ListPingScriptEvent extends BukkitScriptEvent implements Listener {
             case "max_players" -> new ElementTag(event.getMaxPlayers());
             case "num_players" -> new ElementTag(event.getNumPlayers());
             case "address" -> new ElementTag(event.getAddress().toString());
-            case "hostname" -> NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) ? new ElementTag(event.getHostname(), true) : null;
+            case "hostname" -> new ElementTag(event.getHostname(), true);
             default -> super.getContext(name);
         };
     }

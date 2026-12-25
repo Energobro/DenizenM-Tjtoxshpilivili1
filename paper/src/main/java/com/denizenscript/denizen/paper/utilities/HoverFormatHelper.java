@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.paper.utilities;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -18,7 +17,6 @@ import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.event.HoverEventSource;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -85,10 +83,7 @@ public class HoverFormatHelper {
         return false;
     }
 
-    public static final MethodHandle ADVENTURE_COMPONENTS_TO_NMS = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) ?
-            ReflectionHelper.getMethodHandle(
-                    ReflectionHelper.getClassOrThrow("io.papermc.paper.adventure.PaperAdventure"), "asVanilla", Map.class
-            ) : null;
+    public static final MethodHandle ADVENTURE_COMPONENTS_TO_NMS = ReflectionHelper.getMethodHandle(ReflectionHelper.getClassOrThrow("io.papermc.paper.adventure.PaperAdventure"), "asVanilla", Map.class);
 
     public static String stringForHover(HoverEvent<?> hover) {
         if (hover.value() instanceof Component textHover) {
@@ -100,13 +95,6 @@ public class HoverFormatHelper {
                 Debug.echoError("Invalid hover item type '" + itemHover.item() + "', please report this to the developers! See the stacktrace below for more information:");
                 Debug.echoError(new RuntimeException());
                 return null;
-            }
-            if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
-                ItemStack item = new ItemStack(material, itemHover.count());
-                if (itemHover.nbt() != null) {
-                    item = Bukkit.getUnsafe().modifyItemStack(item, itemHover.nbt().string());
-                }
-                return new ItemTag(item).identify();
             }
             if (itemHover.dataComponents().isEmpty()) {
                 return new ItemTag(material, itemHover.count()).identify();

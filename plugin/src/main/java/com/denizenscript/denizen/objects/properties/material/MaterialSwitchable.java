@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.material;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -33,7 +31,7 @@ public class MaterialSwitchable implements Property {
                 || data instanceof Lightable
                 || data instanceof EndPortalFrame
                 || data instanceof Hopper
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && data instanceof SculkShrieker);
+                || data instanceof SculkShrieker;
     }
 
     public static MaterialSwitchable getFrom(ObjectTag _material) {
@@ -114,7 +112,7 @@ public class MaterialSwitchable implements Property {
     }
 
     public boolean isSculkShrieker() {
-        return NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && material.getModernData() instanceof SculkShrieker;
+        return material.getModernData() instanceof SculkShrieker;
     }
 
     public Powerable getPowerable() {

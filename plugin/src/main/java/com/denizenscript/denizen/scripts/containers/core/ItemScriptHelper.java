@@ -3,7 +3,6 @@ package com.denizenscript.denizen.scripts.containers.core;
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.events.bukkit.ScriptReloadEvent;
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.nms.interfaces.ItemHelper;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.ItemTag;
@@ -372,10 +371,7 @@ public class ItemScriptHelper implements Listener {
                                 if (subSection.contains("retain")) {
                                     retain = getString.apply("retain");
                                 }
-                                String template = null;
-                                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                                    template = getString.apply("template");
-                                }
+                                String template = getString.apply("template");
                                 registerSmithingRecipe(container, item, template, getString.apply("base"), getString.apply("upgrade"), internalId, retain);
                             }
                             case "brewing" -> PaperAPITools.instance.registerBrewingRecipe(internalId, item, getString.apply("input"), getString.apply("ingredient"), container);
@@ -661,7 +657,7 @@ public class ItemScriptHelper implements Listener {
                 continue;
             }
             ItemHelper.BrewingRecipe customRecipe = null;
-            if (Denizen.supportsPaper && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
+            if (Denizen.supportsPaper) {
                 if (potentialRecipes == null) {
                     potentialRecipes = new ArrayList<>();
                     for (ItemHelper.BrewingRecipe recipe : NMSHandler.itemHelper.getCustomBrewingRecipes().values()) {
@@ -702,7 +698,7 @@ public class ItemScriptHelper implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void onItemSmithing(PrepareSmithingEvent event) {
-        ItemStack inputItem = event.getInventory().getItem(NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) ? 1 : 0);
+        ItemStack inputItem = event.getInventory().getItem(1);
         if (inputItem == null) {
             return;
         }

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.properties.bukkit.BukkitColorExtensions;
 import com.denizenscript.denizen.utilities.MultiVersionHelper1_19;
@@ -56,7 +54,7 @@ public class EntityColor extends EntityProperty<ElementTag> {
                 type == EntityType.GOAT ||
                 type == EntityType.AXOLOTL ||
                 type == EntityType.AREA_EFFECT_CLOUD ||
-                (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && MultiVersionHelper1_19.colorIsApplicable(type));
+                MultiVersionHelper1_19.colorIsApplicable(type);
     }
 
     @Override
@@ -218,14 +216,14 @@ public class EntityColor extends EntityProperty<ElementTag> {
         else if (type == EntityType.AREA_EFFECT_CLOUD && mechanism.requireObject(ColorTag.class)) {
             as(AreaEffectCloud.class).setColor(BukkitColorExtensions.getColor(mechanism.valueAsType(ColorTag.class)));
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && MultiVersionHelper1_19.colorIsApplicable(type)) {
+        else if (MultiVersionHelper1_19.colorIsApplicable(type)) {
             MultiVersionHelper1_19.setColor(getEntity(), mechanism);
         }
     }
 
     public String getColor(boolean includeDeprecated) {
         EntityType type = getType();
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && MultiVersionHelper1_19.colorIsApplicable(type)) {
+        if (MultiVersionHelper1_19.colorIsApplicable(type)) {
             return MultiVersionHelper1_19.getColor(getEntity(), includeDeprecated);
         }
         if (getEntity() instanceof MushroomCow mushroomCow) {
@@ -284,7 +282,7 @@ public class EntityColor extends EntityProperty<ElementTag> {
 
     public ListTag getAllowedColors() {
         EntityType type = getType();
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && MultiVersionHelper1_19.colorIsApplicable(type)) {
+        if (MultiVersionHelper1_19.colorIsApplicable(type)) {
             return MultiVersionHelper1_19.getAllowedColors(type);
         }
         if (type == MOOSHROOM_ENTITY_TYPE) {

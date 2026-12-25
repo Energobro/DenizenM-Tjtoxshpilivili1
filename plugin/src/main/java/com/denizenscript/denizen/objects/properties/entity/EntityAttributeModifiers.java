@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizen.utilities.Utilities;
@@ -107,9 +105,6 @@ public class EntityAttributeModifiers implements Property {
             Debug.echoError("Attribute modifier amount '" + amount + "' is not a valid decimal number.");
             return null;
         }
-        if (!NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            return parseLegacyModifier(attr, map, amountValue, operationValue);
-        }
         ElementTag key = map.getElement("key");
         if (key == null && map.size() >= 2) {
             BukkitImplDeprecations.pre1_21AttributeFormat.warn(context);
@@ -146,7 +141,7 @@ public class EntityAttributeModifiers implements Property {
             return null;
         }
         EquipmentSlot slotValue = CoreUtilities.equalsIgnoreCase(slot.toString(), "any") ? null : slot.asEnum(EquipmentSlot.class);
-        if (slotValue == null && NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
+        if (slotValue == null) {
             EquipmentSlotGroup group = EquipmentSlotGroup.getByName(slot.asString());
             if (group == null) {
                 Debug.echoError("Invalid equipment slot group specified: " + slot);
@@ -366,12 +361,7 @@ public class EntityAttributeModifiers implements Property {
                             if (!ex.getMessage().equals("Modifier is already applied on this attribute!")) {
                                 throw ex;
                             }
-                            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-                                mechanism.echoError("Cannot add attribute with key '" + modifier.getKey() + "' as the entity already has a modifier with the same key.");
-                            }
-                            else {
-                                mechanism.echoError("Cannot add attribute with ID '" + modifier.getUniqueId() + "' as the entity already has a modifier with the same ID.");
-                            }
+                            mechanism.echoError("Cannot add attribute with key '" + modifier.getKey() + "' as the entity already has a modifier with the same key.");
                         }
                     }
                 }
@@ -413,22 +403,14 @@ public class EntityAttributeModifiers implements Property {
                 }
             }
             for (String toRemove : inputList) {
-                UUID id = null;
-                NamespacedKey key = null;
-                boolean is1_21 = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21);
-                if (is1_21) {
-                    key = Utilities.parseNamespacedKey(toRemove);
-                }
-                else {
-                    id = UUID.fromString(toRemove);
-                }
+                NamespacedKey key = Utilities.parseNamespacedKey(toRemove);
                 for (Attribute attr : Utilities.listTypesRaw(Attribute.class)) {
                     AttributeInstance instance = ent.getAttribute(attr);
                     if (instance == null) {
                         continue;
                     }
                     for (AttributeModifier modifer : instance.getModifiers()) {
-                        if (is1_21 ? modifer.getKey().equals(key) : modifer.getUniqueId().equals(id)) {
+                        if (modifer.getKey().equals(key)) {
                             instance.removeModifier(modifer);
                             break;
                         }

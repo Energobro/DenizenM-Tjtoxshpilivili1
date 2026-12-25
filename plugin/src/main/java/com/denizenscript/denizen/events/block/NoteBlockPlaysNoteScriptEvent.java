@@ -1,8 +1,6 @@
 package com.denizenscript.denizen.events.block;
 
 import com.denizenscript.denizen.events.BukkitScriptEvent;
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.LocationTag;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -59,28 +57,7 @@ public class NoteBlockPlaysNoteScriptEvent extends BukkitScriptEvent implements 
     }
 
     public Sound getSound() {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-            return event.getInstrument().getSound();
-        }
-        return switch (event.getInstrument()) {
-            case PIANO -> Sound.BLOCK_NOTE_BLOCK_HARP;
-            case BASS_DRUM -> Sound.BLOCK_NOTE_BLOCK_BASEDRUM;
-            case SNARE_DRUM -> Sound.BLOCK_NOTE_BLOCK_SNARE;
-            case STICKS -> Sound.BLOCK_NOTE_BLOCK_HAT;
-            case BASS_GUITAR -> Sound.BLOCK_NOTE_BLOCK_BASS;
-            case FLUTE -> Sound.BLOCK_NOTE_BLOCK_FLUTE;
-            case BELL -> Sound.BLOCK_NOTE_BLOCK_BELL;
-            case GUITAR -> Sound.BLOCK_NOTE_BLOCK_GUITAR;
-            case CHIME -> Sound.BLOCK_NOTE_BLOCK_CHIME;
-            case XYLOPHONE -> Sound.BLOCK_NOTE_BLOCK_XYLOPHONE;
-            case IRON_XYLOPHONE -> Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE;
-            case COW_BELL -> Sound.BLOCK_NOTE_BLOCK_COW_BELL;
-            case DIDGERIDOO -> Sound.BLOCK_NOTE_BLOCK_DIDGERIDOO;
-            case BIT -> Sound.BLOCK_NOTE_BLOCK_BIT;
-            case BANJO -> Sound.BLOCK_NOTE_BLOCK_BANJO;
-            case PLING -> Sound.BLOCK_NOTE_BLOCK_PLING;
-            default -> null;
-        };
+        return event.getInstrument().getSound();
     }
 
     @Override

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.material;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -25,8 +23,8 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
                 || data instanceof TurtleEgg
                 || data instanceof RespawnAnchor
                 || data instanceof Candle
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && (data instanceof FlowerBed
-                                                                        || data instanceof LeafLitter));
+                || data instanceof FlowerBed
+                || data instanceof LeafLitter;
     }
 
     @Override
@@ -43,10 +41,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Candle candle) {
             return new ElementTag(candle.getCandles());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
+        else if (getBlockData() instanceof FlowerBed flowerBed) {
             return new ElementTag(flowerBed.getFlowerAmount());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof LeafLitter leafLitter) {
+        else if (getBlockData() instanceof LeafLitter leafLitter) {
             return new ElementTag(leafLitter.getSegmentAmount());
         }
         return null;
@@ -72,10 +70,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
             else if (getBlockData() instanceof Candle candle) {
                 candle.setCandles(count);
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
+            else if (getBlockData() instanceof FlowerBed flowerBed) {
                 flowerBed.setFlowerAmount(count);
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof LeafLitter leafLitter) {
+            else if (getBlockData() instanceof LeafLitter leafLitter) {
                 leafLitter.setSegmentAmount(count);
             }
         }
@@ -128,10 +126,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Candle candle) {
             return candle.getMaximumCandles();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed flowerBed) {
+        else if (getBlockData() instanceof FlowerBed flowerBed) {
             return flowerBed.getMaximumFlowerAmount();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof LeafLitter leafLitter) {
+        else if (getBlockData() instanceof LeafLitter leafLitter) {
             return leafLitter.getMaximumSegmentAmount();
         }
         throw new UnsupportedOperationException();
@@ -150,10 +148,10 @@ public class MaterialCount extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Candle) {
             return 1;
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof FlowerBed) {
+        else if (getBlockData() instanceof FlowerBed) {
             return 1;
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof LeafLitter) {
+        else if (getBlockData() instanceof LeafLitter) {
             return 1;
         }
         throw new UnsupportedOperationException();

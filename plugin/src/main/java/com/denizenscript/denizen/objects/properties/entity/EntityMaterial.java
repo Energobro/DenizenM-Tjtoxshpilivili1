@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -27,7 +25,7 @@ public class EntityMaterial extends EntityProperty<MaterialTag> {
     public static boolean describes(EntityTag entity) {
         return entity.getBukkitEntity() instanceof Enderman
                 || entity.getBukkitEntity() instanceof Minecart
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && entity.getBukkitEntity() instanceof BlockDisplay);
+                || entity.getBukkitEntity() instanceof BlockDisplay;
     }
 
     @Override
@@ -39,7 +37,7 @@ public class EntityMaterial extends EntityProperty<MaterialTag> {
         else if (getEntity() instanceof Minecart minecart) {
             blockData = minecart.getDisplayBlockData();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
+        else {
             blockData = as(BlockDisplay.class).getBlock();
         }
         return blockData != null ? new MaterialTag(blockData) : new MaterialTag(Material.AIR);
@@ -58,7 +56,7 @@ public class EntityMaterial extends EntityProperty<MaterialTag> {
         else if (getEntity() instanceof Minecart minecart) {
             minecart.setDisplayBlockData(value.getModernData());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
+        else {
             as(BlockDisplay.class).setBlock(value.getModernData());
         }
     }

@@ -1,8 +1,6 @@
 package com.denizenscript.denizen.events.entity;
 
 import com.denizenscript.denizen.events.BukkitScriptEvent;
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
 import com.denizenscript.denizencore.objects.ObjectTag;
@@ -61,12 +59,7 @@ public class EntityResurrectScriptEvent extends BukkitScriptEvent implements Lis
     public ObjectTag getContext(String name) {
         return switch (name) {
             case "entity" -> entity;
-            case "hand" -> {
-                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
-                    yield event.getHand() != null ? new ElementTag(event.getHand()) : null;
-                }
-                yield null;
-            }
+            case "hand" -> event.getHand() != null ? new ElementTag(event.getHand()) : null;
             default -> super.getContext(name);
         };
 

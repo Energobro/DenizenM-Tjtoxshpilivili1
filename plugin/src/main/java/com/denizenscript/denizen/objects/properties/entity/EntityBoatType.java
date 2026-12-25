@@ -1,13 +1,10 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.tags.Attribute;
-import org.bukkit.TreeSpecies;
 import org.bukkit.entity.Boat;
 
 public class EntityBoatType extends EntityProperty<ElementTag> {
@@ -28,20 +25,13 @@ public class EntityBoatType extends EntityProperty<ElementTag> {
 
     @Override
     public ElementTag getPropertyValue() {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            return null;
-        }
-        return new ElementTag(as(Boat.class).getWoodType());
+        return null;
     }
 
     @Override
     public ElementTag getTagValue(Attribute attribute) {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
-            BukkitImplDeprecations.boatType.warn(attribute.context);
-        }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            BukkitImplDeprecations.gettingBoatType.warn(attribute.context);
-        }
+        BukkitImplDeprecations.boatType.warn(attribute.context);
+        BukkitImplDeprecations.gettingBoatType.warn(attribute.context);
         return new ElementTag(as(Boat.class).getWoodType());
     }
 
@@ -52,16 +42,8 @@ public class EntityBoatType extends EntityProperty<ElementTag> {
 
     @Override
     public void setPropertyValue(ElementTag type, Mechanism mechanism) {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19)) {
-            BukkitImplDeprecations.boatType.warn(mechanism.context);
-        }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            BukkitImplDeprecations.settingBoatType.warn(mechanism.context);
-            return;
-        }
-        if (mechanism.requireEnum(TreeSpecies.class)) {
-            as(Boat.class).setWoodType(type.asEnum(TreeSpecies.class));
-        }
+        BukkitImplDeprecations.boatType.warn(mechanism.context);
+        BukkitImplDeprecations.settingBoatType.warn(mechanism.context);
     }
 
     public static void register() {

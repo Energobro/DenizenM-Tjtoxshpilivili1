@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.InventoryTag;
 import com.denizenscript.denizen.objects.ItemTag;
@@ -85,9 +83,7 @@ public class EntityEquipment implements Property {
             InventoryTag.addToMapIfNonAir(output, "leggings", equip.getLeggings());
             InventoryTag.addToMapIfNonAir(output, "chestplate", equip.getChestplate());
             InventoryTag.addToMapIfNonAir(output, "helmet", equip.getHelmet());
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                InventoryTag.addToMapIfNonAir(output, "body", equip.getItem(EquipmentSlot.BODY));
-            }
+            InventoryTag.addToMapIfNonAir(output, "body", equip.getItem(EquipmentSlot.BODY));
             return output;
         });
     }
@@ -150,16 +146,14 @@ public class EntityEquipment implements Property {
                         equip.setHelmet(helmetItem);
                     }
                 }
-                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                    ItemTag body = map.getObjectAs("body", ItemTag.class, mechanism.context);
-                    if (body != null) {
-                        ItemStack bodyItem = body.getItemStack();
-                        if (entity.isCitizensNPC()) {
-                            entity.getDenizenNPC().getEquipmentTrait().set(Equipment.EquipmentSlot.BODY, bodyItem);
-                        }
-                        else {
-                            equip.setItem(EquipmentSlot.BODY, bodyItem);
-                        }
+                ItemTag body = map.getObjectAs("body", ItemTag.class, mechanism.context);
+                if (body != null) {
+                    ItemStack bodyItem = body.getItemStack();
+                    if (entity.isCitizensNPC()) {
+                        entity.getDenizenNPC().getEquipmentTrait().set(Equipment.EquipmentSlot.BODY, bodyItem);
+                    }
+                    else {
+                        equip.setItem(EquipmentSlot.BODY, bodyItem);
                     }
                 }
             }

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.events.player;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
@@ -73,9 +71,7 @@ public class PlayerSteersEntityScriptEvent extends BukkitScriptEvent {
         if (!couldMatchEntity(path.eventArgLowerAt(2))) {
             return false;
         }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            BukkitImplDeprecations.playerSteerEntityEvent.warn(path.container);
-        }
+        BukkitImplDeprecations.playerSteerEntityEvent.warn(path.container);
         return true;
     }
 

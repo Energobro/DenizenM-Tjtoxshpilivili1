@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -31,17 +30,13 @@ public class EntityStepHeight extends EntityProperty<ElementTag> {
 
     @Override
     public ElementTag getTagValue(Attribute attribute) {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-            BukkitImplDeprecations.entityStepHeight.warn(attribute.context);
-        }
+        BukkitImplDeprecations.entityStepHeight.warn(attribute.context);
         return super.getTagValue(attribute);
     }
 
     @Override
     public void setPropertyValue(ElementTag param, Mechanism mechanism) {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-            BukkitImplDeprecations.entityStepHeight.warn(mechanism.context);
-        }
+        BukkitImplDeprecations.entityStepHeight.warn(mechanism.context);
         if (mechanism.requireFloat()) {
             NMSHandler.entityHelper.setStepHeight(getEntity(), param.asFloat());
         }

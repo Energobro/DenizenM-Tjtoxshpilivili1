@@ -1,8 +1,6 @@
 package com.denizenscript.denizen.events.player;
 
 import com.denizenscript.denizen.events.BukkitScriptEvent;
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.utilities.implementation.BukkitScriptEntryData;
@@ -64,7 +62,7 @@ public class PlayerArmorStandManipulateScriptEvent extends BukkitScriptEvent imp
         if (!path.tryObjectSwitch("armor_stand", entity)) {
             return false;
         }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && !runGenericSwitchCheck(path, "hand", event.getHand().name())) {
+        if (!runGenericSwitchCheck(path, "hand", event.getHand().name())) {
             return false;
         }
         if (!path.tryObjectSwitch("to", playerItem)) {
@@ -86,7 +84,7 @@ public class PlayerArmorStandManipulateScriptEvent extends BukkitScriptEvent imp
         return switch (name) {
             case "armor_stand_item" -> armorStandItem;
             case "entity" -> entity;
-            case "hand" -> NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) ? new ElementTag(event.getHand()) : null;
+            case "hand" -> new ElementTag(event.getHand());
             case "player_item" -> playerItem;
             case "slot" -> new ElementTag(event.getSlot());
             default -> super.getContext(name);

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.utilities.world;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import org.bukkit.GameRule;
@@ -13,11 +11,10 @@ public class GameRuleReflect {
 
     private static final MethodHandle GAMERULE_VALUES = ReflectionHelper.getMethodHandle(GameRule.class, "values");
     private static final MethodHandle GAMERULE_GET_BY_NAME = ReflectionHelper.getMethodHandle(GameRule.class, "getByName", String.class);
-    private static final MethodHandle GAMERULE_GET_NAME = ReflectionHelper.getMethodHandle(GameRule.class, "getName");
     private static final MethodHandle GAMERULE_GET_TYPE = ReflectionHelper.getMethodHandle(GameRule.class, "getType");
 
-    public static final boolean MODERN_GAMERULE_NAMING = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21);
-    public static final GameRule<Boolean> WEATHER_CYCLE_GAMERULE = getByName(MODERN_GAMERULE_NAMING ? "advance_weather" : "doWeatherCycle");
+    public static final boolean MODERN_GAMERULE_NAMING = true;
+    public static final GameRule<Boolean> WEATHER_CYCLE_GAMERULE = getByName("advance_weather");
 
     public static GameRule<?>[] values() {
         try {
@@ -38,15 +35,7 @@ public class GameRuleReflect {
     }
 
     public static String getName(GameRule<?> gameRule) {
-        if (MODERN_GAMERULE_NAMING) {
-            return Utilities.keyedToString(gameRule);
-        }
-        try {
-            return (String) GAMERULE_GET_NAME.invokeExact(gameRule);
-        }
-        catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        return Utilities.keyedToString(gameRule);
     }
 
     public static Class<?> getType(GameRule<?> gameRule) {

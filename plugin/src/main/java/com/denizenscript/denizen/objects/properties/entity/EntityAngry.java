@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizencore.objects.core.ElementTag;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -22,7 +20,7 @@ public class EntityAngry extends EntityProperty<ElementTag> {
     public static boolean describes(EntityTag entity) {
         return entity.getBukkitEntity() instanceof PigZombie
                 || entity.getBukkitEntity() instanceof Wolf
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && entity.getBukkitEntity() instanceof Vindicator);
+                || entity.getBukkitEntity() instanceof Vindicator;
     }
 
     @Override
@@ -38,7 +36,7 @@ public class EntityAngry extends EntityProperty<ElementTag> {
         else if (getEntity() instanceof Wolf entity) {
             return new ElementTag(entity.isAngry());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && getEntity() instanceof Vindicator entity) {
+        else if (getEntity() instanceof Vindicator entity) {
             return new ElementTag(entity.isJohnny());
         }
         return null;
@@ -53,7 +51,7 @@ public class EntityAngry extends EntityProperty<ElementTag> {
             else if (getEntity() instanceof Wolf entity) {
                 entity.setAngry(param.asBoolean());
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && getEntity() instanceof Vindicator entity) {
+            else if (getEntity() instanceof Vindicator entity) {
                 entity.setJohnny(param.asBoolean());
             }
         }

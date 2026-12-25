@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.utilities;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.npc.traits.TriggerTrait;
 import com.denizenscript.denizen.objects.*;
 import com.denizenscript.denizen.objects.properties.material.MaterialDirectional;
@@ -590,7 +589,7 @@ public class Utilities {
 
     // TODO once 1.21 is the minimum supported version, replace with direct registry-based handling
     public static <T> List<T> listTypesRaw(Class<T> type) {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && Keyed.class.isAssignableFrom(type)) {
+        if (Keyed.class.isAssignableFrom(type)) {
             return (List) Bukkit.getRegistry((Class<? extends Keyed>) type).stream().toList();
         }
         return (List) Arrays.asList(((Class<? extends Enum<?>>) type).getEnumConstants());

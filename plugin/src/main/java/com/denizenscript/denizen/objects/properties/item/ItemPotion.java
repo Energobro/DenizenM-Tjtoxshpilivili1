@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.item;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.properties.bukkit.BukkitColorExtensions;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
@@ -50,12 +48,7 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
 
     public static MapTag effectToMap(PotionEffect effect, boolean includeDeprecated) {
         MapTag map = new MapTag();
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-            map.putObject("effect", new ElementTag(Utilities.namespacedKeyToString(effect.getType().getKey()), true));
-        }
-        else {
-            includeDeprecated = true;
-        }
+        map.putObject("effect", new ElementTag(Utilities.namespacedKeyToString(effect.getType().getKey()), true));
         map.putObject("amplifier", new ElementTag(effect.getAmplifier()));
         map.putObject("duration", new DurationTag((long) effect.getDuration()));
         map.putObject("ambient", new ElementTag(effect.isAmbient()));
@@ -73,16 +66,11 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         ListTag result = new ListTag(potionEffects.size() + 1);
         if (getItemMeta() instanceof PotionMeta potionMeta) {
             MapTag base = new MapTag();
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                if (potionMeta.hasBasePotionType()) {
-                    base.putObject("base_type", new ElementTag(Utilities.namespacedKeyToString(potionMeta.getBasePotionType().getKey()), true));
-                }
-                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && PaperAPITools.instance.hasCustomName(potionMeta)) {
-                    base.putObject("translation_id", new ElementTag(potionMeta.getCustomName(), true));
-                }
+            if (potionMeta.hasBasePotionType()) {
+                base.putObject("base_type", new ElementTag(Utilities.namespacedKeyToString(potionMeta.getBasePotionType().getKey()), true));
             }
-            else {
-                includeExtras = true;
+            if (PaperAPITools.instance.hasCustomName(potionMeta)) {
+                base.putObject("translation_id", new ElementTag(potionMeta.getCustomName(), true));
             }
             if (includeExtras) { // TODO: Eventually remove these 4
                 LegacyPotionData data = getLegacyBasePotionData();
@@ -110,14 +98,12 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
         boolean icon = false;
         ElementTag effectInput = effectMap.getElement("effect");
         ElementTag typeInput = null;
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && effectInput != null) {
+        if (effectInput != null) {
             type = Registry.EFFECT.get(Utilities.parseNamespacedKey(effectInput.asString()));
         }
         else if ((typeInput = effectMap.getElement("type")) != null) {
             type = PotionEffectType.getByName(typeInput.asString());
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.oldPotionEffectType.warn(context);
-            }
+            BukkitImplDeprecations.oldPotionEffectType.warn(context);
         }
         else {
             if (context.showErrors()) {
@@ -196,13 +182,11 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
             return applyLegacyStringBasePotionData(baseData.toString(), potionMeta, mechanism);
         }
         MapTag baseDataMap = baseData.asType(MapTag.class, mechanism.context);
-        if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19) || baseDataMap.containsKey("type")) {
+        if (baseDataMap.containsKey("type")) {
             return applyLegacyMapBasePotionData(baseDataMap, potionMeta, mechanism);
         }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-            ElementTag translationId = baseDataMap.getElement("translation_id");
-            potionMeta.setCustomName(translationId != null ? translationId.asString() : null);
-        }
+        ElementTag translationId = baseDataMap.getElement("translation_id");
+        potionMeta.setCustomName(translationId != null ? translationId.asString() : null);
         ElementTag baseTypeElement = baseDataMap.getElement("base_type");
         if (baseTypeElement == null) {
             potionMeta.setBasePotionType(null);
@@ -479,7 +463,7 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
             return true;
         }
         ElementTag typeElement = input.getElement("type");
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && typeElement.asLowerString().equals("uncraftable")) {
+        if (typeElement.asLowerString().equals("uncraftable")) {
             potionMeta.setBasePotionType(null);
             return false;
         }
@@ -524,7 +508,7 @@ public class ItemPotion extends ItemProperty<ObjectTag> {
 
     private static boolean applyLegacyStringBasePotionData(String input, PotionMeta potionMeta, Mechanism mechanism) {
         String[] d1 = input.split(",");
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && CoreUtilities.equalsIgnoreCase(d1[0], "uncraftable")) {
+        if (CoreUtilities.equalsIgnoreCase(d1[0], "uncraftable")) {
             potionMeta.setBasePotionType(null);
             return false;
         }

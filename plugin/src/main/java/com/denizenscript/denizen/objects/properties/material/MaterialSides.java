@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.material;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -33,7 +31,7 @@ public class MaterialSides extends MaterialProperty<ListTag> {
         BlockData data = material.getModernData();
         return data instanceof Wall
                 || data instanceof RedstoneWire
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && data instanceof MossyCarpet);
+                || data instanceof MossyCarpet;
     }
 
     @Override
@@ -52,7 +50,7 @@ public class MaterialSides extends MaterialProperty<ListTag> {
             list.add(wire.getFace(BlockFace.SOUTH).name());
             list.add(wire.getFace(BlockFace.WEST).name());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof MossyCarpet carpet) {
+        else if (getBlockData() instanceof MossyCarpet carpet) {
             list.add(carpet.getHeight(BlockFace.NORTH).name());
             list.add(carpet.getHeight(BlockFace.EAST).name());
             list.add(carpet.getHeight(BlockFace.SOUTH).name());
@@ -85,7 +83,7 @@ public class MaterialSides extends MaterialProperty<ListTag> {
             setSide(wire::setFace, RedstoneWire.Connection.class, BlockFace.SOUTH, list, 2, mechanism);
             setSide(wire::setFace, RedstoneWire.Connection.class, BlockFace.WEST, list, 3, mechanism);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof MossyCarpet carpet) {
+        else if (getBlockData() instanceof MossyCarpet carpet) {
             if (list.size() != 5) {
                 mechanism.echoError("Invalid sides list, size must be 5.");
                 return;

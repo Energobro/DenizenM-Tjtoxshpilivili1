@@ -2,7 +2,6 @@ package com.denizenscript.denizen.scripts.commands.player;
 
 import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.nms.util.Advancement;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.PlayerTag;
@@ -182,7 +181,7 @@ public class AdvancementCommand extends AbstractCommand {
         scriptEntry.defaultObject("icon", new ItemTag(Material.AIR));
         scriptEntry.defaultObject("title", new ElementTag(""));
         scriptEntry.defaultObject("description", new ElementTag(""));
-        scriptEntry.defaultObject("background", new ElementTag(NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) ? "minecraft:gui/advancements/backgrounds/stone" : "minecraft:textures/gui/advancements/backgrounds/stone.png", true));
+        scriptEntry.defaultObject("background", new ElementTag("minecraft:gui/advancements/backgrounds/stone", true));
         scriptEntry.defaultObject("frame", new ElementTag("TASK"));
         scriptEntry.defaultObject("toast", new ElementTag(true));
         scriptEntry.defaultObject("announce", new ElementTag(true));
@@ -236,7 +235,7 @@ public class AdvancementCommand extends AbstractCommand {
             else if (background != null) {
                 backgroundKey = Utilities.parseNamespacedKey(background.asString());
                 String path = backgroundKey.getKey();
-                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && path.startsWith("textures/") && path.endsWith(".png")) {
+                if (path.startsWith("textures/") && path.endsWith(".png")) {
                     BukkitImplDeprecations.advancementBackgroundFormat.warn(scriptEntry);
                     backgroundKey = new NamespacedKey(backgroundKey.getNamespace(), path.substring("textures/".length(), path.length() - ".png".length()));
                 }

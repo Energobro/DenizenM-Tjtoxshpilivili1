@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -22,12 +20,12 @@ public class EntityAware extends EntityProperty<ElementTag> {
     // -->
 
     public static boolean describes(EntityTag entity) {
-        return entity.getBukkitEntity() instanceof Mob || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && entity.getBukkitEntity() instanceof Interaction);
+        return entity.getBukkitEntity() instanceof Mob || entity.getBukkitEntity() instanceof Interaction;
     }
 
     @Override
     public ElementTag getPropertyValue() {
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getEntity() instanceof Interaction interaction) {
+        if (getEntity() instanceof Interaction interaction) {
             return new ElementTag(interaction.isResponsive());
         }
         return new ElementTag(as(Mob.class).isAware());
@@ -44,7 +42,7 @@ public class EntityAware extends EntityProperty<ElementTag> {
         if (!mechanism.requireBoolean()) {
             return;
         }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getEntity() instanceof Interaction interaction) {
+        if (getEntity() instanceof Interaction interaction) {
             interaction.setResponsive(value.asBoolean());
             return;
         }

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -24,7 +22,7 @@ public class EntitySheared extends EntityProperty<ElementTag> {
     public static boolean describes(EntityTag entity) {
         return entity.getBukkitEntity() instanceof Sheep
                 || entity.getBukkitEntity() instanceof Snowman
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && entity.getBukkitEntity() instanceof Bogged);
+                || entity.getBukkitEntity() instanceof Bogged;
     }
 
     @Override
@@ -35,7 +33,7 @@ public class EntitySheared extends EntityProperty<ElementTag> {
         else if (getEntity() instanceof Snowman snowman) {
             return new ElementTag(snowman.isDerp());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getEntity() instanceof Bogged bogged) {
+        else if (getEntity() instanceof Bogged bogged) {
             return new ElementTag(bogged.isSheared());
         }
         return null;
@@ -52,7 +50,7 @@ public class EntitySheared extends EntityProperty<ElementTag> {
         else if (getEntity() instanceof Snowman snowman) {
             snowman.setDerp(param.asBoolean());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getEntity() instanceof Bogged bogged) {
+        else if (getEntity() instanceof Bogged bogged) {
             bogged.setSheared(param.asBoolean());
         }
     }

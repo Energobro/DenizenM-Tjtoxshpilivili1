@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.material;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.MaterialTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.ElementTag;
@@ -41,8 +39,8 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
                 || data instanceof Snow 
                 || data instanceof Farmland 
                 || data instanceof Beehive 
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && data instanceof Brushable)
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && data instanceof DriedGhast);
+                || data instanceof Brushable
+                || data instanceof DriedGhast;
     }
 
     @Override
@@ -62,10 +60,10 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Levelled levelled) {
             return new ElementTag(levelled.getLevel());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && getBlockData() instanceof Brushable brushable) {
+        else if (getBlockData() instanceof Brushable brushable) {
             return new ElementTag(brushable.getDusted());
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof DriedGhast driedGhast) {
+        else if (getBlockData() instanceof DriedGhast driedGhast) {
             return new ElementTag(driedGhast.getHydration());
         }
         return null;
@@ -101,10 +99,10 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Levelled levelled) {
             levelled.setLevel(level);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && getBlockData() instanceof Brushable brushable) {
+        else if (getBlockData() instanceof Brushable brushable) {
             brushable.setDusted(level);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof DriedGhast driedGhast) {
+        else if (getBlockData() instanceof DriedGhast driedGhast) {
             driedGhast.setHydration(level);
         }
     }
@@ -153,10 +151,10 @@ public class MaterialLevel extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Levelled levelled) {
             return levelled.getMaximumLevel();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20) && getBlockData() instanceof Brushable brushable) {
+        else if (getBlockData() instanceof Brushable brushable) {
             return brushable.getMaximumDusted();
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof DriedGhast driedGhast) {
+        else if (getBlockData() instanceof DriedGhast driedGhast) {
             return driedGhast.getMaximumHydration();
         }
         throw new UnsupportedOperationException();

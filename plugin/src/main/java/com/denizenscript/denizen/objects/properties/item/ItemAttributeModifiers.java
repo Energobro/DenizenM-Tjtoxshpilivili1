@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.item;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.objects.properties.entity.EntityAttributeModifiers;
 import com.denizenscript.denizen.utilities.Utilities;
@@ -24,7 +22,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
-import java.util.UUID;
 
 public class ItemAttributeModifiers extends ItemProperty<MapTag> {
 
@@ -122,7 +119,7 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
         // Slot must be one of: HAND, OFF_HAND, FEET, LEGS, CHEST, HEAD, BODY, or SADDLE
         // -->
         PropertyParser.registerTag(ItemAttributeModifiers.class, MapTag.class, "default_attribute_modifiers", (attribute, prop) -> {
-            if (!attribute.hasParam() || !NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) {
+            if (!attribute.hasParam()) {
                 return null;
             }
             EquipmentSlot slot = attribute.getParamElement().asEnum(EquipmentSlot.class);
@@ -196,18 +193,10 @@ public class ItemAttributeModifiers extends ItemProperty<MapTag> {
                 if (metaMap == null) {
                     break;
                 }
-                UUID id = null;
-                NamespacedKey key = null;
-                boolean is1_21 = NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21);
-                if (is1_21) {
-                    key = Utilities.parseNamespacedKey(toRemove);
-                }
-                else {
-                    id = UUID.fromString(toRemove);
-                }
+                NamespacedKey key = Utilities.parseNamespacedKey(toRemove);
                 for (Attribute attribute : metaMap.keys()) {
                     for (AttributeModifier modifer : metaMap.get(attribute)) {
-                        if (is1_21 ? modifer.getKey().equals(key) : modifer.getUniqueId().equals(id)) {
+                        if (modifer.getKey().equals(key)) {
                             meta.removeAttributeModifier(attribute, modifer);
                             break;
                         }

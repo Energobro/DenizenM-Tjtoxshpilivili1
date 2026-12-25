@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.utilities;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizencore.objects.Mechanism;
 import com.denizenscript.denizencore.objects.core.DurationTag;
@@ -23,24 +21,22 @@ public class MultiVersionHelper1_19 {
             return Utilities.keyedToString(frog.getVariant());
         }
         else if (entity instanceof Boat boat) {
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-                if (!includeDeprecated) {
-                    return null;
-                }
-                BukkitImplDeprecations.gettingBoatType.warn();
-                String typeName = entity.getType().name();
-                if (typeName.endsWith("_CHEST_BOAT")) {
-                    return typeName.substring(0, typeName.length() - "_CHEST_BOAT".length());
-                }
-                if (typeName.endsWith("_BOAT")) {
-                    return typeName.substring(0, typeName.length() - "_BOAT".length());
-                }
-                if (typeName.endsWith("_CHEST_RAFT")) {
-                    return typeName.substring(0, typeName.length() - "_CHEST_RAFT".length());
-                }
-                if (typeName.endsWith("_RAFT")) {
-                    return typeName.substring(0, typeName.length() - "_RAFT".length());
-                }
+            if (!includeDeprecated) {
+                return null;
+            }
+            BukkitImplDeprecations.gettingBoatType.warn();
+            String typeName = entity.getType().name();
+            if (typeName.endsWith("_CHEST_BOAT")) {
+                return typeName.substring(0, typeName.length() - "_CHEST_BOAT".length());
+            }
+            if (typeName.endsWith("_BOAT")) {
+                return typeName.substring(0, typeName.length() - "_BOAT".length());
+            }
+            if (typeName.endsWith("_CHEST_RAFT")) {
+                return typeName.substring(0, typeName.length() - "_CHEST_RAFT".length());
+            }
+            if (typeName.endsWith("_RAFT")) {
+                return typeName.substring(0, typeName.length() - "_RAFT".length());
             }
             return boat.getBoatType().name();
         }
@@ -52,9 +48,7 @@ public class MultiVersionHelper1_19 {
             return Utilities.listTypes(Frog.Variant.class);
         }
         else if (Boat.class.isAssignableFrom(type.getEntityClass())) {
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-                BukkitImplDeprecations.gettingBoatType.warn();
-            }
+            BukkitImplDeprecations.gettingBoatType.warn();
             return Utilities.listTypes(Boat.Type.class);
         }
         return null;
@@ -64,12 +58,8 @@ public class MultiVersionHelper1_19 {
         if (entity instanceof Frog frog && Utilities.requireEnumlike(mech, Frog.Variant.class)) {
             frog.setVariant(Utilities.elementToEnumlike(mech.getValue(), Frog.Variant.class));
         }
-        else if (entity instanceof Boat boat && mech.requireEnum(Boat.Type.class)) {
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21)) {
-                BukkitImplDeprecations.settingBoatType.warn(mech.context);
-                return;
-            }
-            boat.setBoatType(mech.getValue().asEnum(Boat.Type.class));
+        else if (entity instanceof Boat && mech.requireEnum(Boat.Type.class)) {
+            BukkitImplDeprecations.settingBoatType.warn(mech.context);
         }
     }
 

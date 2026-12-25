@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.scripts.commands.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizen.utilities.Utilities;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
@@ -103,13 +101,10 @@ public class EquipCommand extends AbstractCommand {
             }
             else if (arg.matchesArgumentType(ItemTag.class)
                     && arg.matchesPrefix("horse_armor", "horse_armour")) {
-                if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                    BukkitImplDeprecations.horseArmorEquipCommand.warn();
-                }
+                BukkitImplDeprecations.horseArmorEquipCommand.warn();
                 equipment.put("horse_armor", ItemTag.valueOf(arg.getValue(), scriptEntry.getContext()));
             }
-            else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)
-                    && arg.matchesArgumentType(ItemTag.class)
+            else if (arg.matchesArgumentType(ItemTag.class)
                     && arg.matchesPrefix("body")) {
                 equipment.put("body", ItemTag.valueOf(arg.getValue(), scriptEntry.getContext()));
             }

@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.scripts.commands.player;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.utilities.PaperAPITools;
@@ -83,9 +81,6 @@ public class TeamCommand extends AbstractCommand {
                                    @ArgName("option") @ArgPrefixed @ArgDefaultNull ElementTag option,
                                    @ArgName("status") @ArgPrefixed @ArgDefaultNull Team.OptionStatus status,
                                    @ArgName("color") @ArgPrefixed @ArgDefaultNull ChatColor color) {
-        if (!NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18) && name.asString().length() > 16) {
-            throw new InvalidArgumentsRuntimeException("Must specify a team name between 1 and 16 characters!");
-        }
         if (addEntities == null && removeEntities == null && option == null && color == null && prefix == null && suffix == null) {
             throw new InvalidArgumentsRuntimeException("Must specify something to do with the team!");
         }

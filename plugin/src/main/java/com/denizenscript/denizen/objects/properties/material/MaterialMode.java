@@ -44,11 +44,11 @@ public class MaterialMode extends MaterialProperty<ElementTag> {
                 || data instanceof SculkSensor
                 || data instanceof StructureBlock
                 || data instanceof Tripwire
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && (data instanceof SculkCatalyst
-                || data instanceof SculkShrieker))
-                || (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && (data instanceof CreakingHeart
+                || data instanceof SculkCatalyst
+                || data instanceof SculkShrieker
+                || data instanceof CreakingHeart
                 || data instanceof TrialSpawner
-                || data instanceof Vault))
+                || data instanceof Vault
                 || (NMSHandler.getVersion().isAtLeast(NMSVersion.v26_2) && data instanceof PotentSulfur);
     }
 
@@ -81,19 +81,19 @@ public class MaterialMode extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Tripwire tripwire) {
             return new ElementTag(tripwire.isDisarmed() ? "DISARMED" : "ARMED", true);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof SculkCatalyst sculkCatalyst) {
+        else if (getBlockData() instanceof SculkCatalyst sculkCatalyst) {
             return new ElementTag(sculkCatalyst.isBloom() ? "BLOOM" : "NORMAL", true);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof SculkShrieker sculkShrieker) {
+        else if (getBlockData() instanceof SculkShrieker sculkShrieker) {
             return new ElementTag(sculkShrieker.isShrieking() ? "SHRIEKING" : "NORMAL", true);
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof CreakingHeart creakingHeart) {
+        else if (getBlockData() instanceof CreakingHeart creakingHeart) {
             return new ElementTag(creakingHeart.getCreakingHeartState().name(), true); // TODO: once 1.21 is the minimum supported version, use the enum constructor
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof TrialSpawner trialSpawner) {
+        else if (getBlockData() instanceof TrialSpawner trialSpawner) {
             return new ElementTag(trialSpawner.getTrialSpawnerState().name(), true); // TODO: once 1.21 is the minimum supported version, use the enum constructor
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof Vault vault) {
+        else if (getBlockData() instanceof Vault vault) {
             return new ElementTag(vault.getVaultState().name(), true); // TODO: once 1.21 is the minimum supported version, use the enum constructor
         }
         else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v26_2) && getBlockData() instanceof PotentSulfur potentSulfur) {
@@ -139,23 +139,23 @@ public class MaterialMode extends MaterialProperty<ElementTag> {
         else if (getBlockData() instanceof Tripwire tripwire) {
             tripwire.setDisarmed(value.asLowerString().equals("disarmed"));
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof SculkCatalyst sculkCatalyst) {
+        else if (getBlockData() instanceof SculkCatalyst sculkCatalyst) {
             sculkCatalyst.setBloom(value.asLowerString().equals("bloom"));
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_19) && getBlockData() instanceof SculkShrieker sculkShrieker) {
+        else if (getBlockData() instanceof SculkShrieker sculkShrieker) {
             sculkShrieker.setShrieking(value.asLowerString().equals("shrieking"));
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof CreakingHeart creakingHeart) {
+        else if (getBlockData() instanceof CreakingHeart creakingHeart) {
             if (mechanism.requireEnum(CreakingHeart.State.class)) {
                 creakingHeart.setCreakingHeartState(value.asEnum(CreakingHeart.State.class));
             }
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof TrialSpawner trialSpawner) {
+        else if (getBlockData() instanceof TrialSpawner trialSpawner) {
             if (mechanism.requireEnum(TrialSpawner.State.class)) {
                 trialSpawner.setTrialSpawnerState(value.asEnum(TrialSpawner.State.class));
             }
         }
-        else if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_21) && getBlockData() instanceof Vault vault) {
+        else if (getBlockData() instanceof Vault vault) {
             if (mechanism.requireEnum(Vault.State.class)) {
                 vault.setVaultState(value.asEnum(Vault.State.class));
             }

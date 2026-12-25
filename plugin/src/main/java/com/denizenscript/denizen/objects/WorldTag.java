@@ -2,7 +2,6 @@ package com.denizenscript.denizen.objects;
 
 import com.denizenscript.denizen.events.BukkitScriptEvent;
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.nms.abstracts.BiomeNMS;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizen.utilities.flags.WorldFlagHandler;
@@ -1106,12 +1105,7 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
                 mechanism.echoError("Provided world is not an end world!");
                 return;
             }
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) { // workaround for upstream bug
-                battle.initiateRespawn(List.of());
-            }
-            else {
-                battle.initiateRespawn();
-            }
+            battle.initiateRespawn(List.of()); // workaround for upstream bug
         });
 
         // <--[mechanism]
@@ -1150,30 +1144,27 @@ public class WorldTag implements ObjectTag, Adjustable, FlaggableObject {
             }
         });
 
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-
-            // <--[mechanism]
-            // @object WorldTag
-            // @name first_dragon_killed
-            // @input ElementTag(Boolean)
-            // @description
-            // Set whether the first ender dragon was killed already.
-            // Toggling this value won't really affect anything in the end world, but may be useful when creating custom end worlds.
-            // Only works if the world is an end world.
-            // @tags
-            // <WorldTag.first_dragon_killed>
-            // -->
-            tagProcessor.registerMechanism("first_dragon_killed", false, ElementTag.class, (object, mechanism, input) -> {
-                DragonBattle battle = object.getWorld().getEnderDragonBattle();
-                if (battle == null) {
-                    mechanism.echoError("Provided world is not an end world!");
-                    return;
-                }
-                if (mechanism.requireBoolean()) {
-                    battle.setPreviouslyKilled(input.asBoolean());
-                }
-            });
-        }
+        // <--[mechanism]
+        // @object WorldTag
+        // @name first_dragon_killed
+        // @input ElementTag(Boolean)
+        // @description
+        // Set whether the first ender dragon was killed already.
+        // Toggling this value won't really affect anything in the end world, but may be useful when creating custom end worlds.
+        // Only works if the world is an end world.
+        // @tags
+        // <WorldTag.first_dragon_killed>
+        // -->
+        tagProcessor.registerMechanism("first_dragon_killed", false, ElementTag.class, (object, mechanism, input) -> {
+            DragonBattle battle = object.getWorld().getEnderDragonBattle();
+            if (battle == null) {
+                mechanism.echoError("Provided world is not an end world!");
+                return;
+            }
+            if (mechanism.requireBoolean()) {
+                battle.setPreviouslyKilled(input.asBoolean());
+            }
+        });
 
         // <--[mechanism]
         // @object WorldTag

@@ -1,7 +1,6 @@
 package com.denizenscript.denizen.objects.properties.item;
 
 import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.ItemTag;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
 import com.denizenscript.denizencore.objects.Mechanism;
@@ -134,8 +133,8 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
     // -->
 
     public static final BinaryTagType<?>[] BY_ID;
-    public static final boolean HAS_NBT_LIST_TYPES = NMSHandler.getVersion().isAtMost(NMSVersion.v1_20);
-    public static final TagStringIO SNBT_PARSER = TagStringIO.builder().emitHeterogeneousLists(HAS_NBT_LIST_TYPES).acceptHeterogeneousLists(!HAS_NBT_LIST_TYPES).build();
+    public static final boolean HAS_NBT_LIST_TYPES = false;
+    public static final TagStringIO SNBT_PARSER = TagStringIO.builder().emitHeterogeneousLists(false).acceptHeterogeneousLists(true).build();
 
     static {
         // TODO: adventure-nbt: get type by id
@@ -166,7 +165,7 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
             }
             return resultBuilder.build();
         }
-        else if (!HAS_NBT_LIST_TYPES && inputObject.shouldBeType(ListTag.class)) {
+        else if (inputObject.shouldBeType(ListTag.class)) {
             ListTag list = inputObject.asType(ListTag.class, context);
             ListBinaryTag.Builder<BinaryTag> resultBuilder = ListBinaryTag.heterogeneousListBinaryTag(list.size());
             for (int i = 0; i < list.size(); i++) {
@@ -263,14 +262,14 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
             return result;
         }
         else if (tag instanceof ListBinaryTag listTag) {
-            if (!HAS_NBT_LIST_TYPES && unwrapLists) {
+            if (unwrapLists) {
                 listTag = listTag.unwrapHeterogeneity();
             }
             ListTag result = new ListTag(listTag.size());
             for (BinaryTag entry : listTag) {
                 result.addObject(nbtTagToObject(entry, unwrapLists));
             }
-            return HAS_NBT_LIST_TYPES ? new ElementTag("list:" + listTag.elementType().id() + ':' + result.identify()) : result;
+            return result;
         }
         else if (tag instanceof ByteArrayBinaryTag byteArrayTag) {
             byte[] data = byteArrayTag.value();
@@ -325,19 +324,11 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
 
     @Override
     public MapTag getPropertyValue() {
-        if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
-            MapTag nonDefaultNBT = getNonDefaultNBTMap();
-            return nonDefaultNBT.isEmpty() ? null : nonDefaultNBT;
-        }
         return null;
     }
 
     @Override
     public void setPropertyValue(MapTag value, Mechanism mechanism) {
-        if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
-            setFullNBT(object, value, mechanism.context, true);
-            return;
-        }
         BukkitImplDeprecations.oldNbtProperty.warn(mechanism.context);
         CompoundBinaryTag oldNbtData;
         try {
@@ -368,9 +359,6 @@ public class ItemRawNBT extends ItemProperty<MapTag> {
         // Deprecated in favor of <@link tag ItemTag.custom_data>.
         // -->
         PropertyParser.registerTag(ItemRawNBT.class, MapTag.class, "raw_nbt", (attribute, prop) -> {
-            if (NMSHandler.getVersion().isAtMost(NMSVersion.v1_19)) {
-                return prop.getPropertyValue();
-            }
             BukkitImplDeprecations.oldNbtProperty.warn(attribute.context);
             return new ItemCustomData(prop.object).getPropertyValue();
         });

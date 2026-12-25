@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.objects.properties.entity;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.EntityTag;
 import com.denizenscript.denizen.objects.properties.bukkit.BukkitColorExtensions;
 import com.denizenscript.denizen.utilities.BukkitImplDeprecations;
@@ -87,9 +85,7 @@ public class EntityAreaEffectCloud implements Property {
         // -->
         if (attribute.startsWith("base_potion")) {
             attribute = attribute.fulfill(1);
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.areaEffectCloudControls.warn(attribute.context);
-            }
+            BukkitImplDeprecations.areaEffectCloudControls.warn(attribute.context);
 
             // <--[tag]
             // @attribute <EntityTag.base_potion.type>
@@ -494,9 +490,7 @@ public class EntityAreaEffectCloud implements Property {
         // <EntityTag.base_potion>
         // -->
         if (mechanism.matches("base_potion")) {
-            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_20)) {
-                BukkitImplDeprecations.areaEffectCloudControls.warn(mechanism.context);
-            }
+            BukkitImplDeprecations.areaEffectCloudControls.warn(mechanism.context);
             List<String> data = CoreUtilities.split(mechanism.getValue().asString().toUpperCase(), ',');
             if (data.size() != 3) {
                 mechanism.echoError(mechanism.getValue() + " is not a valid base potion!");

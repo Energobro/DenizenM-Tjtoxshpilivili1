@@ -1,7 +1,5 @@
 package com.denizenscript.denizen.utilities;
 
-import com.denizenscript.denizen.nms.NMSHandler;
-import com.denizenscript.denizen.nms.NMSVersion;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
@@ -153,10 +151,8 @@ public class VanillaTagHelper {
         for (Tag<Material> tag : Bukkit.getTags("blocks", Material.class)) {
             add(tag, newTagsByMaterial, newMaterialTagsByKey);
         }
-        if (NMSHandler.getVersion().isAtLeast(NMSVersion.v1_18)) { // Note: existed on prior versions, but was bugged
-            for (Tag<EntityType> tag : Bukkit.getTags("entity_types", EntityType.class)) {
-                add(tag, newTagsByEntity, newEntityTagsByKey);
-            }
+        for (Tag<EntityType> tag : Bukkit.getTags("entity_types", EntityType.class)) {
+            add(tag, newTagsByEntity, newEntityTagsByKey);
         }
         for (Tag<Material> tag : Bukkit.getTags("items", Material.class)) {
             add(tag, newTagsByMaterial, newMaterialTagsByKey);
